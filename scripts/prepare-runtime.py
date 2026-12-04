@@ -35,6 +35,64 @@ PRESET_PATCHES = {
         "ddf3f4eced54951d06443388646b1ca4791b1bcde5e9a455a1793d8c1e1eee3c",
     ),
 }
+PI_AI_INDEX_PATH = "opt/dsh/node_modules/@deepseek-ai/dsh-llm-pi-ai/lib/index.js"
+PI_AI_INDEX_DIGESTS = (
+    "e344108b2a9061faffb23bbcd5c342525f8f98e91fb1806cc1258224a58b53c4",
+    "b35cb0e785f9d70fbb57e5fda57386fac4b7e4b4f69064201f621148cc928c8b",
+)
+PI_AI_GEMINI_PATCHES = (
+    (
+        'import { anthropicMessagesApi } from "@earendil-works/pi-ai/api/anthropic-messages.lazy";\n',
+        'import { anthropicMessagesApi } from "@earendil-works/pi-ai/api/anthropic-messages.lazy";\n'
+        'import { googleGenerativeAIApi } from "@earendil-works/pi-ai/api/google-generative-ai.lazy";\n',
+    ),
+    (
+        '\t"anthropic-messages": anthropicMessagesApi\n};',
+        '\t"anthropic-messages": anthropicMessagesApi,\n\t"google-generative-ai": googleGenerativeAIApi\n};',
+    ),
+    (
+        'const LISTABLE_PROTOCOLS = new Set([\n\t"anthropic-messages",',
+        'const LISTABLE_PROTOCOLS = new Set([\n\t"anthropic-messages",\n\t"google-generative-ai",',
+    ),
+    (
+        "function readListing(body) {\n\tconst listing = body;\n\tconst data = listing?.data;\n\tlet listed;\n"
+        "\tif (Array.isArray(data)) listed = data.map((raw) => ({ raw }));\n\telse {\n\t\tconst models = listing?.models;",
+        'function readListing(body, api) {\n\tconst listing = body;\n\tconst data = listing?.data;\n\tlet listed;\n'
+        '\tif (Array.isArray(data)) listed = data.map((raw) => ({ raw }));\n'
+        '\telse if (api === "google-generative-ai" && Array.isArray(listing?.models)) '
+        'listed = listing.models.map((raw) => ({ raw }));\n\telse {\n\t\tconst models = listing?.models;',
+    ),
+    (
+        "\t\tconst id = label(key, entry?.id);\n\t\tif (id === void 0) continue;\n"
+        "\t\tconst name = label(entry?.name, entry?.display_name, entry?.displayName) ?? id;\n"
+        "\t\tconst contextWindow = capacity(entry?.contextWindow, entry?.context_window, entry?.context_length, "
+        "entry?.max_input_tokens, entry?.limit?.context);\n"
+        "\t\tconst maxTokens = capacity(entry?.maxOutputTokens, entry?.max_output_tokens, entry?.maxTokens, "
+        "entry?.max_tokens, entry?.limit?.output, entry?.top_provider?.max_completion_tokens);",
+        '\t\tconst geminiId = api === "google-generative-ai" && typeof entry?.name === "string" && entry.name.length > 0 '
+        '? entry.name.replace(/^models\\//, "") : void 0;\n'
+        "\t\tconst id = label(key, entry?.id, geminiId);\n\t\tif (id === void 0) continue;\n"
+        "\t\tconst name = label(entry?.display_name, entry?.displayName, entry?.name) ?? id;\n"
+        "\t\tconst contextWindow = capacity(entry?.contextWindow, entry?.context_window, entry?.context_length, "
+        "entry?.max_input_tokens, entry?.inputTokenLimit, entry?.limit?.context);\n"
+        "\t\tconst maxTokens = capacity(entry?.maxOutputTokens, entry?.max_output_tokens, entry?.maxTokens, "
+        "entry?.max_tokens, entry?.outputTokenLimit, entry?.limit?.output, entry?.top_provider?.max_completion_tokens);",
+    ),
+    (
+        '\t\tif (api === "anthropic-messages") {\n\t\t\theaders.set("anthropic-version", ANTHROPIC_VERSION);\n'
+        '\t\t\tif (apiKey !== void 0) headers.set("x-api-key", apiKey);\n'
+        '\t\t} else if (apiKey !== void 0) headers.set("authorization", `Bearer ${apiKey}`);',
+        '\t\tif (api === "anthropic-messages") {\n\t\t\theaders.set("anthropic-version", ANTHROPIC_VERSION);\n'
+        '\t\t\tif (apiKey !== void 0) headers.set("x-api-key", apiKey);\n'
+        '\t\t} else if (api === "google-generative-ai") {\n'
+        '\t\t\tif (apiKey !== void 0) headers.set("x-goog-api-key", apiKey);\n'
+        '\t\t} else if (apiKey !== void 0) headers.set("authorization", `Bearer ${apiKey}`);',
+    ),
+    (
+        "\treturn readListing(body);\n}",
+        "\treturn readListing(body, api);\n}",
+    ),
+)
 WEB_TOOL_BLOCK = (
     "          - id: tool-web\n"
     "            name: '@deepseek-ai/dsh-tool-web'\n"
@@ -105,6 +163,7 @@ def main():
         revision.update(path.read_bytes())
     version = "deepclub-1-" + revision.hexdigest()[:12]
     preset_evidence = {name: {"before_sha256": pair[0], "sha256": pair[1]} for name, pair in PRESET_PATCHES.items()}
+    piai_evidence = {PI_AI_INDEX_PATH: {"before_sha256": PI_AI_INDEX_DIGESTS[0], "sha256": PI_AI_INDEX_DIGESTS[1]}}
     target = checkout / "runtime/out" / source["abi"]
     target.mkdir(parents=True, exist_ok=True)
     cache = ROOT / ".cache"
@@ -199,7 +258,12 @@ def main():
                     elif entry.name == RUNTIME_INFO:
                         info = json.load(stream)
                         info["runtimeVersion"] = version
-                        info["deepclub"] = {"sourceAPK": source["sha256"], "overlayRevision": revision.hexdigest(), "presetPatches": preset_evidence}
+                        info["deepclub"] = {
+                            "sourceAPK": source["sha256"],
+                            "overlayRevision": revision.hexdigest(),
+                            "presetPatches": preset_evidence,
+                            "piAiPatches": piai_evidence,
+                        }
                         content = (json.dumps(info, indent=2, sort_keys=True) + "\n").encode()
                         add_file(outgoing, entry.name, content, epoch)
                         uncompressed += len(content)
@@ -219,6 +283,22 @@ def main():
                         add_file(outgoing, entry.name, content, epoch)
                         uncompressed += len(content)
                         found.add(entry.name)
+                    elif entry.name == PI_AI_INDEX_PATH:
+                        content = stream.read()
+                        before, after = PI_AI_INDEX_DIGESTS
+                        if hashlib.sha256(content).hexdigest() != before:
+                            raise SystemExit(f"Pinned pi-ai adapter changed: {entry.name}")
+                        text = content.decode("utf-8")
+                        for old, new in PI_AI_GEMINI_PATCHES:
+                            if text.count(old) != 1:
+                                raise SystemExit(f"Expected exact single match in {entry.name}: {old[:40]!r}")
+                            text = text.replace(old, new, 1)
+                        content = text.encode("utf-8")
+                        if hashlib.sha256(content).hexdigest() != after:
+                            raise SystemExit(f"pi-ai adaptation digest mismatch: {entry.name}")
+                        add_file(outgoing, entry.name, content, epoch)
+                        uncompressed += len(content)
+                        found.add(entry.name)
                     else:
                         outgoing.addfile(entry, stream)
                         uncompressed += entry.size
@@ -230,8 +310,8 @@ def main():
                     outgoing.addfile(entry)
                 else:
                     raise SystemExit("Unexpected special entry in pinned runtime.")
-            if found != {PATCH_PATH, RUNTIME_INFO, *PRESET_PATCHES}:
-                raise SystemExit("Pinned runtime overlay and preset inputs were not found.")
+            if found != {PATCH_PATH, RUNTIME_INFO, PI_AI_INDEX_PATH, *PRESET_PATCHES}:
+                raise SystemExit("Pinned runtime overlay, pi-ai adapter and preset inputs were not found.")
             directories = {PLUGIN_ROOT}
             for path in files:
                 parent = PurePosixPath(PLUGIN_ROOT, path.relative_to(plugin).as_posix()).parent
@@ -256,7 +336,12 @@ def main():
             counts["symlink"] += 1
     manifest.update(runtimeVersion=version, rootfsSha256=sha256(output), rootfsBytes=output.stat().st_size,
                     tarBytes=writer.size, tarSha256=writer.digest.hexdigest(), uncompressedBytes=uncompressed, entries=counts)
-    manifest["deepclub"] = {"sourceAPK": source["sha256"], "overlayRevision": revision.hexdigest(), "presetPatches": preset_evidence}
+    manifest["deepclub"] = {
+        "sourceAPK": source["sha256"],
+        "overlayRevision": revision.hexdigest(),
+        "presetPatches": preset_evidence,
+        "piAiPatches": piai_evidence,
+    }
     manifest["archiveNotes"] += "; DeepClub tools appended with explicit parent directories"
     safe_output(target, "assets/runtime/manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print(f"Prepared {version}: {output} sha256={manifest['rootfsSha256']}")

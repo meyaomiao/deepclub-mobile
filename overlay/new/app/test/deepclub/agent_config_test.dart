@@ -34,6 +34,32 @@ void main() {
     });
   });
 
+  test('accepts native google-generative-ai Gemini route with /v1beta baseURL', () {
+    final raw = configJson();
+    final providers = Map<String, Object?>.from(raw['providers'] as Map);
+    providers['deepclub-gemini'] = {
+      'displayName': 'DeepClub (Gemini)',
+      'api': 'google-generative-ai',
+      'baseURL': 'https://deepclub.net/v1beta',
+      'apiKeyEnv': 'DEEPCLUB_API_KEY',
+      'models': [
+        {
+          'id': 'gemini-3.1-pro',
+          'name': 'gemini-3.1-pro',
+          'input': ['text', 'image'],
+          'reasoningEfforts': {'low': 'low', 'medium': 'medium', 'high': 'high'},
+        },
+      ],
+    };
+    raw['providers'] = providers;
+    final config = DeepClubAgentConfig.fromJson(raw);
+    final merged = mergeDeepClubProviders({}, config);
+    final gemini = merged['deepclub-gemini'] as Map<String, Object?>;
+    expect(gemini['api'], 'google-generative-ai');
+    expect(gemini['baseURL'], 'https://deepclub.net/v1beta');
+    expect((gemini['models'] as List).single['input'], ['text', 'image']);
+  });
+
   test('recommendation only applies without sessions or any explicit model/thinking choice', () {
     expect(mayAdoptRecommendation(hasSessions: false, userDefaults: {}), isTrue);
     expect(mayAdoptRecommendation(hasSessions: true, userDefaults: {}), isFalse);
