@@ -63,7 +63,7 @@ class _DeepClubGateState extends ConsumerState<DeepClubGate> with WidgetsBinding
   void _changed() {
     if (!mounted) return;
     if (_hostReady && ref.read(settingsProvider).loaded && ref.read(deepClubAccountProvider).loaded) {
-      LaunchController.active.value?.ready(waitsForEngine: false);
+      LaunchController.active.value?.ready();
     }
     unawaited(_prepare());
     _openPendingPair();
