@@ -2,6 +2,7 @@ import 'package:dsh_client/dsh_client.dart';
 
 import '../state/connection_state.dart';
 import 'client_api.dart';
+import 'route_tiers.dart';
 
 class DeepClubAgentConfig {
   DeepClubAgentConfig._(this.raw, this.revision, this.providers, this.recommendation);
@@ -39,6 +40,8 @@ class DeepClubAgentConfig {
   final String revision;
   final Map<String, Object?> providers;
   final Map<String, Object?>? recommendation;
+
+  late final DeepClubRouteTierCatalog routeTierCatalog = DeepClubRouteTierCatalog.fromRawCatalog(raw);
 }
 
 /// Replaces only the service-owned routes, including withdrawn models, without
@@ -76,6 +79,7 @@ class LocalDeepClubEngine implements DeepClubEngine {
       if (tools != null) {
         await _client.mutateSettingsView('deepclub-tools', [
           SettingsOp.set(['catalog'], {'models': <Object?>[], 'tools': <String, Object?>{}}),
+          SettingsOp.set(['routeTiers'], const DeepClubRouteTierPrefs().toJson()),
         ], expectedRevision: tools.revision);
       }
     } finally {

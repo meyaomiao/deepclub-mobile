@@ -14,6 +14,8 @@ String deepClubErrorText(L10n l10n, String? code) => switch (code) {
   'client_relay_ip_forbidden' ||
   'client_relay_group_unavailable' => l10n.deepClubSessionExpired,
   'E_DEVICE_LIMIT' => l10n.deepClubDeviceLimit,
+  'insufficient_token_quota' || 'insufficient_user_quota' || 'insufficient_quota' => l10n.deepClubInsufficientQuota,
+  'security_emergency_defense' => l10n.deepClubSecurityDefense,
   'invalid_config' || 'engine_config_unavailable' => l10n.deepClubConfigError,
   _ => l10n.deepClubRequestFailed,
 };

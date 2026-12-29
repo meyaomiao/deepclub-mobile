@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../deepclub/account_page.dart';
+import '../../deepclub/account_service.dart' show DeepClubSubscriptionSummary, formatDeepClubCny;
 import '../../deepclub/account_state.dart';
 import '../../deepclub/client_api.dart';
 import '../../l10n/l10n.dart';
@@ -22,7 +23,14 @@ String _balance(Map<String, Object?>? bootstrap) {
   final quota = user is Map ? user['quota'] : null;
   final unit = site is Map ? site['quota_per_unit'] : null;
   if (quota is! num || unit is! num || unit <= 0) return '—';
-  return (quota / unit).toStringAsFixed(4);
+  return formatDeepClubCny(quota, unit);
+}
+
+String _formatUnixTime(int seconds, {bool includeTime = true}) {
+  final local = DateTime.fromMillisecondsSinceEpoch(seconds * 1000, isUtc: true).toLocal();
+  String two(int value) => value.toString().padLeft(2, '0');
+  final date = '${local.year}-${two(local.month)}-${two(local.day)}';
+  return includeTime ? '$date ${two(local.hour)}:${two(local.minute)}' : date;
 }
 
 /// Shared overview for the settings hub and account details. It reflects the
@@ -113,6 +121,7 @@ class DeepClubAccountPage extends ConsumerWidget {
             )
           else ...[
             const DeepClubAccountOverview(openDetails: false),
+            if (account.subscription case final subscription?) _SubscriptionCard(subscription: subscription),
             SheetGroup(
               margin: const EdgeInsets.fromLTRB(AppSpace.gutter, 0, AppSpace.gutter, AppSpace.xxl),
               children: [
@@ -243,6 +252,106 @@ class DeepClubAccountPage extends ConsumerWidget {
           ],
         ],
       ),
+    );
+  }
+}
+
+class _SubscriptionCard extends StatelessWidget {
+  const _SubscriptionCard({required this.subscription});
+
+  final DeepClubSubscriptionSummary subscription;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final dsh = DshColors.of(context);
+    final unit = subscription.quotaPerUnit;
+    final title = subscription.planTitle.isNotEmpty ? subscription.planTitle : l10n.deepClubSubscriptionActive;
+    final fraction = (!subscription.unlimited && subscription.totalQuota > 0)
+        ? (subscription.remainingQuota / subscription.totalQuota).clamp(0.0, 1.0).toDouble()
+        : null;
+    final quotaLine = subscription.unlimited
+        ? l10n.deepClubSubscriptionUnlimited
+        : unit != null
+        ? l10n.deepClubSubscriptionRemaining(
+            formatDeepClubCny(subscription.remainingQuota, unit),
+            formatDeepClubCny(subscription.totalQuota, unit),
+          )
+        : '—';
+
+    return SheetGroup(
+      key: const ValueKey('deepclub-subscription-card'),
+      title: l10n.deepClubSubscriptionTitle,
+      margin: const EdgeInsets.fromLTRB(AppSpace.gutter, 0, AppSpace.gutter, AppSpace.xxl),
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(AppSpace.lg),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Icon(AppIcons.verified, size: 18, color: dsh.success),
+                  const SizedBox(width: AppSpace.sm),
+                  Expanded(
+                    child: Text(
+                      title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+                    ),
+                  ),
+                  const SizedBox(width: AppSpace.sm),
+                  StatusChip(tone: StatusTone.ok, label: l10n.deepClubSubscriptionActive),
+                ],
+              ),
+              const SizedBox(height: AppSpace.md),
+              Text(
+                quotaLine,
+                style: AppType.tabular(
+                  (theme.textTheme.bodyMedium ?? const TextStyle(fontSize: 14)).copyWith(
+                    color: scheme.onSurface,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+              if (fraction != null) ...[
+                const SizedBox(height: AppSpace.sm),
+                ClipRRect(
+                  borderRadius: const BorderRadius.all(Radius.circular(AppSpace.xs)),
+                  child: LinearProgressIndicator(
+                    value: fraction,
+                    minHeight: 6,
+                    backgroundColor: scheme.surfaceContainerHighest,
+                    valueColor: AlwaysStoppedAnimation<Color>(fraction > 0.15 ? scheme.primary : dsh.warning),
+                  ),
+                ),
+              ],
+              if (subscription.nextResetTime != null || subscription.endTime != null) ...[
+                const SizedBox(height: AppSpace.md),
+                Wrap(
+                  spacing: AppSpace.lg,
+                  runSpacing: AppSpace.xs,
+                  children: [
+                    if (subscription.nextResetTime case final reset?)
+                      Text(
+                        l10n.deepClubSubscriptionNextReset(_formatUnixTime(reset)),
+                        style: theme.textTheme.bodySmall?.copyWith(color: dsh.textTertiary),
+                      ),
+                    if (subscription.endTime case final end?)
+                      Text(
+                        l10n.deepClubSubscriptionExpires(_formatUnixTime(end, includeTime: false)),
+                        style: theme.textTheme.bodySmall?.copyWith(color: dsh.textTertiary),
+                      ),
+                  ],
+                ),
+              ],
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

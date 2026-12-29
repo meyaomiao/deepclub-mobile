@@ -18,14 +18,14 @@ const [{ Context }, { default: Tools }, { default: SystemPrompt }, WebTools, { c
 const bundle = dirname(require.resolve('@deepseek-ai/dsh-web-app/package.json'));
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 
-// Exact inputs from dsh-Go 288234a's checksum-pinned Android runtime APK.
+// Exact inputs from dsh-Go v2.3.3's checksum-pinned Android runtime APK.
 // The build recipe can use these original hashes + the unique block below;
 // only one configuration line changes. These are not model inventory pins.
 const pins = {
-  standard: ['3006cc3780cddaa7fb0089e5854e6bbef4409cf1d425930fd835226b95660afd', 'd7ac1fea64369fb9340013833bfb8960ebcad25c4747c9598362c918dd58f005'],
-  ptc: ['ce02148b1fd575cc93071744180468cd305bdcd50dbfdd3b9b0605c5281d283d', 'd8b1058efc2d376f5c0b769cbbeb0702d79476cbacae5b3c3c6cad670d3af150'],
-  cordis: ['0e8f611644b3c36249808c4d7eb7a40d78006d04da6b55eef1a42797a5a34355', 'ddf3f4eced54951d06443388646b1ca4791b1bcde5e9a455a1793d8c1e1eee3c'],
-  minimal: ['a2a9ba1c9c392a45466708f18bc0aefbf300577f9b544dc06049f73a8a5b3267'],
+  standard: ['c218f397bd59dc25064388c06e0940d21d6bf303bb8e2575c23eda283fbb6a2a', 'c69eb8bd97818b32a6a24e9428c89eafdbe73617e99ffd01d275dcbd56579cf5'],
+  ptc: ['79beac32279a727eb87dff00d0711b0ab993bd2ce079a93c503144692b28f92a', '8b0ab284d6e8d3d5a111be26bc192c6fae71d2afa2e630f2d29edea31def7432'],
+  cordis: ['43cdb2f654f0cc19da79da62cd3940215114b3ca298321ca6b1ec33aedccd3ca', '558e54f86e08b209b3411d09e81ea8af48ad0ec4affdefe51ba049e5e25661a2'],
+  minimal: ['fe16a3f788cda556b6c03029e4310a01e666ba749a26eca657911a1e3a71afc2'],
 };
 const oldBlock = "          - id: tool-web\n            name: '@deepseek-ai/dsh-tool-web'\n            config:\n              fetch: true\n              searchTimeoutMs: 60000\n";
 const newBlock = oldBlock.replace('              fetch: true\n', '              fetch: true\n              search: false\n');

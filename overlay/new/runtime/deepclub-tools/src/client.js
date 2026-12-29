@@ -61,7 +61,9 @@ export async function requestBytes(urlValue, { key, body, signal, maxBytes = LIM
       response.on('end', () => {
         const status = response.statusCode;
         // No redirects, no upstream error text (it may contain a key or signed URL).
-        if (status === 401 || status === 403) reject(new ToolError('credential'));
+        if (status === 401) reject(new ToolError('credential'));
+        else if (status === 402) reject(new ToolError('quota'));
+        else if (status === 403) reject(new ToolError('authorization'));
         else if (status < 200 || status >= 300) reject(new ToolError('http'));
         else resolve(Buffer.concat(parts));
       });
@@ -75,6 +77,8 @@ export function imageMime(bytes) {
   if (signature.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))) return 'image/png';
   if (bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255) return 'image/jpeg';
   if (signature.toString('ascii', 0, 4) === 'RIFF' && signature.toString('ascii', 8, 12) === 'WEBP') return 'image/webp';
+  const gif = signature.toString('ascii', 0, 6);
+  if (gif === 'GIF87a' || gif === 'GIF89a') return 'image/gif';
   fail('response');
 }
 const parse = bytes => {

@@ -4,6 +4,30 @@ import 'dart:io';
 import '../state/app_info.dart';
 import 'version.dart';
 
+bool _isAllowedDownloadUri(Uri? uri) {
+  if (uri == null || uri.scheme != 'https' || uri.userInfo.isNotEmpty || (uri.hasPort && uri.port != 443)) {
+    return false;
+  }
+  if (uri.host == 'deepclub.net' || uri.host.endsWith('.deepclub.net')) return true;
+  if (uri.host == 'github.com' && !uri.hasQuery && !uri.hasFragment) {
+    final lowerPath = uri.path.toLowerCase();
+    if (lowerPath.contains('..') || lowerPath.contains('%2e') || lowerPath.contains('%2f') || lowerPath.contains('\\')) {
+      return false;
+    }
+    final segments = uri.pathSegments;
+    return segments.length == 6 &&
+        segments[0] == 'meyaomiao' &&
+        segments[1] == 'deepclub-mobile' &&
+        segments[2] == 'releases' &&
+        segments[3] == 'download' &&
+        segments[4].isNotEmpty &&
+        segments[5].isNotEmpty &&
+        segments[5].toLowerCase().endsWith('.apk') &&
+        !segments.any((segment) => segment == '.' || segment == '..');
+  }
+  return false;
+}
+
 /// Public site metadata only. Missing release fields mean no published download.
 class SiteUpdate {
   const SiteUpdate({this.version, this.minimumSupportedVersion, this.download});
@@ -27,14 +51,7 @@ class SiteUpdate {
     return SiteUpdate(
       version: version is String ? AppVersion.tryParse(version) : null,
       minimumSupportedVersion: minimum is String ? AppVersion.tryParse(minimum) : null,
-      download:
-          uri != null &&
-              uri.scheme == 'https' &&
-              (uri.host == 'deepclub.net' || uri.host.endsWith('.deepclub.net')) &&
-              uri.userInfo.isEmpty &&
-              (!uri.hasPort || uri.port == 443)
-          ? uri
-          : null,
+      download: _isAllowedDownloadUri(uri) ? uri : null,
     );
   }
 }

@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:dsh_client/dsh_client.dart';
+import 'package:dsh_client/dsh_client.dart' hide GatewayPairing;
 
 import '../deepclub/client_api.dart';
 import '../deepclub/secure_store.dart' show secureDeviceId;
@@ -15,6 +15,7 @@ enum GatewayRoute { lan, relay }
 // unknown release cannot opt the phone into settings or credential management.
 const _nativeUnary = {
   r'$events/result',
+  'models/catalog',
   'session/list',
   'session/search',
   'session/create',
@@ -27,6 +28,7 @@ const _nativeUnary = {
   'session/updateQueue',
   'session/cancel',
   'session/page',
+  'session/events',
   'session/projections',
   'workspace/create',
   'workspace/rename',
@@ -73,10 +75,14 @@ const _validatedHostVersions = <String, ({bool typedTerminalInput})>{
   '0.2.2-alpha.2': (typedTerminalInput: false),
   '0.2.2-rc.1': (typedTerminalInput: false),
   '0.2.2-rc.3': (typedTerminalInput: true),
+  '0.2.2-rc.5': (typedTerminalInput: true),
+  '0.3.0-rc.1': (typedTerminalInput: true),
+  '0.3.0-rc.2': (typedTerminalInput: true),
 };
 
 const _compatibleChatReads = {
   r'$events/result',
+  'models/catalog',
   'session/list',
   'session/search',
   'session/create',
@@ -89,6 +95,7 @@ const _compatibleChatReads = {
   'session/updateQueue',
   'session/cancel',
   'session/page',
+  'session/events',
   'session/projections',
   'directoryPicker/list',
   'workspaceFiles/list',

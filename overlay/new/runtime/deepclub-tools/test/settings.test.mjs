@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, realpath, writeFile, readFile, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, realpath, writeFile, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -39,7 +39,8 @@ async function settingsFixture(t, { cliInsert = false } = {}) {
     assert.ok(root.startsWith(await realpath(tmpdir()) + '/deepclub-tools-settings-'));
     await rm(root, { recursive: true });
   });
-  disposers.push(ctx.provide('profileContext', { home: join(root, 'home'), dir: root, name: 'test', patchPath, installAnchor: anchor, overlays }));
+  await mkdir(join(root, 'home'), { recursive: true });
+  disposers.push(ctx.provide('profileContext', { home: join(root, 'home'), dir: root, name: 'test', patchPath, installAnchor: anchor, overlays, overlayPaths: [overlayPath] }));
   for (const [name, value] of Object.entries({
     credentials: { describe: async () => ({ configured: true }) },
     tools: { register(tool) { assert.ok(!tools.has(tool.name)); tools.set(tool.name, tool); return () => tools.delete(tool.name); } },
@@ -59,7 +60,7 @@ async function settingsFixture(t, { cliInsert = false } = {}) {
   fibers.push(await ctx.plugin(Settings));
   const initial = ctx.settings.describe().find(row => row.ns === 'deepclub-tools');
   assert.ok(initial);
-  assert.deepEqual(initial.value, { catalog: {} });
+  assert.deepEqual(initial.value, { catalog: {}, routeTiers: { defaultTier: 'default', sessions: {} } });
   assert.equal(tools.size, 0);
   const fixture = {
     revision: 'smoke-1', base_url: 'https://deepclub.net', api_key_env: 'DEEPCLUB_API_KEY',
@@ -79,6 +80,10 @@ test('profile-owned insertion lets settings/mutate replace catalog through real 
   assert.deepEqual(entry.fiber.effectiveConfig.catalog.get(), fixture);
   assert.deepEqual([...tools.keys()], ['deepclub_embed']);
   assert.match(await readFile(patchPath, 'utf8'), /smoke-embedding/);
+  await ctx.settings.mutate('deepclub-tools', [{ op: 'set', path: ['routeTiers'], value: { defaultTier: 'default', sessions: { 'sess-1': 'enterprise' } } }]);
+  await ctx.loader.await();
+  assert.equal(entry.fiber.uid, uid, 'volatile routeTiers must update without replacing the plugin');
+  assert.deepEqual(entry.fiber.effectiveConfig.routeTiers.get(), { defaultTier: 'default', sessions: { 'sess-1': 'enterprise' } });
   await ctx.settings.mutate('deepclub-tools', [{ op: 'set', path: ['catalog'], value: { models: [], tools: {} } }]);
   await ctx.loader.await();
   assert.equal(tools.size, 0);

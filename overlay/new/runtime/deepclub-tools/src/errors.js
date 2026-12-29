@@ -3,11 +3,12 @@ import { HarnessError } from '@deepseek-ai/dsh-llm';
 const messages = {
   authorization: '当前设备未授权此工具、模型、端点或规格。请刷新深云账号配置。',
   credential: '深云登录已失效，请重新登录。',
+  quota: '深云账号额度或余额不足，请在网页检查余额或周限额后重试。',
   request: '参数不符合当前授权规格，请使用工具列出的模型和规格。',
   approval: '本次付费操作未获批准，没有提交生成请求。',
   permission: '当前会话无权访问此文件、工作区或任务。',
   filesystem: '文件服务拒绝操作或工作区发生变化；请检查工作区权限后重试。',
-  reference: '参考图必须是用户在当前请求中指定的工作区 PNG、JPEG 或 WebP 文件。',
+  reference: '参考图必须是用户在当前请求中指定的工作区 PNG、JPEG、WebP 或 GIF 文件。',
   network: '深云请求连接失败；若已提交，服务端可能继续并收费。请勿自动重新提交。',
   response: '深云返回了无效或过大的结果；请勿自动重新提交付费请求。',
   http: '深云请求失败；请检查账号余额、模型可用性与网络。请勿自动重新提交。',

@@ -65,7 +65,7 @@ def main():
         "assets/flutter_assets/assets/star/", "assets/flutter_assets/assets/companion/",
     )
     root = "Lio/github/ccch1mneyyy/dsh_app/"
-    forbidden_classes = tuple(root + name for name in ("phone/", "pet/", "companion/", "update/privileged/", "runtime/PhoneSkill"))
+    forbidden_classes = tuple(root + name for name in ("phone/", "pet/", "companion/", "root/", "update/privileged/", "runtime/PhoneSkill"))
     with zipfile.ZipFile(apk) as archive:
         names = archive.namelist()
         assert not [name for name in names if name.startswith(forbidden_prefixes)], "Restricted art is packaged"
@@ -88,7 +88,7 @@ def main():
             assert mapping_id and mapping_ids == {mapping_id[1]}, "R8 mapping does not belong to this APK"
         if mapping:
             assert mapping_id and mapping_ids, "No matching R8 marker in the APK"
-            assert not re.search(r"\bio\.github\.ccch1mneyyy\.dsh_app\.(?:phone\.|pet\.|companion\.|update\.privileged\.|runtime\.PhoneSkill)", mapping), "Excluded implementation occurs in the release mapping"
+            assert not re.search(r"\bio\.github\.ccch1mneyyy\.dsh_app\.(?:phone\.|pet\.|companion\.|root\.|update\.privileged\.|runtime\.PhoneSkill)", mapping), "Excluded implementation occurs in the release mapping"
         shim_found = any("/disabled/PhonePlugin;" in name for name in definitions) or "io.github.ccch1mneyyy.dsh_app.disabled.PhonePlugin ->" in mapping
         assert shim_found, "Supply the exact R8 mapping if the unavailable-only shim was renamed"
         runtime = json.loads(archive.read("assets/runtime/manifest.json"))

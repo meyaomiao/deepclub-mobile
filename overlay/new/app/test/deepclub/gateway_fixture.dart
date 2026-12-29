@@ -30,6 +30,7 @@ class NativeGatewayFixture {
   // A real terminal snapshot for `terminal/attach`; its uplink is recorded in
   // [frames] but not echoed, as a Host does not return input items.
   Map<String, Object?>? attachSnapshot;
+  Object? Function(String method, Map<String, dynamic> args)? rpcHandler;
   final _silentStreams = <Object?>{};
   // Same advertisedAllowlist shape as the native desktop hello, independent of
   // the phone's supported methods. Tests can narrow or extend it explicitly.
@@ -146,11 +147,13 @@ class NativeGatewayFixture {
     frames.add(frame);
     final id = frame['streamId'];
     if (frame['type'] == 'client-request') {
+      final args = Map<String, dynamic>.from(frame['payload']['args'] as Map);
+      final value = rpcHandler != null ? rpcHandler!(frame['method'] as String, args) : args;
       socket.add(
         jsonEncode({
           'type': 'server-response',
           'rpcId': frame['rpcId'],
-          'result': {'ok': true, 'value': frame['payload']['args']},
+          'result': {'ok': true, 'value': value},
         }),
       );
     } else if (frame['type'] == 'open' && frame['endpoint'] == r'$events') {

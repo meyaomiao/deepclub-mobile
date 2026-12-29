@@ -23,74 +23,203 @@ PATCH_PATH = "etc/dsh-app/dsh-web.patch.yml"
 RUNTIME_INFO = "etc/dsh-app/runtime.json"
 PRESET_PATCHES = {
     "opt/dsh/node_modules/@deepseek-ai/dsh-web-app/presets/standard.patch.yml": (
-        "3006cc3780cddaa7fb0089e5854e6bbef4409cf1d425930fd835226b95660afd",
-        "d7ac1fea64369fb9340013833bfb8960ebcad25c4747c9598362c918dd58f005",
+        "c218f397bd59dc25064388c06e0940d21d6bf303bb8e2575c23eda283fbb6a2a",
+        "c69eb8bd97818b32a6a24e9428c89eafdbe73617e99ffd01d275dcbd56579cf5",
     ),
     "opt/dsh/node_modules/@deepseek-ai/dsh-web-app/presets/ptc.patch.yml": (
-        "ce02148b1fd575cc93071744180468cd305bdcd50dbfdd3b9b0605c5281d283d",
-        "d8b1058efc2d376f5c0b769cbbeb0702d79476cbacae5b3c3c6cad670d3af150",
+        "79beac32279a727eb87dff00d0711b0ab993bd2ce079a93c503144692b28f92a",
+        "8b0ab284d6e8d3d5a111be26bc192c6fae71d2afa2e630f2d29edea31def7432",
     ),
     "opt/dsh/node_modules/@deepseek-ai/dsh-web-app/presets/cordis.patch.yml": (
-        "0e8f611644b3c36249808c4d7eb7a40d78006d04da6b55eef1a42797a5a34355",
-        "ddf3f4eced54951d06443388646b1ca4791b1bcde5e9a455a1793d8c1e1eee3c",
+        "43cdb2f654f0cc19da79da62cd3940215114b3ca298321ca6b1ec33aedccd3ca",
+        "558e54f86e08b209b3411d09e81ea8af48ad0ec4affdefe51ba049e5e25661a2",
     ),
 }
+DSH_LLM_INDEX_PATH = "opt/dsh/node_modules/@deepseek-ai/dsh-llm/lib/index.js"
+DSH_LLM_INDEX_DIGESTS = (
+    "b0f972d9cec0a745b53d6923db80ddeb5a243681ffa8cd5473309ca7f9a2ae2c",
+    "bb84731e19781217b77b6ae158fca28be4c8f2467c65a2cf9e124371ab4bebde",
+)
+DSH_LLM_PATCHES = (
+    (
+        "\tDISCOVERY_FAILED: {},\n",
+        "\tDISCOVERY_FAILED: {},\n\tFORBIDDEN: {},\n",
+    ),
+    (
+        "function isQuotaExceededError(detail) {\n"
+        "\treturn /\\binsufficient[\\s_-]+(?:quota|balance|credits?)\\b/i.test(detail) || /\\b(?:quota|usage[\\s_-]+limit)[\\s_-]+(?:exceeded|exhausted|reached)\\b/i.test(detail) || /\\bexceed(?:ed|s)?[\\s_-]+(?:(?:your|the)[\\s_-]+)?(?:current[\\s_-]+)?quota\\b/i.test(detail) || /\\b(?:balance|credits?)[\\s_-]+(?:exhausted|depleted)\\b/i.test(detail) || /\\bout[\\s_-]+of[\\s_-]+(?:credits?|budget)\\b/i.test(detail);\n"
+        "}",
+        "function isQuotaExceededError(detail) {\n"
+        "\treturn /\\binsufficient[\\s_-]+(?:(?:user|account|token|subscription|remaining)[\\s_-]+)?(?:quota|balance|credits?)\\b/i.test(detail) || /\\b(?:user|account|token|subscription)[\\s_-]+(?:remaining[\\s_-]+)?(?:quota|balance|credits?)\\s+(?:is\\s+)?(?:not\\s+enough|insufficient)\\b/i.test(detail) || /\\bpre[\\s_-]?consume(?:\\s+quota)?\\s+failed\\b/i.test(detail) || /\\b(?:quota|usage[\\s_-]+limit)[\\s_-]+(?:exceeded|exhausted|reached)\\b/i.test(detail) || /\\bexceed(?:ed|s)?[\\s_-]+(?:(?:your|the)[\\s_-]+)?(?:current[\\s_-]+)?quota\\b/i.test(detail) || /\\b(?:balance|credits?)[\\s_-]+(?:exhausted|depleted)\\b/i.test(detail) || /\\bout[\\s_-]+of[\\s_-]+(?:credits?|budget)\\b/i.test(detail) || /余额不足|额度不足|预扣费(?:额度)?失败|额度已用尽|配额已用尽/.test(detail);\n"
+        "}",
+    ),
+)
 PI_AI_INDEX_PATH = "opt/dsh/node_modules/@deepseek-ai/dsh-llm-pi-ai/lib/index.js"
 PI_AI_INDEX_DIGESTS = (
-    "e344108b2a9061faffb23bbcd5c342525f8f98e91fb1806cc1258224a58b53c4",
-    "b35cb0e785f9d70fbb57e5fda57386fac4b7e4b4f69064201f621148cc928c8b",
+    "b5e03d5094a0a6791cfbf934fb142d1689023b6defd7e9575f5966efc0dd4768",
+    "7a5bbde0748fe88536868b63b4b9e27f323021fc05845f5e21cf9be1a60e944b",
 )
-PI_AI_GEMINI_PATCHES = (
+PI_AI_ERROR_PATCHES = (
     (
-        'import { anthropicMessagesApi } from "@earendil-works/pi-ai/api/anthropic-messages.lazy";\n',
-        'import { anthropicMessagesApi } from "@earendil-works/pi-ai/api/anthropic-messages.lazy";\n'
-        'import { googleGenerativeAIApi } from "@earendil-works/pi-ai/api/google-generative-ai.lazy";\n',
+        "function classifyPiAiError(message, status, rawStopReason) {\n"
+        "\tconst statusSource = status === void 0 ? LEADING_HTTP_STATUS.exec(message)?.[0] ?? message : String(status);\n"
+        '\tif (/\\b(?:401|403)\\b/.test(statusSource)) return "AUTH";\n'
+        "\tif (isQuotaExceededError(message)) return QUOTA_EXCEEDED_CODE;\n",
+        "const STRUCTURED_SERVER_KINDS = new Set([\n"
+        '\t"api_error", "overloaded_error", "upstream_error", "server_error", "internal_error",\n'
+        '\t"no_available_account", "update_data_error", "query_data_error",\n'
+        '\t"internal", "unavailable", "deadline_exceeded", "data_loss"\n'
+        "]);\n"
+        'const STRUCTURED_AUTH_KINDS = new Set(["authentication_error", "invalid_api_key", "unauthenticated"]);\n'
+        "const STRUCTURED_QUOTA_KINDS = new Set([\n"
+        '\t"insufficient_quota", "insufficient_user_quota", "insufficient_token_quota",\n'
+        '\t"insufficient_subscription_quota", "pre_consume_token_quota_failed", "quota_exceeded"\n'
+        "]);\n"
+        "const STRUCTURED_FORBIDDEN_KINDS = new Set([\n"
+        '\t"permission_error", "permission_denied", "access_denied",\n'
+        '\t"sale_model_forbidden", "sale_key_models_required", "sale_channel_override_forbidden"\n'
+        "]);\n"
+        'const STRUCTURED_RATE_LIMIT_KINDS = new Set(["rate_limit_error", "rate_limit_exceeded", "resource_exhausted"]);\n'
+        'const STRUCTURED_INVALID_REQUEST_KINDS = new Set(["invalid_request_error", "invalid_argument", "failed_precondition", "out_of_range"]);\n'
+        "function isKnownStructuredErrorKind(kind) {\n"
+        "\treturn STRUCTURED_SERVER_KINDS.has(kind) || STRUCTURED_AUTH_KINDS.has(kind) || STRUCTURED_QUOTA_KINDS.has(kind) || STRUCTURED_FORBIDDEN_KINDS.has(kind) || STRUCTURED_RATE_LIMIT_KINDS.has(kind) || STRUCTURED_INVALID_REQUEST_KINDS.has(kind);\n"
+        "}\n"
+        "function readJsonString(text, start) {\n"
+        '\tlet out = "", i = start + 1;\n'
+        "\twhile (i < text.length) {\n"
+        "\t\tconst ch = text.charAt(i);\n"
+        '\t\tif (ch === "\\\\") {\n'
+        "\t\t\tif (i + 1 >= text.length) return { value: out, end: text.length, closed: false };\n"
+        "\t\t\tout += text.charAt(i + 1); i += 2; continue;\n"
+        "\t\t}\n"
+        '\t\tif (ch === "\\"") return { value: out, end: i + 1, closed: true };\n'
+        "\t\tout += ch; i += 1;\n"
+        "\t}\n"
+        "\treturn { value: out, end: text.length, closed: false };\n"
+        "}\n"
+        "function scanTruncatedErrorJson(text) {\n"
+        "\tconst result = {};\n"
+        "\tlet i = 0, depth = 0, errorDepth = -1, expectingKey = false, pendingKey;\n"
+        "\twhile (i < text.length) {\n"
+        "\t\tconst ch = text.charAt(i);\n"
+        '\t\tif (ch === " " || ch === "\\t" || ch === "\\n" || ch === "\\r") { i += 1; continue; }\n'
+        '\t\tif (ch === "{") { depth += 1; if (pendingKey === "error" && depth === 2 && errorDepth === -1) errorDepth = 2; pendingKey = void 0; expectingKey = true; i += 1; continue; }\n'
+        '\t\tif (ch === "}") { if (depth === errorDepth) errorDepth = -1; depth -= 1; if (depth === 0) break; pendingKey = void 0; expectingKey = false; i += 1; continue; }\n'
+        '\t\tif (ch === ",") { pendingKey = void 0; expectingKey = true; i += 1; continue; }\n'
+        '\t\tif (ch === ":") { expectingKey = false; i += 1; continue; }\n'
+        '\t\tif (ch === "\\"") {\n'
+        "\t\t\tconst str = readJsonString(text, i); i = str.end;\n"
+        "\t\t\tif (expectingKey) { pendingKey = str.value; expectingKey = false; }\n"
+        "\t\t\telse if (pendingKey !== void 0 && str.closed) {\n"
+        "\t\t\t\tconst target = errorDepth !== -1 ? depth === errorDepth : depth === 1;\n"
+        "\t\t\t\tif (target) {\n"
+        '\t\t\t\t\tif (pendingKey === "type" && !(depth === 1 && str.value === "error")) result.type ??= str.value;\n'
+        '\t\t\t\t\telse if (pendingKey === "code") { if (/^[45]\\d\\d$/.test(str.value)) result.httpStatus ??= Number(str.value); else result.code ??= str.value; }\n'
+        '\t\t\t\t\telse if (pendingKey === "status") result.status ??= str.value;\n'
+        "\t\t\t\t}\n"
+        "\t\t\t\tpendingKey = void 0;\n"
+        "\t\t\t} else pendingKey = void 0;\n"
+        "\t\t\tcontinue;\n"
+        "\t\t}\n"
+        '\t\tif (pendingKey === "code" && !expectingKey && ch >= "0" && ch <= "9") {\n'
+        '\t\t\tlet end = i; while (end < text.length && text.charAt(end) >= "0" && text.charAt(end) <= "9") end += 1;\n'
+        "\t\t\tconst num = Number(text.slice(i, end));\n"
+        "\t\t\tconst target = errorDepth !== -1 ? depth === errorDepth : depth === 1;\n"
+        '\t\t\tif (target && text.charAt(end) !== "." && Number.isInteger(num) && num >= 400 && num <= 599) result.httpStatus ??= num;\n'
+        "\t\t\tpendingKey = void 0; i = end; continue;\n"
+        "\t\t}\n"
+        '\t\tif (ch === "[") {\n'
+        "\t\t\tlet arrDepth = 1; i += 1;\n"
+        "\t\t\twhile (i < text.length && arrDepth > 0) {\n"
+        "\t\t\t\tconst c = text.charAt(i);\n"
+        '\t\t\t\tif (c === "\\"") { i = readJsonString(text, i).end; continue; }\n'
+        '\t\t\t\tif (c === "[") arrDepth += 1; else if (c === "]") arrDepth -= 1;\n'
+        "\t\t\t\ti += 1;\n"
+        "\t\t\t}\n"
+        "\t\t\tpendingKey = void 0; continue;\n"
+        "\t\t}\n"
+        "\t\tpendingKey = void 0; i += 1;\n"
+        "\t}\n"
+        "\treturn result;\n"
+        "}\n"
+        "function classifyPiAiError(message, status, rawStopReason) {\n"
+        "\tlet httpStatus = status;\n"
+        '\tlet normalized = message.trimStart().replace(/^Error:\\s*/i, "").trimStart();\n'
+        "\tlet inBandType, inBandCode, inBandStatus;\n"
+        "\tif (httpStatus === void 0) {\n"
+        "\t\tconst gotNum = /^got\\s+status:\\s*([45]\\d\\d)\\b/i.exec(normalized);\n"
+        "\t\tif (gotNum !== null) httpStatus = Number(gotNum[1]);\n"
+        "\t\telse {\n"
+        "\t\t\tconst gotJson = /^got\\s+status:\\s*([A-Z0-9_ ]*?)\\.\\s*(?=\\{)/i.exec(normalized);\n"
+        "\t\t\tif (gotJson !== null) {\n"
+        "\t\t\t\tconst label = gotJson[1]?.trim();\n"
+        "\t\t\t\tif (label !== void 0 && /^[A-Z][A-Z0-9_]+$/.test(label)) inBandStatus = label;\n"
+        "\t\t\t\tnormalized = normalized.slice(gotJson[0].length);\n"
+        "\t\t\t} else {\n"
+        "\t\t\t\tconst gotWord = /^got\\s+status:\\s*([A-Z][A-Z0-9_]+)\\b\\.?\\s*/i.exec(normalized);\n"
+        "\t\t\t\tif (gotWord !== null) { inBandStatus = gotWord[1]; normalized = normalized.slice(gotWord[0].length); }\n"
+        "\t\t\t}\n"
+        "\t\t}\n"
+        "\t}\n"
+        "\tif (httpStatus === void 0) {\n"
+        "\t\tconst leading = /^(?:HTTP(?:\\/\\d(?:\\.\\d)?)?\\s+)?([45]\\d\\d)\\b/i.exec(normalized);\n"
+        "\t\tif (leading !== null) httpStatus = Number(leading[1]);\n"
+        "\t\telse if (/^Error\\s+Code\\s+([45]\\d\\d)\\b/i.test(normalized)) {\n"
+        "\t\t\tconst errNum = /^Error\\s+Code\\s+([45]\\d\\d)\\b/i.exec(normalized);\n"
+        "\t\t\tif (errNum !== null) httpStatus = Number(errNum[1]);\n"
+        '\t\t} else if (normalized.startsWith("{")) {\n'
+        "\t\t\ttry {\n"
+        "\t\t\t\tconst parsed = JSON.parse(normalized);\n"
+        "\t\t\t\tconst rawErr = parsed?.error;\n"
+        '\t\t\t\tconst errObj = rawErr !== null && typeof rawErr === "object" && !Array.isArray(rawErr) ? rawErr : parsed;\n'
+        "\t\t\t\tconst parsedCode = errObj?.code;\n"
+        '\t\t\t\tif (typeof parsedCode === "number" && Number.isInteger(parsedCode) && parsedCode >= 400 && parsedCode <= 599) httpStatus = parsedCode;\n'
+        '\t\t\t\telse if (typeof parsedCode === "string" && /^[45]\\d\\d$/.test(parsedCode)) httpStatus = Number(parsedCode);\n'
+        '\t\t\t\telse if (typeof parsedCode === "string") inBandCode = parsedCode;\n'
+        '\t\t\t\tif (typeof errObj?.type === "string" && !(errObj === parsed && errObj.type === "error")) inBandType = errObj.type;\n'
+        '\t\t\t\tif (typeof errObj?.status === "string") inBandStatus ??= errObj.status;\n'
+        "\t\t\t} catch {\n"
+        "\t\t\t\tconst scanned = scanTruncatedErrorJson(normalized);\n"
+        "\t\t\t\tif (scanned.httpStatus !== void 0) httpStatus = scanned.httpStatus;\n"
+        "\t\t\t\tif (scanned.type !== void 0) inBandType = scanned.type;\n"
+        "\t\t\t\tif (scanned.code !== void 0) inBandCode = scanned.code;\n"
+        "\t\t\t\tif (scanned.status !== void 0) inBandStatus ??= scanned.status;\n"
+        "\t\t\t}\n"
+        "\t\t} else {\n"
+        "\t\t\tconst prefixKind = /^(?:Error\\s+Code\\s+)?([a-z][a-z0-9_]+)\\s*:/i.exec(normalized);\n"
+        "\t\t\tconst candidate = prefixKind?.[1]?.toLowerCase();\n"
+        "\t\t\tif (candidate !== void 0 && isKnownStructuredErrorKind(candidate)) inBandCode = candidate;\n"
+        "\t\t\telse {\n"
+        "\t\t\t\tconst apiErr = /^[^\\n{]*?\\bAPI\\s+error\\s*\\(([45]\\d\\d)\\)\\s*:/i.exec(normalized);\n"
+        "\t\t\t\tif (apiErr !== null) httpStatus = Number(apiErr[1]);\n"
+        "\t\t\t}\n"
+        "\t\t}\n"
+        "\t}\n"
+        "\tif (httpStatus !== void 0) {\n"
+        '\t\tif (httpStatus >= 500 && httpStatus <= 599) return "SERVER";\n'
+        '\t\tif (httpStatus === 401) return "AUTH";\n'
+        "\t\tif (httpStatus === 402 || isQuotaExceededError(message)) return QUOTA_EXCEEDED_CODE;\n"
+        '\t\tif (httpStatus === 403) return "FORBIDDEN";\n'
+        "\t} else {\n"
+        '\t\tif (/upstream.?sse.?stream.?failed/i.test(message)) return "TRANSPORT";\n'
+        "\t\tconst kinds = [inBandType, inBandCode, inBandStatus].filter((k) => k !== void 0 && k.length > 0).map((k) => k.toLowerCase());\n"
+        '\t\tif (kinds.some((k) => STRUCTURED_SERVER_KINDS.has(k)) || inBandStatus?.toLowerCase() === "unknown") return "SERVER";\n'
+        '\t\tif (kinds.some((k) => STRUCTURED_AUTH_KINDS.has(k))) return "AUTH";\n'
+        "\t\tif (kinds.some((k) => STRUCTURED_QUOTA_KINDS.has(k)) || isQuotaExceededError(message)) return QUOTA_EXCEEDED_CODE;\n"
+        '\t\tif (kinds.some((k) => STRUCTURED_FORBIDDEN_KINDS.has(k))) return "FORBIDDEN";\n'
+        '\t\tif (kinds.some((k) => STRUCTURED_RATE_LIMIT_KINDS.has(k))) return "RATE_LIMIT";\n'
+        '\t\tif (kinds.some((k) => STRUCTURED_INVALID_REQUEST_KINDS.has(k))) return "INVALID_REQUEST";\n'
+        "\t}\n"
+        "\tconst statusSource = httpStatus !== void 0 ? String(httpStatus) : LEADING_HTTP_STATUS.exec(normalized)?.[0] ?? message;\n"
+        "\tif (httpStatus === void 0) {\n"
+        '\t\tif (/\\b401\\b/.test(statusSource)) return "AUTH";\n'
+        "\t\tif (/\\b402\\b/.test(statusSource)) return QUOTA_EXCEEDED_CODE;\n"
+        '\t\tif (/\\b403\\b/.test(statusSource)) return "FORBIDDEN";\n'
+        "\t}\n",
     ),
     (
-        '\t"anthropic-messages": anthropicMessagesApi\n};',
-        '\t"anthropic-messages": anthropicMessagesApi,\n\t"google-generative-ai": googleGenerativeAIApi\n};',
-    ),
-    (
-        'const LISTABLE_PROTOCOLS = new Set([\n\t"anthropic-messages",',
-        'const LISTABLE_PROTOCOLS = new Set([\n\t"anthropic-messages",\n\t"google-generative-ai",',
-    ),
-    (
-        "function readListing(body) {\n\tconst listing = body;\n\tconst data = listing?.data;\n\tlet listed;\n"
-        "\tif (Array.isArray(data)) listed = data.map((raw) => ({ raw }));\n\telse {\n\t\tconst models = listing?.models;",
-        'function readListing(body, api) {\n\tconst listing = body;\n\tconst data = listing?.data;\n\tlet listed;\n'
-        '\tif (Array.isArray(data)) listed = data.map((raw) => ({ raw }));\n'
-        '\telse if (api === "google-generative-ai" && Array.isArray(listing?.models)) '
-        'listed = listing.models.map((raw) => ({ raw }));\n\telse {\n\t\tconst models = listing?.models;',
-    ),
-    (
-        "\t\tconst id = label(key, entry?.id);\n\t\tif (id === void 0) continue;\n"
-        "\t\tconst name = label(entry?.name, entry?.display_name, entry?.displayName) ?? id;\n"
-        "\t\tconst contextWindow = capacity(entry?.contextWindow, entry?.context_window, entry?.context_length, "
-        "entry?.max_input_tokens, entry?.limit?.context);\n"
-        "\t\tconst maxTokens = capacity(entry?.maxOutputTokens, entry?.max_output_tokens, entry?.maxTokens, "
-        "entry?.max_tokens, entry?.limit?.output, entry?.top_provider?.max_completion_tokens);",
-        '\t\tconst geminiId = api === "google-generative-ai" && typeof entry?.name === "string" && entry.name.length > 0 '
-        '? entry.name.replace(/^models\\//, "") : void 0;\n'
-        "\t\tconst id = label(key, entry?.id, geminiId);\n\t\tif (id === void 0) continue;\n"
-        "\t\tconst name = label(entry?.display_name, entry?.displayName, entry?.name) ?? id;\n"
-        "\t\tconst contextWindow = capacity(entry?.contextWindow, entry?.context_window, entry?.context_length, "
-        "entry?.max_input_tokens, entry?.inputTokenLimit, entry?.limit?.context);\n"
-        "\t\tconst maxTokens = capacity(entry?.maxOutputTokens, entry?.max_output_tokens, entry?.maxTokens, "
-        "entry?.max_tokens, entry?.outputTokenLimit, entry?.limit?.output, entry?.top_provider?.max_completion_tokens);",
-    ),
-    (
-        '\t\tif (api === "anthropic-messages") {\n\t\t\theaders.set("anthropic-version", ANTHROPIC_VERSION);\n'
-        '\t\t\tif (apiKey !== void 0) headers.set("x-api-key", apiKey);\n'
-        '\t\t} else if (apiKey !== void 0) headers.set("authorization", `Bearer ${apiKey}`);',
-        '\t\tif (api === "anthropic-messages") {\n\t\t\theaders.set("anthropic-version", ANTHROPIC_VERSION);\n'
-        '\t\t\tif (apiKey !== void 0) headers.set("x-api-key", apiKey);\n'
-        '\t\t} else if (api === "google-generative-ai") {\n'
-        '\t\t\tif (apiKey !== void 0) headers.set("x-goog-api-key", apiKey);\n'
-        '\t\t} else if (apiKey !== void 0) headers.set("authorization", `Bearer ${apiKey}`);',
-    ),
-    (
-        "\treturn readListing(body);\n}",
-        "\treturn readListing(body, api);\n}",
+        'throw new LlmError(`${url} answered ${response.status}${response.status === 401 || response.status === 403 ? "; check the API key" : ""}`, "DISCOVERY_FAILED");',
+        'throw new LlmError(`${url} answered ${response.status}${response.status === 401 ? "; check the API key" : ""}`, "DISCOVERY_FAILED");',
     ),
 )
 WEB_TOOL_BLOCK = (
@@ -163,7 +292,10 @@ def main():
         revision.update(path.read_bytes())
     version = "deepclub-1-" + revision.hexdigest()[:12]
     preset_evidence = {name: {"before_sha256": pair[0], "sha256": pair[1]} for name, pair in PRESET_PATCHES.items()}
-    piai_evidence = {PI_AI_INDEX_PATH: {"before_sha256": PI_AI_INDEX_DIGESTS[0], "sha256": PI_AI_INDEX_DIGESTS[1]}}
+    piai_evidence = {
+        DSH_LLM_INDEX_PATH: {"before_sha256": DSH_LLM_INDEX_DIGESTS[0], "sha256": DSH_LLM_INDEX_DIGESTS[1]},
+        PI_AI_INDEX_PATH: {"before_sha256": PI_AI_INDEX_DIGESTS[0], "sha256": PI_AI_INDEX_DIGESTS[1]},
+    }
     target = checkout / "runtime/out" / source["abi"]
     target.mkdir(parents=True, exist_ok=True)
     cache = ROOT / ".cache"
@@ -283,13 +415,29 @@ def main():
                         add_file(outgoing, entry.name, content, epoch)
                         uncompressed += len(content)
                         found.add(entry.name)
+                    elif entry.name == DSH_LLM_INDEX_PATH:
+                        content = stream.read()
+                        before, after = DSH_LLM_INDEX_DIGESTS
+                        if hashlib.sha256(content).hexdigest() != before:
+                            raise SystemExit(f"Pinned dsh-llm module changed: {entry.name}")
+                        text = content.decode("utf-8")
+                        for old, new in DSH_LLM_PATCHES:
+                            if text.count(old) != 1:
+                                raise SystemExit(f"Expected exact single match in {entry.name}: {old[:40]!r}")
+                            text = text.replace(old, new, 1)
+                        content = text.encode("utf-8")
+                        if hashlib.sha256(content).hexdigest() != after:
+                            raise SystemExit(f"dsh-llm adaptation digest mismatch: {entry.name}")
+                        add_file(outgoing, entry.name, content, epoch)
+                        uncompressed += len(content)
+                        found.add(entry.name)
                     elif entry.name == PI_AI_INDEX_PATH:
                         content = stream.read()
                         before, after = PI_AI_INDEX_DIGESTS
                         if hashlib.sha256(content).hexdigest() != before:
                             raise SystemExit(f"Pinned pi-ai adapter changed: {entry.name}")
                         text = content.decode("utf-8")
-                        for old, new in PI_AI_GEMINI_PATCHES:
+                        for old, new in PI_AI_ERROR_PATCHES:
                             if text.count(old) != 1:
                                 raise SystemExit(f"Expected exact single match in {entry.name}: {old[:40]!r}")
                             text = text.replace(old, new, 1)
@@ -310,8 +458,8 @@ def main():
                     outgoing.addfile(entry)
                 else:
                     raise SystemExit("Unexpected special entry in pinned runtime.")
-            if found != {PATCH_PATH, RUNTIME_INFO, PI_AI_INDEX_PATH, *PRESET_PATCHES}:
-                raise SystemExit("Pinned runtime overlay, pi-ai adapter and preset inputs were not found.")
+            if found != {PATCH_PATH, RUNTIME_INFO, DSH_LLM_INDEX_PATH, PI_AI_INDEX_PATH, *PRESET_PATCHES}:
+                raise SystemExit("Pinned runtime overlay, dsh-llm, pi-ai adapter and preset inputs were not found.")
             directories = {PLUGIN_ROOT}
             for path in files:
                 parent = PurePosixPath(PLUGIN_ROOT, path.relative_to(plugin).as_posix()).parent

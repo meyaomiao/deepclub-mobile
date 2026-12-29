@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 
+import 'package:dsh_app/desktop/platform.dart' show debugDesktop;
 import 'package:dsh_app/l10n/l10n.dart';
 import 'package:dsh_app/performance/performance_state.dart';
 import 'package:dsh_app/pets/pet_sheets.dart';
@@ -23,6 +24,7 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
     await loader.load();
   }
   PetSheets.enabled = false;
+  debugDesktop = false;
   tipStart = (_) => 0;
   PerformanceChannel.create = QuietPerformanceChannel.new;
   defaultUiConfigSourceBuilder = (_, _) => null;
