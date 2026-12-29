@@ -341,6 +341,104 @@ void main() {
     });
   }
 
+  for (final version in ['0.3.0-rc.1', '0.3.0-rc.2']) {
+    test('DshClient.listModels uses models/catalog on DSH $version hosts and allows session/events', () async {
+      final fixture = await NativeGatewayFixture.start();
+      addTearDown(fixture.close);
+      fixture.helloVersion = version;
+      fixture.advertisedUnary = [
+        r'$events/result',
+        'models/catalog',
+        'session/list',
+        'session/events',
+      ];
+      fixture.rpcHandler = (method, args) {
+        if (method == 'models/catalog') {
+          return {
+            'routableProviders': ['deepclub-openai'],
+            'groups': [
+              {
+                'id': 'deepclub-openai',
+                'name': 'DeepClub OpenAI',
+                'models': [
+                  {'id': 'gpt-6.2-sol', 'name': 'GPT-6.2 Sol'},
+                ],
+              },
+            ],
+            'failures': <Object?>[],
+          };
+        }
+        return args;
+      };
+      final carrier = fixture.carrier();
+      final client = DshClient.withCarrier(carrier);
+      addTearDown(client.close);
+      await carrier.authenticate();
+
+      expect(carrier.allowsEndpoint('models/catalog'), isTrue);
+      expect(carrier.allowsEndpoint('session/events'), isTrue);
+      expect(carrier.allowsEndpoint('session/modelCatalog'), isFalse);
+
+      final catalog = await client.listModels();
+      expect(catalog.groups.single.models.single.id, 'gpt-6.2-sol');
+      expect(fixture.frames.where((f) => f['method'] == 'models/catalog'), hasLength(1));
+      expect(fixture.frames.where((f) => f['method'] == 'session/modelCatalog'), isEmpty);
+    });
+  }
+
+  test('DshClient.listModels falls back to session/modelCatalog on 0.2.2-rc.1 hosts', () async {
+    final fixture = await NativeGatewayFixture.start();
+    addTearDown(fixture.close);
+    fixture.helloVersion = '0.2.2-rc.1';
+    fixture.advertisedUnary = [
+      r'$events/result',
+      'session/list',
+      'session/modelCatalog',
+    ];
+    fixture.rpcHandler = (method, args) {
+      if (method == 'session/modelCatalog') {
+        return {
+          'routableProviders': ['deepclub-openai'],
+          'groups': [
+            {
+              'id': 'deepclub-openai',
+              'name': 'DeepClub OpenAI',
+              'models': [
+                {'id': 'gpt-6.2-sol', 'name': 'GPT-6.2 Sol'},
+              ],
+            },
+          ],
+          'failures': <Object?>[],
+        };
+      }
+      return args;
+    };
+    final carrier = fixture.carrier();
+    final client = DshClient.withCarrier(carrier);
+    addTearDown(client.close);
+    await carrier.authenticate();
+
+    expect(carrier.allowsEndpoint('models/catalog'), isFalse);
+    expect(carrier.allowsEndpoint('session/modelCatalog'), isTrue);
+
+    final catalog = await client.listModels();
+    expect(catalog.groups.single.models.single.id, 'gpt-6.2-sol');
+    expect(fixture.frames.where((f) => f['method'] == 'session/modelCatalog'), hasLength(1));
+    expect(fixture.frames.where((f) => f['method'] == 'models/catalog'), isEmpty);
+  });
+
+  test('models/catalog and session/events remain allowed on unvalidated future versions via compatible chat reads', () async {
+    final fixture = await NativeGatewayFixture.start();
+    addTearDown(fixture.close);
+    fixture.helloVersion = '0.3.1-future';
+    fixture.advertisedUnary = [r'$events/result', 'models/catalog', 'session/events', 'session/list'];
+    final carrier = fixture.carrier();
+    addTearDown(carrier.close);
+    await carrier.authenticate();
+    expect(carrier.allowsEndpoint('models/catalog'), isTrue);
+    expect(carrier.allowsEndpoint('session/events'), isTrue);
+  });
+
   test('relay classification is restricted to the fixed DeepClub WSS endpoint', () {
     expect(isGatewayRelay(Uri.parse('wss://deepclub.net/ws/mobile/$fixtureGatewayId')), isTrue);
     for (final url in [

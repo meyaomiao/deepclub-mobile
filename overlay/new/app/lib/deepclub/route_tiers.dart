@@ -226,9 +226,13 @@ class DeepClubRouteTierPrefs {
 }
 
 /// Pending route-tier pick for a brand-new local chat before session creation.
+/// Automatically resets whenever the DeepClub account signs out or switches user.
 class PendingRouteTierNotifier extends Notifier<DeepClubRouteTier?> {
   @override
-  DeepClubRouteTier? build() => null;
+  DeepClubRouteTier? build() {
+    ref.watch(deepClubAccountProvider.select((a) => (a.signedIn, a.user['id'])));
+    return null;
+  }
 
   void select(DeepClubRouteTier? tier) => state = tier;
 }
@@ -238,11 +242,13 @@ final pendingRouteTierProvider = NotifierProvider<PendingRouteTierNotifier, Deep
 );
 
 /// Active route-tier catalog for the LOCAL DeepClub Agent only.
-/// Always empty on paired remote computers so remote host models are never affected.
+/// Always empty on paired remote computers or when signed out; never falls back
+/// to stale local engine state once a live config has been fetched.
 final deepClubRouteTierCatalogProvider = Provider<DeepClubRouteTierCatalog>((ref) {
   if (!ref.watch(activeHostProvider).isLocal) return DeepClubRouteTierCatalog.empty;
-  final accountCatalog = ref.watch(deepClubAccountProvider.select((a) => a.config?.routeTierCatalog));
-  if (accountCatalog != null && !accountCatalog.isEmpty) return accountCatalog;
+  final account = ref.watch(deepClubAccountProvider.select((a) => (signedIn: a.signedIn, config: a.config)));
+  if (!account.signedIn) return DeepClubRouteTierCatalog.empty;
+  if (account.config != null) return account.config!.routeTierCatalog;
   return ref.watch(deepClubRouteTiersProvider.select((s) => s.fallbackCatalog));
 });
 
@@ -270,25 +276,51 @@ class DeepClubRouteTierStoreState {
 
 /// Reads and writes per-session route-tier preferences strictly on the LOCAL DSH engine.
 class DeepClubRouteTiersNotifier extends Notifier<DeepClubRouteTierStoreState> {
+  int _generation = 0;
+
   @override
   DeepClubRouteTierStoreState build() {
     ref.listen(localConnectionProvider, (_, next) {
       final client = next.value?.client;
-      if (client != null) unawaited(_loadFromLocal(client));
+      if (client != null && ref.read(deepClubAccountProvider).signedIn) {
+        unawaited(_loadFromLocal(client));
+      }
     });
+    ref.listen(
+      deepClubAccountProvider.select((a) => (signedIn: a.signedIn, userId: a.user['id'], revision: a.config?.revision)),
+      (previous, next) {
+        if (!next.signedIn) {
+          _generation++;
+          state = const DeepClubRouteTierStoreState();
+          return;
+        }
+        final switchedUser = previous != null && previous.userId != null && previous.userId != next.userId;
+        if (switchedUser) {
+          _generation++;
+          state = const DeepClubRouteTierStoreState();
+        }
+        if (switchedUser || previous?.signedIn != true || previous?.revision != next.revision) {
+          final client = ref.read(localConnectionProvider).value?.client;
+          if (client != null) unawaited(_loadFromLocal(client));
+        }
+      },
+    );
     final existing = ref.read(localConnectionProvider).value?.client;
-    if (existing != null) {
+    if (existing != null && ref.read(deepClubAccountProvider).signedIn) {
       Future.microtask(() {
-        if (ref.mounted) unawaited(_loadFromLocal(existing));
+        if (ref.mounted && ref.read(deepClubAccountProvider).signedIn) {
+          unawaited(_loadFromLocal(existing));
+        }
       });
     }
     return const DeepClubRouteTierStoreState();
   }
 
   Future<void> _loadFromLocal(DshClient client) async {
+    final gen = ++_generation;
     try {
       final description = await client.describeSettings();
-      if (!ref.mounted) return;
+      if (!ref.mounted || gen != _generation || !ref.read(deepClubAccountProvider).signedIn) return;
       final tools = description.namespaces['deepclub-tools'];
       if (tools == null) return;
       final rawCatalog = tools.value['catalog'];
@@ -306,16 +338,19 @@ class DeepClubRouteTiersNotifier extends Notifier<DeepClubRouteTierStoreState> {
   /// namespace so `llm-pi-ai/request-headers` sends `X-DeepClub-Route-Tier` on the
   /// very next turn. Never writes to any remote host.
   Future<bool> setSessionTier(String sessionId, DeepClubRouteTier tier) async {
+    if (!ref.read(deepClubAccountProvider).signedIn) return false;
     final connection = ref.read(localConnectionProvider).value;
     if (connection == null || !connection.isLocal) return false;
+    final gen = _generation;
     final previous = state.prefs;
     final optimistic = previous.withSessionTier(sessionId, tier);
     state = state.copyWith(prefs: optimistic, saving: true);
     try {
       final description = await connection.client.describeSettings();
+      if (!ref.mounted || gen != _generation || !ref.read(deepClubAccountProvider).signedIn) return false;
       final tools = description.namespaces['deepclub-tools'];
       if (tools == null || !tools.writable) {
-        if (ref.mounted) state = state.copyWith(prefs: previous, saving: false);
+        if (ref.mounted && gen == _generation) state = state.copyWith(prefs: previous, saving: false);
         return false;
       }
       final basePrefs = DeepClubRouteTierPrefs.fromJson(tools.value['routeTiers']);
@@ -323,10 +358,11 @@ class DeepClubRouteTiersNotifier extends Notifier<DeepClubRouteTierStoreState> {
       await connection.client.mutateSettingsView('deepclub-tools', [
         SettingsOp.set(['routeTiers'], nextPrefs.toJson()),
       ], expectedRevision: tools.revision);
-      if (ref.mounted) state = state.copyWith(prefs: nextPrefs, saving: false);
+      if (!ref.mounted || gen != _generation || !ref.read(deepClubAccountProvider).signedIn) return false;
+      state = state.copyWith(prefs: nextPrefs, saving: false);
       return true;
     } catch (_) {
-      if (ref.mounted) state = state.copyWith(prefs: previous, saving: false);
+      if (ref.mounted && gen == _generation) state = state.copyWith(prefs: previous, saving: false);
       return false;
     }
   }

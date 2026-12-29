@@ -15,6 +15,7 @@ enum GatewayRoute { lan, relay }
 // unknown release cannot opt the phone into settings or credential management.
 const _nativeUnary = {
   r'$events/result',
+  'models/catalog',
   'session/list',
   'session/search',
   'session/create',
@@ -27,6 +28,7 @@ const _nativeUnary = {
   'session/updateQueue',
   'session/cancel',
   'session/page',
+  'session/events',
   'session/projections',
   'workspace/create',
   'workspace/rename',
@@ -80,6 +82,7 @@ const _validatedHostVersions = <String, ({bool typedTerminalInput})>{
 
 const _compatibleChatReads = {
   r'$events/result',
+  'models/catalog',
   'session/list',
   'session/search',
   'session/create',
@@ -92,6 +95,7 @@ const _compatibleChatReads = {
   'session/updateQueue',
   'session/cancel',
   'session/page',
+  'session/events',
   'session/projections',
   'directoryPicker/list',
   'workspaceFiles/list',

@@ -3,10 +3,14 @@ import 'package:dsh_app/deepclub/account_state.dart';
 import 'package:dsh_app/deepclub/agent_config.dart';
 import 'package:dsh_app/deepclub/route_tiers.dart';
 import 'package:dsh_app/l10n/l10n.dart';
+import 'package:dsh_app/state/connection_state.dart';
 import 'package:dsh_app/state/hosts_state.dart';
 import 'package:dsh_app/state/models_state.dart';
+import 'package:dsh_app/ui/chat/chat_header.dart';
+import 'package:dsh_app/ui/chat/model_sheet.dart';
 import 'package:dsh_app/ui/chat/route_tier_pill.dart';
 import 'package:dsh_app/ui/common/side_insets.dart';
+import 'package:dsh_app/ui/common/status_dot.dart';
 import 'package:dsh_app/ui/settings/deepclub_account_page.dart';
 import 'package:dsh_app/ui/theme/theme.dart';
 import 'package:dsh_client/dsh_client.dart';
@@ -125,6 +129,67 @@ class _FakeRouteTiersNotifier extends DeepClubRouteTiersNotifier {
     state = state.copyWith(prefs: state.prefs.withSessionTier(sessionId, tier));
     return true;
   }
+}
+
+class _StubSettingsCarrier extends DshCarrier {
+  _StubSettingsCarrier(this.toolsValue);
+  Map<String, Object?> toolsValue;
+  int revision = 1;
+
+  @override
+  String get kind => 'stub-local';
+  @override
+  DshTracer? get tracer => null;
+  @override
+  Future<DshMuxLink> openLink(MuxOptions options) => throw UnimplementedError();
+  @override
+  Future<void> close() async {}
+
+  @override
+  Future<RpcResult> call(String endpoint, Map<String, Object?> args, {Duration? timeout}) async {
+    if (endpoint == 'settings/describe') {
+      return RpcOk({
+        'writable': true,
+        'hasDocument': true,
+        'namespaces': [
+          {
+            'ns': 'deepclub-tools',
+            'revision': revision,
+            'value': toolsValue,
+            'user': toolsValue,
+          },
+        ],
+      });
+    }
+    if (endpoint == 'settings/mutate') {
+      revision++;
+      return RpcOk({
+        'ns': 'deepclub-tools',
+        'revision': revision,
+        'value': toolsValue,
+        'user': toolsValue,
+      });
+    }
+    return RpcOk(const <String, Object?>{});
+  }
+}
+
+class _MutableAccountController extends DeepClubAccountController {
+  _MutableAccountController(this.initial);
+  final DeepClubAccountState initial;
+
+  @override
+  DeepClubAccountState build() => initial;
+
+  void emit(DeepClubAccountState next) => state = next;
+}
+
+class _FixedLocalConnectionController extends LocalConnectionController {
+  _FixedLocalConnectionController(this.connection);
+  final HostConnection? connection;
+
+  @override
+  Future<HostConnection?> build() async => connection;
 }
 
 void main() {
@@ -276,6 +341,203 @@ void main() {
     expect(find.textContaining('¥50.00'), findsOneWidget);
     expect(find.textContaining('倍率'), findsNothing);
     expect(find.textContaining('信用卡'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  test('route-tier state and pending pick clear on logout, account switch, and empty-tier config refresh', () async {
+    final configWithTiers = DeepClubAgentConfig.fromJson(_sampleRawConfig);
+    final configWithoutTiers = DeepClubAgentConfig.fromJson({
+      ..._sampleRawConfig,
+      'revision': 'sha256:tier-empty',
+      'available_route_tiers': <String>[],
+      'models': <Object?>[],
+    });
+    final carrier = _StubSettingsCarrier({
+      'catalog': _sampleRawConfig,
+      'routeTiers': {
+        'defaultTier': 'default',
+        'sessions': {'sess-a': 'enterprise'},
+      },
+    });
+    final client = DshClient.withCarrier(carrier);
+    addTearDown(client.close);
+
+    final accountController = _MutableAccountController(
+      const DeepClubAccountState(
+        loaded: true,
+        signedIn: true,
+        engineReady: true,
+        user: {'id': 101, 'username': 'alice'},
+      ),
+    );
+    final hostController = UiHostController(HostRef.local);
+    final localConn = HostConnection(client: client, isLocal: true);
+    final container = ProviderContainer(
+      overrides: [
+        deepClubAccountProvider.overrideWith(() => accountController),
+        activeHostProvider.overrideWith(() => hostController),
+        localConnectionProvider.overrideWith(() => _FixedLocalConnectionController(localConn)),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    // Cold boot (signedIn: true, config: null) loads persisted local prefs & fallback catalog.
+    await container.read(localConnectionProvider.future);
+    container.read(deepClubRouteTiersProvider);
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    expect(container.read(deepClubRouteTiersProvider).prefs.preferredFor('sess-a'), DeepClubRouteTier.enterprise);
+    expect(container.read(deepClubRouteTierCatalogProvider)['gpt-6.2-sol']?.isMultiTier, isTrue);
+
+    container.read(pendingRouteTierProvider.notifier).select(DeepClubRouteTier.enterprise);
+    expect(container.read(pendingRouteTierProvider), DeepClubRouteTier.enterprise);
+
+    // Live config with empty route_tiers must NOT fall back to stale fallbackCatalog.
+    accountController.emit(
+      DeepClubAccountState(
+        loaded: true,
+        signedIn: true,
+        engineReady: true,
+        user: const {'id': 101, 'username': 'alice'},
+        config: configWithoutTiers,
+      ),
+    );
+    expect(container.read(deepClubRouteTierCatalogProvider).isEmpty, isTrue);
+
+    // Restoring multi-tier config updates catalog cleanly.
+    accountController.emit(
+      DeepClubAccountState(
+        loaded: true,
+        signedIn: true,
+        engineReady: true,
+        user: const {'id': 101, 'username': 'alice'},
+        config: configWithTiers,
+      ),
+    );
+    expect(container.read(deepClubRouteTierCatalogProvider)['gpt-6.2-sol']?.isMultiTier, isTrue);
+
+    // Logout must immediately clear prefs, fallbackCatalog, catalog, and pending pick even if local engine stays up.
+    accountController.emit(const DeepClubAccountState(loaded: true, signedIn: false));
+    expect(container.read(deepClubRouteTiersProvider).prefs.sessions, isEmpty);
+    expect(container.read(deepClubRouteTiersProvider).fallbackCatalog.isEmpty, isTrue);
+    expect(container.read(deepClubRouteTierCatalogProvider).isEmpty, isTrue);
+    expect(container.read(pendingRouteTierProvider), isNull);
+
+    // Account switch (user A -> user B) clears previous user's pending pick and reloads new engine state.
+    accountController.emit(
+      DeepClubAccountState(
+        loaded: true,
+        signedIn: true,
+        engineReady: true,
+        user: const {'id': 101, 'username': 'alice'},
+        config: configWithTiers,
+      ),
+    );
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    container.read(pendingRouteTierProvider.notifier).select(DeepClubRouteTier.sale);
+    expect(container.read(pendingRouteTierProvider), DeepClubRouteTier.sale);
+
+    carrier.toolsValue = {
+      'catalog': <String, Object?>{},
+      'routeTiers': {'defaultTier': 'default', 'sessions': <String, Object?>{}},
+    };
+    accountController.emit(
+      DeepClubAccountState(
+        loaded: true,
+        signedIn: true,
+        engineReady: true,
+        user: const {'id': 202, 'username': 'bob'},
+        config: configWithTiers,
+      ),
+    );
+    expect(container.read(pendingRouteTierProvider), isNull);
+    expect(container.read(deepClubRouteTiersProvider).prefs.sessions, isEmpty);
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    expect(container.read(deepClubRouteTiersProvider).prefs.sessions, isEmpty);
+  });
+
+  testWidgets('ChatHeader lays out ModelChip and enterprise RouteTierPill cleanly at 360dp without overflow', (
+    tester,
+  ) async {
+    final config = DeepClubAgentConfig.fromJson(_sampleRawConfig);
+    final tierNotifier = _FakeRouteTiersNotifier(
+      const DeepClubRouteTierStoreState(
+        prefs: DeepClubRouteTierPrefs(sessions: {'sess-wide': DeepClubRouteTier.enterprise}),
+      ),
+    );
+    final hostNotifier = UiHostController(HostRef.local);
+    final fixture = DeepClubUiFixture(
+      DeepClubUiScene.account,
+      accountState: DeepClubAccountState(loaded: true, signedIn: true, engineReady: true, config: config),
+    );
+    addTearDown(fixture.close);
+
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(360, 780);
+    addTearDown(tester.view.reset);
+
+    const selection = ModelSelection(provider: 'deepclub-openai', model: 'gpt-6.2-sol', reasoningEffort: 'high');
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          deepClubAccountProvider.overrideWith(() => fixture.account),
+          activeHostProvider.overrideWith(() => hostNotifier),
+          deepClubRouteTiersProvider.overrideWith(() => tierNotifier),
+          currentModelCatalogProvider.overrideWithValue(
+            ModelCatalog.fromJson({
+              'default': {'provider': 'deepclub-openai', 'model': 'gpt-6.2-sol', 'reasoningEffort': 'high'},
+              'routableProviders': ['deepclub-openai'],
+              'groups': [
+                {
+                  'id': 'deepclub-openai',
+                  'name': '深云 · OpenAI',
+                  'models': [
+                    {
+                      'id': 'gpt-6.2-sol',
+                      'name': 'GPT-6.2 Sol',
+                      'reasoning': {
+                        'defaultEffort': 'high',
+                        'efforts': [
+                          {'id': 'high', 'name': '高'},
+                        ],
+                      },
+                    },
+                  ],
+                },
+              ],
+              'failures': <Object?>[],
+            }),
+          ),
+        ],
+        child: MaterialApp(
+          theme: withTestFonts(buildLightTheme()),
+          locale: AppLocale.zhCN,
+          supportedLocales: AppLocale.supported,
+          localizationsDelegates: L10n.localizationsDelegates,
+          home: MirroredSideInsets(
+            child: Scaffold(
+              body: ChatHeader(
+                title: '超长对话标题用于验证窄屏顶栏不溢出也不挤压',
+                status: const HeaderStatus(StatusTone.ok, '本机'),
+                dshSession: false,
+                onOpenDrawer: () {},
+                onNewChat: () {},
+                trailing: ModelChip(selection: selection, onSelected: (_) {}, grouped: true),
+                trailingAccessory: const RouteTierPill(
+                  sessionId: 'sess-wide',
+                  selection: selection,
+                  compact: true,
+                  margin: EdgeInsets.only(left: AppSpace.xs),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey('route-tier-pill-enterprise')), findsOneWidget);
+    expect(find.text('企业专线'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

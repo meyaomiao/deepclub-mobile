@@ -16420,8 +16420,77 @@ index 2e11a656..6f6bad73 100644
    static const paperMuted = Color(0xFFB6BBC5);
    static const paperFaint = Color(0xFF9A9EA9);
    static const paperGhost = Color(0xFF656971);
+diff --git a/app/lib/ui/agents/header_agents.dart b/app/lib/ui/agents/header_agents.dart
+index 235664a0..7c7b0b68 100644
+--- a/app/lib/ui/agents/header_agents.dart
++++ b/app/lib/ui/agents/header_agents.dart
+@@ -72,13 +72,18 @@ class HeaderTitleText extends ConsumerWidget {
+ }
+ 
+ /// The right side: the agents capsule (when there is one), then [trailing]
+-/// (the model chip) except in a subagent conversation.
++/// (the model chip) and optional [accessory] (e.g. local route-tier pill,
++/// kept outside `_ChipSlot` so `_HeaderRow` reserves its width accurately)
++/// except in a subagent conversation.
+ class HeaderTrailingSlot extends ConsumerWidget {
+-  const HeaderTrailingSlot({super.key, this.trailing});
++  const HeaderTrailingSlot({super.key, this.trailing, this.accessory});
+ 
+   /// Null on a phone, where the model chip gives its room to the title.
+   final Widget? trailing;
+ 
++  /// Optional non-chip trailing piece laid out beside [trailing] outside `_ChipSlot`.
++  final Widget? accessory;
++
+   /// Between the header's pieces.
+   static const gap = 8.0;
+ 
+@@ -92,7 +97,11 @@ class HeaderTrailingSlot extends ConsumerWidget {
+       mainAxisSize: MainAxisSize.min,
+       children: [
+         if (showsKey) ...[const SizedBox(width: gap), key!],
+-        if (trailing case final trailing? when !(agents?.isChild ?? false)) ...[const SizedBox(width: gap), trailing],
++        if (trailing case final trailing? when !(agents?.isChild ?? false)) ...[
++          const SizedBox(width: gap),
++          trailing,
++          ?accessory,
++        ],
+       ],
+     );
+   }
+diff --git a/app/lib/ui/chat/chat_header.dart b/app/lib/ui/chat/chat_header.dart
+index 4ff8b03c..530e83cf 100644
+--- a/app/lib/ui/chat/chat_header.dart
++++ b/app/lib/ui/chat/chat_header.dart
+@@ -63,6 +63,7 @@ class ChatHeader extends ConsumerStatefulWidget {
+     this.sessionStatus,
+     this.detail,
+     this.trailing,
++    this.trailingAccessory,
+     this.onOpenDrawer,
+     this.back,
+     this.onTitleTap,
+@@ -87,6 +88,10 @@ class ChatHeader extends ConsumerStatefulWidget {
+   /// 背景采样。顶栏按它的固有宽度(带不带「· 高」)和标题胶囊分地方。
+   /// Null: the title has the room.
+   final Widget? trailing;
++
++  /// Optional trailing accessory (e.g. local route-tier pill) placed beside
++  /// [trailing] outside `_ChipSlot` so `_HeaderRow` accounts for its width.
++  final Widget? trailingAccessory;
+   final VoidCallback? onOpenDrawer;
+ 
+   /// Set when the chat was opened over another page: 「‹」 back to it.
+@@ -360,6 +365,7 @@ class _ChatHeaderState extends ConsumerState<ChatHeader> {
+                       final trailing? => Flexible(child: _ChipSlot(child: trailing)),
+                       null => null,
+                     },
++                    accessory: widget.trailingAccessory,
+                   ),
+                   // 语音通话, then 新对话: it mirrors the menu key and is gone on
+                   // the new-chat screen. On a wide window the key that unfolds
 diff --git a/app/lib/ui/chat/chat_screen.dart b/app/lib/ui/chat/chat_screen.dart
-index d6022950..183d3cce 100644
+index d6022950..f22f238a 100644
 --- a/app/lib/ui/chat/chat_screen.dart
 +++ b/app/lib/ui/chat/chat_screen.dart
 @@ -16,40 +16,33 @@ import '../agents/header_agents.dart' show HeaderBack;
@@ -17106,7 +17175,7 @@ index d6022950..183d3cce 100644
      final headerHeight = ChatChrome.headerHeightOf(context, typing: typing);
  
      Widget backdrop(Widget child) {
-@@ -2211,495 +1820,395 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -2211,495 +1820,401 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
          Scaffold(
            backgroundColor: Colors.transparent,
            resizeToAvoidBottomInset: true,
@@ -17270,8 +17339,39 @@ index d6022950..183d3cce 100644
 +                                          .push(MaterialPageRoute<void>(builder: (_) => const WorkspacesPage())),
                                  ),
                                ),
--                            ),
 +                            ],
++                          ),
++                        ),
++                      ),
++                    )
++                  : ChatTextScale(
++                      child: FluidFadeIn(
++                        key: ValueKey(sessionId),
++                        child: NotificationListener<ScrollMetricsNotification>(
++                          onNotification: (n) {
++                            if (n.depth == 0) _edges.reportBottom(n.metrics);
++                            return false;
++                          },
++                          child: NotificationListener<ScrollNotification>(
++                            onNotification: (n) {
++                              if (n.depth == 0) _edges.reportBottom(n.metrics);
++                              return false;
++                            },
++                            child: ChatList(
++                              key: ValueKey(sessionId),
++                              sessionId: sessionId,
++                              toTop: _toTop,
++                              topInset: headerHeight,
++                              bottomInset: ChatLayout.overlap,
++                              scrolledUnder: _edges.scrolledUnder,
++                              onWithdraw: _withdraw,
++                              onSendNow: _sendNow,
++                              onEditPrompt: _compose,
++                              onResend: _resend,
++                              onQuote: readOnly ? null : (passage) => _quote(sessionId, passage),
++                              onToast: _composerToast,
++                              onSwitchModel: readOnly ? null : _switchModel,
+                             ),
                            ),
                          ),
                        ),
@@ -17304,39 +17404,45 @@ index d6022950..183d3cce 100644
 -                  trailing: narrow && (sessionId != null || !connected)
 -                      ? null
 -                      : ModelChip(
--                          selection: sessionId == null ? pendingModel : chat?.model,
++                    ),
++              pluginOverlay: _ZeroInsetPluginOverlay(sessionId: sessionId),
++              header: ChatHeader(
++                scrolledUnder: sessionId == null ? null : _edges.scrolledUnder,
++                title: title,
++                status: status,
++                sessionStatus: local ? null : sessionStatus,
++                detail: headerDetails.isEmpty ? null : headerDetails.join(' · '),
++                sessionId: sessionId,
++                backend: 'dsh',
++                onOpenDrawer: widget.onOpenDrawer,
++                back: widget.back,
++                onNewChat: sessionId == null || isChild || widget.back != null
++                    ? null
++                    : () {
++                        Feel.tick();
++                        ref.read(currentSessionProvider.notifier).select(null);
++                      },
++                onTitleTap: sessionId == null ? null : () => SessionDetailPage.open(context, sessionId, toggle: true),
++                trailing: narrow && (sessionId != null || !connected)
++                    ? null
++                    : ModelChip(
++                        selection: sessionId == null ? pendingModel : chat?.model,
++                        onSelected: _modelTarget(),
++                        grouped: true,
++                      ),
++                trailingAccessory: narrow && (sessionId != null || !connected)
++                    ? null
++                    : (viewport.composerOpens && !isChild && !readOnly)
++                    ? ListenableBuilder(
++                        listenable: _focus,
++                        builder: (context, child) => _focus.hasFocus ? const SizedBox.shrink() : child!,
++                        child: RouteTierPill(
++                          sessionId: sessionId,
+                           selection: sessionId == null ? pendingModel : chat?.model,
 -                          onSelected: _modelTarget(),
 -                          grouped: true,
-+                    )
-+                  : ChatTextScale(
-+                      child: FluidFadeIn(
-+                        key: ValueKey(sessionId),
-+                        child: NotificationListener<ScrollMetricsNotification>(
-+                          onNotification: (n) {
-+                            if (n.depth == 0) _edges.reportBottom(n.metrics);
-+                            return false;
-+                          },
-+                          child: NotificationListener<ScrollNotification>(
-+                            onNotification: (n) {
-+                              if (n.depth == 0) _edges.reportBottom(n.metrics);
-+                              return false;
-+                            },
-+                            child: ChatList(
-+                              key: ValueKey(sessionId),
-+                              sessionId: sessionId,
-+                              toTop: _toTop,
-+                              topInset: headerHeight,
-+                              bottomInset: ChatLayout.overlap,
-+                              scrolledUnder: _edges.scrolledUnder,
-+                              onWithdraw: _withdraw,
-+                              onSendNow: _sendNow,
-+                              onEditPrompt: _compose,
-+                              onResend: _resend,
-+                              onQuote: readOnly ? null : (passage) => _quote(sessionId, passage),
-+                              onToast: _composerToast,
-+                              onSwitchModel: readOnly ? null : _switchModel,
-+                            ),
-+                          ),
++                          compact: true,
++                          margin: const EdgeInsets.only(left: AppSpace.xs),
                          ),
 -                ),
 -                palette: ListenableBuilder(
@@ -17366,25 +17472,7 @@ index d6022950..183d3cce 100644
 -                            _dismissSlashPalette();
 -                          }
 -                        }
-+                      ),
-+                    ),
-+              pluginOverlay: _ZeroInsetPluginOverlay(sessionId: sessionId),
-+              header: ChatHeader(
-+                scrolledUnder: sessionId == null ? null : _edges.scrolledUnder,
-+                title: title,
-+                status: status,
-+                sessionStatus: local ? null : sessionStatus,
-+                detail: headerDetails.isEmpty ? null : headerDetails.join(' · '),
-+                sessionId: sessionId,
-+                backend: 'dsh',
-+                onOpenDrawer: widget.onOpenDrawer,
-+                back: widget.back,
-+                onNewChat: sessionId == null || isChild || widget.back != null
-+                    ? null
-+                    : () {
-+                        Feel.tick();
-+                        ref.read(currentSessionProvider.notifier).select(null);
-                       },
+-                      },
 -                      child: PaletteSwitcher(
 -                        active: mention || content != null,
 -                        child: mention
@@ -17397,26 +17485,12 @@ index d6022950..183d3cce 100644
 -                                onTapOutside: (_) => _dismissSlashPalette(),
 -                                child: SlashPalette(content: content, onPick: _pick),
 -                              ),
-+                onTitleTap: sessionId == null ? null : () => SessionDetailPage.open(context, sessionId, toggle: true),
-+                trailing: narrow && (sessionId != null || !connected)
-+                    ? null
-+                    : Row(
-+                        mainAxisSize: MainAxisSize.min,
-+                        children: [
-+                          Flexible(
-+                            child: ModelChip(
-+                              selection: sessionId == null ? pendingModel : chat?.model,
-+                              onSelected: _modelTarget(),
-+                              grouped: true,
-+                            ),
-+                          ),
-+                          RouteTierPill(
-+                            sessionId: sessionId,
-+                            selection: sessionId == null ? pendingModel : chat?.model,
-+                            compact: true,
-+                            margin: const EdgeInsets.only(left: AppSpace.xs),
-+                          ),
-+                        ],
++                      )
++                    : RouteTierPill(
++                        sessionId: sessionId,
++                        selection: sessionId == null ? pendingModel : chat?.model,
++                        compact: true,
++                        margin: const EdgeInsets.only(left: AppSpace.xs),
                        ),
 -                    );
 -                  },
@@ -17960,7 +18034,7 @@ index d6022950..183d3cce 100644
              ),
            ),
          ),
-@@ -2714,40 +2223,16 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -2714,40 +2229,16 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
      return UiTrace(scope: 'chat', child: droppable);
    }
  
@@ -18010,7 +18084,7 @@ index d6022950..183d3cce 100644
    }
  
    /// 「自动允许中」/「完全权限」 beside the activity strip while a reply generates.
-@@ -2864,18 +2349,6 @@ class _ChatComposerHost implements NativeAttachmentComposerHost, NativeBackendCo
+@@ -2864,18 +2355,6 @@ class _ChatComposerHost implements NativeAttachmentComposerHost, NativeBackendCo
    BuildContext? get context => _state.mounted ? _state.context : null;
  }
  
