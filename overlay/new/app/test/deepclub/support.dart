@@ -143,8 +143,11 @@ class ServiceRig {
   bool connected, failNative = false;
   int nativeClears = 0;
   String revision = 'sha256:first';
-  static http.Response ok(Object? data, {Map<String, String>? headers}) =>
-      http.Response(jsonEncode({'success': true, 'data': data}), 200, headers: headers ?? const {});
+  static http.Response ok(Object? data, {Map<String, String>? headers}) => http.Response.bytes(
+    utf8.encode(jsonEncode({'success': true, 'data': data})),
+    200,
+    headers: {'content-type': 'application/json; charset=utf-8', ...?headers},
+  );
   Future<void> login() => service.loginWithPassword('fixture', 'synthetic-password');
   Future<void> close() async {
     api.close();

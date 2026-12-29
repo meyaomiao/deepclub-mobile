@@ -18,7 +18,7 @@
   "deepClubConnected": "This phone · Engine ready",
   "deepClubPreparing": "Preparing this phone",
   "deepClubLocalCredentialsOnly": "DeepClub credentials are used only by this phone's local engine. Remote hosts keep their own configuration.",
-  "deepClubBalance": "Available balance: {amount} billing units",
+  "deepClubBalance": "Available balance: {amount}",
   "@deepClubBalance": {
     "placeholders": {
       "amount": {
@@ -109,5 +109,30 @@
         "type": "int"
       }
     }
-  }
+  },
+  "deepClubInsufficientQuota": "Your balance or weekly subscription quota is insufficient. Check your quota on the DeepClub website and try again.",
+  "deepClubSecurityDefense": "This request was temporarily blocked by security protection. Try again later or check your account on the DeepClub website.",
+  "deepClubSubscriptionTitle": "Weekly subscription",
+  "deepClubSubscriptionActive": "Active",
+  "deepClubSubscriptionRemaining": "Remaining {remaining} / {total}",
+  "deepClubSubscriptionUnlimited": "Unlimited in current cycle",
+  "deepClubSubscriptionNextReset": "Next reset: {time}",
+  "deepClubSubscriptionExpires": "Expires: {time}",
+  "deepClubRouteTierSaleShort": "Budget",
+  "deepClubRouteTierDefaultShort": "Standard",
+  "deepClubRouteTierEnterpriseShort": "Enterprise",
+  "deepClubRouteTierSaleName": "Budget Route",
+  "deepClubRouteTierDefaultName": "Standard Route",
+  "deepClubRouteTierEnterpriseName": "Enterprise Dedicated",
+  "deepClubRouteTierSaleDesc": "Lowest cost for everyday drafts and quick checks",
+  "deepClubRouteTierDefaultDesc": "Balanced speed and stability for daily use",
+  "deepClubRouteTierEnterpriseDesc": "High-priority dedicated capacity for critical work",
+  "deepClubRouteTierSheetTitle": "{model} · Route Tier",
+  "deepClubRouteTierSheetSubtitle": "{count} tiers available; applies on the next turn",
+  "deepClubRouteTierPriceUnit": "CNY / 1M tokens",
+  "deepClubRouteTierCacheRead": "Cache read {price}",
+  "deepClubRouteTierCurrent": "Current",
+  "deepClubRouteTierSaleOnly": "Budget route only",
+  "deepClubRouteTierTriggerSemantics": "Switch route tier (current: {tier})",
+  "deepClubRouteTierSaveFailed": "Could not save route tier. Please try again."
 }

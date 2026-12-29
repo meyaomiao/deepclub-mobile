@@ -18,7 +18,7 @@
   "deepClubConnected": "此手机 · 引擎已就绪",
   "deepClubPreparing": "正在准备此手机",
   "deepClubLocalCredentialsOnly": "深云凭据仅用于这台手机的本机引擎。远程主机使用自己的配置。",
-  "deepClubBalance": "可用余额：{amount} 计费单位",
+  "deepClubBalance": "可用余额：{amount}",
   "@deepClubBalance": {
     "placeholders": {
       "amount": {
@@ -107,6 +107,83 @@
     "placeholders": {
       "percent": {
         "type": "int"
+      }
+    }
+  },
+  "deepClubInsufficientQuota": "当前账号余额或周限额不足，请在深云网页查看额度后重试。",
+  "deepClubSecurityDefense": "当前请求触发安全防护限制，请稍后重试或在深云网页确认账号状态。",
+  "deepClubSubscriptionTitle": "周限额订阅",
+  "deepClubSubscriptionActive": "生效中",
+  "deepClubSubscriptionRemaining": "本期剩余 {remaining} / 总额 {total}",
+  "deepClubSubscriptionUnlimited": "本期不限额",
+  "deepClubSubscriptionNextReset": "下次重置：{time}",
+  "deepClubSubscriptionExpires": "到期时间：{time}",
+  "deepClubRouteTierSaleShort": "特价",
+  "deepClubRouteTierDefaultShort": "标准",
+  "deepClubRouteTierEnterpriseShort": "企业专线",
+  "deepClubRouteTierSaleName": "特价线路",
+  "deepClubRouteTierDefaultName": "标准线路",
+  "deepClubRouteTierEnterpriseName": "企业专线",
+  "deepClubRouteTierSaleDesc": "主打省钱，日常问答与草稿测试首选",
+  "deepClubRouteTierDefaultDesc": "速度与稳定性均衡，日常主力首选",
+  "deepClubRouteTierEnterpriseDesc": "独立高优保障通道，关键任务不中断",
+  "deepClubRouteTierSheetTitle": "{model} · 选择线路",
+  "deepClubRouteTierSheetSubtitle": "当前模型支持 {count} 种线路，切换后立即生效",
+  "deepClubRouteTierPriceUnit": "元/百万 Token",
+  "deepClubRouteTierCacheRead": "缓存读取 {price}",
+  "deepClubRouteTierCurrent": "当前",
+  "deepClubRouteTierSaleOnly": "仅特价线路",
+  "deepClubRouteTierTriggerSemantics": "切换线路档位（当前：{tier}）",
+  "deepClubRouteTierSaveFailed": "线路切换保存失败，请稍后重试。",
+  "@deepClubSubscriptionRemaining": {
+    "placeholders": {
+      "remaining": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "@deepClubSubscriptionNextReset": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@deepClubSubscriptionExpires": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@deepClubRouteTierSheetTitle": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "@deepClubRouteTierSheetSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@deepClubRouteTierCacheRead": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@deepClubRouteTierTriggerSemantics": {
+    "placeholders": {
+      "tier": {
+        "type": "String"
       }
     }
   }

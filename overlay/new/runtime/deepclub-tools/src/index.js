@@ -2,7 +2,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
 import { credentialRef } from '@deepseek-ai/dsh-credentials';
 import { defineTool } from '@deepseek-ai/dsh-tools';
-import { Config, KEY, TOOLS, baseURL, controlledTestOrigin, modelsFor, selectRequest, snapshot } from './config.js';
+import { Config, KEY, ROUTE_TIER_HEADER, TOOLS, baseURL, controlledTestOrigin, modelsFor, resolveRouteTierHeader, selectRequest, snapshot } from './config.js';
 import { createClient } from './client.js';
 import { createWorkspace, latestUserText } from './files.js';
 import { check, fail, safeError, ToolError } from './errors.js';
@@ -252,6 +252,14 @@ export function installDeepclubTools(ctx, config, options = {}) {
     results.clear(); await stopResults();
   }
   ctx.effect(() => dispose);
+  ctx.on('llm-pi-ai/request-headers', (request, headers, next) => {
+    if (!closed && headers && typeof headers.set === 'function') {
+      const directive = resolveRouteTierHeader(config.catalog?.get?.(), config.routeTiers?.get?.(), request);
+      if (directive.action === 'set') headers.set(ROUTE_TIER_HEADER, directive.value);
+      else if (directive.action === 'delete' && typeof headers.delete === 'function') headers.delete(ROUTE_TIER_HEADER);
+    }
+    return typeof next === 'function' ? next() : headers;
+  });
   ctx.on('loader/volatile-update', paths => { if (paths.some(path => path[0] === 'catalog')) void scheduleRefresh(); });
   ctx.on('credentials/reference-updated', updated => { if (String(updated) === KEY) void scheduleRefresh(); });
   const ready = scheduleRefresh();

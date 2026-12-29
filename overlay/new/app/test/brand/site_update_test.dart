@@ -52,9 +52,28 @@ void main() {
     }
   });
 
+  test('allows official deepclub-mobile GitHub release APK downloads only', () {
+    final info = SiteUpdate.parse({
+      'success': true,
+      'data': {
+        'platform': 'android',
+        'latest_version': '0.2.0',
+        'download_url': 'https://github.com/meyaomiao/deepclub-mobile/releases/download/v0.2.0/deepclub-0.2.0-arm64.apk',
+      },
+    });
+    expect(info.download?.host, 'github.com');
+    expect(info.download?.pathSegments.last, 'deepclub-0.2.0-arm64.apk');
+  });
+
   test('rejects off-site and credential-bearing download URLs', () {
     for (final value in [
       'https://github.com/upstream/release.apk',
+      'https://github.com/meyaomiao/deepclub-mobile/releases/download/v0.2.0/release.zip',
+      'https://github.com/meyaomiao/deepclub-mobile/releases/download/v0.2.0/deepclub.apk?raw=1',
+      'https://github.com/meyaomiao/deepclub-mobile/releases/download/v0.2.0/deepclub.apk#frag',
+      'https://github.com/meyaomiao/deepclub-mobile/releases/download/v0.2.0/..%2fother.apk',
+      'https://github.com/meyaomiao/deepclub-mobile/releases/tag/v0.2.0',
+      'https://github.com:8443/meyaomiao/deepclub-mobile/releases/download/v0.2.0/deepclub.apk',
       'https://deepclub.net.example.com/release.apk',
       'http://deepclub.net/release.apk',
       'https://user:password@deepclub.net/release.apk',
@@ -66,6 +85,7 @@ void main() {
           'data': {'platform': 'android', 'download_url': value},
         }).download,
         isNull,
+        reason: value,
       );
     }
   });

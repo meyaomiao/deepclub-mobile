@@ -104,7 +104,7 @@ export async function createWorkspace(ctx, exec, validate) {
       }
     },
     async save(asset) {
-      const extension = ({ 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'video/mp4': 'mp4' })[asset.mime];
+      const extension = ({ 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif', 'video/mp4': 'mp4' })[asset.mime];
       if (!extension || !(asset.bytes instanceof Uint8Array)) fail('response');
       const row = await reserve(extension);
       let done = false;

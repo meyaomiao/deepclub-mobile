@@ -156,6 +156,9 @@ void main() {
     ('0.2.2-alpha.2', true),
     ('0.2.2-rc.1', true),
     ('0.2.2-rc.3', true),
+    ('0.2.2-rc.5', true),
+    ('0.3.0-rc.1', true),
+    ('0.3.0-rc.2', true),
     ('0.2.2-rc.2', false),
     ('0.2.2-rc.4', false),
     ('0.3.0-unknown', false),
@@ -232,7 +235,14 @@ void main() {
     expect(await stream.items.first.timeout(const Duration(seconds: 2)), {'snapshot': 'terminal/attach'});
   });
 
-  for (final (version, typed) in [('0.2.2-rc.3', true), ('0.2.2-rc.1', false), ('0.2.2-alpha.2', false)]) {
+  for (final (version, typed) in [
+    ('0.2.2-rc.3', true),
+    ('0.2.2-rc.5', true),
+    ('0.3.0-rc.1', true),
+    ('0.3.0-rc.2', true),
+    ('0.2.2-rc.1', false),
+    ('0.2.2-alpha.2', false),
+  ]) {
     test(
       'Host $version ${typed ? 'receives' : 'never receives'} typed on person input; replies stay unmarked',
       () async {

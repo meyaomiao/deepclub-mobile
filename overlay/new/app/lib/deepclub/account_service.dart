@@ -56,6 +56,67 @@ class DeepClubSession {
   };
 }
 
+/// Format a DeepClub quota value as a concrete CNY amount (e.g. `¥12.34`).
+String formatDeepClubCny(num quota, num unit) {
+  if (unit <= 0) return '—';
+  final value = quota / unit;
+  if (!value.isFinite) return '—';
+  return '¥${value.toStringAsFixed(2)}';
+}
+
+/// Optional read-only subscription status from `GET /api/client/bootstrap`.
+class DeepClubSubscriptionSummary {
+  const DeepClubSubscriptionSummary({
+    required this.activeCount,
+    required this.planTitle,
+    required this.totalQuota,
+    required this.usedQuota,
+    required this.remainingQuota,
+    required this.unlimited,
+    this.nextResetTime,
+    this.endTime,
+    this.quotaPerUnit,
+  });
+
+  final int activeCount;
+  final String planTitle;
+  final num totalQuota;
+  final num usedQuota;
+  final num remainingQuota;
+  final bool unlimited;
+  final int? nextResetTime;
+  final int? endTime;
+  final num? quotaPerUnit;
+
+  static DeepClubSubscriptionSummary? tryParse(Map<String, Object?>? bootstrap) {
+    final value = bootstrap?['subscription'];
+    if (value is! Map) return null;
+    final activeCount = value['active_count'];
+    if (activeCount is! int || activeCount <= 0) return null;
+    final rawTitle = value['plan_title'];
+    final title = rawTitle is String ? rawTitle.trim() : '';
+    final total = value['total_quota'];
+    final used = value['used_quota'];
+    final remaining = value['remaining_quota'];
+    if (total is! num || used is! num || remaining is! num) return null;
+    final unlimited = value['unlimited'] == true;
+    int? positiveTimestamp(Object? raw) => raw is int && raw > 0 ? raw : null;
+    final site = bootstrap?['site'];
+    final unit = site is Map ? site['quota_per_unit'] : null;
+    return DeepClubSubscriptionSummary(
+      activeCount: activeCount,
+      planTitle: title,
+      totalQuota: total,
+      usedQuota: used,
+      remainingQuota: remaining,
+      unlimited: unlimited,
+      nextResetTime: positiveTimestamp(value['next_reset_time']),
+      endTime: positiveTimestamp(value['end_time']),
+      quotaPerUnit: unit is num && unit > 0 ? unit : null,
+    );
+  }
+}
+
 /// Public state carries no session token, API key, password or PKCE verifier.
 class DeepClubAccountState {
   const DeepClubAccountState({
@@ -94,6 +155,9 @@ class DeepClubAccountState {
     final publish = value['publish'];
     return (content: content.trim(), publish: publish is String && publish.trim().isNotEmpty ? publish.trim() : null);
   }
+
+  /// Optional, read-only weekly subscription summary from bootstrap.
+  DeepClubSubscriptionSummary? get subscription => DeepClubSubscriptionSummary.tryParse(bootstrap);
 }
 
 /// Serializes login, sync and logout. In particular, a late sync cannot restore
@@ -393,7 +457,7 @@ class DeepClubAccountService {
         (await _authenticated(
           'GET',
           '/api/client/agent-config',
-          headers: const {'X-DeepClub-Agent-APIs': 'google-generative-ai'},
+          headers: const {'X-DeepClub-Agent-APIs': 'google-generative-ai,google-generative-ai:xhigh,route-tiers'},
         )).data,
       );
       await _applyToLocal();

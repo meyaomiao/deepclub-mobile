@@ -3,8 +3,13 @@ import { fail } from './errors.js';
 
 export const Config = z.object({
   catalog: z.any().default({}).volatile().description('深云登录同步的完整设备 agent-config；退出时清空。'),
+  routeTiers: z.any().default({ defaultTier: 'default', sessions: {} }).volatile().description('深云本机会话线路档位偏好（sale / default / enterprise）。'),
 });
 export const KEY = 'DEEPCLUB_API_KEY';
+export const ROUTE_TIER_ORDER = Object.freeze(['sale', 'default', 'enterprise']);
+export const ROUTE_TIER_HEADER = 'X-DeepClub-Route-Tier';
+export const isDeepClubRouteProvider = provider => provider === 'deepclub' || (typeof provider === 'string' && provider.startsWith('deepclub-'));
+export const isDeepClubRouteTier = value => value === 'sale' || value === 'default' || value === 'enterprise';
 export const TOOLS = Object.freeze({
   deepclub_generate_image: { grant: 'image_generation', category: 'image', endpoint: '/v1/images/generations' },
   deepclub_edit_image: { grant: 'image_editing', category: 'image', endpoint: '/v1/images/edits' },
@@ -151,4 +156,47 @@ export function selectRequest(catalog, toolName, args, loopbackBaseURL) {
   return { toolName, category: def.category, base: baseURL(catalog, loopbackBaseURL), endpoint, body,
     model: model.id, specification: spec?.key, media, references, userIntent: args.user_intent,
     price: spec?.price ?? model.price };
+}
+
+export function availableTiersForModel(catalog, modelId) {
+  if (!object(catalog) || !text(modelId) || !Array.isArray(catalog.models)) return [];
+  const model = catalog.models.find(m => object(m) && m.id === modelId);
+  if (!model || !object(model.route_tiers)) return [];
+  const accountEligible = Array.isArray(catalog.available_route_tiers)
+    ? new Set(catalog.available_route_tiers.filter(isDeepClubRouteTier))
+    : undefined;
+  return ROUTE_TIER_ORDER.filter(tier =>
+    object(model.route_tiers[tier]) && (accountEligible === undefined || accountEligible.has(tier)),
+  );
+}
+
+/**
+ * Resolve X-DeepClub-Route-Tier header instruction for one llm-pi-ai request.
+ * Mirrors Desktop RouteTierHost semantics:
+ * - Only DeepClub providers are touched.
+ * - Untouched sessions on 'default' omit the header so pinned keys don't hit 403.
+ * - Single-tier sale-only models automatically emit 'sale'.
+ * - Explicit per-session choices (including explicit 'default' or a 'sale' choice
+ *   falling back to 'default' on a 2-tier model) emit the resolved tier header.
+ */
+export function resolveRouteTierHeader(catalog, routeTiers, request) {
+  if (!object(request) || !isDeepClubRouteProvider(request.provider)) return { action: 'noop' };
+  const available = availableTiersForModel(catalog, request.model);
+  if (!available.length) return { action: 'delete' };
+  const prefs = object(routeTiers) ? routeTiers : {};
+  const sessions = object(prefs.sessions) ? prefs.sessions : {};
+  const sessionId = typeof request.sessionId === 'string' && request.sessionId.length > 0 ? request.sessionId : undefined;
+  const sessionChoice = sessionId !== undefined && isDeepClubRouteTier(sessions[sessionId]) ? sessions[sessionId] : undefined;
+  const hasExplicit = sessionChoice !== undefined;
+  const defaultTier = isDeepClubRouteTier(prefs.defaultTier) ? prefs.defaultTier : 'default';
+  const preferred = sessionChoice ?? defaultTier;
+  let effective;
+  if (available.length === 1) effective = available[0];
+  else if (available.includes(preferred)) effective = preferred;
+  else if (available.includes('default')) effective = 'default';
+  else effective = available[0];
+  if (effective === 'sale' || effective === 'enterprise' || (effective === 'default' && hasExplicit)) {
+    return { action: 'set', value: effective };
+  }
+  return { action: 'delete' };
 }

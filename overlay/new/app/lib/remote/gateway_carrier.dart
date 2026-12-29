@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:dsh_client/dsh_client.dart';
+import 'package:dsh_client/dsh_client.dart' hide GatewayPairing;
 
 import '../deepclub/client_api.dart';
 import '../deepclub/secure_store.dart' show secureDeviceId;
@@ -73,6 +73,9 @@ const _validatedHostVersions = <String, ({bool typedTerminalInput})>{
   '0.2.2-alpha.2': (typedTerminalInput: false),
   '0.2.2-rc.1': (typedTerminalInput: false),
   '0.2.2-rc.3': (typedTerminalInput: true),
+  '0.2.2-rc.5': (typedTerminalInput: true),
+  '0.3.0-rc.1': (typedTerminalInput: true),
+  '0.3.0-rc.2': (typedTerminalInput: true),
 };
 
 const _compatibleChatReads = {
