@@ -51,6 +51,7 @@ def main():
         actual = hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
         assert actual == value, f"Changed after capture: {name}"
     source_id = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
+    version = (ROOT / "VERSION").read_text().strip()
     destination = args.out.resolve()
     destination.parent.mkdir(parents=True, exist_ok=True)
     manifest = {}
@@ -87,7 +88,7 @@ def main():
             "The upstream README and contribution policy describe upstream, while DeepClub contributions target meyaomiao/deepclub-mobile.\n\n"
             "This export has no .git directory. You may reconstruct a Git checkout with DEEPCLUB_ADAPTATION/scripts/prepare.py, or build this tree directly: "
             "prepare its runtime with prepare-runtime.py, run Flutter pub get --enforce-lockfile and tool/l10n_merge.py in app/, configure your own ignored signing inputs, "
-            "then run bash tooling/build-apk.sh --release --flavor arm64 --build-name 0.1.0. "
+            f"then run bash tooling/build-apk.sh --release --flavor arm64 --build-name {version}. "
             "No signing key or account credential is included. See DEEPCLUB_SOURCE.json for exact source identity and file hashes.\n"
         ).encode())
     with destination.open("rb") as stream:

@@ -1,0 +1,121 @@
+name: Publish Android APK to R2
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'GitHub Release 标签（例如 v0.2.0）'
+        type: string
+        required: true
+      dry_run:
+        description: '仅校验安装包与 SHA256SUMS 并打印上传计划，不执行实际上传'
+        type: boolean
+        required: false
+        default: false
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-r2-${{ inputs.tag || github.event.release.tag_name || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Sync release APK to R2
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'release' && !github.event.release.draft && vars.AUTO_PUBLISH_R2 == 'true')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: release
+    defaults:
+      run:
+        shell: bash
+    env:
+      RELEASE_TAG: ${{ inputs.tag || github.event.release.tag_name }}
+      DRY_RUN: ${{ inputs.dry_run == true }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+
+      - name: Download release APK and SHA256SUMS
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ -z "$RELEASE_TAG" ]]; then
+            echo "::error::RELEASE_TAG is empty"
+            exit 1
+          fi
+          OUT_DIR="$RUNNER_TEMP/release-assets"
+          mkdir -p "$OUT_DIR"
+          gh release download "$RELEASE_TAG" \
+            --repo "$GITHUB_REPOSITORY" \
+            --dir "$OUT_DIR" \
+            --pattern '*.apk' \
+            --pattern 'SHA256SUMS'
+          shopt -s nullglob
+          apks=("$OUT_DIR"/*.apk)
+          if [[ ${#apks[@]} -ne 1 ]]; then
+            echo "::error::Expected exactly 1 APK asset in release $RELEASE_TAG, found ${#apks[@]}"
+            exit 1
+          fi
+          if [[ ! -f "$OUT_DIR/SHA256SUMS" ]]; then
+            echo "::error::Missing SHA256SUMS asset in release $RELEASE_TAG"
+            exit 1
+          fi
+          APK_PATH="${apks[0]}"
+          APK_NAME="$(basename "$APK_PATH")"
+          APK_BYTES="$(stat -c %s "$APK_PATH")"
+          echo "APK_PATH=$APK_PATH" >> "$GITHUB_ENV"
+          echo "APK_NAME=$APK_NAME" >> "$GITHUB_ENV"
+          echo "APK_BYTES=$APK_BYTES" >> "$GITHUB_ENV"
+          echo "SUMS_PATH=$OUT_DIR/SHA256SUMS" >> "$GITHUB_ENV"
+
+      - name: Verify checksum and preview upload plan
+        run: |
+          node scripts/publish-r2.mjs --apk "$APK_PATH" --sha256sums "$SUMS_PATH" --dry-run
+
+      - name: Upload APK and checksum to Cloudflare R2
+        if: env.DRY_RUN != 'true'
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ vars.R2_BUCKET || 'deepclub-desktop-downloads' }}
+        run: |
+          for name in R2_ACCOUNT_ID R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY R2_BUCKET; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::$name is not configured in the 'release' environment"
+              exit 1
+            fi
+          done
+          node scripts/publish-r2.mjs --apk "$APK_PATH" --sha256sums "$SUMS_PATH"
+
+      - name: Verify public download URL
+        if: env.DRY_RUN != 'true'
+        run: |
+          PUBLIC_URL="https://download.deepclub.net/mobile/$APK_NAME"
+          HEADERS="$(curl --fail --silent --show-error --head --max-time 20 "$PUBLIC_URL")"
+          echo "$HEADERS"
+          REMOTE_BYTES="$(printf '%s\n' "$HEADERS" | awk 'tolower($1)=="content-length:" {gsub(/\r/,"",$2); print $2; exit}')"
+          if [[ "$REMOTE_BYTES" != "$APK_BYTES" ]]; then
+            echo "::error::Public content-length mismatch: expected $APK_BYTES, got $REMOTE_BYTES"
+            exit 1
+          fi
+          SHA_VALUE="$(sha256sum "$APK_PATH" | awk '{print $1}')"
+          {
+            echo "### Android APK synced to Cloudflare R2"
+            echo ""
+            echo "- **Release tag**: \`$RELEASE_TAG\`"
+            echo "- **Public URL**: $PUBLIC_URL"
+            echo "- **Size**: \`$APK_BYTES\` bytes"
+            echo "- **SHA-256**: \`$SHA_VALUE\`"
+          } >> "$GITHUB_STEP_SUMMARY"

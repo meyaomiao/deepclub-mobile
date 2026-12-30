@@ -7,10 +7,19 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
+VERSION_PATTERN = re.compile(r"^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$")
+
+
+def product_version() -> str:
+    value = (ROOT / "VERSION").read_text().strip()
+    if not VERSION_PATTERN.fullmatch(value):
+        raise SystemExit(f"Invalid product version in VERSION: {value!r}")
+    return value
 
 
 def main():
@@ -54,8 +63,9 @@ def main():
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(wrapper / relative, destination)
     (android / "gradlew").chmod(0o755)
+    version = product_version()
     command = ["bash", str(checkout / "tooling/build-apk.sh"), "--debug" if args.debug else "--release",
-               "--flavor", "arm64", "--build-name", "0.1.0", "--no-companion", "--no-star", "--keep-daemon", "--", "--no-pub",
+               "--flavor", "arm64", "--build-name", version, "--no-companion", "--no-star", "--keep-daemon", "--", "--no-pub",
                f"--dart-define=DEEPCLUB_SOURCE_URL=https://github.com/meyaomiao/deepclub-mobile/tree/{head}"]
     if args.test_origin:
         command.append(f"--dart-define=DEEPCLUB_TEST_ORIGIN={args.test_origin}")
@@ -64,7 +74,7 @@ def main():
     built = checkout / f"app/build/app/outputs/flutter-apk/app-arm64-{mode}.apk"
     output = ROOT / "dist"
     output.mkdir(exist_ok=True)
-    name = f"deepclub-agent-0.1.0-arm64-{mode}.apk"
+    name = f"deepclub-agent-{version}-arm64-{mode}.apk"
     shutil.copy2(built, output / name)
     with (output / name).open("rb") as stream:
         digest = hashlib.file_digest(stream, "sha256").hexdigest()
