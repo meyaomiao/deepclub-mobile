@@ -83,14 +83,16 @@ python3 scripts/build-apk.py --checkout .work/dsh-go --debug --test-origin http:
 
 该例外只在 debug 生效且限定 loopback/模拟器地址。release/profile 固定使用生产 origin，不接受该定义；正式站点需要先部署配套后端。
 
-构建完成后校验实际 APK：
+构建完成后校验实际 APK（产品版本号统一维护在根目录 `VERSION`）：
 
 ```sh
-python3 scripts/verify-apk.py dist/deepclub-agent-0.1.0-arm64-release.apk \
+python3 scripts/verify-apk.py dist/deepclub-agent-0.2.0-arm64-release.apk \
   --build-tools "$ANDROID_HOME/build-tools/36.0.0" \
   --mapping .work/dsh-go/app/build/app/outputs/mapping/arm64Release/mapping.txt \
   --report dist/apk-verification.json
 ```
+
+发布 GitHub Release 后同步至 Cloudflare R2 高速下载通道见 [docs/cloudflare-r2.md](docs/cloudflare-r2.md)。
 
 若构建没有启用 R8，则不传 `--mapping`。验证覆盖包名、版本、签名、受限素材、真实 DEX class definitions、R8 原类型映射与运行时归档摘要。签名证书的公开摘要可以发布，私钥和密码不可以。
 

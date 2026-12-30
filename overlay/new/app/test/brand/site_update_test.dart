@@ -52,6 +52,23 @@ void main() {
     }
   });
 
+  test('allows download.deepclub.net R2 APK URLs and detects 0.2.0 as newer than 0.1.0 builds', () {
+    final info = SiteUpdate.parse({
+      'success': true,
+      'data': {
+        'platform': 'android',
+        'latest_version': '0.2.0',
+        'download_url': 'https://download.deepclub.net/mobile/DeepClub-0.2.0-arm64.apk',
+      },
+    });
+    expect(info.version?.name, '0.2.0');
+    expect(info.download?.host, 'download.deepclub.net');
+    expect(info.download?.path, '/mobile/DeepClub-0.2.0-arm64.apk');
+    expect(info.version!.isNewerThan(const AppVersion(0, 1, 0, build: 12042121)), isTrue);
+    expect(info.version!.isNewerThan(const AppVersion(0, 1, 0, build: 12291621)), isTrue);
+    expect(info.version!.isNewerThan(const AppVersion(0, 2, 0, build: 12301500)), isFalse);
+  });
+
   test('allows official deepclub-mobile GitHub release APK downloads only', () {
     final info = SiteUpdate.parse({
       'success': true,

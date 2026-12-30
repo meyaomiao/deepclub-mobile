@@ -11,6 +11,8 @@ import struct
 import subprocess
 import zipfile
 
+ROOT = Path(__file__).resolve().parents[1]
+
 
 def dex_classes(data: bytes) -> list[str]:
     if not data.startswith(b"dex\n"):
@@ -44,12 +46,15 @@ def main():
     parser.add_argument("--build-tools", required=True, type=Path)
     parser.add_argument("--report", type=Path)
     parser.add_argument("--mapping", type=Path, help="R8 mapping from this exact release build, when minified")
+    parser.add_argument("--version", help="Expected versionName; defaults to repository VERSION")
     args = parser.parse_args()
+    expected_version = (args.version or (ROOT / "VERSION").read_text()).strip()
+    assert re.fullmatch(r"\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?", expected_version), f"Invalid expected version: {expected_version!r}"
     apk = args.apk.resolve()
     badging = subprocess.check_output([str(args.build_tools / "aapt2"), "dump", "badging", str(apk)], text=True)
     package = re.search(r"^package: name='([^']+)' versionCode='(\d+)' versionName='([^']+)'", badging, re.M)
     assert package and package[1] == "net.deepclub.agent", "Wrong Android package identity"
-    assert package[3] == "0.1.0", "Wrong product version"
+    assert package[3] == expected_version, f"Wrong product version: expected {expected_version}, got {package[3]}"
     labels = dict(re.findall(r"^application-label(?:-([^:]+))?:'([^']*)'$", badging, re.M))
     assert labels and all(label == "DeepClub" for label in labels.values()), "App display name must be DeepClub in every locale"
     # aapt2 badging does not list activity-alias launchers. LauncherManifestTest

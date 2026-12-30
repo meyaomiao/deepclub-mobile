@@ -93,3 +93,5 @@ jobs:
         run: |
           python3 app/tool/make_replay_viewer.py --check
           node --test app/test/deepclub_surface/replay_viewer_test.mjs
+      - name: Check Cloudflare R2 publisher
+        run: node --test scripts/publish-r2.test.mjs
