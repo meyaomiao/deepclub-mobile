@@ -14,7 +14,7 @@ DeepClub 修改包括账号与 PKCE 登录、设备凭据管理、服务端模�
 
 ## 运行时
 
-固定运行时输入是上游 v2.3.3 arm64 APK 内的 Linux runtime（DSH 0.3.0-rc.2）和其声明的四个 Termux 库，输入整体 SHA-256 校验后才提取。没有复用上游 APK 的 DEX、Flutter bundle、签名或品牌图像。原始 Ubuntu、Node、DSH、pnpm、Python、PRoot 和相关库的构建配方、版本/摘要及许可证位于重建树的 `runtime/` 与保留的第三方声明中。
+固定运行时输入是上游 v2.3.3 arm64 APK 内的 Linux runtime（DSH 0.3.0-rc.2）、其声明的四个 Termux 库以及经精确 SHA-256 校验的 `libtawcroot.so`（MIT，由上游按 `runtime/tawcroot/` 固定配方从 `wmww/tawc@a49a4075` 构建），输入整体 SHA-256 校验后才提取。没有复用上游 APK 的 DEX、Flutter bundle、签名或品牌图像。原始 Ubuntu、Node、DSH、pnpm、Python、PRoot、tawcroot 和相关库的构建配方、版本/摘要及许可证位于重建树的 `runtime/` 与保留的第三方声明中。
 
 深云重打运行时只增加自有工具（含本机会话三档线路请求头与媒体 401/402/403 分离），调整明确的默认插件策略，对固定版本 standard/ptc/cordis preset 的 `tool-web` 关闭 search、保留 fetch，并按精确 SHA-256 为固定版 `@deepseek-ai/dsh-llm/lib/index.js` 与 `@deepseek-ai/dsh-llm-pi-ai/lib/index.js` 补齐 HTTP 402/403 错误分类与双语额度耗尽识别（上游 DSH 0.3.0-rc.2 已内置原生 `google-generative-ai` 与 Gemini `XHIGH`）；所有输入与输出文件摘要写入运行时清单。用户 profile 的插件注册由原生启动前 helper 完成，配置所有权不放进 CLI overlay。
 

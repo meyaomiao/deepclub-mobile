@@ -11,6 +11,12 @@
     "url": "https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.3.3/dsh-go-2.3.3-arm64.apk",
     "mirror": "https://dl.chimneys.ai/download/2.3.3/dsh-go-2.3.3-arm64.apk",
     "bytes": 292922234,
-    "sha256": "247c73755d1a64f140fee799ac086170dee08ac05acbdc6b3dfd4bf190bf97fd"
+    "sha256": "247c73755d1a64f140fee799ac086170dee08ac05acbdc6b3dfd4bf190bf97fd",
+    "tawcroot": {
+      "path": "lib/arm64-v8a/libtawcroot.so",
+      "bytes": 117640,
+      "sha256": "1e4386d32bbb0d25a8c66c21ccf092ebe279ded999e7b3f81ab26f7602656767",
+      "license": "MIT (wmww/tawc@a49a4075228f4801dadc1eee584aed33fe8ea4ce + runtime/tawcroot patches)"
+    }
   }
 }

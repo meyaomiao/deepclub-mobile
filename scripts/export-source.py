@@ -88,7 +88,7 @@ def main():
             "The upstream README and contribution policy describe upstream, while DeepClub contributions target meyaomiao/deepclub-mobile.\n\n"
             "This export has no .git directory. You may reconstruct a Git checkout with DEEPCLUB_ADAPTATION/scripts/prepare.py, or build this tree directly: "
             "prepare its runtime with prepare-runtime.py, run Flutter pub get --enforce-lockfile and tool/l10n_merge.py in app/, configure your own ignored signing inputs, "
-            f"then run bash tooling/build-apk.sh --release --flavor arm64 --build-name {version}. "
+            f"then run DEEPCLUB_PREBUILT_TAWCROOT=1 bash tooling/build-apk.sh --release --flavor arm64 --build-name {version}. "
             "No signing key or account credential is included. See DEEPCLUB_SOURCE.json for exact source identity and file hashes.\n"
         ).encode())
     with destination.open("rb") as stream:

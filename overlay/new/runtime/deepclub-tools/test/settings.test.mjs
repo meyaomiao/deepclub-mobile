@@ -78,7 +78,7 @@ test('profile-owned insertion lets settings/mutate replace catalog through real 
   await ctx.loader.await();
   assert.equal(entry.fiber.uid, uid, 'volatile catalog must update without replacing the plugin');
   assert.deepEqual(entry.fiber.effectiveConfig.catalog.get(), fixture);
-  assert.deepEqual([...tools.keys()], ['deepclub_embed']);
+  assert.deepEqual([...tools.keys()].sort(), ['deepclub_embed', 'deepclub_list_media_models']);
   assert.match(await readFile(patchPath, 'utf8'), /smoke-embedding/);
   await ctx.settings.mutate('deepclub-tools', [{ op: 'set', path: ['routeTiers'], value: { defaultTier: 'default', sessions: { 'sess-1': 'enterprise' } } }]);
   await ctx.loader.await();

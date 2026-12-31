@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Build the DeepClub runtime overlay from a checksum-pinned upstream runtime APK.
 
-Only runtime assets and the four documented Termux libraries are reused. No APK
-DEX, Flutter bundle, restricted artwork or phone-control implementation is copied.
-The original runtime build recipe remains in the reconstructed upstream source.
+Only runtime assets, the four documented Termux libraries, and the checksum-pinned
+MIT tawcroot launcher library are reused. No APK DEX, Flutter bundle, restricted
+artwork or phone-control implementation is copied. The original runtime build
+recipe remains in the reconstructed upstream source.
 """
 from __future__ import annotations
 
@@ -323,6 +324,26 @@ def main():
             output = safe_output(target, f"jniLibs/arm64-v8a/{library}")
             output.write_bytes(content)
             output.chmod(0o755)
+        tawc = source["tawcroot"]
+        tawc_content = bundle.read(tawc["path"])
+        tawc_sha256 = hashlib.sha256(tawc_content).hexdigest()
+        if len(tawc_content) != tawc["bytes"] or tawc_sha256 != tawc["sha256"]:
+            raise SystemExit(f"Pinned tawcroot library checksum mismatch: {tawc['path']}")
+        tawc_target = checkout / "runtime/out-tawcroot"
+        tawc_output = safe_output(tawc_target, f"jniLibs/{source['abi']}/libtawcroot.so")
+        tawc_output.write_bytes(tawc_content)
+        tawc_output.chmod(0o755)
+        safe_output(tawc_target, "manifest.json").write_text(json.dumps({
+            "schema": 2,
+            "sourceApkSha256": source["sha256"],
+            "license": tawc["license"],
+            "artifacts": [{
+                "abi": source["abi"],
+                "path": f"jniLibs/{source['abi']}/libtawcroot.so",
+                "bytes": len(tawc_content),
+                "sha256": tawc_sha256,
+            }],
+        }, indent=2, sort_keys=True) + "\n")
         for name in bundle.namelist():
             if name.startswith("assets/runtime/licenses/") and not name.endswith("/"):
                 if ".." in PurePosixPath(name).parts:
@@ -395,6 +416,7 @@ def main():
                             "overlayRevision": revision.hexdigest(),
                             "presetPatches": preset_evidence,
                             "piAiPatches": piai_evidence,
+                            "tawcroot": {"bytes": tawc["bytes"], "sha256": tawc_sha256},
                         }
                         content = (json.dumps(info, indent=2, sort_keys=True) + "\n").encode()
                         add_file(outgoing, entry.name, content, epoch)
@@ -489,6 +511,7 @@ def main():
         "overlayRevision": revision.hexdigest(),
         "presetPatches": preset_evidence,
         "piAiPatches": piai_evidence,
+        "tawcroot": {"bytes": tawc["bytes"], "sha256": tawc_sha256},
     }
     manifest["archiveNotes"] += "; DeepClub tools appended with explicit parent directories"
     safe_output(target, "assets/runtime/manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")

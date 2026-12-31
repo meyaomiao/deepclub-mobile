@@ -2,7 +2,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
 import { credentialRef } from '@deepseek-ai/dsh-credentials';
 import { defineTool } from '@deepseek-ai/dsh-tools';
-import { Config, KEY, ROUTE_TIER_HEADER, TOOLS, baseURL, controlledTestOrigin, modelsFor, resolveRouteTierHeader, selectRequest, snapshot } from './config.js';
+import { Config, KEY, ROUTE_TIER_HEADER, TOOLS, baseURL, controlledTestOrigin, modelsFor, object, resolveRouteTierHeader, selectRequest, snapshot } from './config.js';
 import { createClient } from './client.js';
 import { createWorkspace, latestUserText } from './files.js';
 import { check, fail, safeError, ToolError } from './errors.js';
@@ -20,6 +20,12 @@ const output = {
   } },
   render: (_args, value) => [{ type: 'text', text: value.text }],
   presentationMeta: (_args, value) => value.meta ? { 'dsh-go/media': value.meta } : {},
+};
+const listOutput = {
+  schema: { type: 'object', additionalProperties: false, properties: {
+    text: { type: 'string', required: true }, tools: { type: 'json', required: true },
+  } },
+  render: (_args, value) => [{ type: 'text', text: value.text }],
 };
 function result(request, status, files = [], jobId, error) {
   const meta = request.category === 'embedding' ? null : {
@@ -111,7 +117,7 @@ export function installDeepclubTools(ctx, config, options = {}) {
     if (!models.length) return;
     const category = TOOLS[toolName].category;
     const parameters = {
-      model: { type: 'string', required: true, enum: models.map(m => m.id) },
+      model: { type: 'string', required: true, description: '授权模型 ID；调用前先通过 deepclub_list_media_models 查询。' },
       user_intent: { type: 'string', required: true, description: '逐字引用当前用户明确要求此付费操作的一段原文；工具将再次请求主机审批。' },
       specification: { type: 'string', description: '所选模型的授权规格 key；有多个规格时必须指定。' },
       ...(category === 'embedding' ? {
@@ -130,8 +136,7 @@ export function installDeepclubTools(ctx, config, options = {}) {
       }),
     };
     const tool = defineTool({ name: toolName, parameters, output, timeoutMs: 180000, isConcurrencySafe: () => false,
-      description: `${category === 'embedding' ? '按用户要求计算文本嵌入' : category === 'video' ? '按用户要求提交后台视频任务' : toolName === 'deepclub_edit_image' ? '按用户要求编辑图片' : '按用户要求生成图片'}，结果保存到工作区。付费POST绝不自动重试。授权规格：`
-        + JSON.stringify(models.map(m => ({ model: m.id, parameters: m.parameters, media: m.media, specifications: m.specifications }))),
+      description: `${category === 'embedding' ? '按用户要求计算文本嵌入' : category === 'video' ? '按用户要求提交后台视频任务' : toolName === 'deepclub_edit_image' ? '按用户要求编辑图片' : '按用户要求生成图片'}，结果保存到工作区。调用前先用 deepclub_list_media_models 查询可用模型和授权规格；付费POST绝不自动重试。`,
       execute(args, exec) {
         return track((async () => {
           const controller = new AbortController();
@@ -197,6 +202,57 @@ export function installDeepclubTools(ctx, config, options = {}) {
     });
     return results.get(jobId).value;
   }
+  function listModelsTool(lease) {
+    const tool = defineTool({
+      name: 'deepclub_list_media_models',
+      description: '查询当前账号已授权的深云生图、改图、视频或嵌入模型及其规格参数（本地只读、不收费）。在调用 deepclub_generate_image / deepclub_edit_image / deepclub_generate_video / deepclub_embed 之前按需调用。',
+      parameters: {
+        tool: { type: 'string', enum: Object.keys(TOOLS), description: '按媒体工具名筛选；省略时返回全部已授权媒体工具的模型与规格。' },
+        model: { type: 'string', description: '按模型 ID 精确筛选。' },
+      },
+      output: listOutput,
+      timeoutMs: 15000,
+      isConcurrencySafe: () => true,
+      async execute(args, exec) {
+        check(exec.signal);
+        const input = args ?? {};
+        if (!object(input) || Object.keys(input).some(k => k !== 'tool' && k !== 'model')) fail('request');
+        if (input.tool !== undefined && (typeof input.tool !== 'string' || !Object.hasOwn(TOOLS, input.tool))) fail('request');
+        if (input.model !== undefined && (typeof input.model !== 'string' || !input.model.trim())) fail('request');
+        const agent = exec.agent, session = agent?.session;
+        if (!session?.id) fail('permission');
+        try {
+          if (closed || registration !== lease || lease.abort.signal.aborted || agent.session !== session) fail('authorization');
+          ctx.fiber.assertActive(); agent.ctx.fiber.assertActive();
+          const before = snapshot(config);
+          baseURL(before, options.loopbackBaseURL);
+          const credential = await ctx.credentials.resolve(ref);
+          check(exec.signal);
+          if (closed || registration !== lease || lease.abort.signal.aborted || agent.session !== session) fail('authorization');
+          ctx.fiber.assertActive(); agent.ctx.fiber.assertActive();
+          if (typeof credential?.value !== 'string' || !credential.value.trim()) fail('credential');
+          const current = snapshot(config);
+          baseURL(current, options.loopbackBaseURL);
+          if (!Object.keys(TOOLS).some(toolName => modelsFor(current, toolName).length > 0)) fail('authorization');
+          const requestedTools = input.tool ? [input.tool] : Object.keys(TOOLS);
+          const modelFilter = input.model?.trim();
+          const listed = {};
+          for (const toolName of requestedTools) {
+            const models = modelsFor(current, toolName)
+              .filter(m => !modelFilter || m.id === modelFilter)
+              .map(m => ({ model: m.id, parameters: m.parameters, media: m.media, specifications: m.specifications }));
+            if (models.length) listed[toolName] = models;
+          }
+          const text = Object.keys(listed).length ? JSON.stringify(listed) : '当前没有匹配的已授权深云媒体模型。';
+          return { text, tools: listed };
+        } catch (error) {
+          throw safeError(error, exec.signal);
+        }
+      },
+    });
+    tool.parameters.additionalProperties = false;
+    return tool;
+  }
   function resultTool(lease) {
     const tool = defineTool({ name: 'deepclub_get_result', description: '读取本会话后台视频任务状态与媒体卡片；不接受供应商task id，不创建新任务。使用 job_kill 停止本地等待，上游可能继续收费。',
       parameters: { job_id: { type: 'string', required: true } }, output, isConcurrencySafe: () => true,
@@ -233,8 +289,11 @@ export function installDeepclubTools(ctx, config, options = {}) {
         if (tool) next.disposers.push(ctx.tools.register(tool));
       }
       if (modelsFor(catalog, 'deepclub_generate_video').length) next.disposers.push(ctx.tools.register(resultTool(next)));
-      if (next.disposers.length) next.disposers.push(ctx.systemPrompt.section({ name, order: 520, interpolate: false,
-        text: 'deepclub_* 工具仅在当前用户明确要求对应生图、改图、视频或嵌入操作时使用。user_intent逐字引用用户原文。只用当前catalog列出的模型、端点和规格。参考图仅用用户指定的工作区文件。付费请求由主机逐次审批；失败或超时禁止自动重试POST。视频返回job后等待完成通知再调用deepclub_get_result；job_kill只停止本地等待，不能声称上游退款或取消成功。不得读取或显示登录Key。' }));
+      if (next.disposers.length) {
+        next.disposers.push(ctx.tools.register(listModelsTool(next)));
+        next.disposers.push(ctx.systemPrompt.section({ name, order: 520, interpolate: false,
+          text: 'deepclub_* 工具仅在当前用户明确要求对应生图、改图、视频或嵌入操作时使用。调用生图、改图、视频或嵌入前先调用deepclub_list_media_models查询当前授权模型与规格。user_intent逐字引用用户原文。只用当前catalog列出的模型、端点和规格。参考图仅用用户指定的工作区文件。付费请求由主机逐次审批；失败或超时禁止自动重试POST。视频返回job后等待完成通知再调用deepclub_get_result；job_kill只停止本地等待，不能声称上游退款或取消成功。不得读取或显示登录Key。' }));
+      }
     } catch (error) { retire(); throw error; }
   }
   function scheduleRefresh() {

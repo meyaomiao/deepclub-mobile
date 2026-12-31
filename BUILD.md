@@ -53,7 +53,7 @@ flutter test --no-pub --update-goldens \
 python3 scripts/prepare-runtime.py --checkout .work/dsh-go --apk /absolute/path/dsh-go-2.3.3-arm64.apk
 ```
 
-脚本只导入固定 APK 的 Linux runtime、许可证和声明的 Termux 库，不导入原 DEX/Flutter 资产。它把 `runtime/deepclub-tools` 放进 `/opt/dsh-go`，保留运行时升级的路径边界；构建配方、插件源和 lock 都纳入运行时版本摘要。
+脚本只导入固定 APK 的 Linux runtime、许可证、声明的四个 Termux 库以及经 SHA-256 校验的 MIT `libtawcroot.so`（写入 `runtime/out-tawcroot/jniLibs/arm64-v8a/libtawcroot.so`，避免安装包缺失该库导致 Android 10+ 静默退回较慢的 PRoot 路径），不导入原 DEX/Flutter 资产。它把 `runtime/deepclub-tools` 放进 `/opt/dsh-go`，保留运行时升级的路径边界；构建配方、插件源和 lock 都纳入运行时版本摘要。
 
 standard/ptc/cordis 中的内置搜索配置按精确 SHA 和唯一块替换，保留网页读取。`deepclub-tools` 的插件入口不放在 CLI overlay：原生启动前 helper 幂等写入可配置的 web profile，保留已有用户设置。
 
