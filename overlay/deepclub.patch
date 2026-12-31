@@ -20967,25 +20967,45 @@ index d6022950..f22f238a 100644
  /// its own build scope so [ChatScreen.build] does not subscribe to [MediaQuery.of].
  class _ZeroInsetPluginOverlay extends StatelessWidget {
 diff --git a/app/lib/ui/chat/composer.dart b/app/lib/ui/chat/composer.dart
-index 3cd43988..4f67f933 100644
+index 3cd43988..d82621c2 100644
 --- a/app/lib/ui/chat/composer.dart
 +++ b/app/lib/ui/chat/composer.dart
-@@ -229,6 +229,32 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
+@@ -229,6 +229,52 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
    // Keep the editor and its input connection when the footer changes the layout.
    final _fieldKey = GlobalKey();
    late final _draftEmpty = ValueNotifier(widget.controller.text.trim().isEmpty);
 +  bool _voiceWasActive = false;
 +  bool _dismissNoticeOnVoiceDone = false;
++  bool _routeCurrent = true;
++  ScaffoldMessengerState? _voiceMessenger;
 +  ScaffoldFeatureController<SnackBar, SnackBarClosedReason>? _voiceSnack;
++  bool _voiceSnackClosed = false;
 +
-+  void _closeVoiceSnack() {
++  void _closeVoiceSnack({bool immediate = false, bool defer = false}) {
 +    final snack = _voiceSnack;
++    final messenger = _voiceMessenger;
 +    _voiceSnack = null;
-+    if (snack == null) return;
-+    try {
-+      snack.close();
-+    } catch (_) {
-+      // ScaffoldMessenger already disposed with the ancestor route.
++    _voiceMessenger = null;
++    if (snack == null || _voiceSnackClosed) return;
++    void run() {
++      if (_voiceSnackClosed) return;
++      _voiceSnackClosed = true;
++      try {
++        if (immediate && messenger != null && messenger.mounted) {
++          messenger.removeCurrentSnackBar();
++        } else {
++          snack.close();
++        }
++      } catch (_) {
++        // ScaffoldMessenger already disposed with the ancestor route.
++      }
++    }
++
++    if (defer || WidgetsBinding.instance.schedulerPhase == SchedulerPhase.persistentCallbacks) {
++      WidgetsBinding.instance.addPostFrameCallback((_) => run());
++      WidgetsBinding.instance.ensureVisualUpdate();
++    } else {
++      run();
 +    }
 +  }
 +
@@ -20993,7 +21013,7 @@ index 3cd43988..4f67f933 100644
 +    final active = widget.voice?.active ?? false;
 +    if (!_voiceWasActive && active) {
 +      _dismissNoticeOnVoiceDone = false;
-+      _closeVoiceSnack();
++      _closeVoiceSnack(immediate: true);
 +    } else if (_voiceWasActive && !active && _dismissNoticeOnVoiceDone) {
 +      _dismissNoticeOnVoiceDone = false;
 +      _closeVoiceSnack();
@@ -21003,7 +21023,20 @@ index 3cd43988..4f67f933 100644
  
    void _draftChanged() {
      _draftEmpty.value = widget.controller.text.trimLeft().isEmpty;
-@@ -402,8 +428,8 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
+@@ -369,6 +415,12 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
+   @override
+   void didChangeDependencies() {
+     super.didChangeDependencies();
++    final isCurrent = ModalRoute.of(context)?.isCurrent ?? true;
++    if (_routeCurrent && !isCurrent) {
++      _dismissNoticeOnVoiceDone = false;
++      _closeVoiceSnack(immediate: true, defer: true);
++    }
++    _routeCurrent = isCurrent;
+     WidgetsBinding.instance.addPostFrameCallback((_) => _syncOpen(canMeasure: true));
+   }
+ 
+@@ -402,8 +454,8 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
      if (isDesktop && onDesktopPaste != null && !dictating && isDesktopPasteKeyEvent(event)) {
        if (!_pasting) {
          _pasting = true;
@@ -21014,7 +21047,7 @@ index 3cd43988..4f67f933 100644
          unawaited(
            performDesktopPaste(
              editable: editable,
-@@ -455,6 +481,8 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
+@@ -455,6 +507,8 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
      super.initState();
      widget.controller.addListener(_draftChanged);
      widget.voice?.onMessage = _voiceMessage;
@@ -21023,7 +21056,7 @@ index 3cd43988..4f67f933 100644
      widget.focusNode?.addListener(_focusChanged);
    }
  
-@@ -498,7 +526,11 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
+@@ -498,7 +552,11 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
        if (oldWidget.voice?.onMessage == _voiceMessage) {
          oldWidget.voice?.onMessage = null;
        }
@@ -21035,12 +21068,12 @@ index 3cd43988..4f67f933 100644
      }
    }
  
-@@ -513,34 +545,75 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
+@@ -513,34 +571,81 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
      if (widget.voice?.onMessage == _voiceMessage) {
        widget.voice?.onMessage = null;
      }
 +    widget.voice?.removeListener(_voiceChanged);
-+    _closeVoiceSnack();
++    _closeVoiceSnack(immediate: true, defer: true);
      super.dispose();
    }
  
@@ -21112,10 +21145,16 @@ index 3cd43988..4f67f933 100644
 +            : null,
 +      ),
 +    );
++    _voiceMessenger = messenger;
 +    _voiceSnack = controller;
++    _voiceSnackClosed = false;
 +    unawaited(
 +      controller.closed.whenComplete(() {
-+        if (identical(_voiceSnack, controller)) _voiceSnack = null;
++        if (identical(_voiceSnack, controller)) {
++          _voiceSnack = null;
++          _voiceMessenger = null;
++          _voiceSnackClosed = true;
++        }
 +      }),
 +    );
    }
@@ -21124,7 +21163,7 @@ index 3cd43988..4f67f933 100644
      final voice = widget.voice;
      if (voice == null) return;
 +    _dismissNoticeOnVoiceDone = false;
-+    _closeVoiceSnack();
++    _closeVoiceSnack(immediate: true);
      // Dictation shows the text in the field; the keyboard only covers it.
      (widget.focusNode ?? FocusManager.instance.primaryFocus)?.unfocus();
      unawaited(voice.start(hold: hold));
@@ -27626,10 +27665,14 @@ index 52154033..f059d570 100644
                    for (final item in accessItemsFor(feature, readings.vendor))
                      if (accessStateOf(item, readings, visited) case final state?)
 diff --git a/app/lib/ui/settings/voice_settings_page.dart b/app/lib/ui/settings/voice_settings_page.dart
-index 28978c91..d14fe434 100644
+index 28978c91..aa0b6ddc 100644
 --- a/app/lib/ui/settings/voice_settings_page.dart
 +++ b/app/lib/ui/settings/voice_settings_page.dart
-@@ -4,10 +4,11 @@ import 'package:flutter/material.dart';
+@@ -1,13 +1,15 @@
+ import 'dart:async';
+ 
+ import 'package:flutter/material.dart';
++import 'package:flutter/scheduler.dart';
  import 'package:flutter_riverpod/flutter_riverpod.dart';
  
  import '../../companion/companion_voice_source.dart';
@@ -27642,7 +27685,7 @@ index 28978c91..d14fe434 100644
  import '../../state/android_features.dart';
  import '../../state/connection_state.dart';
  import '../../state/hosts_state.dart';
-@@ -17,9 +18,7 @@ import '../../state/voice_model_state.dart';
+@@ -17,9 +19,7 @@ import '../../state/voice_model_state.dart';
  import '../../state/voice_settings.dart';
  import '../../state/voice_state.dart';
  import '../common/app_dialog.dart';
@@ -27652,19 +27695,39 @@ index 28978c91..d14fe434 100644
  import '../shell/page_frame.dart';
  import '../theme/app_icons.dart';
  import '../theme/theme.dart';
-@@ -117,22 +116,47 @@ class VoiceSettingsPage extends ConsumerStatefulWidget {
+@@ -117,22 +117,77 @@ class VoiceSettingsPage extends ConsumerStatefulWidget {
  }
  
  class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
++  ScaffoldMessengerState? _remoteMessenger;
 +  ScaffoldFeatureController<SnackBar, SnackBarClosedReason>? _remoteSnack;
++  bool _remoteSnackClosed = false;
++  bool _routeCurrent = true;
 +
-+  void _closeRemoteSnack() {
++  void _closeRemoteSnack({bool immediate = false, bool defer = false}) {
 +    final snack = _remoteSnack;
++    final messenger = _remoteMessenger;
 +    _remoteSnack = null;
-+    if (snack == null) return;
-+    try {
-+      snack.close();
-+    } catch (_) {}
++    _remoteMessenger = null;
++    if (snack == null || _remoteSnackClosed) return;
++    void run() {
++      if (_remoteSnackClosed) return;
++      _remoteSnackClosed = true;
++      try {
++        if (immediate && messenger != null && messenger.mounted) {
++          messenger.removeCurrentSnackBar();
++        } else {
++          snack.close();
++        }
++      } catch (_) {}
++    }
++
++    if (defer || WidgetsBinding.instance.schedulerPhase == SchedulerPhase.persistentCallbacks) {
++      WidgetsBinding.instance.addPostFrameCallback((_) => run());
++      WidgetsBinding.instance.ensureVisualUpdate();
++    } else {
++      run();
++    }
 +  }
 +
    @override
@@ -27675,7 +27738,7 @@ index 28978c91..d14fe434 100644
 -      if (mounted && ref.read(activeHostProvider).kind != HostKind.relay) {
 +      if (!mounted) return;
 +      // Dismiss any stale voice error SnackBar carried over from the chat screen.
-+      ScaffoldMessenger.maybeOf(context)?.hideCurrentSnackBar();
++      ScaffoldMessenger.maybeOf(context)?.removeCurrentSnackBar();
 +      final kind = ref.read(activeHostProvider).kind;
 +      final remoteOnly = ref.read(deepClubAccountProvider).remoteOnly;
 +      if (kind != HostKind.relay && kind != HostKind.gateway && !remoteOnly) {
@@ -27685,8 +27748,18 @@ index 28978c91..d14fe434 100644
    }
  
 +  @override
++  void didChangeDependencies() {
++    super.didChangeDependencies();
++    final isCurrent = ModalRoute.of(context)?.isCurrent ?? true;
++    if (_routeCurrent && !isCurrent) {
++      _closeRemoteSnack(immediate: true, defer: true);
++    }
++    _routeCurrent = isCurrent;
++  }
++
++  @override
 +  void dispose() {
-+    _closeRemoteSnack();
++    _closeRemoteSnack(immediate: true, defer: true);
 +    super.dispose();
 +  }
 +
@@ -27702,7 +27775,7 @@ index 28978c91..d14fe434 100644
      final host = remote ? ref.watch(activeConnectionProvider).asData?.value : null;
      final stored = ref.watch(voiceSettingsProvider);
      final settings = ref.read(voiceSettingsProvider.notifier);
-@@ -140,33 +164,15 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
+@@ -140,147 +195,95 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
      final ready = catalog?.selected?.usable == true;
      final selected = remote && stored == VoiceMode.engine && (host == null || !settings.allowsRemote(host.client))
          ? null
@@ -27715,9 +27788,9 @@ index 28978c91..d14fe434 100644
      final chineseOnly = languages != null && languages.isNotEmpty && languages.every((l) => l.startsWith('zh'));
 -    final call = ref.watch(callSettingsProvider);
 -    final calls = ref.read(callSettingsProvider.notifier);
-     return AppPage.list(
-       title: l10n.voiceSettingsTitle,
-       children: [
+-    return AppPage.list(
+-      title: l10n.voiceSettingsTitle,
+-      children: [
 -        SettingsSection(
 -          title: l10n.speechReadSection,
 -          footer: Text(l10n.speechReadFooter),
@@ -27734,18 +27807,18 @@ index 28978c91..d14fe434 100644
 -            ),
 -          ],
 -        ),
-         SettingsSection(
-           title: l10n.voiceModeSection,
-           footer: harmonyLocal ? Text(l10n.harmonyVoiceLocalLine, key: const ValueKey('voice-local-line')) : null,
-@@ -175,32 +181,53 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
-               SettingsTile(title: voiceModeLabel(l10n, VoiceMode.system), subtitle: l10n.iosVoiceSystemHint),
-             if (!wordsForIos)
-               for (final mode in VoiceMode.values)
+-        SettingsSection(
+-          title: l10n.voiceModeSection,
+-          footer: harmonyLocal ? Text(l10n.harmonyVoiceLocalLine, key: const ValueKey('voice-local-line')) : null,
+-          children: [
+-            if (wordsForIos)
+-              SettingsTile(title: voiceModeLabel(l10n, VoiceMode.system), subtitle: l10n.iosVoiceSystemHint),
+-            if (!wordsForIos)
+-              for (final mode in VoiceMode.values)
 -                if (!harmonyLocal || mode != VoiceMode.engine)
-+                if (remote || !noLocalEngine || mode != VoiceMode.engine)
-                   Semantics(
-                     checked: selected == mode,
-                     inMutuallyExclusiveGroup: true,
+-                  Semantics(
+-                    checked: selected == mode,
+-                    inMutuallyExclusiveGroup: true,
 -                    child: SettingsTile(
 -                      key: ValueKey('voice-mode-${mode.name}'),
 -                      title: voiceModeLabel(l10n, mode),
@@ -27764,73 +27837,99 @@ index 28978c91..d14fe434 100644
 -                      trailing: SizedBox.square(
 -                        dimension: 32,
 -                        child: Icon(selected == mode ? AppIcons.radioOn : AppIcons.radioOff, size: 24),
-+                    child: Opacity(
-+                      opacity: remote && mode == VoiceMode.engine && !ready ? 0.48 : 1.0,
-+                      child: SettingsTile(
-+                        key: ValueKey('voice-mode-${mode.name}'),
-+                        title: voiceModeLabel(l10n, mode),
-+                        subtitle: switch (mode) {
-+                          VoiceMode.auto =>
-+                            noLocalEngine || remote ? l10n.harmonyVoiceAutoHint : l10n.voiceModeAutoHint,
-+                          VoiceMode.deepseek => l10n.voiceModeDeepseekHint,
-+                          VoiceMode.system =>
-+                            !ohos
-+                                ? l10n.voiceModeSystemHint
-+                                : chineseOnly
-+                                ? l10n.harmonyVoiceSystemHintChinese
-+                                : l10n.harmonyVoiceSystemHint,
-+                          VoiceMode.engine => remote ? l10n.voiceRemoteHint : l10n.voiceModeEngineHint,
-+                          VoiceMode.cloud => l10n.voiceModeCloudHint,
-+                        },
-+                        trailing: SizedBox.square(
-+                          dimension: 32,
-+                          child: Icon(selected == mode ? AppIcons.radioOn : AppIcons.radioOff, size: 24),
++    return PopScope(
++      onPopInvokedWithResult: (didPop, _) {
++        if (didPop) _closeRemoteSnack(immediate: true);
++      },
++      child: AppPage.list(
++        title: l10n.voiceSettingsTitle,
++        children: [
++          SettingsSection(
++            title: l10n.voiceModeSection,
++            footer: harmonyLocal ? Text(l10n.harmonyVoiceLocalLine, key: const ValueKey('voice-local-line')) : null,
++            children: [
++              if (wordsForIos)
++                SettingsTile(title: voiceModeLabel(l10n, VoiceMode.system), subtitle: l10n.iosVoiceSystemHint),
++              if (!wordsForIos)
++                for (final mode in VoiceMode.values)
++                  if (remote || !noLocalEngine || mode != VoiceMode.engine)
++                    Semantics(
++                      checked: selected == mode,
++                      inMutuallyExclusiveGroup: true,
++                      child: Opacity(
++                        opacity: remote && mode == VoiceMode.engine && !ready ? 0.48 : 1.0,
++                        child: SettingsTile(
++                          key: ValueKey('voice-mode-${mode.name}'),
++                          title: voiceModeLabel(l10n, mode),
++                          subtitle: switch (mode) {
++                            VoiceMode.auto =>
++                              noLocalEngine || remote ? l10n.harmonyVoiceAutoHint : l10n.voiceModeAutoHint,
++                            VoiceMode.deepseek => l10n.voiceModeDeepseekHint,
++                            VoiceMode.system =>
++                              !ohos
++                                  ? l10n.voiceModeSystemHint
++                                  : chineseOnly
++                                  ? l10n.harmonyVoiceSystemHintChinese
++                                  : l10n.harmonyVoiceSystemHint,
++                            VoiceMode.engine => remote ? l10n.voiceRemoteHint : l10n.voiceModeEngineHint,
++                            VoiceMode.cloud => l10n.voiceModeCloudHint,
++                          },
++                          trailing: SizedBox.square(
++                            dimension: 32,
++                            child: Icon(selected == mode ? AppIcons.radioOn : AppIcons.radioOff, size: 24),
++                          ),
++                          onTap: remote && mode == VoiceMode.engine && !ready
++                              ? () {
++                                  final messenger = ScaffoldMessenger.maybeOf(context);
++                                  if (messenger == null) return;
++                                  messenger.removeCurrentSnackBar();
++                                  final controller = messenger.showSnackBar(
++                                    SnackBar(content: Text(l10n.voiceRemoteNotReady)),
++                                  );
++                                  _remoteMessenger = messenger;
++                                  _remoteSnack = controller;
++                                  _remoteSnackClosed = false;
++                                  unawaited(
++                                    controller.closed.whenComplete(() {
++                                      if (identical(_remoteSnack, controller)) {
++                                        _remoteSnack = null;
++                                        _remoteMessenger = null;
++                                        _remoteSnackClosed = true;
++                                      }
++                                    }),
++                                  );
++                                }
++                              : () {
++                                  _closeRemoteSnack(immediate: true);
++                                  ScaffoldMessenger.maybeOf(context)?.removeCurrentSnackBar();
++                                  unawaited(settings.setMode(mode, remote: host?.client));
++                                },
 +                        ),
-+                        onTap: remote && mode == VoiceMode.engine && !ready
-+                            ? () {
-+                                final messenger = ScaffoldMessenger.maybeOf(context);
-+                                if (messenger == null) return;
-+                                messenger.removeCurrentSnackBar();
-+                                final controller = messenger.showSnackBar(
-+                                  SnackBar(content: Text(l10n.voiceRemoteNotReady)),
-+                                );
-+                                _remoteSnack = controller;
-+                                unawaited(
-+                                  controller.closed.whenComplete(() {
-+                                    if (identical(_remoteSnack, controller)) _remoteSnack = null;
-+                                  }),
-+                                );
-+                              }
-+                            : () {
-+                                _closeRemoteSnack();
-+                                ScaffoldMessenger.maybeOf(context)?.hideCurrentSnackBar();
-+                                unawaited(settings.setMode(mode, remote: host?.client));
-+                              },
                        ),
 -                      onTap: remote && mode == VoiceMode.engine && !ready
 -                          ? null
 -                          : () => unawaited(settings.setMode(mode, remote: host?.client)),
                      ),
-                   ),
-           ],
-@@ -208,78 +235,12 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
-         if (!wordsForIos && selected == VoiceMode.cloud) const _CloudAsrForm(),
-         if (remote)
-           RemoteSpeechSettings(key: ObjectKey(host?.client), host: host)
+-                  ),
+-          ],
+-        ),
+-        if (!wordsForIos && selected == VoiceMode.cloud) const _CloudAsrForm(),
+-        if (remote)
+-          RemoteSpeechSettings(key: ObjectKey(host?.client), host: host)
 -        else if (!harmonyLocal && !wordsForIos)
-+        else if (!noLocalEngine && !wordsForIos)
-           SettingsSection(
-             title: l10n.voiceModelSection,
-             footer: Text(l10n.voiceModelFooter),
-             children: const [VoiceModelCard()],
-           ),
+-          SettingsSection(
+-            title: l10n.voiceModelSection,
+-            footer: Text(l10n.voiceModelFooter),
+-            children: const [VoiceModelCard()],
+-          ),
 -        if (!wordsForIos)
 -          SettingsSection(
 -            title: l10n.speechLiveSection,
 -            footer: Text(ohos ? l10n.speechLiveSystemFooter : l10n.speechLiveFooter),
 -            // HarmonyOS captions use its own recognizer: nothing to download.
 -            children: [ohos ? const SystemAsrCard() : const StreamingAsrModelCard()],
--          ),
++            ],
+           ),
 -        SettingsSection(
 -          title: l10n.speechCallSection,
 -          footer: Text(l10n.speechCallFooter),
@@ -27880,7 +27979,15 @@ index 28978c91..d14fe434 100644
 -              subtitle: l10n.speechCallCueHint,
 -              value: call.cue,
 -              onChanged: (on) => unawaited(calls.edit((saved) => saved.copyWith(cue: on))),
--            ),
++          if (!wordsForIos && selected == VoiceMode.cloud) const _CloudAsrForm(),
++          if (remote)
++            RemoteSpeechSettings(key: ObjectKey(host?.client), host: host)
++          else if (!noLocalEngine && !wordsForIos)
++            SettingsSection(
++              title: l10n.voiceModelSection,
++              footer: Text(l10n.voiceModelFooter),
++              children: const [VoiceModelCard()],
+             ),
 -            SettingsSwitchTile(
 -              key: const ValueKey('speech-call-background'),
 -              title: l10n.speechCallBackground,
@@ -27890,10 +27997,13 @@ index 28978c91..d14fe434 100644
 -            ),
 -          ],
 -        ),
-       ],
+-      ],
++        ],
++      ),
      );
    }
-@@ -335,6 +296,8 @@ class _CloudAsrFormState extends ConsumerState<_CloudAsrForm> {
+ }
+@@ -335,6 +338,8 @@ class _CloudAsrFormState extends ConsumerState<_CloudAsrForm> {
  
    void _edited() {
      if (!_filled) return;
@@ -27902,7 +28012,7 @@ index 28978c91..d14fe434 100644
      _save?.cancel();
      _save = Timer(const Duration(milliseconds: 400), () => unawaited(_store.update(_typed)));
    }
-@@ -342,11 +305,29 @@ class _CloudAsrFormState extends ConsumerState<_CloudAsrForm> {
+@@ -342,11 +347,29 @@ class _CloudAsrFormState extends ConsumerState<_CloudAsrForm> {
    @override
    Widget build(BuildContext context) {
      final l10n = context.l10n;
@@ -27932,7 +28042,7 @@ index 28978c91..d14fe434 100644
        obscureText: secret && _obscure,
        obscuringCharacter: '•',
        autocorrect: false,
-@@ -367,7 +348,21 @@ class _CloudAsrFormState extends ConsumerState<_CloudAsrForm> {
+@@ -367,7 +390,21 @@ class _CloudAsrFormState extends ConsumerState<_CloudAsrForm> {
      return SettingsSection(
        key: const ValueKey('voice-cloud-form'),
        title: l10n.voiceCloudSection,
@@ -27955,7 +28065,7 @@ index 28978c91..d14fe434 100644
        children: [
          FormFieldGroup(
            children: [
-@@ -453,7 +448,14 @@ class VoiceModelCard extends ConsumerWidget {
+@@ -453,7 +490,14 @@ class VoiceModelCard extends ConsumerWidget {
        VoiceModelStatus.waiting when model.wanted => [
          secondary(l10n.commonCancel, () => unawaited(controller.cancel()), key: const ValueKey('voice-model-cancel')),
        ],
@@ -27971,7 +28081,7 @@ index 28978c91..d14fe434 100644
          primary(
            partial ? l10n.voiceModelResume : l10n.voiceModelDownload,
            () => unawaited(downloadVoiceModel(context, ref)),
-@@ -494,23 +496,48 @@ class VoiceModelCard extends ConsumerWidget {
+@@ -494,23 +538,48 @@ class VoiceModelCard extends ConsumerWidget {
          crossAxisAlignment: CrossAxisAlignment.stretch,
          mainAxisSize: MainAxisSize.min,
          children: [
@@ -28037,7 +28147,7 @@ index 28978c91..d14fe434 100644
            ),
            if (model.busy) ...[
              const SizedBox(height: 10),
-@@ -776,13 +803,15 @@ class _Actions extends StatelessWidget {
+@@ -776,13 +845,15 @@ class _Actions extends StatelessWidget {
    final List<String> labels;
    final List<Widget> children;
  

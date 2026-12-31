@@ -819,6 +819,123 @@ void main() {
       expect(find.byType(SnackBar), findsNothing);
     });
 
+    testWidgets(
+      'voice SnackBars never leak across SettingsScreen push, VoiceSettingsPage pop, or locked-tree unmount',
+      (tester) async {
+        final rig = ServiceRig();
+        addTearDown(rig.close);
+        await rig.login();
+
+        final bridge = _FakeVoiceBridge(
+          caps: const VoiceCapabilities(recognizer: false, recorder: true),
+          recordedWav: _fakeWav(pcmBytes: 16000),
+        );
+        addTearDown(bridge.close);
+        final input = TextEditingController();
+        addTearDown(input.dispose);
+        final voice = VoiceInputController(
+          input: input,
+          bridge: bridge,
+          client: () => null,
+          cloud: (mode) async => DeepClubVoiceCloud(rig.service),
+          cloudLikely: () => true,
+          signedIn: () => true,
+          observeLifecycle: false,
+        );
+        addTearDown(voice.dispose);
+
+        final fixture = DeepClubUiFixture(
+          DeepClubUiScene.account,
+          accountState: const DeepClubAccountState(loaded: true, signedIn: true, remoteOnly: true),
+        );
+        addTearDown(fixture.close);
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = const Size(360, 800);
+        addTearDown(tester.view.reset);
+
+        final showChat = ValueNotifier<bool>(true);
+        addTearDown(showChat.dispose);
+
+        await tester.pumpWidget(
+          fixture.app(
+            home: ValueListenableBuilder<bool>(
+              valueListenable: showChat,
+              builder: (context, active, _) {
+                if (!active) return const Scaffold(body: Center(child: Text('LoginGate')));
+                return Scaffold(
+                  appBar: AppBar(
+                    actions: [
+                      TextButton(
+                        key: const ValueKey('open-settings'),
+                        onPressed: () =>
+                            Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const SettingsScreen())),
+                        child: const Text('Settings'),
+                      ),
+                    ],
+                  ),
+                  body: Align(
+                    alignment: Alignment.bottomCenter,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                      child: Composer(
+                        controller: input,
+                        voice: voice,
+                        connected: true,
+                        sessionReady: true,
+                        running: false,
+                        onSend: () {},
+                        onStop: () {},
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        // 1. Push SettingsScreen while Composer shows an error SnackBar -> SnackBar removed immediately, voice row clickable.
+        voice.onMessage?.call(VoiceMessage(lookupL10n(AppLocale.zhCN).speechInsecure, change: true));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 200));
+        expect(find.byType(SnackBar), findsOneWidget);
+
+        await tester.tap(find.byKey(const ValueKey('open-settings')));
+        await tester.pumpAndSettle();
+        expect(find.byType(SettingsScreen), findsOneWidget);
+        expect(find.byType(SnackBar), findsNothing);
+
+        // 2. Enter VoiceSettingsPage, trigger voiceRemoteNotReady SnackBar, immediately pop back -> zero SnackBar at t=0..350ms.
+        await tester.tap(find.byKey(const ValueKey('settings-voice')));
+        await tester.pumpAndSettle();
+        fixture.host.emit(const HostRef.gateway('gw-1', name: 'My Mac'));
+        await tester.pumpAndSettle();
+        expect(find.byType(VoiceSettingsPage), findsOneWidget);
+        await tester.tap(find.byKey(const ValueKey('voice-mode-engine')));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 200));
+        expect(find.byType(SnackBar), findsOneWidget);
+
+        Navigator.of(tester.element(find.byType(VoiceSettingsPage))).pop();
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 350));
+        expect(find.byType(SnackBar), findsNothing);
+        await tester.pumpAndSettle();
+        Navigator.of(tester.element(find.byType(SettingsScreen))).pop();
+        await tester.pumpAndSettle();
+
+        // 3. Emit a fresh 401 SnackBar (animation value == 0.0) and unmount Composer synchronously in the same frame -> zero FlutterError, zero zombie SnackBar.
+        voice.onMessage?.call(VoiceMessage(lookupL10n(AppLocale.zhCN).speechSignIn, change: false));
+        showChat.value = false;
+        await tester.pump();
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expect(find.text('LoginGate'), findsOneWidget);
+        expect(find.byType(SnackBar), findsNothing);
+      },
+    );
+
     test('cloud mode blocks insecure HTTP+key and invalid URL before recording; 401 omits change; fast stop never overwrites not-heard', () async {
       // 1. Pre-recording interception for insecure HTTP + key and invalid URL
       for (final (failure, expectedText) in [
