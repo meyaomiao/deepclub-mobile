@@ -1,0 +1,446 @@
+import 'dart:typed_data';
+
+import 'package:archive/archive.dart';
+import 'package:dsh_app/deepclub/account_state.dart';
+import 'package:dsh_app/diagnostics/diagnostics_bundle.dart';
+import 'package:dsh_app/l10n/l10n.dart';
+import 'package:dsh_app/runtime/runtime_state.dart';
+import 'package:dsh_app/state/app_icon_state.dart';
+import 'package:dsh_app/state/artifact_files.dart';
+import 'package:dsh_app/state/artifacts.dart';
+import 'package:dsh_app/state/connection_state.dart';
+import 'package:dsh_app/state/drawer_destination.dart';
+import 'package:dsh_app/state/quick_panel_state.dart';
+import 'package:dsh_app/state/settings_state.dart';
+import 'package:dsh_app/state/usage_state.dart';
+import 'package:dsh_app/ui/chat/activity_copy.dart';
+import 'package:dsh_app/ui/chat/artifact_preview.dart';
+import 'package:dsh_app/ui/common/list_page_row.dart';
+import 'package:dsh_app/ui/chat/empty_state.dart';
+import 'package:dsh_app/ui/chat/usage_sheet.dart';
+import 'package:dsh_app/ui/chat/widgets/artifact_card.dart';
+import 'package:dsh_app/ui/engine/engine_screen.dart';
+import 'package:dsh_app/ui/features/feature_catalog.dart';
+import 'package:dsh_app/ui/settings/about_page.dart';
+import 'package:dsh_app/ui/settings/appearance/app_icon_picker.dart';
+import 'package:dsh_app/ui/settings/diagnostics_page.dart';
+import 'package:dsh_app/ui/settings/index/spots.dart';
+import 'package:dsh_app/ui/share/qr_code.dart';
+import 'package:dsh_app/ui/share/share_card.dart';
+import 'package:dsh_app/ui/share/share_content.dart';
+import 'package:dsh_app/ui/share/share_entry.dart';
+import 'package:dsh_app/ui/share/share_export.dart';
+import 'package:dsh_app/ui/share/share_panel.dart';
+import 'package:dsh_app/ui/shell/quick_panel.dart';
+import 'package:dsh_app/ui/theme/app_icons.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../chat/support/harness.dart';
+import '../files/support/files_harness.dart';
+
+class _RecordingArtifactFiles extends ArtifactFiles {
+  _RecordingArtifactFiles() : super(connection: null, channel: const FilesChannel());
+
+  final shared = <(String, Artifact)>[];
+
+  @override
+  bool get canFetch => true;
+
+  @override
+  Future<void> share(String sessionId, Artifact artifact, {void Function(double?)? onProgress}) async {
+    shared.add((sessionId, artifact));
+  }
+}
+
+class _StaticAccountController extends DeepClubAccountController {
+  _StaticAccountController(this._state);
+  final DeepClubAccountState _state;
+
+  @override
+  DeepClubAccountState build() => _state;
+}
+
+class _StaticSessionUsageController extends SessionUsageController {
+  _StaticSessionUsageController(super.sessionId, this._usage);
+  final SessionUsage _usage;
+
+  @override
+  SessionUsage build() => _usage;
+}
+
+class _FakeLauncherIconChannel extends LauncherIconChannel {
+  _FakeLauncherIconChannel(this.current);
+  AppIcon current;
+  final selected = <AppIcon>[];
+
+  @override
+  Future<AppIconState?> state() async => AppIconState(current: current);
+
+  @override
+  Future<AppIcon?> set(AppIcon icon) async {
+    selected.add(icon);
+    current = icon;
+    return icon;
+  }
+}
+
+DeepClubAccountState _signedInAccount() => const DeepClubAccountState(
+  loaded: true,
+  signedIn: true,
+  engineReady: true,
+  user: {'display_name': 'Alice', 'username': 'alice'},
+  bootstrap: {
+    'user': {'display_name': 'Alice', 'username': 'alice', 'quota': 12500000},
+    'site': {'quota_per_unit': 500000},
+  },
+);
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
+  testWidgets('sharing an archive or image sends the real file instead of opening the poster panel', (tester) async {
+    usePhoneView(tester);
+    final files = _RecordingArtifactFiles();
+    const archive = Artifact(
+      path: '/workspace/release-bundle.zip',
+      origin: ArtifactOrigin.delivered,
+      turn: 1,
+      bytes: 1024 * 512,
+    );
+    const image = Artifact(
+      path: '/workspace/diagram.png',
+      origin: ArtifactOrigin.delivered,
+      turn: 1,
+      bytes: 4096,
+    );
+
+    await tester.pumpWidget(
+      testApp(
+        Scaffold(
+          body: Column(
+            children: [
+              ArtifactTile(sessionId: 's1', artifact: archive),
+              Builder(
+                builder: (context) => TextButton(
+                  key: const ValueKey('direct-share-image'),
+                  onPressed: () => shareArtifact(context, sessionId: 's1', artifact: image),
+                  child: const Text('share image'),
+                ),
+              ),
+            ],
+          ),
+        ),
+        overrides: [artifactFilesProvider.overrideWithValue(files)],
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip(appL10n.chatMoreActions));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(appL10n.commonShare));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(SharePanel), findsNothing);
+    expect(files.shared, hasLength(1));
+    expect(files.shared.single.$1, 's1');
+    expect(files.shared.single.$2.name, 'release-bundle.zip');
+
+    await tester.tap(find.byKey(const ValueKey('direct-share-image')));
+    await tester.pumpAndSettle();
+    expect(find.byType(SharePanel), findsNothing);
+    expect(files.shared, hasLength(2));
+    expect(files.shared.last.$2.name, 'diagram.png');
+  });
+
+  testWidgets('ZIP preview explains read-only listing, notifies on file tap, and shares the real archive', (
+    tester,
+  ) async {
+    usePhoneView(tester);
+    final files = _RecordingArtifactFiles();
+    final archive = Archive()
+      ..add(ArchiveFile.string('report.md', '# Q4 Summary\nAll good.'))
+      ..add(ArchiveFile.string('assets/chart.png', 'png-data'));
+    final zipBytes = Uint8List.fromList(ZipEncoder().encode(archive));
+    final workspace = MemoryWorkspace()..write('release-bundle.zip', zipBytes);
+    final artifact = Artifact(
+      path: '${workspace.root}/release-bundle.zip',
+      origin: ArtifactOrigin.delivered,
+      turn: 1,
+      bytes: zipBytes.length,
+    );
+
+    await tester.pumpWidget(
+      filesApp(
+        ArtifactPreviewPage(sessionId: 's1', artifact: artifact),
+        workspace,
+        overrides: [artifactFilesProvider.overrideWithValue(files)],
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey('zip-summary')), findsOneWidget);
+    expect(find.byKey(const ValueKey('zip-readonly-hint')), findsOneWidget);
+    expect(find.text(appL10n.deepClubZipPreviewHint), findsOneWidget);
+    final fileRow = tester.widget<ListPageRow>(find.ancestor(of: find.text('report.md'), matching: find.byType(ListPageRow)));
+    expect(fileRow.chevron, isFalse);
+
+    await tester.tap(find.text('report.md'));
+    await tester.pump();
+    expect(find.text(appL10n.deepClubZipPreviewHint), findsNWidgets(2));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip(appL10n.commonShare));
+    await tester.pumpAndSettle();
+    expect(find.byType(SharePanel), findsNothing);
+    expect(files.shared, hasLength(1));
+    expect(files.shared.single.$2.name, 'release-bundle.zip');
+  });
+
+  testWidgets('conversation share card points QR to DeepClub mobile download with clear copy; file card omits QR', (
+    tester,
+  ) async {
+    usePhoneView(tester);
+    expect(dshGoProjectUrl, 'https://deepclub.net/download/mobile');
+    expect(
+      ShareExporter(files: const FilesChannel(), clock: () => DateTime(2026, 12, 31, 8, 30, 0)).fileName(),
+      'deepclub-20261231-083000.png',
+    );
+
+    await tester.pumpWidget(
+      testApp(
+        const Scaffold(
+          body: SingleChildScrollView(
+            child: ShareCard(
+              content: ShareContent(
+                title: '整理季度报表',
+                blocks: [ShareQuestion('帮我把数据打包'), ShareAnswer('已完成整理并生成归档。')],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final qr = tester.widget<QrCodeView>(find.byType(QrCodeView));
+    expect(qr.data, 'https://deepclub.net/download/mobile');
+    expect(find.text('扫码下载深云客户端'), findsOneWidget);
+    expect(find.textContaining('DSH'), findsNothing);
+
+    await tester.pumpWidget(
+      testApp(
+        const Scaffold(
+          body: SingleChildScrollView(
+            child: ShareCard(
+              content: ShareContent(
+                title: '打包交付',
+                blocks: [ShareFile(name: 'bundle.zip', typeLabel: '压缩包 · ZIP · 1.2 MB')],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byType(QrCodeView), findsNothing);
+    expect(find.byIcon(AppIcons.zip), findsOneWidget);
+    expect(find.text('深云 DeepClub'), findsOneWidget);
+  });
+
+  testWidgets('About page removes upstream Whale Island star plaque while keeping DeepClub and attribution info', (
+    tester,
+  ) async {
+    usePhoneView(tester);
+    await tester.pumpWidget(testApp(const AboutPage()));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey('stargazer-plaque-card')), findsNothing);
+    expect(find.byKey(const ValueKey('whale-island-card-star-cta')), findsNothing);
+    expect(find.text('deepclub.net'), findsOneWidget);
+    expect(find.text('DSH Go · ccch1mneyyy'), findsOneWidget);
+  });
+
+  testWidgets('Usage sheet shows DeepClub account balance instead of upstream DeepSeek balance card', (tester) async {
+    usePhoneView(tester);
+    await tester.pumpWidget(
+      testApp(
+        const Scaffold(body: UsageSheet(sessionId: 's1')),
+        overrides: [
+          deepClubAccountProvider.overrideWith(() => _StaticAccountController(_signedInAccount())),
+          sessionUsageProvider('s1').overrideWith(() => _StaticSessionUsageController('s1', const SessionUsage())),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey('deepclub-account-overview')), findsOneWidget);
+    expect(find.text('Alice'), findsOneWidget);
+    expect(find.text(appL10n.deepClubBalance('¥25.00')), findsOneWidget);
+    expect(find.text(appL10n.activityUsageBalance), findsNothing);
+    expect(find.text(appL10n.viewBalanceTopUp), findsNothing);
+  });
+
+  test('empty-chat and thinking tips exclude retired upstream features and DSH branding', () {
+    final allTips = [
+      ...defaultTips(),
+      ...tipPhrasesFor('android'),
+      ...tipPhrasesFor('ios'),
+      ...tipPhrasesFor('ohos'),
+      ...tipPhrasesFor('macos', desktop: true),
+    ];
+    expect(allTips, isNotEmpty);
+    const forbidden = [
+      '伙伴小屋',
+      '宠物',
+      '酒馆',
+      '创意工坊',
+      '语音通话',
+      '朗读',
+      '手机操控',
+      'DSH Remote',
+      'SSH',
+      'DSH 网页',
+      '电脑上的 DSH',
+      '分享的对话链接',
+    ];
+    for (final tip in allTips) {
+      for (final word in forbidden) {
+        expect(tip, isNot(contains(word)), reason: 'Tip "$tip" leaked retired feature "$word"');
+      }
+    }
+  });
+
+  test('settings search excludes retired spots that no longer exist on DeepClub settings pages', () {
+    const retiredSpotIds = [
+      'chat-text-size',
+      'fold-turns',
+      'ask-ai',
+      'agents',
+      'pair-computer',
+      'add-ssh-host',
+      'update-auto',
+      'permission-phone-confirm',
+    ];
+    for (final id in retiredSpotIds) {
+      final spot = SettingsIndex.spot(id);
+      expect(spot, isNotNull, reason: 'Expected spot $id in index table');
+      expect(SettingsIndex.available(spot!), isFalse, reason: 'Retired spot $id should not be searchable');
+    }
+  });
+
+  testWidgets('QuickPanel omits stale Settings > Interface footer hint', (tester) async {
+    usePhoneView(tester);
+    await tester.pumpWidget(
+      testApp(
+        Scaffold(
+          body: SizedBox(
+            width: QuickPanel.width,
+            child: QuickPanel(motion: const AlwaysStoppedAnimation(1), onOpen: (_) {}),
+          ),
+        ),
+        overrides: [
+          quickPanelProvider.overrideWith(_FixedQuickPanelController.new),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining(appL10n.hubSettingsInterface), findsNothing);
+    expect(find.byKey(const ValueKey('quick-panel-settings')), findsOneWidget);
+  });
+
+  testWidgets('Diagnostics page shows DeepClub account status and uses deepclub-diagnostics filename', (tester) async {
+    usePhoneView(tester);
+    expect(DiagnosticsBundle.fileName(DateTime(2026, 12, 31, 8, 30, 0)), 'deepclub-diagnostics-20261231-083000.zip');
+
+    await tester.pumpWidget(
+      testApp(
+        const DiagnosticsPage(),
+        overrides: [
+          deepClubAccountProvider.overrideWith(() => _StaticAccountController(_signedInAccount())),
+          settingsProvider.overrideWith(() => TestSettings()),
+          activeConnectionProvider.overrideWithValue(const AsyncData<HostConnection?>(null)),
+          localConnectionProvider.overrideWith(NoLocalEngine.new),
+          localRuntimeProvider.overrideWith(StaticRuntime.new),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text(appL10n.deepClubAccount), findsOneWidget);
+    expect(find.text(appL10n.deepClubSignedIn), findsOneWidget);
+    expect(find.text('API Key'), findsNothing);
+  });
+
+  testWidgets('AppIconPicker shows only distinct Dark and Light choices and maps legacy aliases', (tester) async {
+    usePhoneView(tester);
+    final channel = _FakeLauncherIconChannel(AppIcon.night);
+    await tester.pumpWidget(
+      testApp(
+        const Scaffold(body: AppIconPicker()),
+        overrides: [launcherIconChannelProvider.overrideWithValue(channel)],
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey('app-icon-mist')), findsOneWidget);
+    expect(find.byKey(const ValueKey('app-icon-frost')), findsOneWidget);
+    expect(find.byKey(const ValueKey('app-icon-night')), findsNothing);
+    expect(find.byKey(const ValueKey('app-icon-ink')), findsNothing);
+    expect(find.text(appL10n.commonDark), findsOneWidget);
+    expect(find.text(appL10n.commonLight), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('app-icon-frost')));
+    await tester.pumpAndSettle();
+    expect(channel.selected, [AppIcon.frost]);
+  });
+
+  testWidgets('EngineScreen and feature catalog omit unbranded DSH Web buttons and live/chat copy uses DeepClub', (
+    tester,
+  ) async {
+    usePhoneView(tester);
+    final voiceItem = featureSections.expand((s) => s.items).singleWhere((i) => i.id == 'voice-input');
+    expect(voiceItem.web, isNull);
+
+    await tester.pumpWidget(
+      testApp(
+        const EngineScreen(),
+        overrides: [
+          deepClubAccountProvider.overrideWith(() => _StaticAccountController(_signedInAccount())),
+          localRuntimeProvider.overrideWith(StaticRuntime.new),
+        ],
+      ),
+    );
+    await pumpFrames(tester);
+    expect(find.byTooltip(appL10n.commonWeb), findsNothing);
+    expect(find.byIcon(AppIcons.webApp), findsNothing);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+
+    for (final text in [
+      appL10n.livePublicRunning,
+      appL10n.livePublicWaiting,
+      appL10n.livePublicDone,
+      appL10n.livePublicFailed,
+      appL10n.chatImageOffline,
+      appL10n.chatTimelinePauseHint,
+      appL10n.chatTimelineReceiptWaiting,
+    ]) {
+      expect(text, contains('DeepClub'));
+      expect(text, isNot(contains('DSH')));
+    }
+  });
+}
+
+class _FixedQuickPanelController extends QuickPanelController {
+  @override
+  QuickPanelPrefs build() => const QuickPanelPrefs(
+    swipe: true,
+    items: [DrawerDestination.engine, DrawerDestination.settings],
+  );
+}

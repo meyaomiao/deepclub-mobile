@@ -120,5 +120,7 @@
   "deepClubRouteTierCurrent": "현재",
   "deepClubRouteTierSaleOnly": "특가 회선 전용",
   "deepClubRouteTierTriggerSemantics": "회선 전환 (현재: {tier})",
-  "deepClubRouteTierSaveFailed": "회선 설정을 저장하지 못했습니다. 다시 시도해 주세요."
+  "deepClubRouteTierSaveFailed": "회선 설정을 저장하지 못했습니다. 다시 시도해 주세요.",
+  "deepClubZipPreviewHint": "디렉터리 미리보기만 지원합니다. 압축 해제나 파일 열기는 오른쪽 위「⋯」에서 다른 앱으로 열어주세요.",
+  "deepClubNotSignedIn": "로그인되지 않음"
 }

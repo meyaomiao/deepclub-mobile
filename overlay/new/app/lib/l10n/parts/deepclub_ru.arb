@@ -120,5 +120,7 @@
   "deepClubRouteTierCurrent": "Текущий",
   "deepClubRouteTierSaleOnly": "Только выгодный маршрут",
   "deepClubRouteTierTriggerSemantics": "Сменить маршрут (сейчас: {tier})",
-  "deepClubRouteTierSaveFailed": "Не удалось сохранить выбор маршрута. Повторите попытку."
+  "deepClubRouteTierSaveFailed": "Не удалось сохранить выбор маршрута. Повторите попытку.",
+  "deepClubZipPreviewHint": "Только просмотр содержимого архива. Нажмите «⋯» сверху, чтобы открыть или распаковать в другом приложении.",
+  "deepClubNotSignedIn": "Вход не выполнен"
 }

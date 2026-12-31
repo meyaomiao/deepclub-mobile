@@ -186,5 +186,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "deepClubZipPreviewHint": "仅预览目录；如需查看内部文件或解压，请点右上角「⋯」用其他应用打开",
+  "deepClubNotSignedIn": "未登录"
 }

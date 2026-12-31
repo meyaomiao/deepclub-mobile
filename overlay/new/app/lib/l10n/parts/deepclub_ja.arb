@@ -120,5 +120,7 @@
   "deepClubRouteTierCurrent": "現在",
   "deepClubRouteTierSaleOnly": "お得ルート専用",
   "deepClubRouteTierTriggerSemantics": "ルートを切り替え（現在：{tier}）",
-  "deepClubRouteTierSaveFailed": "ルートの保存に失敗しました。もう一度お試しください。"
+  "deepClubRouteTierSaveFailed": "ルートの保存に失敗しました。もう一度お試しください。",
+  "deepClubZipPreviewHint": "ディレクトリ一覧のみ表示しています。展開や閲覧は右上の「⋯」から他のアプリで開いてください。",
+  "deepClubNotSignedIn": "未サインイン"
 }

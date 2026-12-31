@@ -120,5 +120,7 @@
   "deepClubRouteTierCurrent": "Actual",
   "deepClubRouteTierSaleOnly": "Solo ruta oferta",
   "deepClubRouteTierTriggerSemantics": "Cambiar ruta (actual: {tier})",
-  "deepClubRouteTierSaveFailed": "No se pudo guardar la ruta. Inténtalo de nuevo."
+  "deepClubRouteTierSaveFailed": "No se pudo guardar la ruta. Inténtalo de nuevo.",
+  "deepClubZipPreviewHint": "Solo vista previa del directorio. Usa Más arriba para abrir o extraer en otra aplicación.",
+  "deepClubNotSignedIn": "Sin iniciar sesión"
 }

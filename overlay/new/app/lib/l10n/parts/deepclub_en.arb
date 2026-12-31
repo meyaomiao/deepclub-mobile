@@ -134,5 +134,7 @@
   "deepClubRouteTierCurrent": "Current",
   "deepClubRouteTierSaleOnly": "Budget route only",
   "deepClubRouteTierTriggerSemantics": "Switch route tier (current: {tier})",
-  "deepClubRouteTierSaveFailed": "Could not save route tier. Please try again."
+  "deepClubRouteTierSaveFailed": "Could not save route tier. Please try again.",
+  "deepClubZipPreviewHint": "Directory preview only. Use More above to open or extract in another app.",
+  "deepClubNotSignedIn": "Not signed in"
 }
