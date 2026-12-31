@@ -3795,7 +3795,7 @@ index d030f03a..fd2e8729 100644
        ..headers.addAll(_headers)
        ..fields['type'] = 'composer'
 diff --git a/app/lib/l10n/app_en.arb b/app/lib/l10n/app_en.arb
-index 855f4e36..2941a50c 100644
+index 855f4e36..e686c251 100644
 --- a/app/lib/l10n/app_en.arb
 +++ b/app/lib/l10n/app_en.arb
 @@ -3,8 +3,8 @@
@@ -4605,18 +4605,19 @@ index 855f4e36..2941a50c 100644
    "speechCloudNotSetUp": "No cloud recognition service is set up",
    "speechCallTile": "Voice call",
    "speechCallSection": "Voice calls",
-@@ -9094,8 +9217,8 @@
+@@ -9094,8 +9217,9 @@
    "speechCallVisualMono": "Line",
    "speechCallVisualGlass": "Orb",
    "speechInsecure": "Service URL isn't HTTPS—won't send your key.",
 -  "starPromptTitle": "{hours, plural, =0{I’ve kept you company in DSH Go for half an hour now~} =1{I’ve kept you company in DSH Go for an hour now~} other{I’ve kept you company in DSH Go for {hours} hours now~}}",
 -  "starPromptBody": "DSH Go is free and open source. If it’s made your phone a little nicer to use, please give it a Star — it means so much to this little whale!",
++  "speechCloudNoticeRemote": "Audio is transcribed via DeepClub Cloud. You can change the recognition method in Voice settings.",
 +  "starPromptTitle": "{hours, plural, =0{I’ve kept you company in DeepClub for half an hour now~} =1{I’ve kept you company in DeepClub for an hour now~} other{I’ve kept you company in DeepClub for {hours} hours now~}}",
 +  "starPromptBody": "DeepClub is free and open source. If it’s made your phone a little nicer to use, please give it a Star — it means so much to this little whale!",
    "starPromptPlea": "Pretty please~ It really matters!!",
    "starPromptBody2": "Looks like you like it here! A Star takes a few seconds, helps more people find DSH Go, and keeps this little whale going!",
    "starPromptPlea2": "Just one star from you~",
-@@ -9108,9 +9231,9 @@
+@@ -9108,9 +9232,9 @@
    "starPromptStar": "Star it on GitHub",
    "starPromptDone": "Already starred",
    "starPromptLater": "Maybe later",
@@ -4629,7 +4630,7 @@ index 855f4e36..2941a50c 100644
    "starMonthPlea": "Over 35,000 people have starred it already — yours is the one missing⁠~ Help make AI for everyone!",
    "hubStartPage": "Start page",
    "hubChatSuggestions": "Chat suggestions",
-@@ -9120,7 +9243,7 @@
+@@ -9120,7 +9244,7 @@
    "phoneStartupFailureStoppingDetail": "Startup failed; stopping. {reason}",
    "phoneStartupTokenTimeout": "Startup timed out (no startup token after 180 seconds). Check the logs.",
    "phoneStartupPortNotReady": "Startup token received, but the local service port isn't ready. Check the logs.",
@@ -4638,7 +4639,7 @@ index 855f4e36..2941a50c 100644
    "stateStoragePermission": "No storage permission to save to Downloads",
    "stateDiagnosticsStorageFull": "Not enough storage to create the diagnostics bundle",
    "stateDiagnosticsExportFailed": "Couldn’t export diagnostics bundle",
-@@ -9193,11 +9316,11 @@
+@@ -9193,11 +9317,11 @@
    "stateSubagent": "Subagent",
    "stateParentChat": "Parent chat",
    "statePreparing": "Provisioning",
@@ -4655,7 +4656,7 @@ index 855f4e36..2941a50c 100644
    "stateWallpaper": "Wallpaper",
    "stateFileMissing": "File not found. It may have been deleted or moved.",
    "stateFileNoApp": "No app on this phone can open this file type",
-@@ -9499,11 +9622,11 @@
+@@ -9499,11 +9623,11 @@
    "stateUiWeb": "Web",
    "statePluginRegistryProgressUnknown": "Downloading from {registry} (registry {attempt})",
    "stateProviderTokenCountInvalid": "Enter a number, like 128K",
@@ -4672,7 +4673,7 @@ index 855f4e36..2941a50c 100644
    "systemActionsTitle": "System actions",
    "systemActionsSubtitle": "Let the AI open apps and system pages for you. Turn it off anytime",
    "systemActionsReady": "On",
-@@ -9904,7 +10027,7 @@
+@@ -9904,7 +10028,7 @@
    "tavernStorybookShare": "Share the image",
    "tavernStorybookEarlier": "{count, plural, =1{1 earlier line is} other{{count} earlier lines are}} left out of the image; export the e-book for all of it.",
    "tavernStorybookEarlierShort": "… {count, plural, =1{1 line} other{{count} lines}} before this …",
@@ -4681,7 +4682,7 @@ index 855f4e36..2941a50c 100644
    "tavernStorybookContents": "Contents",
    "tavernStorybookChapter": "Chapter {n}",
    "tavernStorybookSaved": "Saved to photos",
-@@ -10760,13 +10883,13 @@
+@@ -10760,13 +10884,13 @@
    "updateFreeSpaceRetry": "Free up space and try again.",
    "updateSpaceRequired": "About {size} of free space needed. Free up space and try again.",
    "updateSettingsOpenFailed": "Couldn’t open system settings",
@@ -4697,7 +4698,7 @@ index 855f4e36..2941a50c 100644
    "updateWrongPackage": "This isn’t a DSH package",
    "updateWrongPackageMessage": "The wrong file was downloaded and deleted. Try again later.",
    "updateDowngradeBlocked": "Can’t install an older version",
-@@ -10785,7 +10908,7 @@
+@@ -10785,7 +10909,7 @@
    "updateNewVersionFound": "New version available",
    "updateReleaseNotes": "What’s new",
    "updateNoReleaseNotes": "No release notes for this version.",
@@ -4706,7 +4707,7 @@ index 855f4e36..2941a50c 100644
    "updateNoCompatiblePackage": "No package for this phone",
    "updateDownloading": "Downloading",
    "updateDownloadSource": "Via {source}",
-@@ -10796,7 +10919,7 @@
+@@ -10796,7 +10920,7 @@
    "updateConfirmInstallNote": "Confirm installation in the system prompt",
    "updatePackageDownloaded": "Package downloaded",
    "updateReadyToInstall": "Verified and ready to install.",
@@ -4715,7 +4716,7 @@ index 855f4e36..2941a50c 100644
    "updateAllowInstallMessage": "Turn on “Install unknown apps” in system settings. Installation resumes when you return.",
    "updateOpenReleasePage": "Open release page",
    "updateUpdateNow": "Update now",
-@@ -10805,7 +10928,7 @@
+@@ -10805,7 +10929,7 @@
    "updateSystemInstallerFailed": "Couldn't open the system installer",
    "updateExportApk": "Save the package",
    "updateExportApkTitle": "Save the package?",
@@ -4724,7 +4725,7 @@ index 855f4e36..2941a50c 100644
    "updateExportApkDone": "Saved to Downloads/{path}",
    "updateExportApkFailed": "Couldn't save the package",
    "updateStarProject": "Star it",
-@@ -10820,13 +10943,15 @@
+@@ -10820,13 +10944,15 @@
    "updateDesktopInstallRestart": "Install & restart",
    "updateDesktopInstallingNote": "Launching the installer. The app will close and reopen automatically once updated.",
    "updateDesktopOpenInstaller": "Open installer manually",
@@ -4745,7 +4746,7 @@ index 855f4e36..2941a50c 100644
    "usageUpgradeLearn": "Learn more",
    "usageUpgradeOff": "Turn off",
    "usageStatsAndroidFooter": "Sends anonymous feature stats (no chats, files, or accounts). When off, Android collects daily active counts only.",
-@@ -10869,7 +10994,7 @@
+@@ -10869,7 +10995,7 @@
    "viewBalanceChecking": "Checking balance…",
    "viewBalanceCheckFailed": "Can’t check balance right now",
    "viewBalanceNoAlert": "Off",
@@ -4754,7 +4755,7 @@ index 855f4e36..2941a50c 100644
    "viewBalanceTurnOff": "Turn off",
    "viewBalanceBelow": "Below {value}",
    "viewBalanceAlert": "Low balance alert",
-@@ -11009,7 +11134,7 @@
+@@ -11009,7 +11135,7 @@
    "viewTipImageZoom": "In the image viewer, double-tap or pinch to zoom; long-press to save",
    "viewTipQueuedRecall": "A queued message can be pulled back into the composer to edit",
    "viewTipKeyboard": "With a keyboard: Ctrl+Enter sends, Esc twice stops",
@@ -4763,7 +4764,7 @@ index 855f4e36..2941a50c 100644
    "viewTipShareSelect": "When sharing a chat, long-press and slide to pick several messages at once",
    "viewTipChartDrag": "Drag across a chart in a reply to read each point",
    "viewTipCopyPath": "Long-press a file in a changes card to copy its path",
-@@ -11079,7 +11204,7 @@
+@@ -11079,7 +11205,7 @@
    "viewModelManageProviders": "Manage providers",
    "viewContinuePrompt": "Continue the chat attached here:",
    "viewContinueRange": "Turns {first}–{second} of {third, plural, =1{1 turn} other{{third} turns}}",
@@ -4772,7 +4773,7 @@ index 855f4e36..2941a50c 100644
    "viewContinueUser": "\n## User\n\n",
    "viewImageCount": "{count, plural, =1{1 image} other{{count} images}}",
    "viewContinueAttachments": "\n(Attachments: {value})\n",
-@@ -11095,11 +11220,11 @@
+@@ -11095,11 +11221,11 @@
    "viewShareNoPermission": "No storage permission. Couldn’t save.",
    "viewShareOpenFailed": "Couldn’t open share sheet",
    "viewShareLinkFailed": "Couldn’t create link. Try again later.",
@@ -4786,7 +4787,7 @@ index 855f4e36..2941a50c 100644
    "viewShareWebHint": "Opens in any browser, even offline",
    "viewShareMarkdownHint": "Plain text, readable anywhere",
    "viewShareLinkHint": "End-to-end encrypted. The server can’t see your content.",
-@@ -11427,7 +11552,7 @@
+@@ -11427,7 +11553,7 @@
    "voiceModeAuto": "Automatic",
    "voiceModeSystem": "System",
    "voiceModeEngine": "Voice model",
@@ -4795,7 +4796,7 @@ index 855f4e36..2941a50c 100644
    "voiceModeSystemHint": "Use the recognition service selected on this phone",
    "voiceModeEngineHint": "Recognizes speech with the engine’s voice model",
    "voiceRemoteHint": "Send recordings to the current remote host for recognition by its model or cloud service",
-@@ -11448,7 +11573,7 @@
+@@ -11448,7 +11574,7 @@
    "voiceErrorSpeechTimeout": "No speech was detected. Please speak again.",
    "voiceErrorNoMatch": "Didn’t catch that. Try again.",
    "voiceErrorBusy": "The system speech service is busy. Try again later.",
@@ -4804,7 +4805,7 @@ index 855f4e36..2941a50c 100644
    "voiceErrorTooManyRequests": "Too many speech requests. Try again later.",
    "voiceErrorDisconnected": "The system speech service disconnected",
    "voiceErrorLanguageUnsupported": "System recognition does not support this language",
-@@ -11485,7 +11610,7 @@
+@@ -11485,7 +11611,7 @@
    "voiceModelMeteredTitle": "Download over mobile data?",
    "voiceModelMeteredBody": "The voice model is about {size} and will use mobile data.",
    "voiceModelDeleteTitle": "Delete the voice model?",
@@ -4813,7 +4814,7 @@ index 855f4e36..2941a50c 100644
    "voiceModelDeleteFailed": "Couldn’t delete the voice model. Try again.",
    "voiceModelDeleteStopping": "The download is still stopping. Delete again in a moment.",
    "voiceModelStartedToast": "Downloading the voice model · about {size}",
-@@ -11495,8 +11620,8 @@
+@@ -11495,14 +11621,15 @@
    "voiceModelNoticeDownloading": "Downloading the voice model {percent}%",
    "voiceModelNoticePreparing": "Checking the voice model",
    "voiceModelNoticeFailed": "Voice model download failed. Open the app to retry.",
@@ -4824,7 +4825,14 @@ index 855f4e36..2941a50c 100644
    "voiceModeCloud": "Another cloud service",
    "voiceModeCloudHint": "An OpenAI-compatible transcription API, such as Whisper or SiliconFlow",
    "voiceCloudSection": "Cloud recognition service",
-@@ -11643,7 +11768,7 @@
+   "voiceCloudFooter": "Recordings are sent to this service. The key stays on this phone.",
+   "voiceCloudBaseHelper": "Up to /v1; the app calls …/audio/transcriptions",
+   "voiceCloudModelHelper": "For example whisper-1 or FunAudioLLM/SenseVoiceSmall",
++  "voiceCloudInvalidUrl": "Enter a valid URL starting with https:// or http://",
+   "voiceScribeReadFailed": "Could not read voice settings. Retry.",
+   "voiceScribeSavedReadFailed": "Saved. Refresh to see the latest settings.",
+   "voiceScribeSaveUnconfirmed": "Couldn’t confirm the save. Refresh or retry.",
+@@ -11643,7 +11770,7 @@
    "workshopAbout": "About",
    "workshopNoDescription": "The author didn't write a description.",
    "workshopSource": "Source",
@@ -4834,14 +4842,14 @@ index 855f4e36..2941a50c 100644
    "workshopUpdateTo": "Update to {version}",
    "workshopInstalledWithdrawn": "The version you installed has been withdrawn. It still works; update if a newer version is listed, otherwise consider removing it.",
 diff --git a/app/lib/l10n/app_es.arb b/app/lib/l10n/app_es.arb
-index e654d972..30d39e69 100644
+index e654d972..4829f946 100644
 --- a/app/lib/l10n/app_es.arb
 +++ b/app/lib/l10n/app_es.arb
 @@ -3412,6 +3412,128 @@
    "computerPairRelayCrossNetHint": "Conecta directamente en la misma LAN y cambia automáticamente a tu relevo cifrado propio fuera de casa.",
    "computerSectionLanOnlyFooter": "Los ordenadores marcados como Solo LAN requieren el mismo Wi-Fi que este teléfono. Para acceso remoto, activa el relevo propio (sin inicio de sesión) o DSH Remote en Dispositivos del ordenador, o edita el relevo a la derecha.",
    "computerPairedLanOnlyNotice": "Conectado a «{name}» (solo LAN) · Activa el relevo propio o DSH Remote en el ordenador para acceso remoto",
-+  "deepClubAccount": "DeepClub account",
++  "deepClubAccount": "Cuenta de DeepClub",
 +  "deepClubAnnouncement": "Announcement",
 +  "deepClubLoginTitle": "Sign in to DeepClub",
 +  "deepClubLoginDescription": "Sign in to configure models and tools automatically.",
@@ -4857,8 +4865,8 @@ index e654d972..30d39e69 100644
 +  "deepClubCancel": "Cancel",
 +  "deepClubRetry": "Retry",
 +  "deepClubRefresh": "Refresh account and models",
-+  "deepClubConnected": "This phone · Engine ready",
-+  "deepClubPreparing": "Preparing this phone",
++  "deepClubConnected": "Este teléfono · Motor listo",
++  "deepClubPreparing": "Preparando este teléfono",
 +  "deepClubLocalCredentialsOnly": "DeepClub credentials are used only by this phone's local engine. Remote hosts keep their own configuration.",
 +  "deepClubBalance": "Saldo disponible: {amount}",
 +  "deepClubDevices": "Signed-in devices",
@@ -4885,7 +4893,7 @@ index e654d972..30d39e69 100644
 +  "deepClubModelsUnavailable": "No models available. Refresh authorization in your DeepClub account.",
 +  "deepClubCurrentModelUnavailable": "The current model is unavailable. Refresh your account or choose another model.",
 +  "deepClubInstalling": "Preparing the runtime",
-+  "deepClubLocalRuntime": "Your Agent runs on this phone",
++  "deepClubLocalRuntime": "Tu agente se ejecuta en este teléfono",
 +  "deepClubRuntimeFailed": "Runtime preparation failed. Retry to continue.",
 +  "deepClubRemoteSettings": "Remote host settings",
 +  "deepClubAppName": "DeepClub",
@@ -4893,7 +4901,7 @@ index e654d972..30d39e69 100644
 +  "deepClubRemoteOnly": "Only connect to my computer",
 +  "deepClubUseLocal": "Run an Agent on this phone",
 +  "deepClubRemoteLoginDescription": "Sign in with the same DeepClub account as your computer. The local engine stays uninstalled.",
-+  "deepClubRemoteReady": "Ready to connect to your computer",
++  "deepClubRemoteReady": "Listo para conectar a tu ordenador",
 +  "deepClubRemoteCredentialsOnly": "This sign-in connects to your computers. Their models and credentials stay on each computer.",
 +  "deepClubRefreshAccount": "Refresh account",
 +  "deepClubInstallLocal": "Install the local engine",
@@ -4935,7 +4943,7 @@ index e654d972..30d39e69 100644
 +  "deepClubStepActive": "In progress",
 +  "deepClubStepComplete": "Complete",
 +  "deepClubStepFailed": "Failed",
-+  "deepClubSignInToContinue": "Sign in to get started",
++  "deepClubSignInToContinue": "Inicia sesión para continuar",
 +  "deepClubNeedsAttention": "Action needed",
 +  "deepClubNoDevices": "No signed-in devices",
 +  "deepClubInsufficientQuota": "Saldo o cuota semanal insuficiente. Comprueba tu cuota en la web de DeepClub e inténtalo de nuevo.",
@@ -4975,6 +4983,15 @@ index e654d972..30d39e69 100644
    "harmonyVoiceSystemUnavailable": "El reconocimiento de voz del sistema no está disponible",
    "harmonyNetworkRelayOnly": "Esta versión usa retransmisión (Relay), con cifrado de extremo a extremo en todo momento.",
    "harmonyNetworkFallbackRelayOnly": "Esta versión solo usa retransmisión (Relay)",
+@@ -6349,7 +6471,7 @@
+   "phoneSafeStartSettingsHint": "Omite plugins para diagnosticar problemas de inicio",
+   "phoneSafeAutoSettings": "Modo seguro automático",
+   "phoneSafeAutoSettingsHint": "Se activa automáticamente tras fallos de inicio repetidos",
+-  "phoneAccentMist": "Bruma",
++  "phoneAccentMist": "Rojo DeepClub",
+   "phoneAccentDaiqing": "Verdiazul",
+   "phoneAccentDusk": "Ocaso",
+   "phoneAccentTurquoise": "Turquesa",
 @@ -7806,6 +7928,7 @@
    "remoteDirectoryEnterPath": "Introducir ruta",
    "remoteDirectoryGo": "Ir",
@@ -5027,7 +5044,15 @@ index e654d972..30d39e69 100644
    "speechCloudNotSetUp": "No hay ningún servicio de reconocimiento en la nube configurado",
    "speechCallTile": "Llamada de voz",
    "speechCallSection": "Llamadas de voz",
-@@ -10820,6 +10943,8 @@
+@@ -9094,6 +9217,7 @@
+   "speechCallVisualMono": "Línea",
+   "speechCallVisualGlass": "Orbe",
+   "speechInsecure": "La URL del servicio no es HTTPS; no se enviará tu clave para protegerla.",
++  "speechCloudNoticeRemote": "El audio se transcribe con DeepClub Cloud. Puedes cambiar el método en ajustes de voz.",
+   "starPromptTitle": "{hours, plural, =0{Esta ballenita ya lleva media hora acompañándote en DSH Go⁠~} one{Esta ballenita ya lleva una hora acompañándote en DSH Go⁠~} other{Esta ballenita ya lleva {hours} horas acompañándote en DSH Go⁠~}}",
+   "starPromptBody": "DSH Go es gratuito y de código abierto. Si ha hecho un poco más agradable usar tu teléfono, ¡apóyalo con una Star! Significa muchísimo para esta ballenita.",
+   "starPromptPlea": "¡Por favor~ De verdad importa muchísimo!",
+@@ -10820,6 +10944,8 @@
    "updateDesktopInstallRestart": "Instalar y reiniciar",
    "updateDesktopInstallingNote": "Iniciando el instalador. La aplicación se cerrará y volverá a abrirse al terminar.",
    "updateDesktopOpenInstaller": "Abrir instalador manualmente",
@@ -5036,7 +5061,7 @@ index e654d972..30d39e69 100644
    "usageStatsTitle": "Enviar estadísticas anónimas de uso",
    "usageStatsSection": "Mejorar DSH Go",
    "usageStatsFooter": "Solo registra recuentos de funciones, consumo de tokens e información de dispositivo/versión; sin chats, tarjetas, archivos ni cuentas. No controla las estadísticas de Google ML Kit SDK.",
-@@ -11427,7 +11552,7 @@
+@@ -11427,7 +11553,7 @@
    "voiceModeAuto": "Automático",
    "voiceModeSystem": "Sistema",
    "voiceModeEngine": "Modelo de voz",
@@ -5045,7 +5070,7 @@ index e654d972..30d39e69 100644
    "voiceModeSystemHint": "Usa el servicio de reconocimiento seleccionado en este teléfono",
    "voiceModeEngineHint": "Reconoce voz con el modelo de voz del motor",
    "voiceRemoteHint": "Las grabaciones se envían al host remoto actual para reconocerlas con su modelo o servicio en la nube",
-@@ -11448,7 +11573,7 @@
+@@ -11448,7 +11574,7 @@
    "voiceErrorSpeechTimeout": "No se detectó voz. Vuelve a hablar.",
    "voiceErrorNoMatch": "No te entendí bien. Inténtalo de nuevo.",
    "voiceErrorBusy": "El servicio de voz del sistema está ocupado. Inténtalo más tarde.",
@@ -5054,7 +5079,7 @@ index e654d972..30d39e69 100644
    "voiceErrorTooManyRequests": "Demasiadas solicitudes de voz. Inténtalo más tarde.",
    "voiceErrorDisconnected": "Se desconectó el servicio de voz del sistema",
    "voiceErrorLanguageUnsupported": "El reconocimiento del sistema no admite este idioma",
-@@ -11485,7 +11610,7 @@
+@@ -11485,7 +11611,7 @@
    "voiceModelMeteredTitle": "¿Descargar con datos móviles?",
    "voiceModelMeteredBody": "El modelo de voz pesa aprox. {size} y consumirá datos móviles.",
    "voiceModelDeleteTitle": "¿Eliminar el modelo de voz?",
@@ -5063,7 +5088,7 @@ index e654d972..30d39e69 100644
    "voiceModelDeleteFailed": "No se pudo eliminar el modelo de voz. Inténtalo de nuevo.",
    "voiceModelDeleteStopping": "La descarga aún se está deteniendo. Inténtalo de nuevo en un momento.",
    "voiceModelStartedToast": "Descargando modelo de voz · aprox. {size}",
-@@ -11495,8 +11620,8 @@
+@@ -11495,14 +11621,15 @@
    "voiceModelNoticeDownloading": "Descargando modelo de voz {percent}%",
    "voiceModelNoticePreparing": "Verificando modelo de voz",
    "voiceModelNoticeFailed": "Error al descargar el modelo de voz. Abre la app para reintentar.",
@@ -5074,15 +5099,22 @@ index e654d972..30d39e69 100644
    "voiceModeCloud": "Otro servicio en la nube",
    "voiceModeCloudHint": "API de transcripción compatible con OpenAI, como Whisper o SiliconFlow",
    "voiceCloudSection": "Servicio de reconocimiento en la nube",
+   "voiceCloudFooter": "Las grabaciones se envían a este servicio. La clave se guarda solo en este teléfono.",
+   "voiceCloudBaseHelper": "Hasta /v1; la app solicitará …/audio/transcriptions",
+   "voiceCloudModelHelper": "Por ejemplo: whisper-1 o FunAudioLLM/SenseVoiceSmall",
++  "voiceCloudInvalidUrl": "Introduce una URL válida que empiece por https:// o http://",
+   "voiceScribeReadFailed": "No se pudo leer la configuración de voz. Inténtalo de nuevo.",
+   "voiceScribeSavedReadFailed": "Guardado. Actualiza para ver los últimos ajustes.",
+   "voiceScribeSaveUnconfirmed": "No se pudo confirmar el guardado. Actualiza o inténtalo de nuevo.",
 diff --git a/app/lib/l10n/app_ja.arb b/app/lib/l10n/app_ja.arb
-index 0c22e2de..ef43ecf9 100644
+index 0c22e2de..a809f720 100644
 --- a/app/lib/l10n/app_ja.arb
 +++ b/app/lib/l10n/app_ja.arb
 @@ -3412,6 +3412,128 @@
    "computerPairRelayCrossNetHint": "同一 LAN では直接接続し、外出時は自動で暗号化セルフホストリレーに切り替わります。",
    "computerSectionLanOnlyFooter": "「LAN のみ」のパソコンはスマホと同じ Wi-Fi が必要です。外出先から接続するには PC の「デバイス」でセルフホストリレー（ログイン不要）または DSH Remote を有効にするか、右側の設定からリレー URL を追加してください。",
    "computerPairedLanOnlyNotice": "「{name}」に接続しました（LAN のみ）· 外出先からの接続は PC でセルフホストリレーまたは DSH Remote を有効にしてください",
-+  "deepClubAccount": "DeepClub account",
++  "deepClubAccount": "DeepClubアカウント",
 +  "deepClubAnnouncement": "Announcement",
 +  "deepClubLoginTitle": "Sign in to DeepClub",
 +  "deepClubLoginDescription": "Sign in to configure models and tools automatically.",
@@ -5098,8 +5130,8 @@ index 0c22e2de..ef43ecf9 100644
 +  "deepClubCancel": "Cancel",
 +  "deepClubRetry": "Retry",
 +  "deepClubRefresh": "Refresh account and models",
-+  "deepClubConnected": "This phone · Engine ready",
-+  "deepClubPreparing": "Preparing this phone",
++  "deepClubConnected": "この端末 · エンジン準備完了",
++  "deepClubPreparing": "この端末を準備中",
 +  "deepClubLocalCredentialsOnly": "DeepClub credentials are used only by this phone's local engine. Remote hosts keep their own configuration.",
 +  "deepClubBalance": "利用可能残高：{amount}",
 +  "deepClubDevices": "Signed-in devices",
@@ -5126,7 +5158,7 @@ index 0c22e2de..ef43ecf9 100644
 +  "deepClubModelsUnavailable": "No models available. Refresh authorization in your DeepClub account.",
 +  "deepClubCurrentModelUnavailable": "The current model is unavailable. Refresh your account or choose another model.",
 +  "deepClubInstalling": "Preparing the runtime",
-+  "deepClubLocalRuntime": "Your Agent runs on this phone",
++  "deepClubLocalRuntime": "この端末でエージェントを実行",
 +  "deepClubRuntimeFailed": "Runtime preparation failed. Retry to continue.",
 +  "deepClubRemoteSettings": "Remote host settings",
 +  "deepClubAppName": "DeepClub",
@@ -5134,7 +5166,7 @@ index 0c22e2de..ef43ecf9 100644
 +  "deepClubRemoteOnly": "Only connect to my computer",
 +  "deepClubUseLocal": "Run an Agent on this phone",
 +  "deepClubRemoteLoginDescription": "Sign in with the same DeepClub account as your computer. The local engine stays uninstalled.",
-+  "deepClubRemoteReady": "Ready to connect to your computer",
++  "deepClubRemoteReady": "パソコン接続の準備完了",
 +  "deepClubRemoteCredentialsOnly": "This sign-in connects to your computers. Their models and credentials stay on each computer.",
 +  "deepClubRefreshAccount": "Refresh account",
 +  "deepClubInstallLocal": "Install the local engine",
@@ -5176,7 +5208,7 @@ index 0c22e2de..ef43ecf9 100644
 +  "deepClubStepActive": "In progress",
 +  "deepClubStepComplete": "Complete",
 +  "deepClubStepFailed": "Failed",
-+  "deepClubSignInToContinue": "Sign in to get started",
++  "deepClubSignInToContinue": "ログインして開始",
 +  "deepClubNeedsAttention": "Action needed",
 +  "deepClubNoDevices": "No signed-in devices",
 +  "deepClubInsufficientQuota": "残高または週間プランの上限が不足しています。DeepClub ウェブページで残高を確認してから再試行してください。",
@@ -5216,6 +5248,15 @@ index 0c22e2de..ef43ecf9 100644
    "harmonyVoiceSystemUnavailable": "システムの音声認識は利用できません",
    "harmonyNetworkRelayOnly": "このバージョンはリレー経由で通信し、全経路をエンドツーエンド暗号化します。",
    "harmonyNetworkFallbackRelayOnly": "このバージョンはリレー経由のみ使用します",
+@@ -6349,7 +6471,7 @@
+   "phoneSafeStartSettingsHint": "プラグインを読み込まずに起動問題を切り分け",
+   "phoneSafeAutoSettings": "自動でセーフモードに入る",
+   "phoneSafeAutoSettingsHint": "起動失敗が続いたときに自動で有効化",
+-  "phoneAccentMist": "ミストブルー",
++  "phoneAccentMist": "DeepClubレッド",
+   "phoneAccentDaiqing": "藍緑",
+   "phoneAccentDusk": "ダスクパープル",
+   "phoneAccentTurquoise": "ターコイズ",
 @@ -7806,6 +7928,7 @@
    "remoteDirectoryEnterPath": "パスを入力",
    "remoteDirectoryGo": "移動",
@@ -5268,7 +5309,15 @@ index 0c22e2de..ef43ecf9 100644
    "speechCloudNotSetUp": "クラウド音声認識サービスが未設定です",
    "speechCallTile": "音声通話",
    "speechCallSection": "音声通話",
-@@ -10820,6 +10943,8 @@
+@@ -9094,6 +9217,7 @@
+   "speechCallVisualMono": "ライン",
+   "speechCallVisualGlass": "オーブ",
+   "speechInsecure": "サービスURLがHTTPSではないため、漏えい防止のためキーを送信しません。",
++  "speechCloudNoticeRemote": "音声は DeepClub Cloud で文字起こしされます。音声設定で認識方式を変更できます。",
+   "starPromptTitle": "{hours, plural, =0{このクジラはもう30分、DSH Goでいっしょに過ごしてるよ⁠〜} =1{このクジラはもう1時間、DSH Goでいっしょに過ごしてるよ⁠〜} other{このクジラはもう{hours}時間、DSH Goでいっしょに過ごしてるよ⁠〜}}",
+   "starPromptBody": "これは無料のオープンソースプロジェクトです。モバイル体験が少しでも良くなっていたら、ぜひStarで応援してください！このクジラにとって大きな励みになります！",
+   "starPromptPlea": "お願いします〜 本当にすごく大事なんです！！",
+@@ -10820,6 +10944,8 @@
    "updateDesktopInstallRestart": "インストールして再起動",
    "updateDesktopInstallingNote": "インストーラーを起動しています。更新完了後にアプリは自動で再起動します。",
    "updateDesktopOpenInstaller": "インストーラーを手動で開く",
@@ -5277,7 +5326,7 @@ index 0c22e2de..ef43ecf9 100644
    "usageStatsTitle": "匿名の利用統計を送信",
    "usageStatsSection": "DSH Goの改善に協力",
    "usageStatsFooter": "DSH Goの機能利用回数、トークン使用量、端末・バージョン情報のみを集計します。チャット内容、キャラクターカード、ファイル、アカウント情報は含まれません。Google ML Kit SDKの計測には影響しません。",
-@@ -11427,7 +11552,7 @@
+@@ -11427,7 +11553,7 @@
    "voiceModeAuto": "自動",
    "voiceModeSystem": "システム",
    "voiceModeEngine": "音声モデル",
@@ -5286,7 +5335,7 @@ index 0c22e2de..ef43ecf9 100644
    "voiceModeSystemHint": "端末の設定で選ばれている音声認識サービスを使用します",
    "voiceModeEngineHint": "エンジン内の音声モデルで認識します",
    "voiceRemoteHint": "録音を現在のリモートホストへ送信し、ホスト上のモデルまたはクラウドサービスで認識します",
-@@ -11448,7 +11573,7 @@
+@@ -11448,7 +11574,7 @@
    "voiceErrorSpeechTimeout": "音声が検出されませんでした。もう一度話してください",
    "voiceErrorNoMatch": "聞き取れませんでした。もう一度話してください",
    "voiceErrorBusy": "システム認識が混み合っています。しばらくしてからお試しください",
@@ -5295,7 +5344,7 @@ index 0c22e2de..ef43ecf9 100644
    "voiceErrorTooManyRequests": "音声認識リクエストが多すぎます。しばらくしてからお試しください",
    "voiceErrorDisconnected": "システムの認識サービスから切断されました",
    "voiceErrorLanguageUnsupported": "システム認識はこの言語に対応していません",
-@@ -11485,7 +11610,7 @@
+@@ -11485,7 +11611,7 @@
    "voiceModelMeteredTitle": "モバイルデータ通信でダウンロードしますか？",
    "voiceModelMeteredBody": "音声モデルは約{size}あり、モバイルデータ通信量を消費します。",
    "voiceModelDeleteTitle": "音声モデルを削除しますか？",
@@ -5304,7 +5353,7 @@ index 0c22e2de..ef43ecf9 100644
    "voiceModelDeleteFailed": "音声モデルを削除できませんでした。もう一度お試しください",
    "voiceModelDeleteStopping": "ダウンロードを停止中です。少し待ってから削除してください",
    "voiceModelStartedToast": "音声モデルのダウンロードを開始しました・約{size}",
-@@ -11495,8 +11620,8 @@
+@@ -11495,14 +11621,15 @@
    "voiceModelNoticeDownloading": "音声モデルをダウンロード中 {percent}%",
    "voiceModelNoticePreparing": "音声モデルを検証中",
    "voiceModelNoticeFailed": "音声モデルのダウンロードに失敗しました。アプリを開いて再試行してください",
@@ -5315,15 +5364,22 @@ index 0c22e2de..ef43ecf9 100644
    "voiceModeCloud": "その他のクラウドサービス",
    "voiceModeCloudHint": "WhisperやSiliconFlowなどのOpenAI互換音声文字起こしAPI",
    "voiceCloudSection": "クラウド認識サービス",
+   "voiceCloudFooter": "録音はこのサービスへ送信して認識されます。キーはこの端末内にのみ保存されます。",
+   "voiceCloudBaseHelper": "/v1 まで入力してください。アプリは …/audio/transcriptions を呼び出します",
+   "voiceCloudModelHelper": "例：whisper-1、FunAudioLLM/SenseVoiceSmall",
++  "voiceCloudInvalidUrl": "https:// または http:// で始まる正しいURLを入力してください",
+   "voiceScribeReadFailed": "音声設定を読み込めませんでした。もう一度お試しください。",
+   "voiceScribeSavedReadFailed": "保存しました。最新の状態を見るには更新してください。",
+   "voiceScribeSaveUnconfirmed": "保存を確認できませんでした。更新または再試行してください。",
 diff --git a/app/lib/l10n/app_ko.arb b/app/lib/l10n/app_ko.arb
-index 87d872dc..b1e490dc 100644
+index 87d872dc..3f768a5b 100644
 --- a/app/lib/l10n/app_ko.arb
 +++ b/app/lib/l10n/app_ko.arb
 @@ -3412,6 +3412,128 @@
    "computerPairRelayCrossNetHint": "같은 LAN에서는 직접 연결되고, 외부 네트워크에서는 암호화된 자체 릴레이로 자동 전환됩니다.",
    "computerSectionLanOnlyFooter": "‘LAN 전용’ 컴퓨터는 휴대폰과 같은 Wi-Fi가 필요합니다. 외부에서 접속하려면 PC의 ‘기기’에서 자체 릴레이(로그인 불필요)나 DSH Remote를 켜거나 오른쪽 설정에서 릴레이 주소를 입력하세요.",
    "computerPairedLanOnlyNotice": "‘{name}’ 연결됨(LAN 전용) · 외부 접속은 PC에서 자체 릴레이 또는 DSH Remote를 켜세요",
-+  "deepClubAccount": "DeepClub account",
++  "deepClubAccount": "DeepClub 계정",
 +  "deepClubAnnouncement": "Announcement",
 +  "deepClubLoginTitle": "Sign in to DeepClub",
 +  "deepClubLoginDescription": "Sign in to configure models and tools automatically.",
@@ -5339,8 +5395,8 @@ index 87d872dc..b1e490dc 100644
 +  "deepClubCancel": "Cancel",
 +  "deepClubRetry": "Retry",
 +  "deepClubRefresh": "Refresh account and models",
-+  "deepClubConnected": "This phone · Engine ready",
-+  "deepClubPreparing": "Preparing this phone",
++  "deepClubConnected": "이 기기 · 엔진 준비 완료",
++  "deepClubPreparing": "이 기기 준비 중",
 +  "deepClubLocalCredentialsOnly": "DeepClub credentials are used only by this phone's local engine. Remote hosts keep their own configuration.",
 +  "deepClubBalance": "사용 가능 잔액: {amount}",
 +  "deepClubDevices": "Signed-in devices",
@@ -5367,7 +5423,7 @@ index 87d872dc..b1e490dc 100644
 +  "deepClubModelsUnavailable": "No models available. Refresh authorization in your DeepClub account.",
 +  "deepClubCurrentModelUnavailable": "The current model is unavailable. Refresh your account or choose another model.",
 +  "deepClubInstalling": "Preparing the runtime",
-+  "deepClubLocalRuntime": "Your Agent runs on this phone",
++  "deepClubLocalRuntime": "이 기기에서 에이전트 실행",
 +  "deepClubRuntimeFailed": "Runtime preparation failed. Retry to continue.",
 +  "deepClubRemoteSettings": "Remote host settings",
 +  "deepClubAppName": "DeepClub",
@@ -5375,7 +5431,7 @@ index 87d872dc..b1e490dc 100644
 +  "deepClubRemoteOnly": "Only connect to my computer",
 +  "deepClubUseLocal": "Run an Agent on this phone",
 +  "deepClubRemoteLoginDescription": "Sign in with the same DeepClub account as your computer. The local engine stays uninstalled.",
-+  "deepClubRemoteReady": "Ready to connect to your computer",
++  "deepClubRemoteReady": "컴퓨터 연결 준비 완료",
 +  "deepClubRemoteCredentialsOnly": "This sign-in connects to your computers. Their models and credentials stay on each computer.",
 +  "deepClubRefreshAccount": "Refresh account",
 +  "deepClubInstallLocal": "Install the local engine",
@@ -5417,7 +5473,7 @@ index 87d872dc..b1e490dc 100644
 +  "deepClubStepActive": "In progress",
 +  "deepClubStepComplete": "Complete",
 +  "deepClubStepFailed": "Failed",
-+  "deepClubSignInToContinue": "Sign in to get started",
++  "deepClubSignInToContinue": "로그인하여 시작",
 +  "deepClubNeedsAttention": "Action needed",
 +  "deepClubNoDevices": "No signed-in devices",
 +  "deepClubInsufficientQuota": "계정 잔액 또는 주간 구독 한도가 부족합니다. DeepClub 웹에서 한도를 확인한 뒤 다시 시도해 주세요.",
@@ -5457,6 +5513,15 @@ index 87d872dc..b1e490dc 100644
    "harmonyVoiceSystemUnavailable": "시스템 음성 인식을 사용할 수 없어요",
    "harmonyNetworkRelayOnly": "현재 버전은 Relay 중계를 사용하며 전 구간 종단간 암호화돼요.",
    "harmonyNetworkFallbackRelayOnly": "현재 버전은 Relay 중계만 사용해요",
+@@ -6349,7 +6471,7 @@
+   "phoneSafeStartSettingsHint": "플러그인을 로드하지 않고 시작 문제 점검",
+   "phoneSafeAutoSettings": "자동 안전 모드",
+   "phoneSafeAutoSettingsHint": "시작이 연속 실패하면 자동으로 전환",
+-  "phoneAccentMist": "미스트",
++  "phoneAccentMist": "DeepClub 레드",
+   "phoneAccentDaiqing": "청록",
+   "phoneAccentDusk": "더스크",
+   "phoneAccentTurquoise": "터쿼이즈",
 @@ -7806,6 +7928,7 @@
    "remoteDirectoryEnterPath": "경로 입력",
    "remoteDirectoryGo": "이동",
@@ -5509,7 +5574,15 @@ index 87d872dc..b1e490dc 100644
    "speechCloudNotSetUp": "클라우드 음성 인식 서비스가 아직 설정되지 않았어요",
    "speechCallTile": "음성 통화",
    "speechCallSection": "음성 통화",
-@@ -10820,6 +10943,8 @@
+@@ -9094,6 +9217,7 @@
+   "speechCallVisualMono": "라인",
+   "speechCallVisualGlass": "오브",
+   "speechInsecure": "서비스 URL이 HTTPS가 아니라 유출 방지를 위해 키를 전송하지 않아요.",
++  "speechCloudNoticeRemote": "음성은 DeepClub Cloud에서 텍스트로 변환돼요. 음성 설정에서 인식 방식을 바꿀 수 있어요.",
+   "starPromptTitle": "{hours, plural, =0{작은 고래가 DSH Go에서 함께한 지 벌써 30분이 되었어요⁠~} =1{작은 고래가 DSH Go에서 함께한 지 벌써 1시간이 되었어요⁠~} other{작은 고래가 DSH Go에서 함께한 지 벌써 {hours}시간이 되었어요⁠~}}",
+   "starPromptBody": "DSH Go는 무료 오픈소스 프로젝트예요. 모바일 경험이 조금이라도 편해졌다면 GitHub Star로 응원해 주세요. 작은 고래에게 정말 큰 힘이 돼요!",
+   "starPromptPlea": "부탁드려요~ 정말 큰 힘이 된답니다!!",
+@@ -10820,6 +10944,8 @@
    "updateDesktopInstallRestart": "설치 후 재시작",
    "updateDesktopInstallingNote": "설치 프로그램을 시작하고 있습니다. 업데이트가 끝나면 앱이 자동으로 다시 열립니다.",
    "updateDesktopOpenInstaller": "설치 프로그램 직접 열기",
@@ -5518,7 +5591,7 @@ index 87d872dc..b1e490dc 100644
    "usageStatsTitle": "익명 사용 통계 보내기",
    "usageStatsSection": "DSH Go 개선",
    "usageStatsFooter": "기능 사용 횟수, 토큰 사용량, 기기/버전 정보만 집계하며 대화, 캐릭터 카드, 파일, 계정은 포함되지 않아요. Google ML Kit SDK 통계에는 영향을 주지 않아요.",
-@@ -11427,7 +11552,7 @@
+@@ -11427,7 +11553,7 @@
    "voiceModeAuto": "자동",
    "voiceModeSystem": "시스템",
    "voiceModeEngine": "음성 모델",
@@ -5527,7 +5600,7 @@ index 87d872dc..b1e490dc 100644
    "voiceModeSystemHint": "기기 설정에 선택된 음성 인식 서비스를 사용해요",
    "voiceModeEngineHint": "엔진에 내장된 음성 모델로 인식해요",
    "voiceRemoteHint": "녹음을 현재 원격 호스트로 보내 호스트의 모델이나 클라우드 서비스로 인식해요",
-@@ -11448,7 +11573,7 @@
+@@ -11448,7 +11574,7 @@
    "voiceErrorSpeechTimeout": "목소리가 감지되지 않았어요. 다시 말씀해 주세요",
    "voiceErrorNoMatch": "잘 못 들었어요. 다시 말씀해 주세요",
    "voiceErrorBusy": "시스템 인식이 사용 중이에요. 잠시 후 다시 시도해 주세요",
@@ -5536,7 +5609,7 @@ index 87d872dc..b1e490dc 100644
    "voiceErrorTooManyRequests": "음성 인식 요청이 너무 많아요. 잠시 후 다시 시도해 주세요",
    "voiceErrorDisconnected": "시스템 인식 서비스 연결이 끊어졌어요",
    "voiceErrorLanguageUnsupported": "시스템 인식에서 이 언어를 지원하지 않아요",
-@@ -11485,7 +11610,7 @@
+@@ -11485,7 +11611,7 @@
    "voiceModelMeteredTitle": "모바일 데이터로 다운로드할까요?",
    "voiceModelMeteredBody": "음성 모델 크기: 약 {size}. 모바일 데이터가 사용돼요.",
    "voiceModelDeleteTitle": "음성 모델을 삭제할까요?",
@@ -5545,7 +5618,7 @@ index 87d872dc..b1e490dc 100644
    "voiceModelDeleteFailed": "음성 모델을 삭제하지 못했어요. 다시 시도해 주세요",
    "voiceModelDeleteStopping": "다운로드 중지 처리 중이에요. 잠시 후 삭제해 주세요",
    "voiceModelStartedToast": "음성 모델 다운로드 시작 · 약 {size}",
-@@ -11495,8 +11620,8 @@
+@@ -11495,14 +11621,15 @@
    "voiceModelNoticeDownloading": "음성 모델 다운로드 중 {percent}%",
    "voiceModelNoticePreparing": "음성 모델 검증 중",
    "voiceModelNoticeFailed": "음성 모델 다운로드 실패, 앱을 열어 다시 시도해 주세요",
@@ -5556,15 +5629,22 @@ index 87d872dc..b1e490dc 100644
    "voiceModeCloud": "기타 클라우드 서비스",
    "voiceModeCloudHint": "OpenAI 호환 음성 전사 API(예: Whisper, SiliconFlow)",
    "voiceCloudSection": "클라우드 인식 서비스",
+   "voiceCloudFooter": "녹음이 인식을 위해 이 서비스로 전송돼요. 키는 이 기기에만 저장돼요.",
+   "voiceCloudBaseHelper": "/v1까지만 입력하세요. 앱이 …/audio/transcriptions를 요청해요",
+   "voiceCloudModelHelper": "예: whisper-1, FunAudioLLM/SenseVoiceSmall",
++  "voiceCloudInvalidUrl": "https:// 또는 http://로 시작하는 올바른 주소를 입력하세요",
+   "voiceScribeReadFailed": "음성 설정을 불러오지 못했어요. 다시 시도해 주세요.",
+   "voiceScribeSavedReadFailed": "저장했어요. 새로고침하면 최신 설정을 볼 수 있어요.",
+   "voiceScribeSaveUnconfirmed": "저장 여부를 확인하지 못했어요. 새로고침하거나 다시 시도해 주세요.",
 diff --git a/app/lib/l10n/app_ru.arb b/app/lib/l10n/app_ru.arb
-index 05cc0a26..dfaed9b2 100644
+index 05cc0a26..5ffd7bc3 100644
 --- a/app/lib/l10n/app_ru.arb
 +++ b/app/lib/l10n/app_ru.arb
 @@ -3412,6 +3412,128 @@
    "computerPairRelayCrossNetHint": "В одной LAN подключается напрямую, а вне дома автоматически переходит на зашифрованный свой ретранслятор.",
    "computerSectionLanOnlyFooter": "Компьютерам с пометкой «Только LAN» нужна та же сеть Wi-Fi. Для доступа извне включите «Свой ретранслятор» (без входа) или DSH Remote в «Устройствах» на компьютере либо укажите адрес ретранслятора справа.",
    "computerPairedLanOnlyNotice": "Подключено к «{name}» (только LAN) · Для доступа извне включите свой ретранслятор или DSH Remote на компьютере",
-+  "deepClubAccount": "DeepClub account",
++  "deepClubAccount": "Аккаунт DeepClub",
 +  "deepClubAnnouncement": "Announcement",
 +  "deepClubLoginTitle": "Sign in to DeepClub",
 +  "deepClubLoginDescription": "Sign in to configure models and tools automatically.",
@@ -5580,8 +5660,8 @@ index 05cc0a26..dfaed9b2 100644
 +  "deepClubCancel": "Cancel",
 +  "deepClubRetry": "Retry",
 +  "deepClubRefresh": "Refresh account and models",
-+  "deepClubConnected": "This phone · Engine ready",
-+  "deepClubPreparing": "Preparing this phone",
++  "deepClubConnected": "Этот телефон · Движок готов",
++  "deepClubPreparing": "Подготовка устройства",
 +  "deepClubLocalCredentialsOnly": "DeepClub credentials are used only by this phone's local engine. Remote hosts keep their own configuration.",
 +  "deepClubBalance": "Доступный баланс: {amount}",
 +  "deepClubDevices": "Signed-in devices",
@@ -5608,7 +5688,7 @@ index 05cc0a26..dfaed9b2 100644
 +  "deepClubModelsUnavailable": "No models available. Refresh authorization in your DeepClub account.",
 +  "deepClubCurrentModelUnavailable": "The current model is unavailable. Refresh your account or choose another model.",
 +  "deepClubInstalling": "Preparing the runtime",
-+  "deepClubLocalRuntime": "Your Agent runs on this phone",
++  "deepClubLocalRuntime": "Агент работает на этом телефоне",
 +  "deepClubRuntimeFailed": "Runtime preparation failed. Retry to continue.",
 +  "deepClubRemoteSettings": "Remote host settings",
 +  "deepClubAppName": "DeepClub",
@@ -5616,7 +5696,7 @@ index 05cc0a26..dfaed9b2 100644
 +  "deepClubRemoteOnly": "Only connect to my computer",
 +  "deepClubUseLocal": "Run an Agent on this phone",
 +  "deepClubRemoteLoginDescription": "Sign in with the same DeepClub account as your computer. The local engine stays uninstalled.",
-+  "deepClubRemoteReady": "Ready to connect to your computer",
++  "deepClubRemoteReady": "Готово к подключению к компьютеру",
 +  "deepClubRemoteCredentialsOnly": "This sign-in connects to your computers. Their models and credentials stay on each computer.",
 +  "deepClubRefreshAccount": "Refresh account",
 +  "deepClubInstallLocal": "Install the local engine",
@@ -5658,7 +5738,7 @@ index 05cc0a26..dfaed9b2 100644
 +  "deepClubStepActive": "In progress",
 +  "deepClubStepComplete": "Complete",
 +  "deepClubStepFailed": "Failed",
-+  "deepClubSignInToContinue": "Sign in to get started",
++  "deepClubSignInToContinue": "Войдите, чтобы продолжить",
 +  "deepClubNeedsAttention": "Action needed",
 +  "deepClubNoDevices": "No signed-in devices",
 +  "deepClubInsufficientQuota": "Недостаточно баланса или недельного лимита подписки. Проверьте квоту на сайте DeepClub и повторите попытку.",
@@ -5698,6 +5778,15 @@ index 05cc0a26..dfaed9b2 100644
    "harmonyVoiceSystemUnavailable": "Системное распознавание речи недоступно",
    "harmonyNetworkRelayOnly": "Эта версия работает через ретранслятор Relay со сквозным шифрованием.",
    "harmonyNetworkFallbackRelayOnly": "Эта версия использует только ретранслятор Relay",
+@@ -6349,7 +6471,7 @@
+   "phoneSafeStartSettingsHint": "Без плагинов, для диагностики проблем запуска",
+   "phoneSafeAutoSettings": "Автоматический безопасный режим",
+   "phoneSafeAutoSettingsHint": "Включать после повторных сбоев запуска",
+-  "phoneAccentMist": "Туман",
++  "phoneAccentMist": "Красный DeepClub",
+   "phoneAccentDaiqing": "Морская волна",
+   "phoneAccentDusk": "Сумерки",
+   "phoneAccentTurquoise": "Бирюза",
 @@ -7806,6 +7928,7 @@
    "remoteDirectoryEnterPath": "Ввести путь",
    "remoteDirectoryGo": "Перейти",
@@ -5750,7 +5839,15 @@ index 05cc0a26..dfaed9b2 100644
    "speechCloudNotSetUp": "Облачный сервис распознавания не настроен",
    "speechCallTile": "Голосовой звонок",
    "speechCallSection": "Голосовые звонки",
-@@ -10820,6 +10943,8 @@
+@@ -9094,6 +9217,7 @@
+   "speechCallVisualMono": "Линия",
+   "speechCallVisualGlass": "Сфера",
+   "speechInsecure": "URL сервиса не использует HTTPS — ключ не отправляется из соображений безопасности.",
++  "speechCloudNoticeRemote": "Аудио распознаётся через DeepClub Cloud. Способ распознавания можно сменить в настройках голоса.",
+   "starPromptTitle": "{hours, plural, =0{Китёнок уже полчаса составляет тебе компанию в DSH Go~} one{Китёнок уже {hours} час составляет тебе компанию в DSH Go~} few{Китёнок уже {hours} часа составляет тебе компанию в DSH Go~} many{Китёнок уже {hours} часов составляет тебе компанию в DSH Go~} other{Китёнок уже {hours} часа составляет тебе компанию в DSH Go~}}",
+   "starPromptBody": "DSH Go — бесплатный проект с открытым исходным кодом. Если он сделал твой телефон чуть удобнее, поставь, пожалуйста, Star — для этого китёнка это огромная поддержка!",
+   "starPromptPlea": "Ну пожа-алуйста~ Это правда очень важно!!",
+@@ -10820,6 +10944,8 @@
    "updateDesktopInstallRestart": "Установить и перезапустить",
    "updateDesktopInstallingNote": "Запускается установщик. Приложение закроется и откроется снова после обновления.",
    "updateDesktopOpenInstaller": "Открыть установщик вручную",
@@ -5759,7 +5856,7 @@ index 05cc0a26..dfaed9b2 100644
    "usageStatsTitle": "Отправлять анонимную статистику",
    "usageStatsSection": "Улучшение DSH Go",
    "usageStatsFooter": "Учитываются только счётчики функций, расход токенов и данные устройства/версии — без чатов, карточек, файлов и аккаунтов. Не влияет на сбор данных Google ML Kit SDK.",
-@@ -11427,7 +11552,7 @@
+@@ -11427,7 +11553,7 @@
    "voiceModeAuto": "Авто",
    "voiceModeSystem": "Система",
    "voiceModeEngine": "Голосовая модель",
@@ -5768,7 +5865,7 @@ index 05cc0a26..dfaed9b2 100644
    "voiceModeSystemHint": "Использовать сервис распознавания из настроек телефона",
    "voiceModeEngineHint": "Распознавание речи через голосовую модель движка",
    "voiceRemoteHint": "Записи отправляются на текущий удалённый хост для распознавания его моделью или облачным сервисом",
-@@ -11448,7 +11573,7 @@
+@@ -11448,7 +11574,7 @@
    "voiceErrorSpeechTimeout": "Речь не обнаружена. Пожалуйста, скажите ещё раз.",
    "voiceErrorNoMatch": "Не удалось распознать. Повторите ещё раз.",
    "voiceErrorBusy": "Системный сервис распознавания занят. Повторите позже.",
@@ -5777,7 +5874,7 @@ index 05cc0a26..dfaed9b2 100644
    "voiceErrorTooManyRequests": "Слишком много запросов распознавания. Повторите позже.",
    "voiceErrorDisconnected": "Системный сервис распознавания отключён",
    "voiceErrorLanguageUnsupported": "Системное распознавание не поддерживает этот язык",
-@@ -11485,7 +11610,7 @@
+@@ -11485,7 +11611,7 @@
    "voiceModelMeteredTitle": "Скачать по мобильной сети?",
    "voiceModelMeteredBody": "Размер голосовой модели около {size} — будет использован мобильный трафик.",
    "voiceModelDeleteTitle": "Удалить голосовую модель?",
@@ -5786,7 +5883,7 @@ index 05cc0a26..dfaed9b2 100644
    "voiceModelDeleteFailed": "Не удалось удалить голосовую модель. Повторите попытку.",
    "voiceModelDeleteStopping": "Загрузка ещё останавливается. Повторите удаление через секунду.",
    "voiceModelStartedToast": "Загрузка голосовой модели · около {size}",
-@@ -11495,8 +11620,8 @@
+@@ -11495,14 +11621,15 @@
    "voiceModelNoticeDownloading": "Загрузка голосовой модели: {percent}%",
    "voiceModelNoticePreparing": "Проверка голосовой модели",
    "voiceModelNoticeFailed": "Не удалось скачать голосовую модель. Откройте приложение, чтобы повторить.",
@@ -5797,8 +5894,15 @@ index 05cc0a26..dfaed9b2 100644
    "voiceModeCloud": "Другой облачный сервис",
    "voiceModeCloudHint": "OpenAI-совместимый API транскрибации, например Whisper или SiliconFlow",
    "voiceCloudSection": "Облачный сервис распознавания",
+   "voiceCloudFooter": "Записи отправляются в этот сервис. Ключ хранится только на этом телефоне.",
+   "voiceCloudBaseHelper": "Укажите путь до /v1; приложение обращается к …/audio/transcriptions",
+   "voiceCloudModelHelper": "Например, whisper-1 или FunAudioLLM/SenseVoiceSmall",
++  "voiceCloudInvalidUrl": "Введите корректный URL, начинающийся с https:// или http://",
+   "voiceScribeReadFailed": "Не удалось загрузить настройки голоса. Повторите попытку.",
+   "voiceScribeSavedReadFailed": "Сохранено. Обновите, чтобы увидеть актуальные настройки.",
+   "voiceScribeSaveUnconfirmed": "Не удалось подтвердить сохранение. Обновите или повторите.",
 diff --git a/app/lib/l10n/app_zh.arb b/app/lib/l10n/app_zh.arb
-index 4e1f7f6a..34b13041 100644
+index 4e1f7f6a..875810e9 100644
 --- a/app/lib/l10n/app_zh.arb
 +++ b/app/lib/l10n/app_zh.arb
 @@ -3,8 +3,8 @@
@@ -6672,16 +6776,17 @@ index 4e1f7f6a..34b13041 100644
    "speechCloudNotSetUp": "还没设置云端识别服务",
    "speechCallTile": "语音通话",
    "speechCallSection": "语音通话",
-@@ -18281,7 +18470,7 @@
+@@ -18281,7 +18470,8 @@
    "speechCallVisualMono": "细线",
    "speechCallVisualGlass": "光球",
    "speechInsecure": "服务地址非 HTTPS，为防泄露不会发送 Key。",
 -  "starPromptTitle": "{hours, plural, =0{本鱼已经在 DSH Go 里陪你半个小时啦⁠~} =1{本鱼已经在 DSH Go 里陪你一个小时啦⁠~} other{本鱼已经在 DSH Go 里陪你 {hours} 个小时啦⁠~}}",
++  "speechCloudNoticeRemote": "语音将由深云云端转写为文字；可在语音设置中更换识别方式。",
 +  "starPromptTitle": "{hours, plural, =0{本鱼已经在 DeepClub 里陪你半个小时啦⁠~} =1{本鱼已经在 DeepClub 里陪你一个小时啦⁠~} other{本鱼已经在 DeepClub 里陪你 {hours} 个小时啦⁠~}}",
    "@starPromptTitle": {
      "description": "The star prompt's first line. hours is the whole hours of use so far, rounded down; 0 is half an hour (the first ask comes after 30 minutes). The word joiner keeps the ~ on the line of the word before it.",
      "placeholders": {
-@@ -18315,12 +18504,12 @@
+@@ -18315,12 +18505,12 @@
    "starPromptStar": "去 GitHub 点 Star",
    "starPromptDone": "已经点过啦",
    "starPromptLater": "下次再说",
@@ -6697,7 +6802,7 @@ index 4e1f7f6a..34b13041 100644
    "starMonthPlea": "已经有 3.5 万多位朋友点亮了星星，就差你这一颗啦⁠~ 一起助力 AI 普惠的梦想！",
    "hubStartPage": "起始页",
    "hubChatSuggestions": "聊天建议",
-@@ -18337,7 +18526,7 @@
+@@ -18337,7 +18527,7 @@
    },
    "phoneStartupTokenTimeout": "启动超时（180 秒未收到启动标记），请查看日志。",
    "phoneStartupPortNotReady": "已收到启动标记，但本机端口未就绪，请查看日志。",
@@ -6706,7 +6811,7 @@ index 4e1f7f6a..34b13041 100644
    "stateStoragePermission": "没有存储权限，存不进「下载」",
    "stateDiagnosticsStorageFull": "存储空间不足，没能生成诊断包",
    "stateDiagnosticsExportFailed": "没能导出诊断包",
-@@ -18410,11 +18599,11 @@
+@@ -18410,11 +18600,11 @@
    "stateSubagent": "子代理",
    "stateParentChat": "上级对话",
    "statePreparing": "准备中",
@@ -6723,7 +6828,7 @@ index 4e1f7f6a..34b13041 100644
    "stateWallpaper": "壁纸",
    "stateFileMissing": "找不到这个文件了，可能已被删除或移走",
    "stateFileNoApp": "手机上没有能打开这类文件的应用",
-@@ -19133,11 +19322,11 @@
+@@ -19133,11 +19323,11 @@
      }
    },
    "stateProviderTokenCountInvalid": "填写数字，如 128K",
@@ -6740,7 +6845,7 @@ index 4e1f7f6a..34b13041 100644
    "systemActionsTitle": "系统操作",
    "systemActionsSubtitle": "让 AI 帮你打开应用和系统页面，随时可以关",
    "systemActionsReady": "已开启",
-@@ -19884,7 +20073,7 @@
+@@ -19884,7 +20074,7 @@
        }
      }
    },
@@ -6749,7 +6854,7 @@ index 4e1f7f6a..34b13041 100644
    "tavernStorybookContents": "目录",
    "tavernStorybookChapter": "第 {n} 章",
    "@tavernStorybookChapter": {
-@@ -21750,13 +21939,13 @@
+@@ -21750,13 +21940,13 @@
      }
    },
    "updateSettingsOpenFailed": "没能打开系统设置",
@@ -6765,7 +6870,7 @@ index 4e1f7f6a..34b13041 100644
    "updateWrongPackage": "不是 DSH 的安装包",
    "updateWrongPackageMessage": "下载到的文件不对，已删除，请稍后重试。",
    "updateDowngradeBlocked": "不能降级安装",
-@@ -21799,7 +21988,7 @@
+@@ -21799,7 +21989,7 @@
    "updateNewVersionFound": "发现新版本",
    "updateReleaseNotes": "更新内容",
    "updateNoReleaseNotes": "这个版本没有写更新说明。",
@@ -6774,7 +6879,7 @@ index 4e1f7f6a..34b13041 100644
    "updateNoCompatiblePackage": "没有适合本机的安装包",
    "updateDownloading": "正在下载",
    "updateDownloadSource": "经由 {source}",
-@@ -21817,7 +22006,7 @@
+@@ -21817,7 +22007,7 @@
    "updateConfirmInstallNote": "在系统弹窗里确认安装",
    "updatePackageDownloaded": "安装包已下载",
    "updateReadyToInstall": "校验通过，可以安装了。",
@@ -6783,7 +6888,7 @@ index 4e1f7f6a..34b13041 100644
    "updateAllowInstallMessage": "在系统设置里打开「安装未知应用」，回来后自动继续。",
    "updateOpenReleasePage": "打开发布页",
    "updateUpdateNow": "立即更新",
-@@ -21826,8 +22015,8 @@
+@@ -21826,8 +22016,8 @@
    "updateSystemInstallerFailed": "没能打开系统安装器",
    "updateExportApk": "导出安装包",
    "updateExportApkTitle": "导出安装包？",
@@ -6794,7 +6899,7 @@ index 4e1f7f6a..34b13041 100644
    "@updateExportApkDone": {
      "placeholders": {
        "path": {
-@@ -21862,13 +22051,22 @@
+@@ -21862,13 +22052,22 @@
    "updateDesktopInstallRestart": "安装并重启",
    "updateDesktopInstallingNote": "正在启动安装程序，应用将自动关闭并在更新完成后重新打开。",
    "updateDesktopOpenInstaller": "手动打开安装程序",
@@ -6822,7 +6927,7 @@ index 4e1f7f6a..34b13041 100644
    "usageUpgradeLearn": "了解",
    "usageUpgradeOff": "关闭",
    "usageStatsAndroidFooter": "上报匿名功能统计（不含对话、文件和账号）。关闭后 Android 仅统计基础日活。",
-@@ -22578,7 +22776,7 @@
+@@ -22578,7 +22777,7 @@
    "viewTipImageZoom": "看图时双击放大、双指缩放，长按可以保存",
    "viewTipQueuedRecall": "排队中的消息可以撤回到输入框再改",
    "viewTipKeyboard": "接了键盘：Ctrl+Enter 发送，连按两次 Esc 停止",
@@ -6831,7 +6936,7 @@ index 4e1f7f6a..34b13041 100644
    "viewTipShareSelect": "分享对话时长按再滑动，可以一次选中多条消息",
    "viewTipChartDrag": "回复里的图表可以左右拖动，看每个点的数值",
    "viewTipCopyPath": "改动卡里长按某个文件，可以复制它的路径",
-@@ -22748,7 +22946,7 @@
+@@ -22748,7 +22947,7 @@
        }
      }
    },
@@ -6840,7 +6945,7 @@ index 4e1f7f6a..34b13041 100644
    "@viewContinueHeader": {
      "placeholders": {
        "value": {
-@@ -22785,7 +22983,7 @@
+@@ -22785,7 +22984,7 @@
    "viewShareNoPermission": "没有存储权限，没能保存",
    "viewShareOpenFailed": "没能打开分享",
    "viewShareLinkFailed": "没能生成链接，稍后再试",
@@ -6849,7 +6954,7 @@ index 4e1f7f6a..34b13041 100644
    "@viewShareLinkText": {
      "placeholders": {
        "first": {
-@@ -22813,7 +23011,7 @@
+@@ -22813,7 +23012,7 @@
        }
      }
    },
@@ -6858,7 +6963,7 @@ index 4e1f7f6a..34b13041 100644
    "viewShareWebHint": "任何浏览器都能打开，不用联网",
    "viewShareMarkdownHint": "纯文本，随处可读",
    "viewShareLinkHint": "端到端加密，服务器看不到内容",
-@@ -24153,7 +24351,7 @@
+@@ -24153,7 +24352,7 @@
    "voiceModeAuto": "自动",
    "voiceModeSystem": "系统",
    "voiceModeEngine": "语音模型",
@@ -6867,7 +6972,7 @@ index 4e1f7f6a..34b13041 100644
    "voiceModeSystemHint": "使用手机设置中的识别服务",
    "voiceModeEngineHint": "用引擎里的语音模型识别",
    "voiceRemoteHint": "录音会发到当前远程主机，由主机上的模型或云端服务识别",
-@@ -24174,7 +24372,7 @@
+@@ -24174,7 +24373,7 @@
    "voiceErrorSpeechTimeout": "没有听到声音，请再说一次",
    "voiceErrorNoMatch": "没有听清，再说一次",
    "voiceErrorBusy": "系统识别正忙，请稍后再试",
@@ -6876,7 +6981,7 @@ index 4e1f7f6a..34b13041 100644
    "voiceErrorTooManyRequests": "语音识别请求太频繁，请稍后再试",
    "voiceErrorDisconnected": "系统识别服务已断开",
    "voiceErrorLanguageUnsupported": "系统识别不支持这种语言",
-@@ -24256,7 +24454,7 @@
+@@ -24256,7 +24455,7 @@
      }
    },
    "voiceModelDeleteTitle": "删除语音模型？",
@@ -6885,7 +6990,7 @@ index 4e1f7f6a..34b13041 100644
    "voiceModelDeleteFailed": "没能删除语音模型，请重试",
    "voiceModelDeleteStopping": "下载还在停止，请稍后再删",
    "voiceModelStartedToast": "语音模型开始下载 · 约 {size}",
-@@ -24294,8 +24492,8 @@
+@@ -24294,14 +24493,15 @@
    },
    "voiceModelNoticePreparing": "正在校验语音模型",
    "voiceModelNoticeFailed": "语音模型下载失败，打开 App 重试",
@@ -6896,7 +7001,14 @@ index 4e1f7f6a..34b13041 100644
    "voiceModeCloud": "其他云端服务",
    "voiceModeCloudHint": "OpenAI 兼容的语音转写接口，例如 Whisper、硅基流动",
    "voiceCloudSection": "云端识别服务",
-@@ -24470,7 +24668,7 @@
+   "voiceCloudFooter": "录音会发给这个服务识别。Key 只存在这台手机上。",
+   "voiceCloudBaseHelper": "填到 /v1 为止，App 会请求 …/audio/transcriptions",
+   "voiceCloudModelHelper": "例如 whisper-1、FunAudioLLM/SenseVoiceSmall",
++  "voiceCloudInvalidUrl": "请填写以 https:// 或 http:// 开头的完整服务地址",
+   "voiceScribeReadFailed": "没能读取语音设置，请重试。",
+   "voiceScribeSavedReadFailed": "已保存，刷新后可查看最新设置。",
+   "voiceScribeSaveUnconfirmed": "没能确认保存，请刷新或重试。",
+@@ -24470,7 +24670,7 @@
    "workshopAbout": "简介",
    "workshopNoDescription": "作者没有写简介。",
    "workshopSource": "来源",
@@ -6906,7 +7018,7 @@ index 4e1f7f6a..34b13041 100644
      "placeholders": {
        "version": {
 diff --git a/app/lib/l10n/gen/app_localizations.dart b/app/lib/l10n/gen/app_localizations.dart
-index 903ba11a..91f81ffd 100644
+index 903ba11a..e8bbd01a 100644
 --- a/app/lib/l10n/gen/app_localizations.dart
 +++ b/app/lib/l10n/gen/app_localizations.dart
 @@ -124,13 +124,13 @@ abstract class L10n {
@@ -8557,7 +8669,16 @@ index 903ba11a..91f81ffd 100644
    String get speechCloudNotice;
  
    /// No description provided for @speechCloudNotSetUp.
-@@ -54692,7 +55430,7 @@ abstract class L10n {
+@@ -54689,10 +55427,16 @@ abstract class L10n {
+   /// **'服务地址非 HTTPS，为防泄露不会发送 Key。'**
+   String get speechInsecure;
+ 
++  /// No description provided for @speechCloudNoticeRemote.
++  ///
++  /// In zh, this message translates to:
++  /// **'语音将由深云云端转写为文字；可在语音设置中更换识别方式。'**
++  String get speechCloudNoticeRemote;
++
    /// The star prompt's first line. hours is the whole hours of use so far, rounded down; 0 is half an hour (the first ask comes after 30 minutes). The word joiner keeps the ~ on the line of the word before it.
    ///
    /// In zh, this message translates to:
@@ -8566,7 +8687,7 @@ index 903ba11a..91f81ffd 100644
    String starPromptTitle(int hours);
  
    /// No description provided for @starPromptBody.
-@@ -54776,19 +55514,19 @@ abstract class L10n {
+@@ -54776,19 +55520,19 @@ abstract class L10n {
    /// No description provided for @starSettingsTitle.
    ///
    /// In zh, this message translates to:
@@ -8589,7 +8710,7 @@ index 903ba11a..91f81ffd 100644
    String get starMonthBody;
  
    /// No description provided for @starMonthPlea.
-@@ -54848,7 +55586,7 @@ abstract class L10n {
+@@ -54848,7 +55592,7 @@ abstract class L10n {
    /// No description provided for @stateDiagnosticsSubject.
    ///
    /// In zh, this message translates to:
@@ -8598,7 +8719,7 @@ index 903ba11a..91f81ffd 100644
    String get stateDiagnosticsSubject;
  
    /// No description provided for @stateStoragePermission.
-@@ -55286,31 +56024,31 @@ abstract class L10n {
+@@ -55286,31 +56030,31 @@ abstract class L10n {
    /// No description provided for @stateIconMist.
    ///
    /// In zh, this message translates to:
@@ -8635,7 +8756,7 @@ index 903ba11a..91f81ffd 100644
    String get stateAppDisclaimer;
  
    /// No description provided for @stateWallpaper.
-@@ -57122,31 +57860,31 @@ abstract class L10n {
+@@ -57122,31 +57866,31 @@ abstract class L10n {
    /// No description provided for @appSlogan.
    ///
    /// In zh, this message translates to:
@@ -8672,7 +8793,7 @@ index 903ba11a..91f81ffd 100644
    String get statePasteFailed;
  
    /// No description provided for @systemActionsTitle.
-@@ -59552,7 +60290,7 @@ abstract class L10n {
+@@ -59552,7 +60296,7 @@ abstract class L10n {
    /// No description provided for @tavernStorybookMadeWith.
    ///
    /// In zh, this message translates to:
@@ -8681,7 +8802,7 @@ index 903ba11a..91f81ffd 100644
    String get tavernStorybookMadeWith;
  
    /// No description provided for @tavernStorybookContents.
-@@ -64688,7 +65426,7 @@ abstract class L10n {
+@@ -64688,7 +65432,7 @@ abstract class L10n {
    /// No description provided for @updateSettingsOpenFailedMessage.
    ///
    /// In zh, this message translates to:
@@ -8690,7 +8811,7 @@ index 903ba11a..91f81ffd 100644
    String get updateSettingsOpenFailedMessage;
  
    /// No description provided for @updateInstallCancelled.
-@@ -64724,7 +65462,7 @@ abstract class L10n {
+@@ -64724,7 +65468,7 @@ abstract class L10n {
    /// No description provided for @updateSignatureMismatchMessage.
    ///
    /// In zh, this message translates to:
@@ -8699,7 +8820,7 @@ index 903ba11a..91f81ffd 100644
    String get updateSignatureMismatchMessage;
  
    /// No description provided for @updateWrongPackage.
-@@ -64838,7 +65576,7 @@ abstract class L10n {
+@@ -64838,7 +65582,7 @@ abstract class L10n {
    /// No description provided for @updateInstallKeepsData.
    ///
    /// In zh, this message translates to:
@@ -8708,7 +8829,7 @@ index 903ba11a..91f81ffd 100644
    String get updateInstallKeepsData;
  
    /// No description provided for @updateNoCompatiblePackage.
-@@ -64904,7 +65642,7 @@ abstract class L10n {
+@@ -64904,7 +65648,7 @@ abstract class L10n {
    /// No description provided for @updateAllowInstall.
    ///
    /// In zh, this message translates to:
@@ -8717,7 +8838,7 @@ index 903ba11a..91f81ffd 100644
    String get updateAllowInstall;
  
    /// No description provided for @updateAllowInstallMessage.
-@@ -64958,13 +65696,13 @@ abstract class L10n {
+@@ -64958,13 +65702,13 @@ abstract class L10n {
    /// No description provided for @updateExportApkMessage.
    ///
    /// In zh, this message translates to:
@@ -8733,7 +8854,7 @@ index 903ba11a..91f81ffd 100644
    String updateExportApkDone(String path);
  
    /// No description provided for @updateExportApkFailed.
-@@ -65045,6 +65783,18 @@ abstract class L10n {
+@@ -65045,6 +65789,18 @@ abstract class L10n {
    /// **'手动打开安装程序'**
    String get updateDesktopOpenInstaller;
  
@@ -8752,7 +8873,7 @@ index 903ba11a..91f81ffd 100644
    /// No description provided for @usageStatsTitle.
    ///
    /// In zh, this message translates to:
-@@ -65054,13 +65804,13 @@ abstract class L10n {
+@@ -65054,13 +65810,13 @@ abstract class L10n {
    /// No description provided for @usageStatsSection.
    ///
    /// In zh, this message translates to:
@@ -8768,7 +8889,7 @@ index 903ba11a..91f81ffd 100644
    String get usageStatsFooter;
  
    /// No description provided for @usageNoticeBody.
-@@ -65072,19 +65822,19 @@ abstract class L10n {
+@@ -65072,19 +65828,19 @@ abstract class L10n {
    /// No description provided for @usageUpgradeNotice.
    ///
    /// In zh, this message translates to:
@@ -8791,7 +8912,7 @@ index 903ba11a..91f81ffd 100644
    String get usageV4Notice;
  
    /// No description provided for @usageUpgradeLearn.
-@@ -66182,7 +66932,7 @@ abstract class L10n {
+@@ -66182,7 +66938,7 @@ abstract class L10n {
    /// No description provided for @viewTipShareIn.
    ///
    /// In zh, this message translates to:
@@ -8800,7 +8921,7 @@ index 903ba11a..91f81ffd 100644
    String get viewTipShareIn;
  
    /// No description provided for @viewTipShareSelect.
-@@ -66602,7 +67352,7 @@ abstract class L10n {
+@@ -66602,7 +67358,7 @@ abstract class L10n {
    /// No description provided for @viewContinueHeader.
    ///
    /// In zh, this message translates to:
@@ -8809,7 +8930,7 @@ index 903ba11a..91f81ffd 100644
    String viewContinueHeader(String value);
  
    /// No description provided for @viewContinueUser.
-@@ -66698,7 +67448,7 @@ abstract class L10n {
+@@ -66698,7 +67454,7 @@ abstract class L10n {
    /// No description provided for @viewShareLinkText.
    ///
    /// In zh, this message translates to:
@@ -8818,7 +8939,7 @@ index 903ba11a..91f81ffd 100644
    String viewShareLinkText(String first, String second);
  
    /// No description provided for @viewShareEmpty.
-@@ -66722,7 +67472,7 @@ abstract class L10n {
+@@ -66722,7 +67478,7 @@ abstract class L10n {
    /// No description provided for @viewShareFileHint.
    ///
    /// In zh, this message translates to:
@@ -8827,7 +8948,7 @@ index 903ba11a..91f81ffd 100644
    String get viewShareFileHint;
  
    /// No description provided for @viewShareWebHint.
-@@ -68698,7 +69448,7 @@ abstract class L10n {
+@@ -68698,7 +69454,7 @@ abstract class L10n {
    /// No description provided for @voiceModeAutoHint.
    ///
    /// In zh, this message translates to:
@@ -8836,7 +8957,7 @@ index 903ba11a..91f81ffd 100644
    String get voiceModeAutoHint;
  
    /// No description provided for @voiceModeSystemHint.
-@@ -68824,7 +69574,7 @@ abstract class L10n {
+@@ -68824,7 +69580,7 @@ abstract class L10n {
    /// No description provided for @voiceErrorPermission.
    ///
    /// In zh, this message translates to:
@@ -8845,7 +8966,7 @@ index 903ba11a..91f81ffd 100644
    String get voiceErrorPermission;
  
    /// No description provided for @voiceErrorTooManyRequests.
-@@ -69046,7 +69796,7 @@ abstract class L10n {
+@@ -69046,7 +69802,7 @@ abstract class L10n {
    /// No description provided for @voiceModelDeleteBody.
    ///
    /// In zh, this message translates to:
@@ -8854,7 +8975,7 @@ index 903ba11a..91f81ffd 100644
    String get voiceModelDeleteBody;
  
    /// No description provided for @voiceModelDeleteFailed.
-@@ -69106,13 +69856,13 @@ abstract class L10n {
+@@ -69106,13 +69862,13 @@ abstract class L10n {
    /// No description provided for @voiceModeDeepseek.
    ///
    /// In zh, this message translates to:
@@ -8870,7 +8991,20 @@ index 903ba11a..91f81ffd 100644
    String get voiceModeDeepseekHint;
  
    /// No description provided for @voiceModeCloud.
-@@ -69994,7 +70744,7 @@ abstract class L10n {
+@@ -69151,6 +69907,12 @@ abstract class L10n {
+   /// **'例如 whisper-1、FunAudioLLM/SenseVoiceSmall'**
+   String get voiceCloudModelHelper;
+ 
++  /// No description provided for @voiceCloudInvalidUrl.
++  ///
++  /// In zh, this message translates to:
++  /// **'请填写以 https:// 或 http:// 开头的完整服务地址'**
++  String get voiceCloudInvalidUrl;
++
+   /// No description provided for @voiceScribeReadFailed.
+   ///
+   /// In zh, this message translates to:
+@@ -69994,7 +70756,7 @@ abstract class L10n {
    /// No description provided for @workshopMinApp.
    ///
    /// In zh, this message translates to:
@@ -8880,7 +9014,7 @@ index 903ba11a..91f81ffd 100644
  
    /// No description provided for @workshopInstalledVersion.
 diff --git a/app/lib/l10n/gen/app_localizations_en.dart b/app/lib/l10n/gen/app_localizations_en.dart
-index 8eba446b..ce37cabf 100644
+index 8eba446b..43f2e1ef 100644
 --- a/app/lib/l10n/gen/app_localizations_en.dart
 +++ b/app/lib/l10n/gen/app_localizations_en.dart
 @@ -21,10 +21,10 @@ class L10nEn extends L10n {
@@ -10137,7 +10271,16 @@ index 8eba446b..ce37cabf 100644
  
    @override
    String get speechCloudNotSetUp => 'No cloud recognition service is set up';
-@@ -31339,16 +31750,16 @@ class L10nEn extends L10n {
+@@ -31334,21 +31745,25 @@ class L10nEn extends L10n {
+   @override
+   String get speechInsecure => 'Service URL isn\'t HTTPS—won\'t send your key.';
+ 
++  @override
++  String get speechCloudNoticeRemote =>
++      'Audio is transcribed via DeepClub Cloud. You can change the recognition method in Voice settings.';
++
+   @override
+   String starPromptTitle(int hours) {
      String _temp0 = intl.Intl.pluralLogic(
        hours,
        locale: localeName,
@@ -10158,7 +10301,7 @@ index 8eba446b..ce37cabf 100644
  
    @override
    String get starPromptPlea => 'Pretty please~ It really matters!!';
-@@ -31391,14 +31802,14 @@ class L10nEn extends L10n {
+@@ -31391,14 +31806,14 @@ class L10nEn extends L10n {
    String get starPromptLater => 'Maybe later';
  
    @override
@@ -10176,7 +10319,7 @@ index 8eba446b..ce37cabf 100644
  
    @override
    String get starMonthPlea =>
-@@ -31432,7 +31843,7 @@ class L10nEn extends L10n {
+@@ -31432,7 +31847,7 @@ class L10nEn extends L10n {
        'Startup token received, but the local service port isn\'t ready. Check the logs.';
  
    @override
@@ -10185,7 +10328,7 @@ index 8eba446b..ce37cabf 100644
  
    @override
    String get stateStoragePermission => 'No storage permission to save to Downloads';
-@@ -31651,19 +32062,19 @@ class L10nEn extends L10n {
+@@ -31651,19 +32066,19 @@ class L10nEn extends L10n {
    String get statePreparing => 'Provisioning';
  
    @override
@@ -10210,7 +10353,7 @@ index 8eba446b..ce37cabf 100644
  
    @override
    String get stateWallpaper => 'Wallpaper';
-@@ -32744,19 +33155,19 @@ class L10nEn extends L10n {
+@@ -32744,19 +33159,19 @@ class L10nEn extends L10n {
    String get stateProviderTokenCountInvalid => 'Enter a number, like 128K';
  
    @override
@@ -10235,7 +10378,7 @@ index 8eba446b..ce37cabf 100644
  
    @override
    String get systemActionsTitle => 'System actions';
-@@ -34116,7 +34527,7 @@ class L10nEn extends L10n {
+@@ -34116,7 +34531,7 @@ class L10nEn extends L10n {
    }
  
    @override
@@ -10244,7 +10387,7 @@ index 8eba446b..ce37cabf 100644
  
    @override
    String get tavernStorybookContents => 'Contents';
-@@ -37074,7 +37485,7 @@ class L10nEn extends L10n {
+@@ -37074,7 +37489,7 @@ class L10nEn extends L10n {
  
    @override
    String get updateSettingsOpenFailedMessage =>
@@ -10253,7 +10396,7 @@ index 8eba446b..ce37cabf 100644
  
    @override
    String get updateInstallCancelled => 'Installation cancelled';
-@@ -37094,7 +37505,7 @@ class L10nEn extends L10n {
+@@ -37094,7 +37509,7 @@ class L10nEn extends L10n {
  
    @override
    String get updateSignatureMismatchMessage =>
@@ -10262,7 +10405,7 @@ index 8eba446b..ce37cabf 100644
  
    @override
    String get updateWrongPackage => 'This isn’t a DSH package';
-@@ -37159,7 +37570,7 @@ class L10nEn extends L10n {
+@@ -37159,7 +37574,7 @@ class L10nEn extends L10n {
    String get updateNoReleaseNotes => 'No release notes for this version.';
  
    @override
@@ -10271,7 +10414,7 @@ index 8eba446b..ce37cabf 100644
  
    @override
    String get updateNoCompatiblePackage => 'No package for this phone';
-@@ -37194,7 +37605,7 @@ class L10nEn extends L10n {
+@@ -37194,7 +37609,7 @@ class L10nEn extends L10n {
    String get updateReadyToInstall => 'Verified and ready to install.';
  
    @override
@@ -10280,7 +10423,7 @@ index 8eba446b..ce37cabf 100644
  
    @override
    String get updateAllowInstallMessage =>
-@@ -37223,7 +37634,7 @@ class L10nEn extends L10n {
+@@ -37223,7 +37638,7 @@ class L10nEn extends L10n {
  
    @override
    String get updateExportApkMessage =>
@@ -10289,7 +10432,7 @@ index 8eba446b..ce37cabf 100644
  
    @override
    String updateExportApkDone(String path) {
-@@ -37274,27 +37685,35 @@ class L10nEn extends L10n {
+@@ -37274,27 +37689,35 @@ class L10nEn extends L10n {
    @override
    String get updateDesktopOpenInstaller => 'Open installer manually';
  
@@ -10330,7 +10473,7 @@ index 8eba446b..ce37cabf 100644
  
    @override
    String get usageUpgradeLearn => 'Learn more';
-@@ -37443,7 +37862,7 @@ class L10nEn extends L10n {
+@@ -37443,7 +37866,7 @@ class L10nEn extends L10n {
    String get viewBalanceNoAlert => 'Off';
  
    @override
@@ -10339,7 +10482,7 @@ index 8eba446b..ce37cabf 100644
  
    @override
    String get viewBalanceTurnOff => 'Turn off';
-@@ -38036,7 +38455,7 @@ class L10nEn extends L10n {
+@@ -38036,7 +38459,7 @@ class L10nEn extends L10n {
    String get viewTipKeyboard => 'With a keyboard: Ctrl+Enter sends, Esc twice stops';
  
    @override
@@ -10348,7 +10491,7 @@ index 8eba446b..ce37cabf 100644
  
    @override
    String get viewTipShareSelect => 'When sharing a chat, long-press and slide to pick several messages at once';
-@@ -38277,7 +38696,7 @@ class L10nEn extends L10n {
+@@ -38277,7 +38700,7 @@ class L10nEn extends L10n {
  
    @override
    String viewContinueHeader(String value) {
@@ -10357,7 +10500,7 @@ index 8eba446b..ce37cabf 100644
    }
  
    @override
-@@ -38332,7 +38751,7 @@ class L10nEn extends L10n {
+@@ -38332,7 +38755,7 @@ class L10nEn extends L10n {
  
    @override
    String viewShareLinkText(String first, String second) {
@@ -10366,7 +10509,7 @@ index 8eba446b..ce37cabf 100644
    }
  
    @override
-@@ -38351,7 +38770,7 @@ class L10nEn extends L10n {
+@@ -38351,7 +38774,7 @@ class L10nEn extends L10n {
    }
  
    @override
@@ -10375,7 +10518,7 @@ index 8eba446b..ce37cabf 100644
  
    @override
    String get viewShareWebHint => 'Opens in any browser, even offline';
-@@ -39668,7 +40087,7 @@ class L10nEn extends L10n {
+@@ -39668,7 +40091,7 @@ class L10nEn extends L10n {
  
    @override
    String get voiceModeAutoHint =>
@@ -10384,7 +10527,7 @@ index 8eba446b..ce37cabf 100644
  
    @override
    String get voiceModeSystemHint => 'Use the recognition service selected on this phone';
-@@ -39734,7 +40153,8 @@ class L10nEn extends L10n {
+@@ -39734,7 +40157,8 @@ class L10nEn extends L10n {
    String get voiceErrorBusy => 'The system speech service is busy. Try again later.';
  
    @override
@@ -10394,7 +10537,7 @@ index 8eba446b..ce37cabf 100644
  
    @override
    String get voiceErrorTooManyRequests => 'Too many speech requests. Try again later.';
-@@ -39859,7 +40279,7 @@ class L10nEn extends L10n {
+@@ -39859,7 +40283,7 @@ class L10nEn extends L10n {
  
    @override
    String get voiceModelDeleteBody =>
@@ -10403,7 +10546,7 @@ index 8eba446b..ce37cabf 100644
  
    @override
    String get voiceModelDeleteFailed => 'Couldn’t delete the voice model. Try again.';
-@@ -39897,10 +40317,11 @@ class L10nEn extends L10n {
+@@ -39897,10 +40321,11 @@ class L10nEn extends L10n {
    String get voiceModelNoticeFailed => 'Voice model download failed. Open the app to retry.';
  
    @override
@@ -10417,7 +10560,17 @@ index 8eba446b..ce37cabf 100644
  
    @override
    String get voiceModeCloud => 'Another cloud service';
-@@ -40357,7 +40778,7 @@ class L10nEn extends L10n {
+@@ -39920,6 +40345,9 @@ class L10nEn extends L10n {
+   @override
+   String get voiceCloudModelHelper => 'For example whisper-1 or FunAudioLLM/SenseVoiceSmall';
+ 
++  @override
++  String get voiceCloudInvalidUrl => 'Enter a valid URL starting with https:// or http://';
++
+   @override
+   String get voiceScribeReadFailed => 'Could not read voice settings. Retry.';
+ 
+@@ -40357,7 +40785,7 @@ class L10nEn extends L10n {
  
    @override
    String workshopMinApp(String version) {
@@ -10427,7 +10580,7 @@ index 8eba446b..ce37cabf 100644
  
    @override
 diff --git a/app/lib/l10n/gen/app_localizations_es.dart b/app/lib/l10n/gen/app_localizations_es.dart
-index b0ba33ba..50ea0335 100644
+index b0ba33ba..12cb691c 100644
 --- a/app/lib/l10n/gen/app_localizations_es.dart
 +++ b/app/lib/l10n/gen/app_localizations_es.dart
 @@ -11870,6 +11870,409 @@ class L10nEs extends L10n {
@@ -10435,7 +10588,7 @@ index b0ba33ba..50ea0335 100644
    }
  
 +  @override
-+  String get deepClubAccount => 'DeepClub account';
++  String get deepClubAccount => 'Cuenta de DeepClub';
 +
 +  @override
 +  String get deepClubAnnouncement => 'Announcement';
@@ -10483,10 +10636,10 @@ index b0ba33ba..50ea0335 100644
 +  String get deepClubRefresh => 'Refresh account and models';
 +
 +  @override
-+  String get deepClubConnected => 'This phone · Engine ready';
++  String get deepClubConnected => 'Este teléfono · Motor listo';
 +
 +  @override
-+  String get deepClubPreparing => 'Preparing this phone';
++  String get deepClubPreparing => 'Preparando este teléfono';
 +
 +  @override
 +  String get deepClubLocalCredentialsOnly =>
@@ -10578,7 +10731,7 @@ index b0ba33ba..50ea0335 100644
 +  String get deepClubInstalling => 'Preparing the runtime';
 +
 +  @override
-+  String get deepClubLocalRuntime => 'Your Agent runs on this phone';
++  String get deepClubLocalRuntime => 'Tu agente se ejecuta en este teléfono';
 +
 +  @override
 +  String get deepClubRuntimeFailed => 'Runtime preparation failed. Retry to continue.';
@@ -10603,7 +10756,7 @@ index b0ba33ba..50ea0335 100644
 +      'Sign in with the same DeepClub account as your computer. The local engine stays uninstalled.';
 +
 +  @override
-+  String get deepClubRemoteReady => 'Ready to connect to your computer';
++  String get deepClubRemoteReady => 'Listo para conectar a tu ordenador';
 +
 +  @override
 +  String get deepClubRemoteCredentialsOnly =>
@@ -10738,7 +10891,7 @@ index b0ba33ba..50ea0335 100644
 +  String get deepClubStepFailed => 'Failed';
 +
 +  @override
-+  String get deepClubSignInToContinue => 'Sign in to get started';
++  String get deepClubSignInToContinue => 'Inicia sesión para continuar';
 +
 +  @override
 +  String get deepClubNeedsAttention => 'Action needed';
@@ -10849,6 +11002,15 @@ index b0ba33ba..50ea0335 100644
  
    @override
    String get harmonyVoiceSystemUnavailable => 'El reconocimiento de voz del sistema no está disponible';
+@@ -21840,7 +22243,7 @@ class L10nEs extends L10n {
+   String get phoneSafeAutoSettingsHint => 'Se activa automáticamente tras fallos de inicio repetidos';
+ 
+   @override
+-  String get phoneAccentMist => 'Bruma';
++  String get phoneAccentMist => 'Rojo DeepClub';
+ 
+   @override
+   String get phoneAccentDaiqing => 'Verdiazul';
 @@ -27162,6 +27565,9 @@ class L10nEs extends L10n {
    @override
    String get remoteDirectoryAbsolutePath => 'Escribe la ruta completa, p. ej., /root/workspace o C:/Users/me';
@@ -10916,7 +11078,18 @@ index b0ba33ba..50ea0335 100644
  
    @override
    String get speechCloudNotSetUp => 'No hay ningún servicio de reconocimiento en la nube configurado';
-@@ -37837,6 +38243,14 @@ class L10nEs extends L10n {
+@@ -31720,6 +32126,10 @@ class L10nEs extends L10n {
+   @override
+   String get speechInsecure => 'La URL del servicio no es HTTPS; no se enviará tu clave para protegerla.';
+ 
++  @override
++  String get speechCloudNoticeRemote =>
++      'El audio se transcribe con DeepClub Cloud. Puedes cambiar el método en ajustes de voz.';
++
+   @override
+   String starPromptTitle(int hours) {
+     String _temp0 = intl.Intl.pluralLogic(
+@@ -37837,6 +38247,14 @@ class L10nEs extends L10n {
    @override
    String get updateDesktopOpenInstaller => 'Abrir instalador manualmente';
  
@@ -10931,7 +11104,7 @@ index b0ba33ba..50ea0335 100644
    @override
    String get usageStatsTitle => 'Enviar estadísticas anónimas de uso';
  
-@@ -40337,7 +40751,7 @@ class L10nEs extends L10n {
+@@ -40337,7 +40755,7 @@ class L10nEs extends L10n {
  
    @override
    String get voiceModeAutoHint =>
@@ -10940,7 +11113,7 @@ index b0ba33ba..50ea0335 100644
  
    @override
    String get voiceModeSystemHint => 'Usa el servicio de reconocimiento seleccionado en este teléfono';
-@@ -40404,7 +40818,8 @@ class L10nEs extends L10n {
+@@ -40404,7 +40822,8 @@ class L10nEs extends L10n {
    String get voiceErrorBusy => 'El servicio de voz del sistema está ocupado. Inténtalo más tarde.';
  
    @override
@@ -10950,7 +11123,7 @@ index b0ba33ba..50ea0335 100644
  
    @override
    String get voiceErrorTooManyRequests => 'Demasiadas solicitudes de voz. Inténtalo más tarde.';
-@@ -40529,7 +40944,7 @@ class L10nEs extends L10n {
+@@ -40529,7 +40948,7 @@ class L10nEs extends L10n {
  
    @override
    String get voiceModelDeleteBody =>
@@ -10959,7 +11132,7 @@ index b0ba33ba..50ea0335 100644
  
    @override
    String get voiceModelDeleteFailed => 'No se pudo eliminar el modelo de voz. Inténtalo de nuevo.';
-@@ -40567,10 +40982,10 @@ class L10nEs extends L10n {
+@@ -40567,10 +40986,10 @@ class L10nEs extends L10n {
    String get voiceModelNoticeFailed => 'Error al descargar el modelo de voz. Abre la app para reintentar.';
  
    @override
@@ -10972,8 +11145,18 @@ index b0ba33ba..50ea0335 100644
  
    @override
    String get voiceModeCloud => 'Otro servicio en la nube';
+@@ -40590,6 +41009,9 @@ class L10nEs extends L10n {
+   @override
+   String get voiceCloudModelHelper => 'Por ejemplo: whisper-1 o FunAudioLLM/SenseVoiceSmall';
+ 
++  @override
++  String get voiceCloudInvalidUrl => 'Introduce una URL válida que empiece por https:// o http://';
++
+   @override
+   String get voiceScribeReadFailed => 'No se pudo leer la configuración de voz. Inténtalo de nuevo.';
+ 
 diff --git a/app/lib/l10n/gen/app_localizations_ja.dart b/app/lib/l10n/gen/app_localizations_ja.dart
-index 807b0918..f18b76d9 100644
+index 807b0918..a109cec7 100644
 --- a/app/lib/l10n/gen/app_localizations_ja.dart
 +++ b/app/lib/l10n/gen/app_localizations_ja.dart
 @@ -11210,6 +11210,407 @@ class L10nJa extends L10n {
@@ -10981,7 +11164,7 @@ index 807b0918..f18b76d9 100644
    }
  
 +  @override
-+  String get deepClubAccount => 'DeepClub account';
++  String get deepClubAccount => 'DeepClubアカウント';
 +
 +  @override
 +  String get deepClubAnnouncement => 'Announcement';
@@ -11029,10 +11212,10 @@ index 807b0918..f18b76d9 100644
 +  String get deepClubRefresh => 'Refresh account and models';
 +
 +  @override
-+  String get deepClubConnected => 'This phone · Engine ready';
++  String get deepClubConnected => 'この端末 · エンジン準備完了';
 +
 +  @override
-+  String get deepClubPreparing => 'Preparing this phone';
++  String get deepClubPreparing => 'この端末を準備中';
 +
 +  @override
 +  String get deepClubLocalCredentialsOnly =>
@@ -11124,7 +11307,7 @@ index 807b0918..f18b76d9 100644
 +  String get deepClubInstalling => 'Preparing the runtime';
 +
 +  @override
-+  String get deepClubLocalRuntime => 'Your Agent runs on this phone';
++  String get deepClubLocalRuntime => 'この端末でエージェントを実行';
 +
 +  @override
 +  String get deepClubRuntimeFailed => 'Runtime preparation failed. Retry to continue.';
@@ -11149,7 +11332,7 @@ index 807b0918..f18b76d9 100644
 +      'Sign in with the same DeepClub account as your computer. The local engine stays uninstalled.';
 +
 +  @override
-+  String get deepClubRemoteReady => 'Ready to connect to your computer';
++  String get deepClubRemoteReady => 'パソコン接続の準備完了';
 +
 +  @override
 +  String get deepClubRemoteCredentialsOnly =>
@@ -11284,7 +11467,7 @@ index 807b0918..f18b76d9 100644
 +  String get deepClubStepFailed => 'Failed';
 +
 +  @override
-+  String get deepClubSignInToContinue => 'Sign in to get started';
++  String get deepClubSignInToContinue => 'ログインして開始';
 +
 +  @override
 +  String get deepClubNeedsAttention => 'Action needed';
@@ -11393,6 +11576,15 @@ index 807b0918..f18b76d9 100644
  
    @override
    String get harmonyVoiceSystemUnavailable => 'システムの音声認識は利用できません';
+@@ -20714,7 +21115,7 @@ class L10nJa extends L10n {
+   String get phoneSafeAutoSettingsHint => '起動失敗が続いたときに自動で有効化';
+ 
+   @override
+-  String get phoneAccentMist => 'ミストブルー';
++  String get phoneAccentMist => 'DeepClubレッド';
+ 
+   @override
+   String get phoneAccentDaiqing => '藍緑';
 @@ -25755,6 +26156,9 @@ class L10nJa extends L10n {
    @override
    String get remoteDirectoryAbsolutePath => 'フルパスを入力（例：/root/workspace または C:/Users/me）';
@@ -11455,7 +11647,17 @@ index 807b0918..f18b76d9 100644
  
    @override
    String get speechCloudNotSetUp => 'クラウド音声認識サービスが未設定です';
-@@ -35684,6 +36088,14 @@ class L10nJa extends L10n {
+@@ -29979,6 +30383,9 @@ class L10nJa extends L10n {
+   @override
+   String get speechInsecure => 'サービスURLがHTTPSではないため、漏えい防止のためキーを送信しません。';
+ 
++  @override
++  String get speechCloudNoticeRemote => '音声は DeepClub Cloud で文字起こしされます。音声設定で認識方式を変更できます。';
++
+   @override
+   String starPromptTitle(int hours) {
+     String _temp0 = intl.Intl.pluralLogic(
+@@ -35684,6 +36091,14 @@ class L10nJa extends L10n {
    @override
    String get updateDesktopOpenInstaller => 'インストーラーを手動で開く';
  
@@ -11470,7 +11672,7 @@ index 807b0918..f18b76d9 100644
    @override
    String get usageStatsTitle => '匿名の利用統計を送信';
  
-@@ -37930,7 +38342,7 @@ class L10nJa extends L10n {
+@@ -37930,7 +38345,7 @@ class L10nJa extends L10n {
    String get voiceModeEngine => '音声モデル';
  
    @override
@@ -11479,7 +11681,7 @@ index 807b0918..f18b76d9 100644
  
    @override
    String get voiceModeSystemHint => '端末の設定で選ばれている音声認識サービスを使用します';
-@@ -37993,7 +38405,7 @@ class L10nJa extends L10n {
+@@ -37993,7 +38408,7 @@ class L10nJa extends L10n {
    String get voiceErrorBusy => 'システム認識が混み合っています。しばらくしてからお試しください';
  
    @override
@@ -11488,7 +11690,7 @@ index 807b0918..f18b76d9 100644
  
    @override
    String get voiceErrorTooManyRequests => '音声認識リクエストが多すぎます。しばらくしてからお試しください';
-@@ -38116,7 +38528,7 @@ class L10nJa extends L10n {
+@@ -38116,7 +38531,7 @@ class L10nJa extends L10n {
    String get voiceModelDeleteTitle => '音声モデルを削除しますか？';
  
    @override
@@ -11497,7 +11699,7 @@ index 807b0918..f18b76d9 100644
  
    @override
    String get voiceModelDeleteFailed => '音声モデルを削除できませんでした。もう一度お試しください';
-@@ -38154,10 +38566,10 @@ class L10nJa extends L10n {
+@@ -38154,10 +38569,10 @@ class L10nJa extends L10n {
    String get voiceModelNoticeFailed => '音声モデルのダウンロードに失敗しました。アプリを開いて再試行してください';
  
    @override
@@ -11510,8 +11712,18 @@ index 807b0918..f18b76d9 100644
  
    @override
    String get voiceModeCloud => 'その他のクラウドサービス';
+@@ -38177,6 +38592,9 @@ class L10nJa extends L10n {
+   @override
+   String get voiceCloudModelHelper => '例：whisper-1、FunAudioLLM/SenseVoiceSmall';
+ 
++  @override
++  String get voiceCloudInvalidUrl => 'https:// または http:// で始まる正しいURLを入力してください';
++
+   @override
+   String get voiceScribeReadFailed => '音声設定を読み込めませんでした。もう一度お試しください。';
+ 
 diff --git a/app/lib/l10n/gen/app_localizations_ko.dart b/app/lib/l10n/gen/app_localizations_ko.dart
-index 19deef99..7eca0fa9 100644
+index 19deef99..b8c176e6 100644
 --- a/app/lib/l10n/gen/app_localizations_ko.dart
 +++ b/app/lib/l10n/gen/app_localizations_ko.dart
 @@ -11236,6 +11236,407 @@ class L10nKo extends L10n {
@@ -11519,7 +11731,7 @@ index 19deef99..7eca0fa9 100644
    }
  
 +  @override
-+  String get deepClubAccount => 'DeepClub account';
++  String get deepClubAccount => 'DeepClub 계정';
 +
 +  @override
 +  String get deepClubAnnouncement => 'Announcement';
@@ -11567,10 +11779,10 @@ index 19deef99..7eca0fa9 100644
 +  String get deepClubRefresh => 'Refresh account and models';
 +
 +  @override
-+  String get deepClubConnected => 'This phone · Engine ready';
++  String get deepClubConnected => '이 기기 · 엔진 준비 완료';
 +
 +  @override
-+  String get deepClubPreparing => 'Preparing this phone';
++  String get deepClubPreparing => '이 기기 준비 중';
 +
 +  @override
 +  String get deepClubLocalCredentialsOnly =>
@@ -11662,7 +11874,7 @@ index 19deef99..7eca0fa9 100644
 +  String get deepClubInstalling => 'Preparing the runtime';
 +
 +  @override
-+  String get deepClubLocalRuntime => 'Your Agent runs on this phone';
++  String get deepClubLocalRuntime => '이 기기에서 에이전트 실행';
 +
 +  @override
 +  String get deepClubRuntimeFailed => 'Runtime preparation failed. Retry to continue.';
@@ -11687,7 +11899,7 @@ index 19deef99..7eca0fa9 100644
 +      'Sign in with the same DeepClub account as your computer. The local engine stays uninstalled.';
 +
 +  @override
-+  String get deepClubRemoteReady => 'Ready to connect to your computer';
++  String get deepClubRemoteReady => '컴퓨터 연결 준비 완료';
 +
 +  @override
 +  String get deepClubRemoteCredentialsOnly =>
@@ -11822,7 +12034,7 @@ index 19deef99..7eca0fa9 100644
 +  String get deepClubStepFailed => 'Failed';
 +
 +  @override
-+  String get deepClubSignInToContinue => 'Sign in to get started';
++  String get deepClubSignInToContinue => '로그인하여 시작';
 +
 +  @override
 +  String get deepClubNeedsAttention => 'Action needed';
@@ -11931,6 +12143,15 @@ index 19deef99..7eca0fa9 100644
  
    @override
    String get harmonyVoiceSystemUnavailable => '시스템 음성 인식을 사용할 수 없어요';
+@@ -20749,7 +21150,7 @@ class L10nKo extends L10n {
+   String get phoneSafeAutoSettingsHint => '시작이 연속 실패하면 자동으로 전환';
+ 
+   @override
+-  String get phoneAccentMist => '미스트';
++  String get phoneAccentMist => 'DeepClub 레드';
+ 
+   @override
+   String get phoneAccentDaiqing => '청록';
 @@ -25803,6 +26204,9 @@ class L10nKo extends L10n {
    @override
    String get remoteDirectoryAbsolutePath => '/root/workspace 또는 C:/Users/me 같은 전체 경로를 입력하세요';
@@ -11993,7 +12214,17 @@ index 19deef99..7eca0fa9 100644
  
    @override
    String get speechCloudNotSetUp => '클라우드 음성 인식 서비스가 아직 설정되지 않았어요';
-@@ -35743,6 +36147,14 @@ class L10nKo extends L10n {
+@@ -30032,6 +30436,9 @@ class L10nKo extends L10n {
+   @override
+   String get speechInsecure => '서비스 URL이 HTTPS가 아니라 유출 방지를 위해 키를 전송하지 않아요.';
+ 
++  @override
++  String get speechCloudNoticeRemote => '음성은 DeepClub Cloud에서 텍스트로 변환돼요. 음성 설정에서 인식 방식을 바꿀 수 있어요.';
++
+   @override
+   String starPromptTitle(int hours) {
+     String _temp0 = intl.Intl.pluralLogic(
+@@ -35743,6 +36150,14 @@ class L10nKo extends L10n {
    @override
    String get updateDesktopOpenInstaller => '설치 프로그램 직접 열기';
  
@@ -12008,7 +12239,7 @@ index 19deef99..7eca0fa9 100644
    @override
    String get usageStatsTitle => '익명 사용 통계 보내기';
  
-@@ -37989,7 +38401,7 @@ class L10nKo extends L10n {
+@@ -37989,7 +38404,7 @@ class L10nKo extends L10n {
    String get voiceModeEngine => '음성 모델';
  
    @override
@@ -12017,7 +12248,7 @@ index 19deef99..7eca0fa9 100644
  
    @override
    String get voiceModeSystemHint => '기기 설정에 선택된 음성 인식 서비스를 사용해요';
-@@ -38052,7 +38464,7 @@ class L10nKo extends L10n {
+@@ -38052,7 +38467,7 @@ class L10nKo extends L10n {
    String get voiceErrorBusy => '시스템 인식이 사용 중이에요. 잠시 후 다시 시도해 주세요';
  
    @override
@@ -12026,7 +12257,7 @@ index 19deef99..7eca0fa9 100644
  
    @override
    String get voiceErrorTooManyRequests => '음성 인식 요청이 너무 많아요. 잠시 후 다시 시도해 주세요';
-@@ -38175,7 +38587,7 @@ class L10nKo extends L10n {
+@@ -38175,7 +38590,7 @@ class L10nKo extends L10n {
    String get voiceModelDeleteTitle => '음성 모델을 삭제할까요?';
  
    @override
@@ -12035,7 +12266,7 @@ index 19deef99..7eca0fa9 100644
  
    @override
    String get voiceModelDeleteFailed => '음성 모델을 삭제하지 못했어요. 다시 시도해 주세요';
-@@ -38213,10 +38625,10 @@ class L10nKo extends L10n {
+@@ -38213,10 +38628,10 @@ class L10nKo extends L10n {
    String get voiceModelNoticeFailed => '음성 모델 다운로드 실패, 앱을 열어 다시 시도해 주세요';
  
    @override
@@ -12048,8 +12279,18 @@ index 19deef99..7eca0fa9 100644
  
    @override
    String get voiceModeCloud => '기타 클라우드 서비스';
+@@ -38236,6 +38651,9 @@ class L10nKo extends L10n {
+   @override
+   String get voiceCloudModelHelper => '예: whisper-1, FunAudioLLM/SenseVoiceSmall';
+ 
++  @override
++  String get voiceCloudInvalidUrl => 'https:// 또는 http://로 시작하는 올바른 주소를 입력하세요';
++
+   @override
+   String get voiceScribeReadFailed => '음성 설정을 불러오지 못했어요. 다시 시도해 주세요.';
+ 
 diff --git a/app/lib/l10n/gen/app_localizations_ru.dart b/app/lib/l10n/gen/app_localizations_ru.dart
-index 46f1d2ce..e551ff89 100644
+index 46f1d2ce..6c15d78f 100644
 --- a/app/lib/l10n/gen/app_localizations_ru.dart
 +++ b/app/lib/l10n/gen/app_localizations_ru.dart
 @@ -12212,6 +12212,409 @@ class L10nRu extends L10n {
@@ -12057,7 +12298,7 @@ index 46f1d2ce..e551ff89 100644
    }
  
 +  @override
-+  String get deepClubAccount => 'DeepClub account';
++  String get deepClubAccount => 'Аккаунт DeepClub';
 +
 +  @override
 +  String get deepClubAnnouncement => 'Announcement';
@@ -12105,10 +12346,10 @@ index 46f1d2ce..e551ff89 100644
 +  String get deepClubRefresh => 'Refresh account and models';
 +
 +  @override
-+  String get deepClubConnected => 'This phone · Engine ready';
++  String get deepClubConnected => 'Этот телефон · Движок готов';
 +
 +  @override
-+  String get deepClubPreparing => 'Preparing this phone';
++  String get deepClubPreparing => 'Подготовка устройства';
 +
 +  @override
 +  String get deepClubLocalCredentialsOnly =>
@@ -12200,7 +12441,7 @@ index 46f1d2ce..e551ff89 100644
 +  String get deepClubInstalling => 'Preparing the runtime';
 +
 +  @override
-+  String get deepClubLocalRuntime => 'Your Agent runs on this phone';
++  String get deepClubLocalRuntime => 'Агент работает на этом телефоне';
 +
 +  @override
 +  String get deepClubRuntimeFailed => 'Runtime preparation failed. Retry to continue.';
@@ -12225,7 +12466,7 @@ index 46f1d2ce..e551ff89 100644
 +      'Sign in with the same DeepClub account as your computer. The local engine stays uninstalled.';
 +
 +  @override
-+  String get deepClubRemoteReady => 'Ready to connect to your computer';
++  String get deepClubRemoteReady => 'Готово к подключению к компьютеру';
 +
 +  @override
 +  String get deepClubRemoteCredentialsOnly =>
@@ -12360,7 +12601,7 @@ index 46f1d2ce..e551ff89 100644
 +  String get deepClubStepFailed => 'Failed';
 +
 +  @override
-+  String get deepClubSignInToContinue => 'Sign in to get started';
++  String get deepClubSignInToContinue => 'Войдите, чтобы продолжить';
 +
 +  @override
 +  String get deepClubNeedsAttention => 'Action needed';
@@ -12471,6 +12712,15 @@ index 46f1d2ce..e551ff89 100644
  
    @override
    String get harmonyVoiceSystemUnavailable => 'Системное распознавание речи недоступно';
+@@ -22393,7 +22796,7 @@ class L10nRu extends L10n {
+   String get phoneSafeAutoSettingsHint => 'Включать после повторных сбоев запуска';
+ 
+   @override
+-  String get phoneAccentMist => 'Туман';
++  String get phoneAccentMist => 'Красный DeepClub';
+ 
+   @override
+   String get phoneAccentDaiqing => 'Морская волна';
 @@ -27948,6 +28351,9 @@ class L10nRu extends L10n {
    @override
    String get remoteDirectoryAbsolutePath => 'Укажите полный путь, например /root/workspace или C:/Users/me';
@@ -12536,7 +12786,18 @@ index 46f1d2ce..e551ff89 100644
  
    @override
    String get speechCloudNotSetUp => 'Облачный сервис распознавания не настроен';
-@@ -38710,6 +39116,14 @@ class L10nRu extends L10n {
+@@ -32621,6 +33027,10 @@ class L10nRu extends L10n {
+   @override
+   String get speechInsecure => 'URL сервиса не использует HTTPS — ключ не отправляется из соображений безопасности.';
+ 
++  @override
++  String get speechCloudNoticeRemote =>
++      'Аудио распознаётся через DeepClub Cloud. Способ распознавания можно сменить в настройках голоса.';
++
+   @override
+   String starPromptTitle(int hours) {
+     String _temp0 = intl.Intl.pluralLogic(
+@@ -38710,6 +39120,14 @@ class L10nRu extends L10n {
    @override
    String get updateDesktopOpenInstaller => 'Открыть установщик вручную';
  
@@ -12551,7 +12812,7 @@ index 46f1d2ce..e551ff89 100644
    @override
    String get usageStatsTitle => 'Отправлять анонимную статистику';
  
-@@ -41648,7 +42062,7 @@ class L10nRu extends L10n {
+@@ -41648,7 +42066,7 @@ class L10nRu extends L10n {
  
    @override
    String get voiceModeAutoHint =>
@@ -12560,7 +12821,7 @@ index 46f1d2ce..e551ff89 100644
  
    @override
    String get voiceModeSystemHint => 'Использовать сервис распознавания из настроек телефона';
-@@ -41715,7 +42129,8 @@ class L10nRu extends L10n {
+@@ -41715,7 +42133,8 @@ class L10nRu extends L10n {
    String get voiceErrorBusy => 'Системный сервис распознавания занят. Повторите позже.';
  
    @override
@@ -12570,7 +12831,7 @@ index 46f1d2ce..e551ff89 100644
  
    @override
    String get voiceErrorTooManyRequests => 'Слишком много запросов распознавания. Повторите позже.';
-@@ -41840,7 +42255,7 @@ class L10nRu extends L10n {
+@@ -41840,7 +42259,7 @@ class L10nRu extends L10n {
  
    @override
    String get voiceModelDeleteBody =>
@@ -12579,7 +12840,7 @@ index 46f1d2ce..e551ff89 100644
  
    @override
    String get voiceModelDeleteFailed => 'Не удалось удалить голосовую модель. Повторите попытку.';
-@@ -41878,10 +42293,11 @@ class L10nRu extends L10n {
+@@ -41878,10 +42297,11 @@ class L10nRu extends L10n {
    String get voiceModelNoticeFailed => 'Не удалось скачать голосовую модель. Откройте приложение, чтобы повторить.';
  
    @override
@@ -12593,8 +12854,18 @@ index 46f1d2ce..e551ff89 100644
  
    @override
    String get voiceModeCloud => 'Другой облачный сервис';
+@@ -41901,6 +42321,9 @@ class L10nRu extends L10n {
+   @override
+   String get voiceCloudModelHelper => 'Например, whisper-1 или FunAudioLLM/SenseVoiceSmall';
+ 
++  @override
++  String get voiceCloudInvalidUrl => 'Введите корректный URL, начинающийся с https:// или http://';
++
+   @override
+   String get voiceScribeReadFailed => 'Не удалось загрузить настройки голоса. Повторите попытку.';
+ 
 diff --git a/app/lib/l10n/gen/app_localizations_zh.dart b/app/lib/l10n/gen/app_localizations_zh.dart
-index c5c032d6..762032d3 100644
+index c5c032d6..e9f3a35a 100644
 --- a/app/lib/l10n/gen/app_localizations_zh.dart
 +++ b/app/lib/l10n/gen/app_localizations_zh.dart
 @@ -19,10 +19,10 @@ class L10nZh extends L10n {
@@ -13780,7 +14051,15 @@ index c5c032d6..762032d3 100644
  
    @override
    String get speechCloudNotSetUp => '还没设置云端识别服务';
-@@ -29887,9 +30274,9 @@ class L10nZh extends L10n {
+@@ -29882,14 +30269,17 @@ class L10nZh extends L10n {
+   @override
+   String get speechInsecure => '服务地址非 HTTPS，为防泄露不会发送 Key。';
+ 
++  @override
++  String get speechCloudNoticeRemote => '语音将由深云云端转写为文字；可在语音设置中更换识别方式。';
++
+   @override
+   String starPromptTitle(int hours) {
      String _temp0 = intl.Intl.pluralLogic(
        hours,
        locale: localeName,
@@ -13793,7 +14072,7 @@ index c5c032d6..762032d3 100644
      );
      return '$_temp0';
    }
-@@ -29934,13 +30321,13 @@ class L10nZh extends L10n {
+@@ -29934,13 +30324,13 @@ class L10nZh extends L10n {
    String get starPromptLater => '下次再说';
  
    @override
@@ -13810,7 +14089,7 @@ index c5c032d6..762032d3 100644
  
    @override
    String get starMonthPlea => '已经有 3.5 万多位朋友点亮了星星，就差你这一颗啦⁠~ 一起助力 AI 普惠的梦想！';
-@@ -29972,7 +30359,7 @@ class L10nZh extends L10n {
+@@ -29972,7 +30362,7 @@ class L10nZh extends L10n {
    String get phoneStartupPortNotReady => '已收到启动标记，但本机端口未就绪，请查看日志。';
  
    @override
@@ -13819,7 +14098,7 @@ index c5c032d6..762032d3 100644
  
    @override
    String get stateStoragePermission => '没有存储权限，存不进「下载」';
-@@ -30191,19 +30578,19 @@ class L10nZh extends L10n {
+@@ -30191,19 +30581,19 @@ class L10nZh extends L10n {
    String get statePreparing => '准备中';
  
    @override
@@ -13844,7 +14123,7 @@ index c5c032d6..762032d3 100644
  
    @override
    String get stateWallpaper => '壁纸';
-@@ -31217,19 +31604,19 @@ class L10nZh extends L10n {
+@@ -31217,19 +31607,19 @@ class L10nZh extends L10n {
    String get stateProviderTokenCountInvalid => '填写数字，如 128K';
  
    @override
@@ -13869,7 +14148,7 @@ index c5c032d6..762032d3 100644
  
    @override
    String get systemActionsTitle => '系统操作';
-@@ -32525,7 +32912,7 @@ class L10nZh extends L10n {
+@@ -32525,7 +32915,7 @@ class L10nZh extends L10n {
    }
  
    @override
@@ -13878,7 +14157,7 @@ index c5c032d6..762032d3 100644
  
    @override
    String get tavernStorybookContents => '目录';
-@@ -35378,7 +35765,7 @@ class L10nZh extends L10n {
+@@ -35378,7 +35768,7 @@ class L10nZh extends L10n {
    String get updateSettingsOpenFailed => '没能打开系统设置';
  
    @override
@@ -13887,7 +14166,7 @@ index c5c032d6..762032d3 100644
  
    @override
    String get updateInstallCancelled => '已取消安装';
-@@ -35396,7 +35783,7 @@ class L10nZh extends L10n {
+@@ -35396,7 +35786,7 @@ class L10nZh extends L10n {
    String get updateSignatureMismatch => '签名不一致，不能直接覆盖';
  
    @override
@@ -13896,7 +14175,7 @@ index c5c032d6..762032d3 100644
  
    @override
    String get updateWrongPackage => '不是 DSH 的安装包';
-@@ -35459,7 +35846,7 @@ class L10nZh extends L10n {
+@@ -35459,7 +35849,7 @@ class L10nZh extends L10n {
    String get updateNoReleaseNotes => '这个版本没有写更新说明。';
  
    @override
@@ -13905,7 +14184,7 @@ index c5c032d6..762032d3 100644
  
    @override
    String get updateNoCompatiblePackage => '没有适合本机的安装包';
-@@ -35494,7 +35881,7 @@ class L10nZh extends L10n {
+@@ -35494,7 +35884,7 @@ class L10nZh extends L10n {
    String get updateReadyToInstall => '校验通过，可以安装了。';
  
    @override
@@ -13914,7 +14193,7 @@ index c5c032d6..762032d3 100644
  
    @override
    String get updateAllowInstallMessage => '在系统设置里打开「安装未知应用」，回来后自动继续。';
-@@ -35522,11 +35909,11 @@ class L10nZh extends L10n {
+@@ -35522,11 +35912,11 @@ class L10nZh extends L10n {
  
    @override
    String get updateExportApkMessage =>
@@ -13928,7 +14207,7 @@ index c5c032d6..762032d3 100644
    }
  
    @override
-@@ -35572,26 +35959,34 @@ class L10nZh extends L10n {
+@@ -35572,26 +35962,34 @@ class L10nZh extends L10n {
    @override
    String get updateDesktopOpenInstaller => '手动打开安装程序';
  
@@ -13968,7 +14247,7 @@ index c5c032d6..762032d3 100644
  
    @override
    String get usageUpgradeLearn => '了解';
-@@ -36276,7 +36671,7 @@ class L10nZh extends L10n {
+@@ -36276,7 +36674,7 @@ class L10nZh extends L10n {
    String get viewTipKeyboard => '接了键盘：Ctrl+Enter 发送，连按两次 Esc 停止';
  
    @override
@@ -13977,7 +14256,7 @@ index c5c032d6..762032d3 100644
  
    @override
    String get viewTipShareSelect => '分享对话时长按再滑动，可以一次选中多条消息';
-@@ -36513,7 +36908,7 @@ class L10nZh extends L10n {
+@@ -36513,7 +36911,7 @@ class L10nZh extends L10n {
  
    @override
    String viewContinueHeader(String value) {
@@ -13986,7 +14265,7 @@ index c5c032d6..762032d3 100644
    }
  
    @override
-@@ -36567,7 +36962,7 @@ class L10nZh extends L10n {
+@@ -36567,7 +36965,7 @@ class L10nZh extends L10n {
  
    @override
    String viewShareLinkText(String first, String second) {
@@ -13995,7 +14274,7 @@ index c5c032d6..762032d3 100644
    }
  
    @override
-@@ -36584,7 +36979,7 @@ class L10nZh extends L10n {
+@@ -36584,7 +36982,7 @@ class L10nZh extends L10n {
    }
  
    @override
@@ -14004,7 +14283,7 @@ index c5c032d6..762032d3 100644
  
    @override
    String get viewShareWebHint => '任何浏览器都能打开，不用联网';
-@@ -37817,7 +38212,7 @@ class L10nZh extends L10n {
+@@ -37817,7 +38215,7 @@ class L10nZh extends L10n {
    String get voiceModeEngine => '语音模型';
  
    @override
@@ -14013,7 +14292,7 @@ index c5c032d6..762032d3 100644
  
    @override
    String get voiceModeSystemHint => '使用手机设置中的识别服务';
-@@ -37880,7 +38275,7 @@ class L10nZh extends L10n {
+@@ -37880,7 +38278,7 @@ class L10nZh extends L10n {
    String get voiceErrorBusy => '系统识别正忙，请稍后再试';
  
    @override
@@ -14022,7 +14301,7 @@ index c5c032d6..762032d3 100644
  
    @override
    String get voiceErrorTooManyRequests => '语音识别请求太频繁，请稍后再试';
-@@ -38003,7 +38398,7 @@ class L10nZh extends L10n {
+@@ -38003,7 +38401,7 @@ class L10nZh extends L10n {
    String get voiceModelDeleteTitle => '删除语音模型？';
  
    @override
@@ -14031,7 +14310,7 @@ index c5c032d6..762032d3 100644
  
    @override
    String get voiceModelDeleteFailed => '没能删除语音模型，请重试';
-@@ -38041,10 +38436,10 @@ class L10nZh extends L10n {
+@@ -38041,10 +38439,10 @@ class L10nZh extends L10n {
    String get voiceModelNoticeFailed => '语音模型下载失败，打开 App 重试';
  
    @override
@@ -14044,7 +14323,17 @@ index c5c032d6..762032d3 100644
  
    @override
    String get voiceModeCloud => '其他云端服务';
-@@ -38495,7 +38890,7 @@ class L10nZh extends L10n {
+@@ -38064,6 +38462,9 @@ class L10nZh extends L10n {
+   @override
+   String get voiceCloudModelHelper => '例如 whisper-1、FunAudioLLM/SenseVoiceSmall';
+ 
++  @override
++  String get voiceCloudInvalidUrl => '请填写以 https:// 或 http:// 开头的完整服务地址';
++
+   @override
+   String get voiceScribeReadFailed => '没能读取语音设置，请重试。';
+ 
+@@ -38495,7 +38896,7 @@ class L10nZh extends L10n {
  
    @override
    String workshopMinApp(String version) {
@@ -14951,6 +15240,32 @@ index d166e9a1..267df208 100644
    "phoneSelfCheckSaveFailed": "Could not save the report.",
    "phoneSelfCheckReportHint": "Exported only when you save. Contains fixed results only—no screenshots, recognized text, logs, account data, or run IDs.",
    "phoneSelfCheckRunState": "{state, select, idle{Not started} running{Running partial check} cleaning{Cleaning up (cancel won’t undo sent input)} done{Check ended; see Technical details} cancelled{Cancelled; observed actions stay recorded} other{Status unavailable}}",
+diff --git a/app/lib/l10n/parts/phone_es.arb b/app/lib/l10n/parts/phone_es.arb
+index 76235f0b..aa9c7405 100644
+--- a/app/lib/l10n/parts/phone_es.arb
++++ b/app/lib/l10n/parts/phone_es.arb
+@@ -387,7 +387,7 @@
+   "phoneSafeStartSettingsHint": "Omite plugins para diagnosticar problemas de inicio",
+   "phoneSafeAutoSettings": "Modo seguro automático",
+   "phoneSafeAutoSettingsHint": "Se activa automáticamente tras fallos de inicio repetidos",
+-  "phoneAccentMist": "Bruma",
++  "phoneAccentMist": "Rojo DeepClub",
+   "phoneAccentDaiqing": "Verdiazul",
+   "phoneAccentDusk": "Ocaso",
+   "phoneAccentTurquoise": "Turquesa",
+diff --git a/app/lib/l10n/parts/phone_ja.arb b/app/lib/l10n/parts/phone_ja.arb
+index 24b01f52..4db8f2ef 100644
+--- a/app/lib/l10n/parts/phone_ja.arb
++++ b/app/lib/l10n/parts/phone_ja.arb
+@@ -387,7 +387,7 @@
+   "phoneSafeStartSettingsHint": "プラグインを読み込まずに起動問題を切り分け",
+   "phoneSafeAutoSettings": "自動でセーフモードに入る",
+   "phoneSafeAutoSettingsHint": "起動失敗が続いたときに自動で有効化",
+-  "phoneAccentMist": "ミストブルー",
++  "phoneAccentMist": "DeepClubレッド",
+   "phoneAccentDaiqing": "藍緑",
+   "phoneAccentDusk": "ダスクパープル",
+   "phoneAccentTurquoise": "ターコイズ",
 diff --git a/app/lib/l10n/parts/phone_keep_en.arb b/app/lib/l10n/parts/phone_keep_en.arb
 index 87da7c30..6e12d83e 100644
 --- a/app/lib/l10n/parts/phone_keep_en.arb
@@ -14985,6 +15300,32 @@ index 0f54347f..e343fc01 100644
    "phoneKeepRestoring": "正在重新连接",
    "phoneKeepWaiting": "等通道可用后再连",
    "phoneKeepWaitingService": "等所选服务运行后再连",
+diff --git a/app/lib/l10n/parts/phone_ko.arb b/app/lib/l10n/parts/phone_ko.arb
+index c2a1e176..abb2aa72 100644
+--- a/app/lib/l10n/parts/phone_ko.arb
++++ b/app/lib/l10n/parts/phone_ko.arb
+@@ -387,7 +387,7 @@
+   "phoneSafeStartSettingsHint": "플러그인을 로드하지 않고 시작 문제 점검",
+   "phoneSafeAutoSettings": "자동 안전 모드",
+   "phoneSafeAutoSettingsHint": "시작이 연속 실패하면 자동으로 전환",
+-  "phoneAccentMist": "미스트",
++  "phoneAccentMist": "DeepClub 레드",
+   "phoneAccentDaiqing": "청록",
+   "phoneAccentDusk": "더스크",
+   "phoneAccentTurquoise": "터쿼이즈",
+diff --git a/app/lib/l10n/parts/phone_ru.arb b/app/lib/l10n/parts/phone_ru.arb
+index 27f52864..6fe9820c 100644
+--- a/app/lib/l10n/parts/phone_ru.arb
++++ b/app/lib/l10n/parts/phone_ru.arb
+@@ -387,7 +387,7 @@
+   "phoneSafeStartSettingsHint": "Без плагинов, для диагностики проблем запуска",
+   "phoneSafeAutoSettings": "Автоматический безопасный режим",
+   "phoneSafeAutoSettingsHint": "Включать после повторных сбоев запуска",
+-  "phoneAccentMist": "Туман",
++  "phoneAccentMist": "Красный DeepClub",
+   "phoneAccentDaiqing": "Морская волна",
+   "phoneAccentDusk": "Сумерки",
+   "phoneAccentTurquoise": "Бирюза",
 diff --git a/app/lib/l10n/parts/phone_zh.arb b/app/lib/l10n/parts/phone_zh.arb
 index fb854e1f..7fd14165 100644
 --- a/app/lib/l10n/parts/phone_zh.arb
@@ -15733,7 +16074,7 @@ index 6a8941c8..e98df4f3 100644
      "placeholders": {
        "skill": {
 diff --git a/app/lib/l10n/parts/speech_en.arb b/app/lib/l10n/parts/speech_en.arb
-index a9ebc66b..754968fb 100644
+index a9ebc66b..9d6d92f4 100644
 --- a/app/lib/l10n/parts/speech_en.arb
 +++ b/app/lib/l10n/parts/speech_en.arb
 @@ -15,11 +15,11 @@
@@ -15762,8 +16103,16 @@ index a9ebc66b..754968fb 100644
    "speechCloudNotSetUp": "No cloud recognition service is set up",
    "speechCallTile": "Voice call",
    "speechCallSection": "Voice calls",
+@@ -136,5 +136,6 @@
+   "speechCallVisualRing": "Ring",
+   "speechCallVisualMono": "Line",
+   "speechCallVisualGlass": "Orb",
+-  "speechInsecure": "Service URL isn't HTTPS—won't send your key."
++  "speechInsecure": "Service URL isn't HTTPS—won't send your key.",
++  "speechCloudNoticeRemote": "Audio is transcribed via DeepClub Cloud. You can change the recognition method in Voice settings."
+ }
 diff --git a/app/lib/l10n/parts/speech_es.arb b/app/lib/l10n/parts/speech_es.arb
-index 9a56d6be..0684bb75 100644
+index 9a56d6be..c967466b 100644
 --- a/app/lib/l10n/parts/speech_es.arb
 +++ b/app/lib/l10n/parts/speech_es.arb
 @@ -15,11 +15,11 @@
@@ -15792,8 +16141,16 @@ index 9a56d6be..0684bb75 100644
    "speechCloudNotSetUp": "No hay ningún servicio de reconocimiento en la nube configurado",
    "speechCallTile": "Llamada de voz",
    "speechCallSection": "Llamadas de voz",
+@@ -108,5 +108,6 @@
+   "speechCallVisualRing": "Anillo",
+   "speechCallVisualMono": "Línea",
+   "speechCallVisualGlass": "Orbe",
+-  "speechInsecure": "La URL del servicio no es HTTPS; no se enviará tu clave para protegerla."
++  "speechInsecure": "La URL del servicio no es HTTPS; no se enviará tu clave para protegerla.",
++  "speechCloudNoticeRemote": "El audio se transcribe con DeepClub Cloud. Puedes cambiar el método en ajustes de voz."
+ }
 diff --git a/app/lib/l10n/parts/speech_ja.arb b/app/lib/l10n/parts/speech_ja.arb
-index 3f3b072e..ac56dfc0 100644
+index 3f3b072e..e9a386df 100644
 --- a/app/lib/l10n/parts/speech_ja.arb
 +++ b/app/lib/l10n/parts/speech_ja.arb
 @@ -15,11 +15,11 @@
@@ -15822,8 +16179,16 @@ index 3f3b072e..ac56dfc0 100644
    "speechCloudNotSetUp": "クラウド音声認識サービスが未設定です",
    "speechCallTile": "音声通話",
    "speechCallSection": "音声通話",
+@@ -108,5 +108,6 @@
+   "speechCallVisualRing": "リング",
+   "speechCallVisualMono": "ライン",
+   "speechCallVisualGlass": "オーブ",
+-  "speechInsecure": "サービスURLがHTTPSではないため、漏えい防止のためキーを送信しません。"
++  "speechInsecure": "サービスURLがHTTPSではないため、漏えい防止のためキーを送信しません。",
++  "speechCloudNoticeRemote": "音声は DeepClub Cloud で文字起こしされます。音声設定で認識方式を変更できます。"
+ }
 diff --git a/app/lib/l10n/parts/speech_ko.arb b/app/lib/l10n/parts/speech_ko.arb
-index fc6618e0..a8bf5da7 100644
+index fc6618e0..81b9c2e9 100644
 --- a/app/lib/l10n/parts/speech_ko.arb
 +++ b/app/lib/l10n/parts/speech_ko.arb
 @@ -15,11 +15,11 @@
@@ -15852,8 +16217,16 @@ index fc6618e0..a8bf5da7 100644
    "speechCloudNotSetUp": "클라우드 음성 인식 서비스가 아직 설정되지 않았어요",
    "speechCallTile": "음성 통화",
    "speechCallSection": "음성 통화",
+@@ -108,5 +108,6 @@
+   "speechCallVisualRing": "링",
+   "speechCallVisualMono": "라인",
+   "speechCallVisualGlass": "오브",
+-  "speechInsecure": "서비스 URL이 HTTPS가 아니라 유출 방지를 위해 키를 전송하지 않아요."
++  "speechInsecure": "서비스 URL이 HTTPS가 아니라 유출 방지를 위해 키를 전송하지 않아요.",
++  "speechCloudNoticeRemote": "음성은 DeepClub Cloud에서 텍스트로 변환돼요. 음성 설정에서 인식 방식을 바꿀 수 있어요."
+ }
 diff --git a/app/lib/l10n/parts/speech_ru.arb b/app/lib/l10n/parts/speech_ru.arb
-index 01d29579..4575d978 100644
+index 01d29579..50efb391 100644
 --- a/app/lib/l10n/parts/speech_ru.arb
 +++ b/app/lib/l10n/parts/speech_ru.arb
 @@ -15,11 +15,11 @@
@@ -15882,8 +16255,16 @@ index 01d29579..4575d978 100644
    "speechCloudNotSetUp": "Облачный сервис распознавания не настроен",
    "speechCallTile": "Голосовой звонок",
    "speechCallSection": "Голосовые звонки",
+@@ -108,5 +108,6 @@
+   "speechCallVisualRing": "Кольцо",
+   "speechCallVisualMono": "Линия",
+   "speechCallVisualGlass": "Сфера",
+-  "speechInsecure": "URL сервиса не использует HTTPS — ключ не отправляется из соображений безопасности."
++  "speechInsecure": "URL сервиса не использует HTTPS — ключ не отправляется из соображений безопасности.",
++  "speechCloudNoticeRemote": "Аудио распознаётся через DeepClub Cloud. Способ распознавания можно сменить в настройках голоса."
+ }
 diff --git a/app/lib/l10n/parts/speech_zh.arb b/app/lib/l10n/parts/speech_zh.arb
-index bd358a09..3bec598d 100644
+index bd358a09..9604b1bc 100644
 --- a/app/lib/l10n/parts/speech_zh.arb
 +++ b/app/lib/l10n/parts/speech_zh.arb
 @@ -15,11 +15,11 @@
@@ -15912,6 +16293,14 @@ index bd358a09..3bec598d 100644
    "speechCloudNotSetUp": "还没设置云端识别服务",
    "speechCallTile": "语音通话",
    "speechCallSection": "语音通话",
+@@ -136,5 +136,6 @@
+   "speechCallVisualRing": "光环",
+   "speechCallVisualMono": "细线",
+   "speechCallVisualGlass": "光球",
+-  "speechInsecure": "服务地址非 HTTPS，为防泄露不会发送 Key。"
++  "speechInsecure": "服务地址非 HTTPS，为防泄露不会发送 Key。",
++  "speechCloudNoticeRemote": "语音将由深云云端转写为文字；可在语音设置中更换识别方式。"
+ }
 diff --git a/app/lib/l10n/parts/star_en.arb b/app/lib/l10n/parts/star_en.arb
 index 8f0705c2..1d9f4b4a 100644
 --- a/app/lib/l10n/parts/star_en.arb
@@ -16390,7 +16779,7 @@ index 7105d17c..6eb8a48a 100644
    "viewShareMarkdownHint": "纯文本，随处可读",
    "viewShareLinkHint": "端到端加密，服务器看不到内容",
 diff --git a/app/lib/l10n/parts/voice_en.arb b/app/lib/l10n/parts/voice_en.arb
-index feee75f0..2a47d2e5 100644
+index feee75f0..301de793 100644
 --- a/app/lib/l10n/parts/voice_en.arb
 +++ b/app/lib/l10n/parts/voice_en.arb
 @@ -3,7 +3,7 @@
@@ -16420,7 +16809,7 @@ index feee75f0..2a47d2e5 100644
    "voiceModelDeleteFailed": "Couldn’t delete the voice model. Try again.",
    "voiceModelDeleteStopping": "The download is still stopping. Delete again in a moment.",
    "voiceModelStartedToast": "Downloading the voice model · about {size}",
-@@ -78,8 +78,8 @@
+@@ -78,12 +78,13 @@
    "voiceModelNoticeDownloading": "Downloading the voice model {percent}%",
    "voiceModelNoticePreparing": "Checking the voice model",
    "voiceModelNoticeFailed": "Voice model download failed. Open the app to retry.",
@@ -16431,8 +16820,14 @@ index feee75f0..2a47d2e5 100644
    "voiceModeCloud": "Another cloud service",
    "voiceModeCloudHint": "An OpenAI-compatible transcription API, such as Whisper or SiliconFlow",
    "voiceCloudSection": "Cloud recognition service",
+   "voiceCloudFooter": "Recordings are sent to this service. The key stays on this phone.",
+   "voiceCloudBaseHelper": "Up to /v1; the app calls …/audio/transcriptions",
+-  "voiceCloudModelHelper": "For example whisper-1 or FunAudioLLM/SenseVoiceSmall"
++  "voiceCloudModelHelper": "For example whisper-1 or FunAudioLLM/SenseVoiceSmall",
++  "voiceCloudInvalidUrl": "Enter a valid URL starting with https:// or http://"
+ }
 diff --git a/app/lib/l10n/parts/voice_es.arb b/app/lib/l10n/parts/voice_es.arb
-index 9bd9b040..c6da8c7c 100644
+index 9bd9b040..97f96805 100644
 --- a/app/lib/l10n/parts/voice_es.arb
 +++ b/app/lib/l10n/parts/voice_es.arb
 @@ -3,7 +3,7 @@
@@ -16462,7 +16857,7 @@ index 9bd9b040..c6da8c7c 100644
    "voiceModelDeleteFailed": "No se pudo eliminar el modelo de voz. Inténtalo de nuevo.",
    "voiceModelDeleteStopping": "La descarga aún se está deteniendo. Inténtalo de nuevo en un momento.",
    "voiceModelStartedToast": "Descargando modelo de voz · aprox. {size}",
-@@ -71,8 +71,8 @@
+@@ -71,12 +71,13 @@
    "voiceModelNoticeDownloading": "Descargando modelo de voz {percent}%",
    "voiceModelNoticePreparing": "Verificando modelo de voz",
    "voiceModelNoticeFailed": "Error al descargar el modelo de voz. Abre la app para reintentar.",
@@ -16473,8 +16868,14 @@ index 9bd9b040..c6da8c7c 100644
    "voiceModeCloud": "Otro servicio en la nube",
    "voiceModeCloudHint": "API de transcripción compatible con OpenAI, como Whisper o SiliconFlow",
    "voiceCloudSection": "Servicio de reconocimiento en la nube",
+   "voiceCloudFooter": "Las grabaciones se envían a este servicio. La clave se guarda solo en este teléfono.",
+   "voiceCloudBaseHelper": "Hasta /v1; la app solicitará …/audio/transcriptions",
+-  "voiceCloudModelHelper": "Por ejemplo: whisper-1 o FunAudioLLM/SenseVoiceSmall"
++  "voiceCloudModelHelper": "Por ejemplo: whisper-1 o FunAudioLLM/SenseVoiceSmall",
++  "voiceCloudInvalidUrl": "Introduce una URL válida que empiece por https:// o http://"
+ }
 diff --git a/app/lib/l10n/parts/voice_ja.arb b/app/lib/l10n/parts/voice_ja.arb
-index dff0453e..20ab515d 100644
+index dff0453e..04b26e68 100644
 --- a/app/lib/l10n/parts/voice_ja.arb
 +++ b/app/lib/l10n/parts/voice_ja.arb
 @@ -3,7 +3,7 @@
@@ -16504,7 +16905,7 @@ index dff0453e..20ab515d 100644
    "voiceModelDeleteFailed": "音声モデルを削除できませんでした。もう一度お試しください",
    "voiceModelDeleteStopping": "ダウンロードを停止中です。少し待ってから削除してください",
    "voiceModelStartedToast": "音声モデルのダウンロードを開始しました・約{size}",
-@@ -71,8 +71,8 @@
+@@ -71,12 +71,13 @@
    "voiceModelNoticeDownloading": "音声モデルをダウンロード中 {percent}%",
    "voiceModelNoticePreparing": "音声モデルを検証中",
    "voiceModelNoticeFailed": "音声モデルのダウンロードに失敗しました。アプリを開いて再試行してください",
@@ -16515,8 +16916,14 @@ index dff0453e..20ab515d 100644
    "voiceModeCloud": "その他のクラウドサービス",
    "voiceModeCloudHint": "WhisperやSiliconFlowなどのOpenAI互換音声文字起こしAPI",
    "voiceCloudSection": "クラウド認識サービス",
+   "voiceCloudFooter": "録音はこのサービスへ送信して認識されます。キーはこの端末内にのみ保存されます。",
+   "voiceCloudBaseHelper": "/v1 まで入力してください。アプリは …/audio/transcriptions を呼び出します",
+-  "voiceCloudModelHelper": "例：whisper-1、FunAudioLLM/SenseVoiceSmall"
++  "voiceCloudModelHelper": "例：whisper-1、FunAudioLLM/SenseVoiceSmall",
++  "voiceCloudInvalidUrl": "https:// または http:// で始まる正しいURLを入力してください"
+ }
 diff --git a/app/lib/l10n/parts/voice_ko.arb b/app/lib/l10n/parts/voice_ko.arb
-index 61163a67..3023fe65 100644
+index 61163a67..bdc06ddf 100644
 --- a/app/lib/l10n/parts/voice_ko.arb
 +++ b/app/lib/l10n/parts/voice_ko.arb
 @@ -3,7 +3,7 @@
@@ -16546,7 +16953,7 @@ index 61163a67..3023fe65 100644
    "voiceModelDeleteFailed": "음성 모델을 삭제하지 못했어요. 다시 시도해 주세요",
    "voiceModelDeleteStopping": "다운로드 중지 처리 중이에요. 잠시 후 삭제해 주세요",
    "voiceModelStartedToast": "음성 모델 다운로드 시작 · 약 {size}",
-@@ -71,8 +71,8 @@
+@@ -71,12 +71,13 @@
    "voiceModelNoticeDownloading": "음성 모델 다운로드 중 {percent}%",
    "voiceModelNoticePreparing": "음성 모델 검증 중",
    "voiceModelNoticeFailed": "음성 모델 다운로드 실패, 앱을 열어 다시 시도해 주세요",
@@ -16557,8 +16964,14 @@ index 61163a67..3023fe65 100644
    "voiceModeCloud": "기타 클라우드 서비스",
    "voiceModeCloudHint": "OpenAI 호환 음성 전사 API(예: Whisper, SiliconFlow)",
    "voiceCloudSection": "클라우드 인식 서비스",
+   "voiceCloudFooter": "녹음이 인식을 위해 이 서비스로 전송돼요. 키는 이 기기에만 저장돼요.",
+   "voiceCloudBaseHelper": "/v1까지만 입력하세요. 앱이 …/audio/transcriptions를 요청해요",
+-  "voiceCloudModelHelper": "예: whisper-1, FunAudioLLM/SenseVoiceSmall"
++  "voiceCloudModelHelper": "예: whisper-1, FunAudioLLM/SenseVoiceSmall",
++  "voiceCloudInvalidUrl": "https:// 또는 http://로 시작하는 올바른 주소를 입력하세요"
+ }
 diff --git a/app/lib/l10n/parts/voice_ru.arb b/app/lib/l10n/parts/voice_ru.arb
-index 5edfea33..b77e9442 100644
+index 5edfea33..716dd07d 100644
 --- a/app/lib/l10n/parts/voice_ru.arb
 +++ b/app/lib/l10n/parts/voice_ru.arb
 @@ -3,7 +3,7 @@
@@ -16588,7 +17001,7 @@ index 5edfea33..b77e9442 100644
    "voiceModelDeleteFailed": "Не удалось удалить голосовую модель. Повторите попытку.",
    "voiceModelDeleteStopping": "Загрузка ещё останавливается. Повторите удаление через секунду.",
    "voiceModelStartedToast": "Загрузка голосовой модели · около {size}",
-@@ -71,8 +71,8 @@
+@@ -71,12 +71,13 @@
    "voiceModelNoticeDownloading": "Загрузка голосовой модели: {percent}%",
    "voiceModelNoticePreparing": "Проверка голосовой модели",
    "voiceModelNoticeFailed": "Не удалось скачать голосовую модель. Откройте приложение, чтобы повторить.",
@@ -16599,8 +17012,14 @@ index 5edfea33..b77e9442 100644
    "voiceModeCloud": "Другой облачный сервис",
    "voiceModeCloudHint": "OpenAI-совместимый API транскрибации, например Whisper или SiliconFlow",
    "voiceCloudSection": "Облачный сервис распознавания",
+   "voiceCloudFooter": "Записи отправляются в этот сервис. Ключ хранится только на этом телефоне.",
+   "voiceCloudBaseHelper": "Укажите путь до /v1; приложение обращается к …/audio/transcriptions",
+-  "voiceCloudModelHelper": "Например, whisper-1 или FunAudioLLM/SenseVoiceSmall"
++  "voiceCloudModelHelper": "Например, whisper-1 или FunAudioLLM/SenseVoiceSmall",
++  "voiceCloudInvalidUrl": "Введите корректный URL, начинающийся с https:// или http://"
+ }
 diff --git a/app/lib/l10n/parts/voice_zh.arb b/app/lib/l10n/parts/voice_zh.arb
-index 092bc3f6..454fa3a6 100644
+index 092bc3f6..c1f97914 100644
 --- a/app/lib/l10n/parts/voice_zh.arb
 +++ b/app/lib/l10n/parts/voice_zh.arb
 @@ -3,7 +3,7 @@
@@ -16630,7 +17049,7 @@ index 092bc3f6..454fa3a6 100644
    "voiceModelDeleteFailed": "没能删除语音模型，请重试",
    "voiceModelDeleteStopping": "下载还在停止，请稍后再删",
    "voiceModelStartedToast": "语音模型开始下载 · 约 {size}",
-@@ -144,8 +144,8 @@
+@@ -144,12 +144,13 @@
    },
    "voiceModelNoticePreparing": "正在校验语音模型",
    "voiceModelNoticeFailed": "语音模型下载失败，打开 App 重试",
@@ -16641,6 +17060,12 @@ index 092bc3f6..454fa3a6 100644
    "voiceModeCloud": "其他云端服务",
    "voiceModeCloudHint": "OpenAI 兼容的语音转写接口，例如 Whisper、硅基流动",
    "voiceCloudSection": "云端识别服务",
+   "voiceCloudFooter": "录音会发给这个服务识别。Key 只存在这台手机上。",
+   "voiceCloudBaseHelper": "填到 /v1 为止，App 会请求 …/audio/transcriptions",
+-  "voiceCloudModelHelper": "例如 whisper-1、FunAudioLLM/SenseVoiceSmall"
++  "voiceCloudModelHelper": "例如 whisper-1、FunAudioLLM/SenseVoiceSmall",
++  "voiceCloudInvalidUrl": "请填写以 https:// 或 http:// 开头的完整服务地址"
+ }
 diff --git a/app/lib/l10n/parts/workshop_en.arb b/app/lib/l10n/parts/workshop_en.arb
 index 0e535c4b..46d21a2b 100644
 --- a/app/lib/l10n/parts/workshop_en.arb
@@ -17690,8 +18115,38 @@ index 54b1d867..898e8ca7 100644
  DeepSeekSpeech? _resolveOhosSpeech(
    DeepSeekSpeechRoute? bridge,
    DshCarrier? carrier,
+diff --git a/app/lib/speech/speech_settings.dart b/app/lib/speech/speech_settings.dart
+index 63b134d0..ccc940db 100644
+--- a/app/lib/speech/speech_settings.dart
++++ b/app/lib/speech/speech_settings.dart
+@@ -52,6 +52,16 @@ final companionEffectiveVoiceProvider = Provider<CompanionVoiceSettings?>((ref)
+ 
+ // ── Cloud recognizer ───────────────────────────────────────────────────────
+ 
++/// Whether [base] is a syntactically valid `http://` or `https://` service URL
++/// with a non-empty host and no embedded whitespace.
++bool cloudBaseValid(String base) {
++  final trimmed = base.trim();
++  if (trimmed.isEmpty || RegExp(r'\s').hasMatch(trimmed)) return false;
++  final uri = Uri.tryParse(trimmed);
++  if (uri == null || !uri.hasScheme || uri.host.isEmpty) return false;
++  return uri.scheme == 'https' || uri.scheme == 'http';
++}
++
+ /// An OpenAI-compatible `/audio/transcriptions` service (OpenAI's Whisper,
+ /// SiliconFlow's SenseVoice, Groq, most self-hosted Whisper servers).
+ class CloudAsrSettings {
+@@ -61,7 +71,7 @@ class CloudAsrSettings {
+   final String key;
+   final String model;
+ 
+-  bool get configured => base.trim().isNotEmpty && model.trim().isNotEmpty;
++  bool get configured => cloudBaseValid(base) && model.trim().isNotEmpty;
+ 
+   CloudAsrSettings copyWith({String? base, String? key, String? model}) =>
+       CloudAsrSettings(base: base ?? this.base, key: key ?? this.key, model: model ?? this.model);
 diff --git a/app/lib/speech/voice_cloud.dart b/app/lib/speech/voice_cloud.dart
-index 007b2f05..e736ef92 100644
+index 007b2f05..622fc2bb 100644
 --- a/app/lib/speech/voice_cloud.dart
 +++ b/app/lib/speech/voice_cloud.dart
 @@ -12,9 +12,9 @@ import 'package:flutter/foundation.dart';
@@ -17706,7 +18161,20 @@ index 007b2f05..e736ef92 100644
  import '../state/voice_settings.dart';
  import 'deepseek_speech.dart';
  import 'speech_settings.dart';
-@@ -130,11 +130,8 @@ final voiceCloudProvider = Provider<VoiceCloudResolver>((ref) {
+@@ -56,10 +56,9 @@ class DeepSeekVoiceCloud implements VoiceCloud {
+ 
+ /// A key may only travel encrypted, or to this device itself (a local server).
+ bool cloudBaseSafe(String base) {
+-  final uri = Uri.tryParse(base.trim());
+-  if (uri == null || !uri.hasScheme) return false;
++  if (!cloudBaseValid(base)) return false;
++  final uri = Uri.parse(base.trim());
+   if (uri.scheme == 'https') return true;
+-  if (uri.scheme != 'http') return false;
+   final host = uri.host.toLowerCase();
+   return host == 'localhost' || host == '127.0.0.1' || host == '::1' || host == '[::1]';
+ }
+@@ -130,11 +129,8 @@ final voiceCloudProvider = Provider<VoiceCloudResolver>((ref) {
    return (mode) async {
      switch (mode) {
        case VoiceMode.deepseek || VoiceMode.auto:
@@ -17720,7 +18188,7 @@ index 007b2f05..e736ef92 100644
        case VoiceMode.cloud:
          final settings = await ref.read(cloudAsrProvider.notifier).ready();
          return settings.configured ? OpenAiVoiceCloud(settings, ref.read(deepSeekSpeechHttpProvider)) : null;
-@@ -150,11 +147,8 @@ final voiceCloudProvider = Provider<VoiceCloudResolver>((ref) {
+@@ -150,11 +146,8 @@ final voiceCloudProvider = Provider<VoiceCloudResolver>((ref) {
  final voiceCloudLikelyProvider = Provider<bool Function()>(
    (ref) =>
        () => switch (ref.read(voiceSettingsProvider)) {
@@ -20116,10 +20584,28 @@ index d6022950..f22f238a 100644
  /// its own build scope so [ChatScreen.build] does not subscribe to [MediaQuery.of].
  class _ZeroInsetPluginOverlay extends StatelessWidget {
 diff --git a/app/lib/ui/chat/composer.dart b/app/lib/ui/chat/composer.dart
-index 3cd43988..a3c75e1d 100644
+index 3cd43988..ede24cbc 100644
 --- a/app/lib/ui/chat/composer.dart
 +++ b/app/lib/ui/chat/composer.dart
-@@ -402,8 +402,8 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
+@@ -229,6 +229,17 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
+   // Keep the editor and its input connection when the footer changes the layout.
+   final _fieldKey = GlobalKey();
+   late final _draftEmpty = ValueNotifier(widget.controller.text.trim().isEmpty);
++  bool _voiceWasActive = false;
++  bool _dismissNoticeOnVoiceDone = false;
++
++  void _voiceChanged() {
++    final active = widget.voice?.active ?? false;
++    if (_voiceWasActive && !active && _dismissNoticeOnVoiceDone) {
++      _dismissNoticeOnVoiceDone = false;
++      if (mounted) ScaffoldMessenger.maybeOf(context)?.hideCurrentSnackBar();
++    }
++    _voiceWasActive = active;
++  }
+ 
+   void _draftChanged() {
+     _draftEmpty.value = widget.controller.text.trimLeft().isEmpty;
+@@ -402,8 +413,8 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
      if (isDesktop && onDesktopPaste != null && !dictating && isDesktopPasteKeyEvent(event)) {
        if (!_pasting) {
          _pasting = true;
@@ -20130,25 +20616,58 @@ index 3cd43988..a3c75e1d 100644
          unawaited(
            performDesktopPaste(
              editable: editable,
-@@ -519,19 +519,43 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
+@@ -455,6 +466,8 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
+     super.initState();
+     widget.controller.addListener(_draftChanged);
+     widget.voice?.onMessage = _voiceMessage;
++    widget.voice?.addListener(_voiceChanged);
++    _voiceWasActive = widget.voice?.active ?? false;
+     widget.focusNode?.addListener(_focusChanged);
+   }
+ 
+@@ -498,7 +511,11 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
+       if (oldWidget.voice?.onMessage == _voiceMessage) {
+         oldWidget.voice?.onMessage = null;
+       }
++      oldWidget.voice?.removeListener(_voiceChanged);
+       widget.voice?.onMessage = _voiceMessage;
++      widget.voice?.addListener(_voiceChanged);
++      _voiceWasActive = widget.voice?.active ?? false;
++      _dismissNoticeOnVoiceDone = false;
+     }
+   }
+ 
+@@ -513,25 +530,54 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
+     if (widget.voice?.onMessage == _voiceMessage) {
+       widget.voice?.onMessage = null;
+     }
++    widget.voice?.removeListener(_voiceChanged);
+     super.dispose();
+   }
+ 
    void _voiceMessage(VoiceMessage message) {
      if (!mounted) return;
      final voice = widget.voice;
++    _dismissNoticeOnVoiceDone = voice?.active ?? false;
 +    final box = context.findRenderObject() as RenderBox?;
-+    final scaffoldBox = Scaffold.maybeOf(context)?.context.findRenderObject() as RenderBox?;
++    final scaffold = Scaffold.maybeOf(context);
++    final scaffoldBox = scaffold?.context.findRenderObject() as RenderBox?;
 +    final media = MediaQuery.of(context);
 +    final double composerTopFromBottom;
-+    if (box != null && box.hasSize && scaffoldBox != null && scaffoldBox.hasSize) {
++    if (box != null && box.hasSize && scaffold != null && scaffoldBox != null && scaffoldBox.hasSize) {
 +      final composerTopInScaffold = scaffoldBox.globalToLocal(box.localToGlobal(Offset.zero)).dy;
-+      final snackBaseline = scaffoldBox.size.height - media.viewInsets.bottom;
++      final scaffoldMedia = MediaQuery.of(scaffold.context);
++      final snackBaseline =
++          scaffoldBox.size.height - math.max(scaffoldMedia.viewInsets.bottom, scaffoldMedia.padding.bottom);
 +      composerTopFromBottom = math.max(0.0, snackBaseline - composerTopInScaffold);
 +    } else {
-+      composerTopFromBottom = (box != null && box.hasSize ? box.size.height : 64.0) + media.padding.bottom + 12.0;
++      composerTopFromBottom = (box != null && box.hasSize ? box.size.height : 64.0) + 12.0;
 +    }
 +    final maxMargin = math.max(88.0, media.size.height * 0.45);
 +    final bottomMargin = math.min(composerTopFromBottom + 12.0, maxMargin);
      ScaffoldMessenger.maybeOf(context)
-       ?..hideCurrentSnackBar()
+-      ?..hideCurrentSnackBar()
++      ?..removeCurrentSnackBar()
        ..showSnackBar(
          SnackBar(
 +          behavior: SnackBarBehavior.floating,
@@ -20362,10 +20881,10 @@ index ee7d9fde..25b80986 100644
      );
    }
 diff --git a/app/lib/ui/chat/voice/chat_voice.dart b/app/lib/ui/chat/voice/chat_voice.dart
-index 9a1cd948..2079b383 100644
+index 9a1cd948..31a22623 100644
 --- a/app/lib/ui/chat/voice/chat_voice.dart
 +++ b/app/lib/ui/chat/voice/chat_voice.dart
-@@ -6,11 +6,12 @@ import 'dart:async';
+@@ -6,8 +6,9 @@ import 'dart:async';
  import 'package:flutter/widgets.dart';
  import 'package:flutter_riverpod/flutter_riverpod.dart';
  
@@ -20375,13 +20894,16 @@ index 9a1cd948..2079b383 100644
 -import '../../../state/account_state.dart';
  import '../../../state/android_features.dart';
  import '../../../state/connection_state.dart';
--import '../../../state/hosts_state.dart' show HostKind, activeHostProvider;
-+import '../../../state/hosts_state.dart' show activeHostProvider;
- import '../../../state/streaming_asr_state.dart';
- import '../../../state/streaming_pcm_state.dart';
- import '../../../state/voice_model_state.dart';
-@@ -39,7 +40,7 @@ VoiceInputController chatVoiceInput(WidgetRef ref, TextEditingController input,
+ import '../../../state/hosts_state.dart' show HostKind, activeHostProvider;
+@@ -37,9 +38,14 @@ VoiceInputController chatVoiceInput(WidgetRef ref, TextEditingController input,
+       return mounted() && ref.read(harmonyLocalVoiceProvider) ? voiceModeOnHarmonyLocal(mode) : mode;
+     },
      harmony: () => ref.read(operatingSystemProvider) == 'ohos',
++    localModelSupported: () =>
++        mounted() &&
++        !ref.read(harmonyLocalVoiceProvider) &&
++        !ref.read(deepClubAccountProvider).remoteOnly &&
++        ref.read(activeHostProvider).kind == HostKind.local,
      cloud: (mode) => ref.read(voiceCloudProvider)(mode),
      cloudLikely: () => ref.read(voiceCloudLikelyProvider)(),
 -    signedIn: () => ref.read(accountProvider).signedIn,
@@ -20389,7 +20911,7 @@ index 9a1cd948..2079b383 100644
      liveWords: (onWords) async {
        final pcm = ref.read(streamingPcmCaptureProvider);
        final asr = ref.read(streamingAsrProvider);
-@@ -72,9 +73,20 @@ VoiceInputController chatVoiceInput(WidgetRef ref, TextEditingController input,
+@@ -72,9 +78,20 @@ VoiceInputController chatVoiceInput(WidgetRef ref, TextEditingController input,
        unawaited(voice.refreshAfterModelChange());
      }
    });
@@ -20413,10 +20935,52 @@ index 9a1cd948..2079b383 100644
      }
    });
 diff --git a/app/lib/ui/chat/voice/voice_controller.dart b/app/lib/ui/chat/voice/voice_controller.dart
-index b4eaaf0e..7f031a66 100644
+index b4eaaf0e..7de10a2e 100644
 --- a/app/lib/ui/chat/voice/voice_controller.dart
 +++ b/app/lib/ui/chat/voice/voice_controller.dart
-@@ -744,7 +744,9 @@ class VoiceInputController extends ChangeNotifier with WidgetsBindingObserver {
+@@ -83,6 +83,7 @@ class VoiceInputController extends ChangeNotifier with WidgetsBindingObserver {
+     Future<VoiceMode> Function()? mode,
+     bool Function()? modelReady,
+     bool Function()? harmony,
++    bool Function()? localModelSupported,
+     this._cloud,
+     this._cloudLikely,
+     this._signedIn,
+@@ -94,6 +95,7 @@ class VoiceInputController extends ChangeNotifier with WidgetsBindingObserver {
+        _inputOwner = inputOwner ?? client,
+        _modelReady = modelReady ?? _noModel,
+        _harmony = harmony ?? _noModel,
++       _localModelSupported = localModelSupported ?? _yesModel,
+        _observing = observeLifecycle {
+     if (_observing) {
+       final binding = WidgetsBinding.instance;
+@@ -113,6 +115,7 @@ class VoiceInputController extends ChangeNotifier with WidgetsBindingObserver {
+ 
+   static Future<VoiceMode> _automatic() async => VoiceMode.auto;
+   static bool _noModel() => false;
++  static bool _yesModel() => true;
+ 
+   /// Optional strict offline provider for the pet foreground fallback.
+   final String? requiredProviderId;
+@@ -135,6 +138,7 @@ class VoiceInputController extends ChangeNotifier with WidgetsBindingObserver {
+   /// HarmonyOS: the recogniser is the system's own, so there is none to choose,
+   /// and its engine has no model to download.
+   final bool Function() _harmony;
++  final bool Function() _localModelSupported;
+ 
+   /// The cloud recognizer for a mode, if any (DeepSeek's, or the person's own).
+   final VoiceCloudResolver? _cloud;
+@@ -524,7 +528,8 @@ class VoiceInputController extends ChangeNotifier with WidgetsBindingObserver {
+       if (prefs.getBool(cloudNoticeKey) == true) return;
+       // Marked as said only once someone is there to hear it.
+       if (_disposed || onMessage == null) return;
+-      _say(VoiceMessage(appL10n.speechCloudNotice, change: true));
++      final notice = _localModelSupported() ? appL10n.speechCloudNotice : appL10n.speechCloudNoticeRemote;
++      _say(VoiceMessage(notice, change: true));
+       await prefs.setBool(cloudNoticeKey, true);
+     } catch (_) {
+       // No preferences: said this time, and again next time.
+@@ -744,7 +749,9 @@ class VoiceInputController extends ChangeNotifier with WidgetsBindingObserver {
        if (_apply(heard, provisional: false)) onRecognized?.call();
      }
      _finish();
@@ -25123,7 +25687,7 @@ index 4e1b7667..778e27bb 100644
        ..restore()
        // Half of it falls outside the clip: a 1 px line just inside the edge.
 diff --git a/app/lib/ui/settings/appearance/appearance_page.dart b/app/lib/ui/settings/appearance/appearance_page.dart
-index 59799aac..e7b5ce76 100644
+index 59799aac..cee474d8 100644
 --- a/app/lib/ui/settings/appearance/appearance_page.dart
 +++ b/app/lib/ui/settings/appearance/appearance_page.dart
 @@ -27,7 +27,6 @@ import '../settings_widgets.dart';
@@ -25134,7 +25698,85 @@ index 59799aac..e7b5ce76 100644
  import 'theme_packs_section.dart';
  import 'tile_style_picker.dart';
  import 'wallpaper_section.dart';
-@@ -114,11 +113,6 @@ class AppearancePage extends ConsumerWidget {
+@@ -51,19 +50,64 @@ class AppearanceEntryTile extends ConsumerWidget {
+       ThemeMode.dark => l10n.commonDark,
+       ThemeMode.system => l10n.commonFollowSystem,
+     };
+-    return SettingsTile(
+-      icon: AppIcons.theme,
+-      tint: tint,
+-      spot: SettingsIndex.entry(SettingsPageId.appearance),
+-      value: Row(
+-        mainAxisSize: MainAxisSize.min,
+-        children: [
+-          AccentDot(color: seed, size: 10),
+-          const SizedBox(width: 6),
+-          Text('${accent.label} · $mode'),
+-        ],
+-      ),
+-      onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AppearancePage())),
++    final spot = SettingsIndex.entry(SettingsPageId.appearance);
++    final summary = '${accent.label} · $mode';
++    final summaryRow = Row(
++      mainAxisSize: MainAxisSize.min,
++      children: [
++        AccentDot(color: seed, size: 10),
++        const SizedBox(width: 6),
++        Flexible(child: Text(summary, maxLines: 1, overflow: TextOverflow.ellipsis)),
++      ],
++    );
++    return LayoutBuilder(
++      builder: (context, constraints) {
++        final theme = Theme.of(context);
++        final scaler = MediaQuery.textScalerOf(context);
++        final direction = Directionality.of(context);
++        double measure(String text, TextStyle? style) {
++          final painter = TextPainter(
++            text: TextSpan(text: text, style: style),
++            textDirection: direction,
++            textScaler: scaler,
++            maxLines: 1,
++          )..layout();
++          final width = painter.width;
++          painter.dispose();
++          return width;
++        }
++
++        const fixedChrome =
++            SettingsMetrics.inset +
++            SettingsMetrics.icon +
++            SettingsMetrics.iconGap +
++            12.0 +
++            16.0 + // AccentDot (10) + gap (6)
++            4.0 +
++            20.0 + // OverviewChevron
++            SettingsMetrics.trailingPad;
++        final titleWidth = measure(spot.title(l10n), settingsTitleStyle(context));
++        final valueWidth = measure(summary, theme.textTheme.bodyMedium);
++        final fitsInline =
++            !constraints.maxWidth.isFinite || titleWidth + valueWidth + fixedChrome <= constraints.maxWidth;
++        return SettingsTile(
++          icon: AppIcons.theme,
++          tint: tint,
++          spot: spot,
++          subtitleWidget: fitsInline
++              ? null
++              : Row(
++                  mainAxisSize: MainAxisSize.min,
++                  children: [
++                    AccentDot(color: seed, size: 9),
++                    const SizedBox(width: 6),
++                    Flexible(child: Text(summary)),
++                  ],
++                ),
++          value: fitsInline ? summaryRow : null,
++          onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AppearancePage())),
++        );
++      },
+     );
+   }
+ }
+@@ -114,11 +158,6 @@ class AppearancePage extends ConsumerWidget {
              if (pictureShortcut) const IconShortcutTile(),
            ],
          ),
@@ -25146,7 +25788,7 @@ index 59799aac..e7b5ce76 100644
          SettingsSection(
            title: l10n.wallpaperTitle,
            footer: Text(WallpaperImport.videosHere ? l10n.wallpaperFooterMedia : l10n.wallpaperFooter),
-@@ -126,7 +120,7 @@ class AppearancePage extends ConsumerWidget {
+@@ -126,7 +165,7 @@ class AppearancePage extends ConsumerWidget {
          ),
          if (includeThemePacks)
            SettingsSection(
@@ -25321,10 +25963,10 @@ index 55077e06..010fd437 100644
  Future<void> openSpot(BuildContext context, SettingSpot spot, {String? sessionId}) =>
      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => spotPage(spot, sessionId: sessionId)));
 diff --git a/app/lib/ui/settings/index/spots.dart b/app/lib/ui/settings/index/spots.dart
-index cdfd0a3e..4deb1f57 100644
+index cdfd0a3e..43730eb7 100644
 --- a/app/lib/ui/settings/index/spots.dart
 +++ b/app/lib/ui/settings/index/spots.dart
-@@ -266,6 +266,37 @@ class SettingSpot {
+@@ -266,6 +266,40 @@ class SettingSpot {
  
  /// The index itself.
  abstract final class SettingsIndex {
@@ -25357,12 +25999,24 @@ index cdfd0a3e..4deb1f57 100644
 +        'fold-turns',
 +        'ask-ai',
 +        'agents',
++        'permission-phone-confirm',
++        'update-auto',
++        'add-ssh-host',
 +      }.contains(spot.id);
 +
    static final Map<SettingsPageId, SettingsPageMeta> pages = {for (final p in _pages) p.id: p};
  
    /// Rows that aren't page entries.
-@@ -694,7 +725,7 @@ final _pages = <SettingsPageMeta>[
+@@ -409,7 +443,7 @@ final _pages = <SettingsPageMeta>[
+   SettingsPageMeta(
+     SettingsPageId.permission,
+     title: (l) => l.featuresPermissions,
+-    group: _ai,
++    group: _general,
+     keywords: (l) => l.searchKwPermission,
+     freq: Freq.medium,
+     links: const ['permission'],
+@@ -694,7 +728,7 @@ final _pages = <SettingsPageMeta>[
    // The overview card.
    SettingsPageMeta(
      SettingsPageId.account,
@@ -25371,7 +26025,7 @@ index cdfd0a3e..4deb1f57 100644
      keywords: (l) => l.searchKwAccount,
      freq: Freq.medium,
      links: const ['account'],
-@@ -725,7 +756,7 @@ abstract final class Spots {
+@@ -725,7 +759,7 @@ abstract final class Spots {
    static final language = SettingSpot(
      'language',
      page: SettingsPageId.hub,
@@ -25549,7 +26203,7 @@ index 26488c42..fbc40b4f 100644
          spot: spot,
          langs: [
 diff --git a/app/lib/ui/settings/search/settings_search_page.dart b/app/lib/ui/settings/search/settings_search_page.dart
-index efdf3173..685b767a 100644
+index efdf3173..51b8cf95 100644
 --- a/app/lib/ui/settings/search/settings_search_page.dart
 +++ b/app/lib/ui/settings/search/settings_search_page.dart
 @@ -94,9 +94,9 @@ class SettingsSearchPage extends ConsumerStatefulWidget {
@@ -25564,6 +26218,15 @@ index efdf3173..685b767a 100644
    ];
  
    @override
+@@ -273,7 +273,7 @@ typedef _IndexKey = ({bool androidFeatures, bool desktop, String locale});
+ final _searchIndexProvider = Provider.autoDispose.family<SettingsSearchIndex, _IndexKey>(
+   (ref, key) => SettingsSearchIndex(
+     spots: [...SettingsIndex.spots, ...ref.watch(_pluginSpotsProvider)],
+-    features: ref.watch(featureSectionsProvider),
++    features: const [],
+     active: AppLocale.lookup(Locale(key.locale.split(RegExp(r'[-_]')).first)),
+     zh: lookupL10n(AppLocale.zhCN),
+     en: lookupL10n(AppLocale.en),
 diff --git a/app/lib/ui/settings/settings_screen.dart b/app/lib/ui/settings/settings_screen.dart
 index b016c035..919a6172 100644
 --- a/app/lib/ui/settings/settings_screen.dart
@@ -26250,6 +26913,175 @@ index b016c035..919a6172 100644
 -  }
 +  Widget build(BuildContext context) => const DeepClubAccountOverview();
  }
+diff --git a/app/lib/ui/settings/settings_widgets.dart b/app/lib/ui/settings/settings_widgets.dart
+index 00bb3b3c..b337860b 100644
+--- a/app/lib/ui/settings/settings_widgets.dart
++++ b/app/lib/ui/settings/settings_widgets.dart
+@@ -117,6 +117,7 @@ class SettingsTile extends StatelessWidget {
+     this.title,
+     this.spot,
+     this.subtitle,
++    this.subtitleWidget,
+     this.value,
+     this.trailing,
+     this.onTap,
+@@ -142,6 +143,10 @@ class SettingsTile extends StatelessWidget {
+   final SettingSpot? spot;
+   final String? subtitle;
+ 
++  /// Optional rich subtitle rendered below [title] (used when a rich value
++  /// would otherwise crowd [title] on narrow screens or large text scales).
++  final Widget? subtitleWidget;
++
+   /// Current value, right-aligned in the secondary colour.
+   final Widget? value;
+ 
+@@ -181,7 +186,9 @@ class SettingsTile extends StatelessWidget {
+         highlightColor: scheme.onSurface.withValues(alpha: 0.05),
+         child: ConstrainedBox(
+           constraints: BoxConstraints(
+-            minHeight: subtitle == null ? SettingsMetrics.rowHeight : SettingsMetrics.rowHeightTwoLine,
++            minHeight: subtitle == null && subtitleWidget == null
++                ? SettingsMetrics.rowHeight
++                : SettingsMetrics.rowHeightTwoLine,
+           ),
+           child: Padding(
+             padding: EdgeInsets.fromLTRB(
+@@ -190,52 +197,90 @@ class SettingsTile extends StatelessWidget {
+               endsInGlyph ? SettingsMetrics.trailingPad : SettingsMetrics.inset,
+               6,
+             ),
+-            child: Row(
+-              children: [
+-                if (leading != null) ...[
+-                  SizedBox.square(
+-                    dimension: SettingsMetrics.icon,
+-                    child: Center(child: leading),
+-                  ),
+-                  const SizedBox(width: SettingsMetrics.iconGap),
+-                ] else if (icon != null) ...[
+-                  tinted ? SettingsIcon(icon, tint: tint, danger: danger) : SettingsLineIcon(icon, danger: danger),
+-                  const SizedBox(width: SettingsMetrics.iconGap),
+-                ],
+-                Expanded(
+-                  child: Column(
+-                    crossAxisAlignment: CrossAxisAlignment.start,
+-                    mainAxisSize: MainAxisSize.min,
+-                    children: [
+-                      Text(
+-                        title,
+-                        maxLines: titleMaxLines,
+-                        overflow: titleMaxLines == null ? null : TextOverflow.ellipsis,
+-                        style: settingsTitleStyle(context)?.copyWith(color: danger ? colors.danger : scheme.onSurface),
++            child: LayoutBuilder(
++              builder: (context, constraints) {
++                final titleStyle = settingsTitleStyle(context)
++                    ?.copyWith(color: danger ? colors.danger : scheme.onSurface);
++                final valueStyle = theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant);
++                double? maxValueWidth;
++                if (value != null && constraints.maxWidth.isFinite) {
++                  final reserved =
++                      ((leading != null || icon != null) ? SettingsMetrics.icon + SettingsMetrics.iconGap : 0.0) +
++                      (showChevron ? 24.0 : 0.0) +
++                      (trailing != null ? 56.0 : 0.0) +
++                      12.0;
++                  final avail = (constraints.maxWidth - reserved).clamp(0.0, double.infinity);
++                  final painter = TextPainter(
++                    text: TextSpan(text: title, style: titleStyle),
++                    textDirection: Directionality.of(context),
++                    textScaler: MediaQuery.textScalerOf(context),
++                    maxLines: 1,
++                  )..layout();
++                  final titleNatural = painter.width;
++                  painter.dispose();
++                  final minTitle = titleNatural < avail * 0.55 ? titleNatural : avail * 0.55;
++                  maxValueWidth = (avail - minTitle).clamp(0.0, avail);
++                }
++                return Row(
++                  children: [
++                    if (leading != null) ...[
++                      SizedBox.square(
++                        dimension: SettingsMetrics.icon,
++                        child: Center(child: leading),
+                       ),
+-                      if (subtitle case final sub?) ...[
+-                        const SizedBox(height: 1),
+-                        Text(sub, style: theme.textTheme.bodySmall?.copyWith(color: colors.textTertiary)),
+-                      ],
++                      const SizedBox(width: SettingsMetrics.iconGap),
++                    ] else if (icon != null) ...[
++                      tinted ? SettingsIcon(icon, tint: tint, danger: danger) : SettingsLineIcon(icon, danger: danger),
++                      const SizedBox(width: SettingsMetrics.iconGap),
+                     ],
+-                  ),
+-                ),
+-                if (value case final value?) ...[
+-                  const SizedBox(width: 12),
+-                  DefaultTextStyle.merge(
+-                    style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+-                    child: value,
+-                  ),
+-                ],
+-                if (trailing case final trailing?) ...[
+-                  const SizedBox(width: 8),
+-                  SwitchTheme(
+-                    data: SwitchTheme.of(context).copyWith(materialTapTargetSize: MaterialTapTargetSize.shrinkWrap),
+-                    child: trailing,
+-                  ),
+-                ],
+-                if (showChevron) ...[const SizedBox(width: 4), const OverviewChevron()],
+-              ],
++                    Expanded(
++                      child: Column(
++                        crossAxisAlignment: CrossAxisAlignment.start,
++                        mainAxisSize: MainAxisSize.min,
++                        children: [
++                          Text(
++                            title,
++                            maxLines: titleMaxLines,
++                            overflow: titleMaxLines == null ? null : TextOverflow.ellipsis,
++                            style: titleStyle,
++                          ),
++                          if (subtitle case final sub?) ...[
++                            const SizedBox(height: 1),
++                            Text(sub, style: theme.textTheme.bodySmall?.copyWith(color: colors.textTertiary)),
++                          ],
++                          if (subtitleWidget case final subWidget?) ...[
++                            const SizedBox(height: 2),
++                            DefaultTextStyle.merge(
++                              style: theme.textTheme.bodySmall?.copyWith(color: colors.textTertiary),
++                              child: subWidget,
++                            ),
++                          ],
++                        ],
++                      ),
++                    ),
++                    if (value case final value?) ...[
++                      const SizedBox(width: 12),
++                      ConstrainedBox(
++                        constraints: BoxConstraints(maxWidth: maxValueWidth ?? double.infinity),
++                        child: DefaultTextStyle.merge(
++                          maxLines: 1,
++                          overflow: TextOverflow.ellipsis,
++                          style: valueStyle,
++                          child: value,
++                        ),
++                      ),
++                    ],
++                    if (trailing case final trailing?) ...[
++                      const SizedBox(width: 8),
++                      SwitchTheme(
++                        data: SwitchTheme.of(context).copyWith(materialTapTargetSize: MaterialTapTargetSize.shrinkWrap),
++                        child: trailing,
++                      ),
++                    ],
++                    if (showChevron) ...[const SizedBox(width: 4), const OverviewChevron()],
++                  ],
++                );
++              },
+             ),
+           ),
+         ),
 diff --git a/app/lib/ui/settings/system_access_page.dart b/app/lib/ui/settings/system_access_page.dart
 index 52154033..f059d570 100644
 --- a/app/lib/ui/settings/system_access_page.dart
@@ -26264,7 +27096,7 @@ index 52154033..f059d570 100644
                    for (final item in accessItemsFor(feature, readings.vendor))
                      if (accessStateOf(item, readings, visited) case final state?)
 diff --git a/app/lib/ui/settings/voice_settings_page.dart b/app/lib/ui/settings/voice_settings_page.dart
-index 28978c91..1bf978c0 100644
+index 28978c91..83b91b75 100644
 --- a/app/lib/ui/settings/voice_settings_page.dart
 +++ b/app/lib/ui/settings/voice_settings_page.dart
 @@ -4,10 +4,11 @@ import 'package:flutter/material.dart';
@@ -26349,7 +27181,7 @@ index 28978c91..1bf978c0 100644
          SettingsSection(
            title: l10n.voiceModeSection,
            footer: harmonyLocal ? Text(l10n.harmonyVoiceLocalLine, key: const ValueKey('voice-local-line')) : null,
-@@ -175,32 +162,38 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
+@@ -175,32 +162,41 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
                SettingsTile(title: voiceModeLabel(l10n, VoiceMode.system), subtitle: l10n.iosVoiceSystemHint),
              if (!wordsForIos)
                for (final mode in VoiceMode.values)
@@ -26383,7 +27215,7 @@ index 28978c91..1bf978c0 100644
 +                        title: voiceModeLabel(l10n, mode),
 +                        subtitle: switch (mode) {
 +                          VoiceMode.auto =>
-+                            noLocalEngine && !remote ? l10n.harmonyVoiceAutoHint : l10n.voiceModeAutoHint,
++                            noLocalEngine || remote ? l10n.harmonyVoiceAutoHint : l10n.voiceModeAutoHint,
 +                          VoiceMode.deepseek => l10n.voiceModeDeepseekHint,
 +                          VoiceMode.system =>
 +                            !ohos
@@ -26402,7 +27234,10 @@ index 28978c91..1bf978c0 100644
 +                            ? () => ScaffoldMessenger.maybeOf(context)
 +                                ?..hideCurrentSnackBar()
 +                                ..showSnackBar(SnackBar(content: Text(l10n.voiceRemoteNotReady)))
-+                            : () => unawaited(settings.setMode(mode, remote: host?.client)),
++                            : () {
++                                ScaffoldMessenger.maybeOf(context)?.hideCurrentSnackBar();
++                                unawaited(settings.setMode(mode, remote: host?.client));
++                              },
                        ),
 -                      onTap: remote && mode == VoiceMode.engine && !ready
 -                          ? null
@@ -26410,7 +27245,7 @@ index 28978c91..1bf978c0 100644
                      ),
                    ),
            ],
-@@ -208,78 +201,12 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
+@@ -208,78 +204,12 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
          if (!wordsForIos && selected == VoiceMode.cloud) const _CloudAsrForm(),
          if (remote)
            RemoteSpeechSettings(key: ObjectKey(host?.client), host: host)
@@ -26490,7 +27325,7 @@ index 28978c91..1bf978c0 100644
        ],
      );
    }
-@@ -335,6 +262,7 @@ class _CloudAsrFormState extends ConsumerState<_CloudAsrForm> {
+@@ -335,6 +265,7 @@ class _CloudAsrFormState extends ConsumerState<_CloudAsrForm> {
  
    void _edited() {
      if (!_filled) return;
@@ -26498,15 +27333,18 @@ index 28978c91..1bf978c0 100644
      _save?.cancel();
      _save = Timer(const Duration(milliseconds: 400), () => unawaited(_store.update(_typed)));
    }
-@@ -342,11 +270,26 @@ class _CloudAsrFormState extends ConsumerState<_CloudAsrForm> {
+@@ -342,11 +273,29 @@ class _CloudAsrFormState extends ConsumerState<_CloudAsrForm> {
    @override
    Widget build(BuildContext context) {
      final l10n = context.l10n;
 +    final colors = DshColors.of(context);
 +    final typed = _typed;
-+    final insecureKey = typed.base.isNotEmpty && typed.key.isNotEmpty && !cloudBaseSafe(typed.base);
++    final invalidBase = typed.base.isNotEmpty && !cloudBaseValid(typed.base);
++    final insecureKey = !invalidBase && typed.base.isNotEmpty && typed.key.isNotEmpty && !cloudBaseSafe(typed.base);
 +    final (String? statusText, Color statusColor) = !_filled
 +        ? (null, colors.textTertiary)
++        : invalidBase
++        ? (l10n.voiceCloudInvalidUrl, colors.danger)
 +        : insecureKey
 +        ? (l10n.speechInsecure, colors.danger)
 +        : typed.configured
@@ -26525,7 +27363,7 @@ index 28978c91..1bf978c0 100644
        obscureText: secret && _obscure,
        obscuringCharacter: '•',
        autocorrect: false,
-@@ -367,7 +310,21 @@ class _CloudAsrFormState extends ConsumerState<_CloudAsrForm> {
+@@ -367,7 +316,21 @@ class _CloudAsrFormState extends ConsumerState<_CloudAsrForm> {
      return SettingsSection(
        key: const ValueKey('voice-cloud-form'),
        title: l10n.voiceCloudSection,
@@ -26548,7 +27386,7 @@ index 28978c91..1bf978c0 100644
        children: [
          FormFieldGroup(
            children: [
-@@ -453,7 +410,14 @@ class VoiceModelCard extends ConsumerWidget {
+@@ -453,7 +416,14 @@ class VoiceModelCard extends ConsumerWidget {
        VoiceModelStatus.waiting when model.wanted => [
          secondary(l10n.commonCancel, () => unawaited(controller.cancel()), key: const ValueKey('voice-model-cancel')),
        ],
@@ -26564,7 +27402,7 @@ index 28978c91..1bf978c0 100644
          primary(
            partial ? l10n.voiceModelResume : l10n.voiceModelDownload,
            () => unawaited(downloadVoiceModel(context, ref)),
-@@ -494,23 +458,48 @@ class VoiceModelCard extends ConsumerWidget {
+@@ -494,23 +464,48 @@ class VoiceModelCard extends ConsumerWidget {
          crossAxisAlignment: CrossAxisAlignment.stretch,
          mainAxisSize: MainAxisSize.min,
          children: [
@@ -26630,7 +27468,7 @@ index 28978c91..1bf978c0 100644
            ),
            if (model.busy) ...[
              const SizedBox(height: 10),
-@@ -776,13 +765,15 @@ class _Actions extends StatelessWidget {
+@@ -776,13 +771,15 @@ class _Actions extends StatelessWidget {
    final List<String> labels;
    final List<Widget> children;
  

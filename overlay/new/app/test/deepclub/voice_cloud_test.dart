@@ -8,6 +8,7 @@ import 'package:dsh_app/deepclub/client_api.dart';
 import 'package:dsh_app/deepclub/voice_cloud.dart';
 import 'package:dsh_app/l10n/l10n.dart';
 import 'package:dsh_app/speech/deepseek_speech.dart';
+import 'package:dsh_app/speech/speech_settings.dart';
 import 'package:dsh_app/speech/voice_cloud.dart';
 import 'package:dsh_app/state/android_features.dart';
 import 'package:dsh_app/state/hosts_state.dart';
@@ -18,6 +19,7 @@ import 'package:dsh_app/ui/chat/voice/voice_bridge.dart';
 import 'package:dsh_app/ui/chat/voice/voice_controller.dart';
 import 'package:dsh_app/ui/settings/index/spots.dart';
 import 'package:dsh_app/ui/settings/search/settings_search.dart';
+import 'package:dsh_app/ui/settings/settings_screen.dart';
 import 'package:dsh_app/ui/settings/voice_settings_page.dart';
 import 'package:dsh_app/ui/speech/speech_ui.dart';
 import 'package:flutter/material.dart';
@@ -519,6 +521,20 @@ void main() {
       await tester.enterText(fields.at(2), 'whisper-1');
       await tester.pump(const Duration(milliseconds: 500));
       expect(find.text(lookupL10n(AppLocale.zhCN).speechInsecure), findsOneWidget);
+
+      // Invalid URLs (missing scheme, missing host, embedded spaces) must never show Ready.
+      for (final badUrl in ['https://', 'api.siliconflow.cn/v1', 'https://api.siliconflow.cn /v1', 'ftp://x.com/v1']) {
+        expect(cloudBaseValid(badUrl), isFalse, reason: badUrl);
+        await tester.enterText(fields.at(0), badUrl);
+        await tester.pump(const Duration(milliseconds: 500));
+        expect(find.text(lookupL10n(AppLocale.zhCN).voiceCloudInvalidUrl), findsOneWidget, reason: badUrl);
+        expect(find.text(lookupL10n(AppLocale.zhCN).voiceModelReady), findsNothing, reason: badUrl);
+      }
+
+      // Valid HTTPS URL switches cleanly to Ready.
+      await tester.enterText(fields.at(0), 'https://api.siliconflow.cn/v1');
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text(lookupL10n(AppLocale.zhCN).voiceModelReady), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
@@ -537,6 +553,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       expect(find.byKey(const ValueKey('voice-model-card')), findsNothing);
+      // Remote gateway auto hint must not advertise a non-existent phone-local voice model.
+      expect(find.text(lookupL10n(AppLocale.zhCN).harmonyVoiceAutoHint), findsOneWidget);
     });
 
     testWidgets('HarmonyOS auto hint and all 6 locales have zero DeepSeek references', (tester) async {
@@ -561,14 +579,56 @@ void main() {
       }
     });
 
-    test('settings search excludes removed voice-call/read-aloud keywords and DeepSeek', () {
-      final zh = lookupL10n(AppLocale.zhCN);
-      final en = lookupL10n(AppLocale.en);
-      final available = SettingsIndex.spots.where(SettingsIndex.available).toList();
-      for (final active in [zh, en]) {
-        for (final query in ['朗读', '语音通话', 'TTS', 'DeepSeek', 'read aloud', 'voice call']) {
-          final hits = searchSettings(query, spots: available, features: const [], active: active, zh: zh, en: en);
-          expect(hits, isEmpty, reason: 'Unexpected search hit for "$query"');
+    test(
+      'settings search excludes removed voice-call/read-aloud keywords, ghost sub-rows, and maps Permission to General',
+      () {
+        final zh = lookupL10n(AppLocale.zhCN);
+        final en = lookupL10n(AppLocale.en);
+        final available = SettingsIndex.spots.where(SettingsIndex.available).toList();
+        for (final active in [zh, en]) {
+          for (final query in [
+            '朗读',
+            '语音通话',
+            'TTS',
+            'DeepSeek',
+            'read aloud',
+            'voice call',
+            '手机操控确认',
+            '自动检查更新',
+            '添加 SSH 主机',
+          ]) {
+            final hits = searchSettings(query, spots: available, features: const [], active: active, zh: zh, en: en);
+            expect(hits, isEmpty, reason: 'Unexpected search hit for "$query"');
+          }
+        }
+        final permPathZh = SettingsIndex.path(SettingsIndex.entry(SettingsPageId.permission), zh);
+        expect(permPathZh, contains(zh.hubGroupGeneral));
+        expect(permPathZh, isNot(contains(zh.hubGroupAi)));
+      },
+    );
+
+    testWidgets('SettingsScreen AppearanceEntryTile fits cleanly without overflow across locales and 2.0x scale', (
+      tester,
+    ) async {
+      for (final (locale, scale) in [
+        (AppLocale.en, 1.0),
+        (AppLocale.ja, 1.0),
+        (AppLocale.es, 1.0),
+        (AppLocale.ru, 1.0),
+        (AppLocale.ko, 1.0),
+        (AppLocale.zhCN, 2.0),
+      ]) {
+        final fixture = DeepClubUiFixture(DeepClubUiScene.account);
+        addTearDown(fixture.close);
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = const Size(360, 800);
+        addTearDown(tester.view.reset);
+
+        await tester.pumpWidget(fixture.app(home: const SettingsScreen(), locale: locale, textScale: scale));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull, reason: 'Overflow for ${locale.languageCode} @${scale}x');
+        if (locale != AppLocale.en && locale != AppLocale.zhCN) {
+          expect(find.text('This phone · Engine ready'), findsNothing, reason: 'Untranslated status in $locale');
         }
       }
     });
@@ -644,21 +704,25 @@ void main() {
       final snackCardRect = tester.getRect(
         find.descendant(of: find.byType(SnackBar), matching: find.byType(Material)).first,
       );
-      expect(snackCardRect.bottom, lessThanOrEqualTo(composerRect.top - 8));
+      final clearance = composerRect.top - snackCardRect.bottom;
+      expect(clearance, inInclusiveRange(8.0, 20.0));
 
-      // Tapping the Stop button on the Composer while the floating SnackBar is visible must stop & transcribe.
+      // Tapping the Stop button on the Composer while the floating SnackBar is visible must stop & transcribe,
+      // and auto-dismiss the listening-phase notice so multi-line text is never occluded.
       final stopBtn = find.bySemanticsLabel(lookupL10n(AppLocale.zhCN).chatStopVoiceInput);
       expect(stopBtn, findsOneWidget);
       await tester.tapAt(tester.getCenter(stopBtn));
       await tester.pumpAndSettle();
       expect(voice.active, isFalse);
       expect(input.text, '点停止键不被遮挡');
+      expect(find.byType(SnackBar), findsNothing);
 
-      // Starting again (re-triggering via force notice) or tapping Change while active must cancel the mic.
+      // Starting again (re-triggering via force notice) and tapping Change while active must cancel the mic.
       input.clear();
       await tester.pump();
       await voice.start();
       voice.onMessage?.call(VoiceMessage(lookupL10n(AppLocale.zhCN).speechCloudNotice, change: true));
+      await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
       expect(voice.active, isTrue);
 
