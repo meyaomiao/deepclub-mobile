@@ -27686,3 +27686,28 @@ index 5aa379ba..f1b6d203 100644
      }
    }
  
+diff --git a/tooling/build-apk.sh b/tooling/build-apk.sh
+index 5674da69..0fe6d72b 100755
+--- a/tooling/build-apk.sh
++++ b/tooling/build-apk.sh
+@@ -217,7 +217,19 @@ fi
+ 
+ # libtawcroot.so for the tawcroot launch method (the default where available), from the pinned tawc commit.
+ # Release builds must carry it; other builds go on without it (the option shows unavailable).
+-if ! python3 -I "$ROOT/runtime/tawcroot/build.py"; then
++# DeepClub's scripts/build-apk.py verifies the checksum-pinned libtawcroot.so imported by
++# scripts/prepare-runtime.py and passes DEEPCLUB_PREBUILT_TAWCROOT=1 to preserve it intact.
++if [[ ${DEEPCLUB_PREBUILT_TAWCROOT:-0} == 1 ]]; then
++  for f in "${flavors[@]}"; do
++    case $f in
++      arm64) abi=arm64-v8a ;;
++      x64) abi=x86_64 ;;
++      *) die "tawcroot: unsupported flavor $f" ;;
++    esac
++    [[ -f "$ROOT/runtime/out-tawcroot/jniLibs/$abi/libtawcroot.so" ]] ||
++      die "tawcroot: prebuilt libtawcroot.so missing for $abi; run scripts/prepare-runtime.py first"
++  done
++elif ! python3 -I "$ROOT/runtime/tawcroot/build.py"; then
+   [[ $mode == release ]] && die "tawcroot: libtawcroot.so did not build"
+   rm -rf "$ROOT/runtime/out-tawcroot" # never package an older build's library
+   echo "build-apk: building without libtawcroot.so; the tawcroot launch option will be unavailable" >&2

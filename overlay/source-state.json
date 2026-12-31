@@ -781,5 +781,6 @@
   "runtime/deepclub-tools/test/settings.test.mjs": "0227102fd1bb620b713b36e2c85572c49fde8109f03d65a047c45970f57bc8c1",
   "runtime/deepclub-tools/test/tools.test.mjs": "f125687dc1a3fd0811e996ca2e60578db5c88d39d971e1be40c8da96b5b440f3",
   "runtime/deepclub-tools/test/web-search-scope.test.mjs": "095a2fb5967ca464c459c7e024842de1198d94d71ad7bc01d652c87332ee47af",
-  "site/share/viewer.js": "44c251d30be8512d3ea591b93655a3d57a0942bc172f02915f5fab6ff2f121dd"
+  "site/share/viewer.js": "44c251d30be8512d3ea591b93655a3d57a0942bc172f02915f5fab6ff2f121dd",
+  "tooling/build-apk.sh": "7d577769c7cb0745098cc4d24303e22a6dcf0f89595fafc37917a9dc0dc1c5d1"
 }

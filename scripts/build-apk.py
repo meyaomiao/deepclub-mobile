@@ -76,7 +76,9 @@ def main():
                f"--dart-define=DEEPCLUB_SOURCE_URL=https://github.com/meyaomiao/deepclub-mobile/tree/{head}"]
     if args.test_origin:
         command.append(f"--dart-define=DEEPCLUB_TEST_ORIGIN={args.test_origin}")
-    subprocess.run(command, cwd=checkout, env=os.environ.copy(), check=True)
+    build_env = os.environ.copy()
+    build_env["DEEPCLUB_PREBUILT_TAWCROOT"] = "1"
+    subprocess.run(command, cwd=checkout, env=build_env, check=True)
     mode = "debug" if args.debug else "release"
     built = checkout / f"app/build/app/outputs/flutter-apk/app-arm64-{mode}.apk"
     output = ROOT / "dist"
