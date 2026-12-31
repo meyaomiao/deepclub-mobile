@@ -35,7 +35,9 @@ class DeepClubVoiceCloud implements VoiceCloud {
 
   static DeepSeekSpeechFailure _mapFailure(DeepClubFailure error) {
     if (error.code == 'login_required') return DeepSeekSpeechFailure.noCredential;
-    if (error.code == 'network_unavailable') return DeepSeekSpeechFailure.network;
+    if (error.code == 'network_unavailable' || error.code == 'upload_timeout') {
+      return DeepSeekSpeechFailure.network;
+    }
     if (error.code == 'audio_too_large') return DeepSeekSpeechFailure.tooLarge;
     if (error.code == 'audio_too_short' || error.code == 'invalid_audio' || error.code == 'speech_rejected') {
       return DeepSeekSpeechFailure.rejected;
@@ -49,6 +51,7 @@ class DeepClubVoiceCloud implements VoiceCloud {
       402 => DeepSeekSpeechFailure.insufficientBalance,
       403 => DeepSeekSpeechFailure.unauthorized,
       400 || 415 => DeepSeekSpeechFailure.rejected,
+      408 => DeepSeekSpeechFailure.network,
       413 => DeepSeekSpeechFailure.tooLarge,
       429 => DeepSeekSpeechFailure.rateLimited,
       409 => DeepSeekSpeechFailure.busy,

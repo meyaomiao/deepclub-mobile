@@ -285,6 +285,8 @@ void main() {
         (413, 'audio_too_large', DeepSeekSpeechFailure.tooLarge),
         (429, 'rate_limited', DeepSeekSpeechFailure.rateLimited),
         (400, 'audio_too_short', DeepSeekSpeechFailure.rejected),
+        (408, 'upload_timeout', DeepSeekSpeechFailure.network),
+        (408, 'http_408', DeepSeekSpeechFailure.network),
         (409, 'client_relay_token_required', DeepSeekSpeechFailure.busy),
         (503, 'speech_unavailable', DeepSeekSpeechFailure.busy),
       ];
@@ -1073,9 +1075,7 @@ void main() {
                     TextButton(
                       key: const ValueKey('push-settings'),
                       onPressed: () {
-                        Navigator.of(context).push(
-                          MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
-                        );
+                        Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const SettingsScreen()));
                       },
                       child: const Text('Settings'),
                     ),
@@ -1090,9 +1090,8 @@ void main() {
                             ..removeCurrentSnackBar()
                             ..showSnackBar(const SnackBar(content: Text('route-own-snack')));
                         });
-                        Navigator.of(context).push(
-                          MaterialPageRoute<void>(builder: (_) => const _ImmediateSnackRoute()),
-                        );
+                        Navigator.of(context)
+                            .push(MaterialPageRoute<void>(builder: (_) => const _ImmediateSnackRoute()));
                       },
                       child: const Text('SnackRoute'),
                     ),
@@ -1132,10 +1131,7 @@ void main() {
         settingsMessenger.showSnackBar(const SnackBar(content: Text('settings-own-snack')));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 200));
-        expect(
-          find.descendant(of: find.byType(SnackBar), matching: find.text('settings-own-snack')),
-          findsOneWidget,
-        );
+        expect(find.descendant(of: find.byType(SnackBar), matching: find.text('settings-own-snack')), findsOneWidget);
 
         pendingTranscribe.completeError(const DeepSeekSpeechError(DeepSeekSpeechFailure.insufficientBalance));
         await stopFuture;
@@ -1143,10 +1139,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 200));
 
         // SettingsScreen's own SnackBar must remain intact and zero voice SnackBar may leak.
-        expect(
-          find.descendant(of: find.byType(SnackBar), matching: find.text('settings-own-snack')),
-          findsOneWidget,
-        );
+        expect(find.descendant(of: find.byType(SnackBar), matching: find.text('settings-own-snack')), findsOneWidget);
         expect(find.text(lookupL10n(AppLocale.zhCN).speechBalance), findsNothing);
         settingsMessenger.removeCurrentSnackBar();
         await tester.pumpAndSettle();
@@ -1172,10 +1165,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text('SnackRouteBody'), findsOneWidget);
         expect(tester.takeException(), isNull);
-        expect(
-          find.descendant(of: find.byType(SnackBar), matching: find.text('route-own-snack')),
-          findsOneWidget,
-        );
+        expect(find.descendant(of: find.byType(SnackBar), matching: find.text('route-own-snack')), findsOneWidget);
         expect(find.text(lookupL10n(AppLocale.zhCN).speechInsecure), findsNothing);
       },
     );
