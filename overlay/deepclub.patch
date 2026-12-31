@@ -34247,7 +34247,7 @@ index 6ee8e146..f00e6f60 100644
  }
  
 diff --git a/app/lib/share_code/conversation_redact.dart b/app/lib/share_code/conversation_redact.dart
-index 04b7f96e..b4f1e117 100644
+index 04b7f96e..6000f443 100644
 --- a/app/lib/share_code/conversation_redact.dart
 +++ b/app/lib/share_code/conversation_redact.dart
 @@ -13,6 +13,8 @@
@@ -34259,7 +34259,7 @@ index 04b7f96e..b4f1e117 100644
  import '../diagnostics/secret_mask.dart' show maskSecrets;
  
  /// How masked characters are drawn: `•` survives Markdown (a `*` run would
-@@ -23,12 +25,20 @@ final _home = RegExp(r'(?<![\w.~-])(/home|/Users)/([A-Za-z0-9._-]+)(?=/|\b)');
+@@ -23,36 +25,158 @@ final _home = RegExp(r'(?<![\w.~-])(/home|/Users)/([A-Za-z0-9._-]+)(?=/|\b)');
  final _winHome = RegExp(r'(?<![\w])([A-Za-z]):\\Users\\([^\\/\s"<>|:*?]+)', caseSensitive: false);
  final _appData = RegExp(r'/data/(?:user/\d+|data)/[A-Za-z0-9._]+(?=/|\b)');
  
@@ -34270,21 +34270,25 @@ index 04b7f96e..b4f1e117 100644
 +/// Matches an identifier followed by `:` or `=` without consuming the value
 +/// (scanning values separately ensures non-secret prose labels like
 +/// `Summary: dbPassword=...` never swallow a secret assignment on the same line).
-+final _assignKey = RegExp(r'''(?<![A-Za-z0-9_.-])([A-Za-z][A-Za-z0-9_.-]*)("?'?)(\s*[:=]\s*)''');
++final _assignKey = RegExp(r'''(?<![A-Za-z0-9_.-])([A-Za-z][A-Za-z0-9_.-]*)((?:["']\]?)?)(\s*[:=]\s*)''');
 +
 +final _unquotedValue = RegExp(r'''^([^\s"',;)}\]]{4,})''');
 +
 +/// `"tokens": ["...", "..."]` / `secrets=["..."]` where the name says it is a secret list.
 +final _secretListAssignment = RegExp(
-+  r'''(?<![A-Za-z0-9_.-])([A-Za-z][A-Za-z0-9_.-]*)("?'?)(\s*[:=]\s*\[)([^\]]+)(\])''',
++  r'''(?<![A-Za-z0-9_.-])([A-Za-z][A-Za-z0-9_.-]*)((?:["']\]?)?)(\s*[:=]\s*\[)([^\]]+)(\])''',
  );
  
-+final _quotedListItem = RegExp(r'''(["'])([^"'\\]{4,})\1''');
++final _quotedListItem = RegExp(r'''(["'])((?:[^"'\\\r\n]|\\.){4,})\1''');
 +
  /// A shell variable or a placeholder, not a value (`$TOKEN`, `${KEY}`,
  /// `<token>`, `***`).
  final _placeholder = RegExp(r'^(?:\$|<|\{|\*|•|%|xxx)', caseSensitive: false);
-@@ -39,20 +49,121 @@ final _authorization = RegExp(
+ 
+ // Require header context so ordinary prose such as "basic usage" stays readable.
+ final _authorization = RegExp(
+-  r'''(\b(?:proxy-)?authorization["']?\s*[:=]\s*["']?(?:Bearer|Basic)\s+)([A-Za-z0-9._~+/=-]+)''',
++  r'''(\b(?:proxy-)?authorization(?:["']\]?)?\s*[:=]\s*["']?(?:Bearer|Basic|Token|Digest|Negotiate)\s+)([A-Za-z0-9._~+/=-]+)''',
    caseSensitive: false,
  );
  
@@ -34330,7 +34334,20 @@ index 04b7f96e..b4f1e117 100644
 +        }
 +        i++;
 +      }
-+      if (endQuote == -1) continue;
++      if (endQuote == -1) {
++        final rawTail = text.substring(valStart + 1, i);
++        final trimmed = rawTail.trim();
++        if (trimmed.length < 4 || _placeholder.hasMatch(trimmed)) continue;
++        final firstWord = trimmed.split(RegExp(r'\s+')).first.toLowerCase();
++        if (key.toLowerCase().endsWith('authorization') && _authSchemes.contains(firstWord)) continue;
++        final keep = trimmed.length > 12 ? 4 : 0;
++        out
++          ..write(text.substring(cursor, valStart + 1))
++          ..write(trimmed.substring(0, keep))
++          ..write(redactMark * 6);
++        cursor = i;
++        continue;
++      }
 +      final value = text.substring(valStart + 1, endQuote);
 +      final trimmed = value.trim();
 +      if (trimmed.length < 4 || _placeholder.hasMatch(trimmed)) continue;
@@ -34411,7 +34428,7 @@ index 04b7f96e..b4f1e117 100644
  /// Home folders and app storage in [text] replaced (see the file comment).
  String redactPaths(String text) {
    if (!text.contains('/') && !text.contains(r'\')) return text;
-@@ -111,13 +222,100 @@ String markdownWithoutImages(String markdown) {
+@@ -111,13 +235,117 @@ String markdownWithoutImages(String markdown) {
    return out.join('\n');
  }
  
@@ -34491,6 +34508,30 @@ index 04b7f96e..b4f1e117 100644
 +  return '${trimmed.substring(0, keep)}${redactMark * 6}';
 +}
 +
++bool _isNonSecretCountKey(String key) {
++  final words = key
++      .replaceAllMapped(RegExp(r'([a-z0-9])([A-Z])'), (m) => '${m[1]} ${m[2]}')
++      .split(RegExp(r'[\s_\-.]+'))
++      .where((w) => w.isNotEmpty)
++      .map((w) => w.toLowerCase())
++      .toList();
++  return words.length >= 2 &&
++      (words.last == 'token' || words.last == 'tokens') &&
++      _nonSecretTokenPrefixes.contains(words[words.length - 2]);
++}
++
++Object? _redactSecretSubtree(Object? value, int maxChars) => switch (value) {
++  final String s => _redactSecretValue(s, maxChars),
++  final List<Object?> list => [for (final v in list.take(200)) _redactSecretSubtree(v, maxChars)],
++  final Map<Object?, Object?> map => {
++    for (final MapEntry(:key, :value) in map.entries.take(200))
++      '$key': _isNonSecretCountKey('$key')
++          ? redactJson(value, maxChars: maxChars)
++          : _redactSecretSubtree(value, maxChars),
++  },
++  _ => value,
++};
++
  /// [value] (a decoded JSON value) with every string redacted and cut to
 -/// [maxChars].
 +/// [maxChars]. Map keys whose names denote credentials have their values
@@ -34502,14 +34543,7 @@ index 04b7f96e..b4f1e117 100644
 -    for (final MapEntry(:key, :value) in map.entries.take(200)) '$key': redactJson(value, maxChars: maxChars),
 +    for (final MapEntry(:key, :value) in map.entries.take(200))
 +      '$key': _isSecretJsonKey('$key')
-+          ? switch (value) {
-+              final String s => _redactSecretValue(s, maxChars),
-+              final List<Object?> list => [
-+                for (final v in list.take(200))
-+                  v is String ? _redactSecretValue(v, maxChars) : redactJson(v, maxChars: maxChars),
-+              ],
-+              _ => redactJson(value, maxChars: maxChars),
-+            }
++          ? _redactSecretSubtree(value, maxChars)
 +          : redactJson(value, maxChars: maxChars),
    },
    _ => value,
@@ -44815,35 +44849,143 @@ index b016c035..e7f169a1 100644
 +  Widget build(BuildContext context) => const DeepClubAccountOverview();
  }
 diff --git a/app/lib/ui/settings/settings_widgets.dart b/app/lib/ui/settings/settings_widgets.dart
-index 00bb3b3c..04a47a73 100644
+index 00bb3b3c..28535de4 100644
 --- a/app/lib/ui/settings/settings_widgets.dart
 +++ b/app/lib/ui/settings/settings_widgets.dart
-@@ -203,6 +203,7 @@ class SettingsTile extends StatelessWidget {
-                   const SizedBox(width: SettingsMetrics.iconGap),
-                 ],
-                 Expanded(
-+                  flex: 2,
-                   child: Column(
-                     crossAxisAlignment: CrossAxisAlignment.start,
-                     mainAxisSize: MainAxisSize.min,
-@@ -222,9 +223,14 @@ class SettingsTile extends StatelessWidget {
-                 ),
-                 if (value case final value?) ...[
-                   const SizedBox(width: 12),
+@@ -2,6 +2,8 @@
+ // SPDX-License-Identifier: MIT
+ // See THIRD_PARTY_NOTICES.md.
+ 
++import 'dart:math' as math;
++
+ import 'package:flutter/material.dart';
+ 
+ import '../../feel/feel.dart';
+@@ -190,52 +192,80 @@ class SettingsTile extends StatelessWidget {
+               endsInGlyph ? SettingsMetrics.trailingPad : SettingsMetrics.inset,
+               6,
+             ),
+-            child: Row(
+-              children: [
+-                if (leading != null) ...[
+-                  SizedBox.square(
+-                    dimension: SettingsMetrics.icon,
+-                    child: Center(child: leading),
+-                  ),
+-                  const SizedBox(width: SettingsMetrics.iconGap),
+-                ] else if (icon != null) ...[
+-                  tinted ? SettingsIcon(icon, tint: tint, danger: danger) : SettingsLineIcon(icon, danger: danger),
+-                  const SizedBox(width: SettingsMetrics.iconGap),
+-                ],
+-                Expanded(
+-                  child: Column(
+-                    crossAxisAlignment: CrossAxisAlignment.start,
+-                    mainAxisSize: MainAxisSize.min,
+-                    children: [
+-                      Text(
+-                        title,
+-                        maxLines: titleMaxLines,
+-                        overflow: titleMaxLines == null ? null : TextOverflow.ellipsis,
+-                        style: settingsTitleStyle(context)?.copyWith(color: danger ? colors.danger : scheme.onSurface),
++            child: LayoutBuilder(
++              builder: (context, constraints) {
++                final titleStyle = settingsTitleStyle(context)?.copyWith(
++                  color: danger ? colors.danger : scheme.onSurface,
++                );
++                double? maxValueWidth;
++                if (value != null && constraints.maxWidth.isFinite) {
++                  final leadingW = (leading != null || icon != null)
++                      ? SettingsMetrics.icon + SettingsMetrics.iconGap
++                      : 0.0;
++                  final trailingW = (trailing != null ? 56.0 : 0.0) + (showChevron ? 22.0 : 0.0);
++                  final avail = math.max(120.0, constraints.maxWidth - leadingW - trailingW - 12.0);
++                  final painter = TextPainter(
++                    text: TextSpan(text: title, style: titleStyle),
++                    maxLines: 1,
++                    textDirection: Directionality.of(context),
++                    textScaler: MediaQuery.textScalerOf(context),
++                  )..layout();
++                  final reservedTitle = math.min(painter.width.ceilToDouble() + 2.0, avail * 0.55);
++                  maxValueWidth = math.max(60.0, avail - reservedTitle);
++                }
++                return Row(
++                  children: [
++                    if (leading != null) ...[
++                      SizedBox.square(
++                        dimension: SettingsMetrics.icon,
++                        child: Center(child: leading),
+                       ),
+-                      if (subtitle case final sub?) ...[
+-                        const SizedBox(height: 1),
+-                        Text(sub, style: theme.textTheme.bodySmall?.copyWith(color: colors.textTertiary)),
+-                      ],
++                      const SizedBox(width: SettingsMetrics.iconGap),
++                    ] else if (icon != null) ...[
++                      tinted ? SettingsIcon(icon, tint: tint, danger: danger) : SettingsLineIcon(icon, danger: danger),
++                      const SizedBox(width: SettingsMetrics.iconGap),
+                     ],
+-                  ),
+-                ),
+-                if (value case final value?) ...[
+-                  const SizedBox(width: 12),
 -                  DefaultTextStyle.merge(
 -                    style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
 -                    child: value,
-+                  Flexible(
-+                    flex: 3,
-+                    child: DefaultTextStyle.merge(
-+                      maxLines: 1,
-+                      overflow: TextOverflow.ellipsis,
-+                      style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
-+                      child: value,
+-                  ),
+-                ],
+-                if (trailing case final trailing?) ...[
+-                  const SizedBox(width: 8),
+-                  SwitchTheme(
+-                    data: SwitchTheme.of(context).copyWith(materialTapTargetSize: MaterialTapTargetSize.shrinkWrap),
+-                    child: trailing,
+-                  ),
+-                ],
+-                if (showChevron) ...[const SizedBox(width: 4), const OverviewChevron()],
+-              ],
++                    Expanded(
++                      child: Column(
++                        crossAxisAlignment: CrossAxisAlignment.start,
++                        mainAxisSize: MainAxisSize.min,
++                        children: [
++                          Text(
++                            title,
++                            maxLines: titleMaxLines,
++                            overflow: titleMaxLines == null ? null : TextOverflow.ellipsis,
++                            style: titleStyle,
++                          ),
++                          if (subtitle case final sub?) ...[
++                            const SizedBox(height: 1),
++                            Text(sub, style: theme.textTheme.bodySmall?.copyWith(color: colors.textTertiary)),
++                          ],
++                        ],
++                      ),
 +                    ),
-                   ),
-                 ],
-                 if (trailing case final trailing?) ...[
++                    if (value case final value?) ...[
++                      const SizedBox(width: 12),
++                      ConstrainedBox(
++                        constraints: BoxConstraints(maxWidth: maxValueWidth ?? double.infinity),
++                        child: DefaultTextStyle.merge(
++                          maxLines: 1,
++                          overflow: TextOverflow.ellipsis,
++                          style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
++                          child: value,
++                        ),
++                      ),
++                    ],
++                    if (trailing case final trailing?) ...[
++                      const SizedBox(width: 8),
++                      SwitchTheme(
++                        data: SwitchTheme.of(context).copyWith(materialTapTargetSize: MaterialTapTargetSize.shrinkWrap),
++                        child: trailing,
++                      ),
++                    ],
++                    if (showChevron) ...[const SizedBox(width: 4), const OverviewChevron()],
++                  ],
++                );
++              },
+             ),
+           ),
+         ),
 diff --git a/app/lib/ui/settings/system_access_page.dart b/app/lib/ui/settings/system_access_page.dart
 index 52154033..f059d570 100644
 --- a/app/lib/ui/settings/system_access_page.dart

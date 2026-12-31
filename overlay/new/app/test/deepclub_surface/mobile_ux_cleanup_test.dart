@@ -806,6 +806,13 @@ void main() {
       'split_plain_bearer_L02B',
       'split_prefixed_json_L03C',
       'split_prefixed_tok_L04D',
+      'NestedMapDbSecret_RT01',
+      'NestedMapAccessTok_RT02',
+      'DjangoAuthToken_RT03',
+      'UnclosedQuotePass_RT04',
+      'SubscriptApiKey_RT05',
+      'EscapedListTok_RT06',
+      'SubscriptDjango_RT07',
     ];
     final advShare = ConversationExport(
       ConversationSource(
@@ -813,7 +820,12 @@ void main() {
         items: [
           UserChatItem(
             seq: 1,
-            text: 'Check credentials: dbPassword=UserColonDbPass_U02B and dbPassword=pw995',
+            text:
+                'Check credentials: dbPassword=UserColonDbPass_U02B and dbPassword=pw995\n'
+                'Authorization: Token DjangoAuthToken_RT03\n'
+                'Authorization: Token \$TOKEN\n'
+                'config[\'api_key\'] = \'SubscriptApiKey_RT05\'\n'
+                'headers["Authorization"] = "Token SubscriptDjango_RT07"',
             images: const [],
             files: const [],
             time: t,
@@ -825,17 +837,28 @@ void main() {
             arguments: '{}',
             status: ToolStatus.succeeded,
             resultParts: [
-              TextPart('Note: api_key=ColonApiKeyVal_C01A\ndbPassword="headPart TailAfterSpace_Q01A"\nHTTP/1.1 200 OK\ndbPassword='),
+              TextPart('Note: api_key=ColonApiKeyVal_C01A\ndbPassword="headPart TailAfterSpace_Q01A"\ndbPassword="UnclosedQuotePass_RT04\n"tokens": ["head\\\\EscapedListTok_RT06"]\nHTTP/1.1 200 OK\ndbPassword='),
               TextPart('SplitPlainChunkLeak_L01A\nAuthorization: Bearer '),
               TextPart('split_plain_bearer_L02B\nConfig: accessToken=AsstColonAccess_X03C\nResponse:\n{"accessToken":"'),
               TextPart('split_prefixed_json_L03C","tokens":["split_prefixed_tok_'),
               TextPart('L04D"]}'),
             ],
           ),
+          const ToolChatItem(
+            seq: 3,
+            callId: 'a2',
+            name: 'mcp__vault__read',
+            arguments: '{}',
+            status: ToolStatus.succeeded,
+            resultParts: [
+              TextPart('{"secrets":{"db":"NestedMapDbSecret_RT01"},"tokens":{"access":"NestedMapAccessTok_RT02","maxTokens":4096}}'),
+            ],
+          ),
         ],
         events: [
           SessionLogEvent.fromJson({'seq': 1, 'type': 'turn/start', 'time': t.millisecondsSinceEpoch, 'data': <String, Object?>{}}),
           SessionLogEvent.fromJson({'seq': 2, 'type': 'tool/call', 'time': t.add(const Duration(seconds: 1)).millisecondsSinceEpoch, 'data': <String, Object?>{}}),
+          SessionLogEvent.fromJson({'seq': 3, 'type': 'tool/call', 'time': t.add(const Duration(seconds: 2)).millisecondsSinceEpoch, 'data': <String, Object?>{}}),
         ],
       ),
     ).build(now: t, tools: true, toolOutput: true);
@@ -847,6 +870,8 @@ void main() {
       expect(advHtml, isNot(contains(secret)), reason: 'Adversarial HTML leaked $secret');
       expect(advMd, isNot(contains(secret)), reason: 'Adversarial MD leaked $secret');
     }
+    expect(advJson, contains(r'Authorization: Token $TOKEN'));
+    expect(advJson, contains('4096'));
   });
 
   test('diagnosticsMarkdown and DiagnosticsBundle report DeepClub sign-in without retired API Key or phone fields', () {
@@ -896,6 +921,22 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull, reason: 'SettingsScreen overflowed in ${locale.languageCode}');
       expect(find.byType(AppearanceEntryTile), findsOneWidget);
+      // Verify tiles with `value` align their right chevron flush with tiles without `value`,
+      // and single-word titles like Notifications stay on one line.
+      final appearanceBox = tester.getRect(find.byType(AppearanceEntryTile));
+      final voiceFinder = find.byKey(const ValueKey('settings-voice'));
+      if (voiceFinder.evaluate().isNotEmpty) {
+        final voiceRect = tester.getRect(voiceFinder);
+        expect((appearanceBox.right - voiceRect.right).abs(), lessThan(1.0));
+        final notifTitle = find.text(AppLocale.l10n.pluginsNotifications);
+        if (notifTitle.evaluate().isNotEmpty) {
+          expect(
+            tester.getSize(notifTitle.first).height,
+            lessThan(30.0),
+            reason: 'Notifications title wrapped in ${locale.languageCode}',
+          );
+        }
+      }
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump();
     }
