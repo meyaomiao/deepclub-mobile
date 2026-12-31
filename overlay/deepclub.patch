@@ -15767,7 +15767,7 @@ index 54b1d867..898e8ca7 100644
    DeepSeekSpeechRoute? bridge,
    DshCarrier? carrier,
 diff --git a/app/lib/state/app_info.dart b/app/lib/state/app_info.dart
-index be2cf425..f88df73b 100644
+index be2cf425..84f87856 100644
 --- a/app/lib/state/app_info.dart
 +++ b/app/lib/state/app_info.dart
 @@ -4,12 +4,12 @@ import '../update/update_config.dart' show updateMirrorOrigin, updateRepo;
@@ -15776,14 +15776,14 @@ index be2cf425..f88df73b 100644
  /// There is no package_info plugin in the dependency set, so the version is a
 -/// constant kept in sync with `pubspec.yaml` (checked by tooling tests). Release builds can
 -/// override it with `--dart-define=DSH_APP_VERSION=1.2.0+7`.
-+/// constant kept in sync with `pubspec.yaml` (`version: 0.2.0+1`). Release builds can
++/// constant kept in sync with `pubspec.yaml` (`version: 0.2.1+1`). Release builds can
 +/// override it: `flutter build apk --dart-define=DSH_APP_VERSION=1.2.0+7`.
  abstract final class AppInfo {
 -  static const version = String.fromEnvironment('DSH_APP_VERSION', defaultValue: '2.3.3+1');
-+  static const version = String.fromEnvironment('DSH_APP_VERSION', defaultValue: '0.2.0+1');
++  static const version = String.fromEnvironment('DSH_APP_VERSION', defaultValue: '0.2.1+1');
  
 -  /// "1.0.0 (1)" for display.
-+  /// "0.2.0 (1)" for display.
++  /// "0.2.1 (1)" for display.
    static String get displayVersion {
      final parts = version.split('+');
      return parts.length == 2 ? '${parts[0]} (${parts[1]})' : version;
@@ -25754,7 +25754,7 @@ index b54e9f5e..ee627189 100644
      if (!ref.mounted) return;
      final local = !enabled && _v4Platform && UsageBuild.active ? ref.read(localConnectionProvider).value?.client : null;
 diff --git a/app/pubspec.yaml b/app/pubspec.yaml
-index 06b735ca..5797aa66 100644
+index 06b735ca..db4339fc 100644
 --- a/app/pubspec.yaml
 +++ b/app/pubspec.yaml
 @@ -1,5 +1,5 @@
@@ -25769,7 +25769,7 @@ index 06b735ca..5797aa66 100644
  # versionCode is the build minute, stamped by tooling/build-apk.sh (see
  # docs/release.md「构建号」). Don't bump it by hand.
 -version: 2.3.3+1
-+version: 0.2.0+1
++version: 0.2.1+1
  
  environment:
    sdk: ^3.13.4
