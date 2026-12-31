@@ -1,3 +1,5 @@
+import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
@@ -9,9 +11,11 @@ import 'package:dsh_app/l10n/l10n.dart';
 import 'package:dsh_app/runtime/runtime_bridge.dart' show RuntimePhase, RuntimeStatus;
 import 'package:dsh_app/runtime/runtime_state.dart';
 import 'package:dsh_app/share_code/conversation_export.dart';
+import 'package:dsh_app/share_code/conversation_html.dart';
 import 'package:dsh_app/share_code/conversation_redact.dart';
 import 'package:dsh_app/share_code/conversation_share.dart';
-import 'package:dsh_client/dsh_client.dart' show SessionLogEvent, ToolChatItem, ToolStatus, UserChatItem;
+import 'package:dsh_app/ui/replay/continue_chat.dart' show conversationMarkdown;
+import 'package:dsh_client/dsh_client.dart' show SessionLogEvent, TextPart, ToolChatItem, ToolStatus, UserChatItem;
 import 'package:dsh_app/state/android_features.dart';
 import 'package:dsh_app/state/app_icon_state.dart';
 import 'package:dsh_app/state/app_info.dart';
@@ -636,6 +640,168 @@ void main() {
       if (locale.languageCode != 'en') {
         expect(l10n.deepClubAccount, isNot('DeepClub account'), reason: '${locale.languageCode} deepClubAccount untranslated');
         expect(l10n.deepClubSignedIn, isNot('Signed in to DeepClub'), reason: '${locale.languageCode} deepClubSignedIn untranslated');
+      }
+
+      // Active mobile UI strings must not leak upstream DSH / DSH Go / DSH Web branding.
+      final activeMobileStrings = <String, String>{
+        'autoResumeWaitingBody': l10n.autoResumeWaitingBody,
+        'computerNoChatsYet': l10n.computerNoChatsYet,
+        'catalogAllFeaturesSubtitle': l10n.catalogAllFeaturesSubtitle,
+        'commonOpenInWeb': l10n.commonOpenInWeb,
+        'updateWrongPackage': l10n.updateWrongPackage,
+        'updateDowngradeBlockedMessage': l10n.updateDowngradeBlockedMessage,
+        'phoneFailureStartup': l10n.phoneFailureStartup,
+        'phoneFailureCrashedEarly': l10n.phoneFailureCrashedEarly,
+        'phoneFailureCrashedLate': l10n.phoneFailureCrashedLate,
+        'phoneEngineSafeUnsupported': l10n.phoneEngineSafeUnsupported,
+        'phoneSafeRestoreAt': l10n.phoneSafeRestoreAt('12:00'),
+        'phoneSafeRestoreIntro': l10n.phoneSafeRestoreIntro,
+        'phoneLogShareTitle': l10n.phoneLogShareTitle,
+        'localEnvInstallMessage': l10n.localEnvInstallMessage,
+        'localEnvUnavailable': l10n.localEnvUnavailable,
+        'localEnvSignInNeedsRuntime': l10n.localEnvSignInNeedsRuntime,
+        'pluginsTestNotificationPublic': l10n.pluginsTestNotificationPublic,
+        'harmonyLiveBlockedText': l10n.harmonyLiveBlockedText,
+        'harmonyNotificationSettingsFailed': l10n.harmonyNotificationSettingsFailed,
+        'harmonySafeRepairPrompt': l10n.harmonySafeRepairPrompt('crash'),
+        'iosNotificationSettingsFailed': l10n.iosNotificationSettingsFailed,
+        'fileSharingMountGuideTitle': l10n.fileSharingMountGuideTitle,
+        'fileSharingMountGuideBody': l10n.fileSharingMountGuideBody,
+        'fileSharingEnableRootBody': l10n.fileSharingEnableRootBody,
+        'featuresJobOutputSubject': l10n.featuresJobOutputSubject,
+        'viewTimerAlarmOff': l10n.viewTimerAlarmOff,
+        'systemActionsResultOffScreen': l10n.systemActionsResultOffScreen,
+        'stateCommandFeaturesDescription': l10n.stateCommandFeaturesDescription,
+        'stateBundleBuiltIn': l10n.stateBundleBuiltIn,
+        'rootAuthorizeRiskTitle': l10n.rootAuthorizeRiskTitle,
+        'engineAccountBrowserFact': l10n.engineAccountBrowserFact,
+        'engineSettingsVersionRequired': l10n.engineSettingsVersionRequired,
+        'remoteThisPhoneDsh': l10n.remoteThisPhoneDsh,
+      };
+      final dshLeak = RegExp(r'\bDSH\b|dsh-go', caseSensitive: false);
+      for (final entry in activeMobileStrings.entries) {
+        expect(
+          dshLeak.hasMatch(entry.value),
+          isFalse,
+          reason: 'Locale ${locale.languageCode} ${entry.key} leaked DSH: ${entry.value}',
+        );
+      }
+      expect(l10n.stateSafeRepairPrompt('crash'), contains('DeepClub'));
+      expect(l10n.stateSafeRepairPrompt('crash'), isNot(contains(RegExp(r'\bDSH\b'))));
+    }
+  });
+
+  test('ConversationExport redacts structured JSON and text secrets in tool results and array args', () {
+    final t = DateTime.utc(2026, 12, 31, 10, 0);
+    const secrets = [
+      'camelAccessToken777888',
+      'camelRefreshToken123456',
+      'camelDbPassword999000',
+      'listOpaqueToken111',
+      'listOpaqueToken222',
+      'arrayArgSecretToken333',
+      'unstructuredDbPass444',
+      'inlineListToken555',
+      'splitChunkRefresh666',
+    ];
+    final exporter = ConversationExport(
+      ConversationSource(
+        title: 'Tool Output Security Check',
+        items: [
+          UserChatItem(seq: 1, text: 'Inspect API response', images: const [], files: const [], time: t),
+          const ToolChatItem(
+            seq: 2,
+            callId: 'c1',
+            name: 'mcp__auth__issue',
+            arguments: '{"endpoint":"/oauth/token","maxTokens":4096}',
+            status: ToolStatus.succeeded,
+            resultParts: [
+              TextPart(
+                '{"accessToken":"camelAccessToken777888","refreshToken":"camelRefreshToken123456",'
+                '"dbPassword":"camelDbPassword999000","tokens":["listOpaqueToken111","listOpaqueToken222"],'
+                '"maxTokens":4096,"nextPageToken":"eyCursor123456"}',
+              ),
+            ],
+          ),
+          const ToolChatItem(
+            seq: 3,
+            callId: 'c2',
+            name: 'mcp__batch__sync',
+            arguments: '[{"accessToken":"arrayArgSecretToken333","tokens":["listOpaqueToken111"]}]',
+            status: ToolStatus.succeeded,
+            resultParts: [
+              TextPart('Prompt tokens: 123456\ndbPassword=unstructuredDbPass444\n{"tokens":["inlineListToken555"]}'),
+            ],
+          ),
+          const ToolChatItem(
+            seq: 4,
+            callId: 'c3',
+            name: 'mcp__split__fetch',
+            arguments: '{}',
+            status: ToolStatus.succeeded,
+            resultParts: [
+              TextPart('{"refreshToken":'),
+              TextPart('"splitChunkRefresh666"}'),
+            ],
+          ),
+        ],
+        events: [
+          SessionLogEvent.fromJson({'seq': 1, 'type': 'turn/start', 'time': t.millisecondsSinceEpoch, 'data': <String, Object?>{}}),
+          SessionLogEvent.fromJson({'seq': 2, 'type': 'tool/call', 'time': t.add(const Duration(seconds: 1)).millisecondsSinceEpoch, 'data': <String, Object?>{}}),
+          SessionLogEvent.fromJson({'seq': 3, 'type': 'tool/call', 'time': t.add(const Duration(seconds: 2)).millisecondsSinceEpoch, 'data': <String, Object?>{}}),
+          SessionLogEvent.fromJson({'seq': 4, 'type': 'tool/call', 'time': t.add(const Duration(seconds: 3)).millisecondsSinceEpoch, 'data': <String, Object?>{}}),
+        ],
+      ),
+    );
+    final share = exporter.build(now: t, tools: true, toolOutput: true);
+    final deepclubJson = jsonEncode(share.toJson());
+    final fileText = encodeConversationFile(share, const []);
+    final html = conversationHtml(fileText, title: share.title);
+    final md = conversationMarkdown(share);
+
+    for (final secret in secrets) {
+      expect(deepclubJson, isNot(contains(secret)), reason: '.deepclub JSON leaked $secret');
+      expect(fileText, isNot(contains(secret)), reason: '.deepclub file leaked $secret');
+      expect(html, isNot(contains(secret)), reason: '.html leaked $secret');
+      expect(md, isNot(contains(secret)), reason: '.md leaked $secret');
+    }
+    expect(deepclubJson, contains('eyCursor123456'));
+    expect(deepclubJson, contains('4096'));
+    expect(deepclubJson, contains('Prompt tokens: 123456'));
+    expect(redactText('Prompt tokens: 123456'), 'Prompt tokens: 123456');
+    expect(redactText('maxTokens: 4096'), 'maxTokens: 4096');
+    expect(redactText('{"accessToken":"camelAccessToken777888"}'), isNot(contains('777888')));
+    expect(redactText('{"tokens":["inlineListToken555"]}'), isNot(contains('555')));
+    expect(redactStructuredText('{"dbPassword":"camelDbPassword999000"}'), isNot(contains('999000')));
+  });
+
+  test('all 6 Android i18n_strings.xml locales brand active service and safe-mode alerts as DeepClub', () {
+    const dirs = ['values', 'values-zh', 'values-ja', 'values-ko', 'values-es', 'values-ru'];
+    const keys = [
+      'service_channel',
+      'service_channel_description',
+      'service_title',
+      'service_starting',
+      'service_starting_safe',
+      'service_running',
+      'service_running_safe',
+      'service_stopped_title',
+      'safe_auto_started',
+      'safe_env_hazard',
+      'safe_patch_hazard',
+      'safe_stop_engine_first',
+      'live_channel_description',
+    ];
+    final leak = RegExp(r'\bDSH\b|DeepSeek Harness', caseSensitive: false);
+    for (final dir in dirs) {
+      final file = File('android/app/src/main/res/$dir/i18n_strings.xml');
+      expect(file.existsSync(), isTrue, reason: 'Missing ${file.path}');
+      final xml = file.readAsStringSync();
+      for (final key in keys) {
+        final match = RegExp('<string\\s+name="$key"[^>]*>(.*?)</string>', dotAll: true).firstMatch(xml);
+        expect(match, isNotNull, reason: 'Missing $key in ${file.path}');
+        final value = match!.group(1)!;
+        expect(leak.hasMatch(value), isFalse, reason: '${file.path} $key leaked upstream name: $value');
       }
     }
   });

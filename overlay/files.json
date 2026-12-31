@@ -398,7 +398,7 @@
   "app/test/deepclub/ui_geometry_test.dart": "ad6bec379748984ab2d5bf33b250e569f474d84b7dc21636fd0da47c02bdbd0e",
   "app/test/deepclub_surface/flutter_test_config.dart": "1b5416aab362afedc3b2426059613e6defc63c45f22db94f86124871b8913fb5",
   "app/test/deepclub_surface/local_share_policy_test.dart": "d858ed467d92ddbf9eac81563b7d668fdc3535a27b5abee7365b56a3473a028f",
-  "app/test/deepclub_surface/mobile_ux_cleanup_test.dart": "07fdaeed024f0ed40a570f391458057218fc14a15bfdbe370bae60f96cf1b7e6",
+  "app/test/deepclub_surface/mobile_ux_cleanup_test.dart": "3516f1d05e6315a274a94ccb8f9006b09e5dfc60f956ef77d4763abbd2386241",
   "app/test/deepclub_surface/replay_viewer_test.mjs": "32dc7b7a2ec7f18dfd4018395afbb9b4c4b703a8b647bcefff511de61bb283f0",
   "app/test/deepclub_surface/surface_entries_test.dart": "2b2228ad5d24fd04336577e210b4029ff7f7aaebd0c12f2a640945b850e65160",
   "app/test/icons/goldens/linux/glyph_sheet_dark.png": "1e8251ff879480d60a08b761e89caa59a21f60f114fadc682527582696e1e7fa",
