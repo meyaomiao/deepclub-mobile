@@ -2,10 +2,19 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:dsh_app/deepclub/account_state.dart';
+import 'package:dsh_app/desktop/platform.dart' show debugDesktop;
 import 'package:dsh_app/diagnostics/diagnostics_bundle.dart';
+import 'package:dsh_app/diagnostics/diagnostics_markdown.dart';
 import 'package:dsh_app/l10n/l10n.dart';
+import 'package:dsh_app/runtime/runtime_bridge.dart' show RuntimePhase, RuntimeStatus;
 import 'package:dsh_app/runtime/runtime_state.dart';
+import 'package:dsh_app/share_code/conversation_export.dart';
+import 'package:dsh_app/share_code/conversation_redact.dart';
+import 'package:dsh_app/share_code/conversation_share.dart';
+import 'package:dsh_client/dsh_client.dart' show SessionLogEvent, ToolChatItem, ToolStatus, UserChatItem;
+import 'package:dsh_app/state/android_features.dart';
 import 'package:dsh_app/state/app_icon_state.dart';
+import 'package:dsh_app/state/app_info.dart';
 import 'package:dsh_app/state/artifact_files.dart';
 import 'package:dsh_app/state/artifacts.dart';
 import 'package:dsh_app/state/connection_state.dart';
@@ -15,6 +24,7 @@ import 'package:dsh_app/state/settings_state.dart';
 import 'package:dsh_app/state/usage_state.dart';
 import 'package:dsh_app/ui/chat/activity_copy.dart';
 import 'package:dsh_app/ui/chat/artifact_preview.dart';
+import 'package:dsh_app/ui/common/ask_ai.dart';
 import 'package:dsh_app/ui/common/list_page_row.dart';
 import 'package:dsh_app/ui/chat/empty_state.dart';
 import 'package:dsh_app/ui/chat/usage_sheet.dart';
@@ -25,6 +35,7 @@ import 'package:dsh_app/ui/settings/about_page.dart';
 import 'package:dsh_app/ui/settings/appearance/app_icon_picker.dart';
 import 'package:dsh_app/ui/settings/diagnostics_page.dart';
 import 'package:dsh_app/ui/settings/index/spots.dart';
+import 'package:dsh_app/ui/settings/search/settings_search_page.dart';
 import 'package:dsh_app/ui/share/qr_code.dart';
 import 'package:dsh_app/ui/share/share_card.dart';
 import 'package:dsh_app/ui/share/share_content.dart';
@@ -45,6 +56,7 @@ class _RecordingArtifactFiles extends ArtifactFiles {
   _RecordingArtifactFiles() : super(connection: null, channel: const FilesChannel());
 
   final shared = <(String, Artifact)>[];
+  final opened = <(String, Artifact, bool)>[];
 
   @override
   bool get canFetch => true;
@@ -52,6 +64,16 @@ class _RecordingArtifactFiles extends ArtifactFiles {
   @override
   Future<void> share(String sessionId, Artifact artifact, {void Function(double?)? onProgress}) async {
     shared.add((sessionId, artifact));
+  }
+
+  @override
+  Future<void> open(
+    String sessionId,
+    Artifact artifact, {
+    bool chooser = false,
+    void Function(double?)? onProgress,
+  }) async {
+    opened.add((sessionId, artifact, chooser));
   }
 }
 
@@ -433,6 +455,188 @@ void main() {
     ]) {
       expect(text, contains('DeepClub'));
       expect(text, isNot(contains('DSH')));
+    }
+  });
+
+  testWidgets('corrupted ZIP Open With launches system chooser and 2.0x textScale does not overflow header', (
+    tester,
+  ) async {
+    usePhoneView(tester);
+    final files = _RecordingArtifactFiles();
+    final workspace = MemoryWorkspace()..write('broken.zip', Uint8List.fromList('not-a-zip'.codeUnits));
+    final artifact = Artifact(
+      path: '${workspace.root}/broken.zip',
+      origin: ArtifactOrigin.delivered,
+      turn: 1,
+      bytes: 9,
+    );
+
+    await tester.pumpWidget(
+      filesApp(
+        MediaQuery(
+          data: const MediaQueryData(textScaler: TextScaler.linear(2.0)),
+          child: ArtifactPreviewPage(sessionId: 's1', artifact: artifact),
+        ),
+        workspace,
+        overrides: [artifactFilesProvider.overrideWithValue(files)],
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(find.text(appL10n.commonOpenWith));
+    await tester.pumpAndSettle();
+    expect(files.opened, hasLength(1));
+    expect(files.opened.single.$3, isTrue, reason: 'Open With must pass chooser: true');
+  });
+
+  testWidgets('SettingsSearch omits retired 字号 chip, SSH ghost hit, and Ask AI fallback', (tester) async {
+    usePhoneView(tester);
+    final suggestions = SettingsSearchPage.suggestions(appL10n);
+    expect(suggestions, isNot(contains(appL10n.searchSuggestTextSize)));
+    expect(suggestions, contains(appL10n.deepClubAccount));
+
+    await tester.pumpWidget(testApp(const SettingsSearchPage()));
+    await tester.pumpAndSettle();
+    expect(find.text(appL10n.searchSuggestTextSize), findsNothing);
+    expect(find.text(appL10n.deepClubAccount), findsOneWidget);
+
+    for (final retired in ['SSH', 'DSH Remote']) {
+      await tester.enterText(find.byType(TextField), retired);
+      await tester.pumpAndSettle();
+      expect(find.text(appL10n.searchNoResults), findsOneWidget, reason: 'Retired "$retired" should return no hits');
+      expect(find.byType(AskAiLink), findsNothing);
+    }
+  });
+
+  testWidgets('Diagnostics Developer Options omits retired phone control trace and report uses deepClubSignedIn', (
+    tester,
+  ) async {
+    usePhoneView(tester);
+    final report = DiagnosticsPage.report(
+      runtime: const LocalRuntimeState(),
+      settings: const AppSettings(),
+      connection: 'none',
+      logLines: 0,
+      deepClubSignedIn: true,
+    );
+    final settingsMap = report['settings']! as Map<String, Object?>;
+    expect(settingsMap['deepClubSignedIn'], isTrue);
+    expect(settingsMap.containsKey('hasApiKey'), isFalse);
+
+    final md = diagnosticsMarkdown(
+      DiagnosticsSnapshot(
+        at: DateTime.utc(2026, 12, 31),
+        status: const RuntimeStatus(phase: RuntimePhase.running),
+        settings: const AppSettings(),
+      ),
+    );
+    expect(md, startsWith('# DeepClub 本机诊断'));
+
+    await tester.pumpWidget(
+      testApp(
+        const DiagnosticsPage(),
+        overrides: [
+          androidSystemFeaturesProvider.overrideWithValue(true),
+          deepClubAccountProvider.overrideWith(() => _StaticAccountController(_signedInAccount())),
+          settingsProvider.overrideWith(() => TestSettings()),
+          activeConnectionProvider.overrideWithValue(const AsyncData<HostConnection?>(null)),
+          localConnectionProvider.overrideWith(NoLocalEngine.new),
+          localRuntimeProvider.overrideWith(StaticRuntime.new),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining(appL10n.phoneControlTitle), findsNothing);
+  });
+
+  test('redactJson and ConversationExport mask camelCase/plural secrets and tool summaries', () {
+    final redacted = redactJson({
+      'api_key': 'custom-secret-value-987654321',
+      'password': 'mySecretPassword!',
+      'auth_token': 'opaque-token-123456',
+      'accessToken': 'camelAccessToken777888',
+      'dbPassword': 'camelDbPassword999000',
+      'tokens': ['listOpaqueToken111', '\$LIST_PLACEHOLDER'],
+      'maxTokens': '4096',
+      'nextPageToken': 'page_2_cursor',
+      'nested': {'client_secret': 'shortsec', 'placeholder': '\$TOKEN'},
+      'safe_label': 'hello-world',
+    })! as Map<String, Object?>;
+
+    expect(redacted['api_key'], isNot(contains('987654321')));
+    expect(redacted['api_key'], contains(redactMark * 6));
+    expect(redacted['password'], isNot(contains('Password')));
+    expect(redacted['auth_token'], isNot(contains('123456')));
+    expect(redacted['accessToken'], isNot(contains('777888')));
+    expect(redacted['dbPassword'], isNot(contains('999000')));
+    expect(redacted['tokens'], [startsWith('list'), '\$LIST_PLACEHOLDER']);
+    expect(redacted['maxTokens'], '4096');
+    expect(redacted['nextPageToken'], 'page_2_cursor');
+    final nested = redacted['nested']! as Map<String, Object?>;
+    expect(nested['client_secret'], redactMark * 6);
+    expect(nested['placeholder'], '\$TOKEN');
+    expect(redacted['safe_label'], 'hello-world');
+
+    final t = DateTime.utc(2026, 12, 31, 10, 0);
+    final exporter = ConversationExport(
+      ConversationSource(
+        title: 'Deploy check',
+        items: [
+          UserChatItem(seq: 1, text: 'Run deploy', images: const [], files: const [], time: t),
+          const ToolChatItem(
+            seq: 2,
+            callId: 'c1',
+            name: 'mcp__custom__deploy',
+            arguments:
+                '{"api_key":"custom-secret-value-987654321","accessToken":"camelAccessToken777888","placeholder":"\$API_KEY"}',
+            status: ToolStatus.succeeded,
+          ),
+        ],
+        events: [
+          SessionLogEvent.fromJson({'seq': 1, 'type': 'turn/start', 'time': t.millisecondsSinceEpoch, 'data': <String, Object?>{}}),
+          SessionLogEvent.fromJson({
+            'seq': 2,
+            'type': 'tool/call',
+            'time': t.add(const Duration(seconds: 1)).millisecondsSinceEpoch,
+            'data': <String, Object?>{},
+          }),
+        ],
+      ),
+    );
+    final share = exporter.build(now: t, tools: true);
+    final toolEntry = share.entries.whereType<ToolEntry>().single;
+    expect(toolEntry.summary, isNot(contains('987654321')));
+    expect(toolEntry.summary, isNot(contains('custom-secret-value')));
+    expect(toolEntry.args['api_key'], isNot(contains('987654321')));
+    expect(toolEntry.args['accessToken'], isNot(contains('777888')));
+    expect(toolEntry.args['placeholder'], '\$API_KEY');
+  });
+
+  test('all 6 locales keep DeepClub brand parity on mobile tips, About disclaimer, and deepclub strings', () {
+    final prevLocale = AppLocale.current;
+    final prevDesktop = debugDesktop;
+    addTearDown(() {
+      AppLocale.use(prevLocale);
+      debugDesktop = prevDesktop;
+    });
+    debugDesktop = false;
+
+    for (final locale in AppLocale.all) {
+      AppLocale.use(locale);
+      final l10n = AppLocale.l10n;
+      for (final tip in defaultTips()) {
+        expect(tip, isNot(contains('DSH')), reason: 'Locale ${locale.languageCode} tip leaked DSH: $tip');
+      }
+      expect(l10n.hubAbout, contains('DeepClub'));
+      expect(l10n.hubAbout, isNot(contains('DSH')));
+      expect(l10n.chatComposerHint, isNot(contains('DSH')));
+      expect(AppInfo.disclaimer, contains('DSH Go'));
+      expect(AppInfo.disclaimer, isNot(contains('DeepClub')));
+      if (locale.languageCode != 'en') {
+        expect(l10n.deepClubAccount, isNot('DeepClub account'), reason: '${locale.languageCode} deepClubAccount untranslated');
+        expect(l10n.deepClubSignedIn, isNot('Signed in to DeepClub'), reason: '${locale.languageCode} deepClubSignedIn untranslated');
+      }
     }
   });
 }
