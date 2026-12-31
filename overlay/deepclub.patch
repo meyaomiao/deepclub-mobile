@@ -3795,7 +3795,7 @@ index d030f03a..fd2e8729 100644
        ..headers.addAll(_headers)
        ..fields['type'] = 'composer'
 diff --git a/app/lib/l10n/app_en.arb b/app/lib/l10n/app_en.arb
-index 855f4e36..67c9e4ef 100644
+index 855f4e36..8ad77071 100644
 --- a/app/lib/l10n/app_en.arb
 +++ b/app/lib/l10n/app_en.arb
 @@ -3,8 +3,8 @@
@@ -4552,6 +4552,32 @@ index 855f4e36..67c9e4ef 100644
    "shellSkillInstallDirectory": "1. Create the target folder `$DSH_HOME/skills/{skill}/` if needed (or `~/.dsh/skills/{skill}/` if DSH_HOME isn’t set).",
    "shellSkillInstallFiles": "2. Write each file below at its given relative path, keeping the contents exactly as provided.",
    "shellSkillInstallConfirm": "4. Tell me when it’s installed.",
+@@ -9000,11 +9123,11 @@
+   "speechVoiceFollow": "Same as read aloud",
+   "speechVoiceFollowHint": "Uses the voice in Settings › Voice",
+   "speechNotSetUp": "No reading voice set—check Settings › Voice",
+-  "speechNoCredential": "Sign in to DeepSeek or add an API key in Settings first",
+-  "speechAccountUnusable": "Your DeepSeek account can't use voice directly.\nAdd an API key in Settings.",
+-  "speechSignIn": "DeepSeek account can't use speech (sign-in expired or API key required). Sign in again or add an API key",
+-  "speechUnauthorized": "The DeepSeek API key was refused. Check it in Settings",
+-  "speechBalance": "Not enough DeepSeek balance",
++  "speechNoCredential": "Sign in to your DeepClub account to use cloud speech-to-text",
++  "speechAccountUnusable": "This DeepClub account cannot use cloud speech-to-text right now. Try the on-device voice model or retry later.",
++  "speechSignIn": "Your DeepClub session expired. Please sign in again.",
++  "speechUnauthorized": "Voice recognition access was denied. Check your account or service settings.",
++  "speechBalance": "Insufficient DeepClub balance. Top up to continue using cloud speech-to-text.",
+   "speechRateLimited": "Too many requests. Try again shortly",
+   "speechNothingToRead": "This reply has no text to read",
+   "speechNotHeard": "Didn't catch that. Say it again",
+@@ -9013,7 +9136,7 @@
+   "speechNetwork": "Can't reach the speech service. Check the network",
+   "speechReadFailed": "Couldn't read it aloud",
+   "speechListenFailed": "Couldn't recognize it",
+-  "speechCloudNotice": "Audio is sent to DeepSeek. Switch to the voice model to keep it on-device.",
++  "speechCloudNotice": "Audio is transcribed via DeepClub Cloud. Switch to the voice model to keep it on-device.",
+   "speechCloudNotSetUp": "No cloud recognition service is set up",
+   "speechCallTile": "Voice call",
+   "speechCallSection": "Voice calls",
 @@ -9094,8 +9217,8 @@
    "speechCallVisualMono": "Line",
    "speechCallVisualGlass": "Orb",
@@ -4733,6 +4759,44 @@ index 855f4e36..67c9e4ef 100644
    "viewShareWebHint": "Opens in any browser, even offline",
    "viewShareMarkdownHint": "Plain text, readable anywhere",
    "viewShareLinkHint": "End-to-end encrypted. The server can’t see your content.",
+@@ -11427,7 +11552,7 @@
+   "voiceModeAuto": "Automatic",
+   "voiceModeSystem": "System",
+   "voiceModeEngine": "Voice model",
+-  "voiceModeAutoHint": "Uses DeepSeek when you’re signed in or have an API key, otherwise the voice model or the phone’s service",
++  "voiceModeAutoHint": "Uses DeepClub Cloud when signed in, otherwise the on-device voice model or system service",
+   "voiceModeSystemHint": "Use the recognition service selected on this phone",
+   "voiceModeEngineHint": "Recognizes speech with the engine’s voice model",
+   "voiceRemoteHint": "Send recordings to the current remote host for recognition by its model or cloud service",
+@@ -11448,7 +11573,7 @@
+   "voiceErrorSpeechTimeout": "No speech was detected. Please speak again.",
+   "voiceErrorNoMatch": "Didn’t catch that. Try again.",
+   "voiceErrorBusy": "The system speech service is busy. Try again later.",
+-  "voiceErrorPermission": "Voice input needs microphone access",
++  "voiceErrorPermission": "The system speech service refused access. Check system speech permissions or switch to DeepClub Cloud / Voice model.",
+   "voiceErrorTooManyRequests": "Too many speech requests. Try again later.",
+   "voiceErrorDisconnected": "The system speech service disconnected",
+   "voiceErrorLanguageUnsupported": "System recognition does not support this language",
+@@ -11485,7 +11610,7 @@
+   "voiceModelMeteredTitle": "Download over mobile data?",
+   "voiceModelMeteredBody": "The voice model is about {size} and will use mobile data.",
+   "voiceModelDeleteTitle": "Delete the voice model?",
+-  "voiceModelDeleteBody": "Voice input will use the phone’s service. You can download the model again any time.",
++  "voiceModelDeleteBody": "Local storage will be freed. You can still use DeepClub Cloud or system recognition, or re-download any time.",
+   "voiceModelDeleteFailed": "Couldn’t delete the voice model. Try again.",
+   "voiceModelDeleteStopping": "The download is still stopping. Delete again in a moment.",
+   "voiceModelStartedToast": "Downloading the voice model · about {size}",
+@@ -11495,8 +11620,8 @@
+   "voiceModelNoticeDownloading": "Downloading the voice model {percent}%",
+   "voiceModelNoticePreparing": "Checking the voice model",
+   "voiceModelNoticeFailed": "Voice model download failed. Open the app to retry.",
+-  "voiceModeDeepseek": "DeepSeek",
+-  "voiceModeDeepseekHint": "DeepSeek’s recognizer, paid by your signed-in account or API key",
++  "voiceModeDeepseek": "DeepClub Cloud",
++  "voiceModeDeepseekHint": "Cloud speech-to-text powered by DeepClub, pay-as-you-go from your DeepClub balance",
+   "voiceModeCloud": "Another cloud service",
+   "voiceModeCloudHint": "An OpenAI-compatible transcription API, such as Whisper or SiliconFlow",
+   "voiceCloudSection": "Cloud recognition service",
 @@ -11643,7 +11768,7 @@
    "workshopAbout": "About",
    "workshopNoDescription": "The author didn't write a description.",
@@ -4743,7 +4807,7 @@ index 855f4e36..67c9e4ef 100644
    "workshopUpdateTo": "Update to {version}",
    "workshopInstalledWithdrawn": "The version you installed has been withdrawn. It still works; update if a newer version is listed, otherwise consider removing it.",
 diff --git a/app/lib/l10n/app_es.arb b/app/lib/l10n/app_es.arb
-index e654d972..45bf88cc 100644
+index e654d972..6f9e1926 100644
 --- a/app/lib/l10n/app_es.arb
 +++ b/app/lib/l10n/app_es.arb
 @@ -3412,6 +3412,128 @@
@@ -4883,6 +4947,32 @@ index e654d972..45bf88cc 100644
    "remoteDirectoryNewFolder": "Nueva carpeta",
    "remoteDirectoryParentCaption": "En \"{name}\"",
    "remoteDirectoryFolderName": "Nombre de la carpeta",
+@@ -9000,11 +9123,11 @@
+   "speechVoiceFollow": "Igual que lectura en voz alta",
+   "speechVoiceFollowHint": "Usa la voz de Ajustes › Voz",
+   "speechNotSetUp": "Aún no elegiste voz de lectura; revisa Ajustes › Voz",
+-  "speechNoCredential": "Inicia sesión en DeepSeek o añade una clave API en Ajustes",
+-  "speechAccountUnusable": "Tu cuenta de DeepSeek no puede usar voz directamente.\nAñade una clave API en Ajustes.",
+-  "speechSignIn": "Tu cuenta de DeepSeek no puede usar voz ahora (sesión expirada o requiere clave API). Vuelve a iniciar sesión o añade una clave API",
+-  "speechUnauthorized": "La clave API de DeepSeek no es válida. Revísala en Ajustes",
+-  "speechBalance": "Saldo insuficiente en DeepSeek",
++  "speechNoCredential": "Inicia sesión en tu cuenta de DeepClub para usar voz a texto en la nube",
++  "speechAccountUnusable": "Esta cuenta de DeepClub no puede usar voz a texto en la nube ahora. Prueba el modelo local o inténtalo más tarde.",
++  "speechSignIn": "Tu sesión de DeepClub expiró. Vuelve a iniciar sesión.",
++  "speechUnauthorized": "Se denegó el acceso al reconocimiento de voz. Revisa tu cuenta o los ajustes del servicio.",
++  "speechBalance": "Saldo insuficiente en DeepClub. Recarga para seguir usando voz a texto en la nube.",
+   "speechRateLimited": "Demasiadas solicitudes. Inténtalo en un momento",
+   "speechNothingToRead": "Esta respuesta no tiene texto para leer",
+   "speechNotHeard": "No te entendí bien. Repítelo",
+@@ -9013,7 +9136,7 @@
+   "speechNetwork": "No se pudo conectar al servicio de voz. Revisa tu red",
+   "speechReadFailed": "No se pudo leer en voz alta",
+   "speechListenFailed": "Error de reconocimiento",
+-  "speechCloudNotice": "El audio se envía a DeepSeek. Cambia al modelo de voz para mantenerlo en tu dispositivo.",
++  "speechCloudNotice": "El audio se transcribe con DeepClub Cloud. Cambia al modelo de voz para mantenerlo en tu dispositivo.",
+   "speechCloudNotSetUp": "No hay ningún servicio de reconocimiento en la nube configurado",
+   "speechCallTile": "Llamada de voz",
+   "speechCallSection": "Llamadas de voz",
 @@ -10820,6 +10943,8 @@
    "updateDesktopInstallRestart": "Instalar y reiniciar",
    "updateDesktopInstallingNote": "Iniciando el instalador. La aplicación se cerrará y volverá a abrirse al terminar.",
@@ -4892,8 +4982,46 @@ index e654d972..45bf88cc 100644
    "usageStatsTitle": "Enviar estadísticas anónimas de uso",
    "usageStatsSection": "Mejorar DSH Go",
    "usageStatsFooter": "Solo registra recuentos de funciones, consumo de tokens e información de dispositivo/versión; sin chats, tarjetas, archivos ni cuentas. No controla las estadísticas de Google ML Kit SDK.",
+@@ -11427,7 +11552,7 @@
+   "voiceModeAuto": "Automático",
+   "voiceModeSystem": "Sistema",
+   "voiceModeEngine": "Modelo de voz",
+-  "voiceModeAutoHint": "Usa DeepSeek si iniciaste sesión o tienes clave API; si no, usa el modelo de voz o el servicio del teléfono",
++  "voiceModeAutoHint": "Usa DeepClub Cloud al iniciar sesión; si no, el modelo de voz o el servicio del teléfono",
+   "voiceModeSystemHint": "Usa el servicio de reconocimiento seleccionado en este teléfono",
+   "voiceModeEngineHint": "Reconoce voz con el modelo de voz del motor",
+   "voiceRemoteHint": "Las grabaciones se envían al host remoto actual para reconocerlas con su modelo o servicio en la nube",
+@@ -11448,7 +11573,7 @@
+   "voiceErrorSpeechTimeout": "No se detectó voz. Vuelve a hablar.",
+   "voiceErrorNoMatch": "No te entendí bien. Inténtalo de nuevo.",
+   "voiceErrorBusy": "El servicio de voz del sistema está ocupado. Inténtalo más tarde.",
+-  "voiceErrorPermission": "La entrada de voz necesita permiso de micrófono",
++  "voiceErrorPermission": "El servicio de voz del sistema rechazó el acceso. Revisa sus permisos o cambia a DeepClub Cloud o al modelo de voz.",
+   "voiceErrorTooManyRequests": "Demasiadas solicitudes de voz. Inténtalo más tarde.",
+   "voiceErrorDisconnected": "Se desconectó el servicio de voz del sistema",
+   "voiceErrorLanguageUnsupported": "El reconocimiento del sistema no admite este idioma",
+@@ -11485,7 +11610,7 @@
+   "voiceModelMeteredTitle": "¿Descargar con datos móviles?",
+   "voiceModelMeteredBody": "El modelo de voz pesa aprox. {size} y consumirá datos móviles.",
+   "voiceModelDeleteTitle": "¿Eliminar el modelo de voz?",
+-  "voiceModelDeleteBody": "La entrada de voz volverá a usar el reconocimiento del sistema. Puedes descargarlo de nuevo cuando quieras.",
++  "voiceModelDeleteBody": "Se liberará espacio local. Podrás seguir usando DeepClub Cloud o el reconocimiento del sistema, o volver a descargarlo cuando quieras.",
+   "voiceModelDeleteFailed": "No se pudo eliminar el modelo de voz. Inténtalo de nuevo.",
+   "voiceModelDeleteStopping": "La descarga aún se está deteniendo. Inténtalo de nuevo en un momento.",
+   "voiceModelStartedToast": "Descargando modelo de voz · aprox. {size}",
+@@ -11495,8 +11620,8 @@
+   "voiceModelNoticeDownloading": "Descargando modelo de voz {percent}%",
+   "voiceModelNoticePreparing": "Verificando modelo de voz",
+   "voiceModelNoticeFailed": "Error al descargar el modelo de voz. Abre la app para reintentar.",
+-  "voiceModeDeepseek": "DeepSeek",
+-  "voiceModeDeepseekHint": "Reconocimiento de DeepSeek, facturado a tu cuenta iniciada o clave API",
++  "voiceModeDeepseek": "DeepClub Cloud",
++  "voiceModeDeepseekHint": "Voz a texto en la nube de DeepClub, pago por uso con tu saldo de DeepClub",
+   "voiceModeCloud": "Otro servicio en la nube",
+   "voiceModeCloudHint": "API de transcripción compatible con OpenAI, como Whisper o SiliconFlow",
+   "voiceCloudSection": "Servicio de reconocimiento en la nube",
 diff --git a/app/lib/l10n/app_ja.arb b/app/lib/l10n/app_ja.arb
-index 0c22e2de..40cbc77b 100644
+index 0c22e2de..4d2c4e52 100644
 --- a/app/lib/l10n/app_ja.arb
 +++ b/app/lib/l10n/app_ja.arb
 @@ -3412,6 +3412,128 @@
@@ -5033,6 +5161,32 @@ index 0c22e2de..40cbc77b 100644
    "remoteDirectoryNewFolder": "新規フォルダ",
    "remoteDirectoryParentCaption": "「{name}」内",
    "remoteDirectoryFolderName": "フォルダ名",
+@@ -9000,11 +9123,11 @@
+   "speechVoiceFollow": "読み上げと同じ",
+   "speechVoiceFollowHint": "「設定 › 音声」の読み上げ音声を使用します",
+   "speechNotSetUp": "読み上げ音声が未設定です。「設定 › 音声」を確認してください",
+-  "speechNoCredential": "先にDeepSeekアカウントにログインするか、設定でAPIキーを入力してください",
+-  "speechAccountUnusable": "現在のDeepSeekアカウントでは音声を直接利用できません。\n設定でAPIキーを入力してください。",
+-  "speechSignIn": "DeepSeekアカウントで音声を利用できません（ログイン期限切れ、またはAPIキーが必要です）。再ログインするか設定でAPIキーを入力してください",
+-  "speechUnauthorized": "DeepSeek APIキーが無効です。設定で確認してください",
+-  "speechBalance": "DeepSeekの残高が不足しています",
++  "speechNoCredential": "クラウド音声入力を使うには、先に DeepClub アカウントにログインしてください",
++  "speechAccountUnusable": "現在の DeepClub アカウントではクラウド音声認識を利用できません。端末の音声モデルを使うか後でお試しください。",
++  "speechSignIn": "DeepClub のログイン期限が切れました。もう一度ログインしてください",
++  "speechUnauthorized": "音声認識へのアクセスが拒否されました。アカウントまたは設定を確認してください",
++  "speechBalance": "DeepClub の残高が不足しています。チャージしてから再度お試しください",
+   "speechRateLimited": "リクエストが多すぎます。しばらくしてからお試しください",
+   "speechNothingToRead": "この返信には読み上げられるテキストがありません",
+   "speechNotHeard": "聞き取れませんでした。もう一度話してください",
+@@ -9013,7 +9136,7 @@
+   "speechNetwork": "音声サービスに接続できません。ネットワークを確認してください",
+   "speechReadFailed": "読み上げに失敗しました",
+   "speechListenFailed": "音声認識に失敗しました",
+-  "speechCloudNotice": "音声はDeepSeekへ送信して認識します。端末内で処理したい場合は音声モデルに切り替えてください。",
++  "speechCloudNotice": "音声は DeepClub Cloud で文字起こしされます。端末内で処理したい場合は音声モデルに切り替えてください。",
+   "speechCloudNotSetUp": "クラウド音声認識サービスが未設定です",
+   "speechCallTile": "音声通話",
+   "speechCallSection": "音声通話",
 @@ -10820,6 +10943,8 @@
    "updateDesktopInstallRestart": "インストールして再起動",
    "updateDesktopInstallingNote": "インストーラーを起動しています。更新完了後にアプリは自動で再起動します。",
@@ -5042,8 +5196,46 @@ index 0c22e2de..40cbc77b 100644
    "usageStatsTitle": "匿名の利用統計を送信",
    "usageStatsSection": "DSH Goの改善に協力",
    "usageStatsFooter": "DSH Goの機能利用回数、トークン使用量、端末・バージョン情報のみを集計します。チャット内容、キャラクターカード、ファイル、アカウント情報は含まれません。Google ML Kit SDKの計測には影響しません。",
+@@ -11427,7 +11552,7 @@
+   "voiceModeAuto": "自動",
+   "voiceModeSystem": "システム",
+   "voiceModeEngine": "音声モデル",
+-  "voiceModeAutoHint": "DeepSeekアカウントまたはAPIキーがある場合はDeepSeekを使い、ない場合は音声モデルまたは端末の認識サービスを使います",
++  "voiceModeAutoHint": "DeepClub にログイン時はクラウド認識を優先し、未ログイン時は音声モデルまたは端末の認識を使います",
+   "voiceModeSystemHint": "端末の設定で選ばれている音声認識サービスを使用します",
+   "voiceModeEngineHint": "エンジン内の音声モデルで認識します",
+   "voiceRemoteHint": "録音を現在のリモートホストへ送信し、ホスト上のモデルまたはクラウドサービスで認識します",
+@@ -11448,7 +11573,7 @@
+   "voiceErrorSpeechTimeout": "音声が検出されませんでした。もう一度話してください",
+   "voiceErrorNoMatch": "聞き取れませんでした。もう一度話してください",
+   "voiceErrorBusy": "システム認識が混み合っています。しばらくしてからお試しください",
+-  "voiceErrorPermission": "音声入力にはマイク権限が必要です",
++  "voiceErrorPermission": "システムの音声認識サービスにアクセスできませんでした。権限を確認するか、DeepClub Cloud または音声モデルに切り替えてください",
+   "voiceErrorTooManyRequests": "音声認識リクエストが多すぎます。しばらくしてからお試しください",
+   "voiceErrorDisconnected": "システムの認識サービスから切断されました",
+   "voiceErrorLanguageUnsupported": "システム認識はこの言語に対応していません",
+@@ -11485,7 +11610,7 @@
+   "voiceModelMeteredTitle": "モバイルデータ通信でダウンロードしますか？",
+   "voiceModelMeteredBody": "音声モデルは約{size}あり、モバイルデータ通信量を消費します。",
+   "voiceModelDeleteTitle": "音声モデルを削除しますか？",
+-  "voiceModelDeleteBody": "削除すると音声入力はシステム認識を使用します。必要になったらいつでも再ダウンロードできます。",
++  "voiceModelDeleteBody": "端末の空き容量を解放します。引き続き DeepClub Cloud やシステム認識を使え、いつでも再ダウンロードできます。",
+   "voiceModelDeleteFailed": "音声モデルを削除できませんでした。もう一度お試しください",
+   "voiceModelDeleteStopping": "ダウンロードを停止中です。少し待ってから削除してください",
+   "voiceModelStartedToast": "音声モデルのダウンロードを開始しました・約{size}",
+@@ -11495,8 +11620,8 @@
+   "voiceModelNoticeDownloading": "音声モデルをダウンロード中 {percent}%",
+   "voiceModelNoticePreparing": "音声モデルを検証中",
+   "voiceModelNoticeFailed": "音声モデルのダウンロードに失敗しました。アプリを開いて再試行してください",
+-  "voiceModeDeepseek": "DeepSeek",
+-  "voiceModeDeepseekHint": "DeepSeekの音声認識を使用します。ログイン中のアカウントまたはAPIキーで課金されます",
++  "voiceModeDeepseek": "DeepClub Cloud",
++  "voiceModeDeepseekHint": "DeepClub クラウド音声文字起こし。モデル不要、DeepClub 残高から従量課金",
+   "voiceModeCloud": "その他のクラウドサービス",
+   "voiceModeCloudHint": "WhisperやSiliconFlowなどのOpenAI互換音声文字起こしAPI",
+   "voiceCloudSection": "クラウド認識サービス",
 diff --git a/app/lib/l10n/app_ko.arb b/app/lib/l10n/app_ko.arb
-index 87d872dc..ad856cb1 100644
+index 87d872dc..81ba6c5a 100644
 --- a/app/lib/l10n/app_ko.arb
 +++ b/app/lib/l10n/app_ko.arb
 @@ -3412,6 +3412,128 @@
@@ -5183,6 +5375,32 @@ index 87d872dc..ad856cb1 100644
    "remoteDirectoryNewFolder": "새 폴더",
    "remoteDirectoryParentCaption": "위치: '{name}'",
    "remoteDirectoryFolderName": "폴더 이름",
+@@ -9000,11 +9123,11 @@
+   "speechVoiceFollow": "읽어주기와 동일",
+   "speechVoiceFollowHint": "'설정 › 음성'의 읽어주기 목소리 사용",
+   "speechNotSetUp": "읽어주기 목소리가 아직 설정되지 않았어요. '설정 › 음성'을 확인해 주세요",
+-  "speechNoCredential": "먼저 DeepSeek 계정에 로그인하거나 설정에서 API 키를 입력해 주세요",
+-  "speechAccountUnusable": "현재 DeepSeek 계정으로는 음성을 직접 사용할 수 없어요.\n설정에서 API 키를 입력해 주세요.",
+-  "speechSignIn": "DeepSeek 계정으로 음성을 사용할 수 없어요(로그인 만료 또는 API 키 필요). 다시 로그인하거나 설정에서 API 키를 입력해 주세요",
+-  "speechUnauthorized": "DeepSeek API 키가 유효하지 않아요. 설정에서 확인해 주세요",
+-  "speechBalance": "DeepSeek 잔액이 부족해요",
++  "speechNoCredential": "클라우드 음성 입력을 사용하려면 먼저 DeepClub 계정에 로그인해 주세요",
++  "speechAccountUnusable": "현재 DeepClub 계정으로는 클라우드 음성 인식을 사용할 수 없어요. 로컬 음성 모델을 사용하거나 나중에 다시 시도해 주세요.",
++  "speechSignIn": "DeepClub 로그인 세션이 만료되었어요. 다시 로그인해 주세요",
++  "speechUnauthorized": "음성 인식 권한이 거부되었어요. 계정 또는 서비스 설정을 확인해 주세요",
++  "speechBalance": "DeepClub 잔액이 부족해요. 충전 후 클라우드 음성 입력을 이용해 주세요",
+   "speechRateLimited": "요청이 너무 많아요. 잠시 후 다시 시도해 주세요",
+   "speechNothingToRead": "이 답변에는 읽어줄 텍스트가 없어요",
+   "speechNotHeard": "잘 못 들었어요. 다시 말씀해 주세요",
+@@ -9013,7 +9136,7 @@
+   "speechNetwork": "음성 서비스에 연결할 수 없어요. 네트워크를 확인해 주세요",
+   "speechReadFailed": "읽어주기에 실패했어요",
+   "speechListenFailed": "음성 인식에 실패했어요",
+-  "speechCloudNotice": "음성이 인식을 위해 DeepSeek으로 전송돼요. 기기에서 직접 인식하려면 음성 모델로 변경하세요.",
++  "speechCloudNotice": "음성은 DeepClub Cloud에서 텍스트로 변환돼요. 기기에서 오프라인으로 인식하려면 음성 모델로 변경하세요.",
+   "speechCloudNotSetUp": "클라우드 음성 인식 서비스가 아직 설정되지 않았어요",
+   "speechCallTile": "음성 통화",
+   "speechCallSection": "음성 통화",
 @@ -10820,6 +10943,8 @@
    "updateDesktopInstallRestart": "설치 후 재시작",
    "updateDesktopInstallingNote": "설치 프로그램을 시작하고 있습니다. 업데이트가 끝나면 앱이 자동으로 다시 열립니다.",
@@ -5192,8 +5410,46 @@ index 87d872dc..ad856cb1 100644
    "usageStatsTitle": "익명 사용 통계 보내기",
    "usageStatsSection": "DSH Go 개선",
    "usageStatsFooter": "기능 사용 횟수, 토큰 사용량, 기기/버전 정보만 집계하며 대화, 캐릭터 카드, 파일, 계정은 포함되지 않아요. Google ML Kit SDK 통계에는 영향을 주지 않아요.",
+@@ -11427,7 +11552,7 @@
+   "voiceModeAuto": "자동",
+   "voiceModeSystem": "시스템",
+   "voiceModeEngine": "음성 모델",
+-  "voiceModeAutoHint": "DeepSeek 계정이나 API 키가 있으면 DeepSeek을 사용하고, 없으면 음성 모델이나 시스템 인식을 사용해요",
++  "voiceModeAutoHint": "DeepClub 로그인 시 클라우드 인식을 우선 사용하고, 아니면 음성 모델이나 시스템 인식을 사용해요",
+   "voiceModeSystemHint": "기기 설정에 선택된 음성 인식 서비스를 사용해요",
+   "voiceModeEngineHint": "엔진에 내장된 음성 모델로 인식해요",
+   "voiceRemoteHint": "녹음을 현재 원격 호스트로 보내 호스트의 모델이나 클라우드 서비스로 인식해요",
+@@ -11448,7 +11573,7 @@
+   "voiceErrorSpeechTimeout": "목소리가 감지되지 않았어요. 다시 말씀해 주세요",
+   "voiceErrorNoMatch": "잘 못 들었어요. 다시 말씀해 주세요",
+   "voiceErrorBusy": "시스템 인식이 사용 중이에요. 잠시 후 다시 시도해 주세요",
+-  "voiceErrorPermission": "음성 입력을 사용하려면 마이크 권한이 필요해요",
++  "voiceErrorPermission": "시스템 음성 인식 서비스가 호출을 거부했어요. 권한을 확인하거나 DeepClub Cloud 또는 음성 모델로 변경해 주세요",
+   "voiceErrorTooManyRequests": "음성 인식 요청이 너무 많아요. 잠시 후 다시 시도해 주세요",
+   "voiceErrorDisconnected": "시스템 인식 서비스 연결이 끊어졌어요",
+   "voiceErrorLanguageUnsupported": "시스템 인식에서 이 언어를 지원하지 않아요",
+@@ -11485,7 +11610,7 @@
+   "voiceModelMeteredTitle": "모바일 데이터로 다운로드할까요?",
+   "voiceModelMeteredBody": "음성 모델 크기: 약 {size}. 모바일 데이터가 사용돼요.",
+   "voiceModelDeleteTitle": "음성 모델을 삭제할까요?",
+-  "voiceModelDeleteBody": "삭제하면 음성 입력은 시스템 인식으로 전환되며, 필요할 때 언제든 다시 다운로드할 수 있어요.",
++  "voiceModelDeleteBody": "기기 저장 공간이 확보돼요. DeepClub Cloud나 시스템 인식을 계속 사용할 수 있고, 언제든 다시 다운로드할 수 있어요.",
+   "voiceModelDeleteFailed": "음성 모델을 삭제하지 못했어요. 다시 시도해 주세요",
+   "voiceModelDeleteStopping": "다운로드 중지 처리 중이에요. 잠시 후 삭제해 주세요",
+   "voiceModelStartedToast": "음성 모델 다운로드 시작 · 약 {size}",
+@@ -11495,8 +11620,8 @@
+   "voiceModelNoticeDownloading": "음성 모델 다운로드 중 {percent}%",
+   "voiceModelNoticePreparing": "음성 모델 검증 중",
+   "voiceModelNoticeFailed": "음성 모델 다운로드 실패, 앱을 열어 다시 시도해 주세요",
+-  "voiceModeDeepseek": "DeepSeek",
+-  "voiceModeDeepseekHint": "DeepSeek 음성 인식을 사용하며 로그인한 계정 또는 API 키로 결제돼요",
++  "voiceModeDeepseek": "DeepClub Cloud",
++  "voiceModeDeepseekHint": "DeepClub 클라우드 음성 받아쓰기. 모델 다운로드 없이 DeepClub 잔액으로 종량제 결제",
+   "voiceModeCloud": "기타 클라우드 서비스",
+   "voiceModeCloudHint": "OpenAI 호환 음성 전사 API(예: Whisper, SiliconFlow)",
+   "voiceCloudSection": "클라우드 인식 서비스",
 diff --git a/app/lib/l10n/app_ru.arb b/app/lib/l10n/app_ru.arb
-index 05cc0a26..5fc12ea7 100644
+index 05cc0a26..3980b20b 100644
 --- a/app/lib/l10n/app_ru.arb
 +++ b/app/lib/l10n/app_ru.arb
 @@ -3412,6 +3412,128 @@
@@ -5333,6 +5589,32 @@ index 05cc0a26..5fc12ea7 100644
    "remoteDirectoryNewFolder": "Новая папка",
    "remoteDirectoryParentCaption": "В «{name}»",
    "remoteDirectoryFolderName": "Имя папки",
+@@ -9000,11 +9123,11 @@
+   "speechVoiceFollow": "Как при озвучивании",
+   "speechVoiceFollowHint": "Используется голос из «Настройки › Голос»",
+   "speechNotSetUp": "Голос озвучивания не выбран — проверьте «Настройки › Голос»",
+-  "speechNoCredential": "Сначала войдите в аккаунт DeepSeek или укажите API-ключ в настройках",
+-  "speechAccountUnusable": "Текущий аккаунт DeepSeek не может напрямую использовать голос.\nУкажите API-ключ в настройках.",
+-  "speechSignIn": "Аккаунт DeepSeek сейчас не может использовать голос (сессия истекла или нужен API-ключ). Войдите снова или добавьте API-ключ",
+-  "speechUnauthorized": "API-ключ DeepSeek отклонён. Проверьте его в настройках",
+-  "speechBalance": "Недостаточно средств на балансе DeepSeek",
++  "speechNoCredential": "Войдите в аккаунт DeepClub, чтобы использовать облачное распознавание речи",
++  "speechAccountUnusable": "Этот аккаунт DeepClub сейчас не может использовать облачное распознавание речи. Выберите локальную модель или повторите позже.",
++  "speechSignIn": "Сессия DeepClub истекла. Войдите в аккаунт снова",
++  "speechUnauthorized": "Доступ к распознаванию речи отклонён. Проверьте аккаунт или настройки сервиса",
++  "speechBalance": "Недостаточно средств на балансе DeepClub. Пополните счёт, чтобы продолжить",
+   "speechRateLimited": "Слишком много запросов. Повторите чуть позже",
+   "speechNothingToRead": "В этом ответе нет текста для озвучивания",
+   "speechNotHeard": "Не удалось расслышать. Скажите ещё раз",
+@@ -9013,7 +9136,7 @@
+   "speechNetwork": "Нет подключения к голосовому сервису. Проверьте сеть",
+   "speechReadFailed": "Не удалось озвучить",
+   "speechListenFailed": "Не удалось распознать речь",
+-  "speechCloudNotice": "Аудио отправляется на распознавание в DeepSeek. Для локальной работы переключитесь на голосовую модель.",
++  "speechCloudNotice": "Аудио распознаётся через DeepClub Cloud. Для офлайн-распознавания переключитесь на голосовую модель.",
+   "speechCloudNotSetUp": "Облачный сервис распознавания не настроен",
+   "speechCallTile": "Голосовой звонок",
+   "speechCallSection": "Голосовые звонки",
 @@ -10820,6 +10943,8 @@
    "updateDesktopInstallRestart": "Установить и перезапустить",
    "updateDesktopInstallingNote": "Запускается установщик. Приложение закроется и откроется снова после обновления.",
@@ -5342,8 +5624,46 @@ index 05cc0a26..5fc12ea7 100644
    "usageStatsTitle": "Отправлять анонимную статистику",
    "usageStatsSection": "Улучшение DSH Go",
    "usageStatsFooter": "Учитываются только счётчики функций, расход токенов и данные устройства/версии — без чатов, карточек, файлов и аккаунтов. Не влияет на сбор данных Google ML Kit SDK.",
+@@ -11427,7 +11552,7 @@
+   "voiceModeAuto": "Авто",
+   "voiceModeSystem": "Система",
+   "voiceModeEngine": "Голосовая модель",
+-  "voiceModeAutoHint": "Использует DeepSeek, если выполнен вход или указан API-ключ; иначе — голосовую модель или системный сервис",
++  "voiceModeAutoHint": "При входе в DeepClub использует DeepClub Cloud, иначе — локальную голосовую модель или системный сервис",
+   "voiceModeSystemHint": "Использовать сервис распознавания из настроек телефона",
+   "voiceModeEngineHint": "Распознавание речи через голосовую модель движка",
+   "voiceRemoteHint": "Записи отправляются на текущий удалённый хост для распознавания его моделью или облачным сервисом",
+@@ -11448,7 +11573,7 @@
+   "voiceErrorSpeechTimeout": "Речь не обнаружена. Пожалуйста, скажите ещё раз.",
+   "voiceErrorNoMatch": "Не удалось распознать. Повторите ещё раз.",
+   "voiceErrorBusy": "Системный сервис распознавания занят. Повторите позже.",
+-  "voiceErrorPermission": "Для голосового ввода требуется доступ к микрофону",
++  "voiceErrorPermission": "Системный сервис распознавания речи отклонил запрос. Проверьте разрешения или выберите DeepClub Cloud / голосовую модель",
+   "voiceErrorTooManyRequests": "Слишком много запросов распознавания. Повторите позже.",
+   "voiceErrorDisconnected": "Системный сервис распознавания отключён",
+   "voiceErrorLanguageUnsupported": "Системное распознавание не поддерживает этот язык",
+@@ -11485,7 +11610,7 @@
+   "voiceModelMeteredTitle": "Скачать по мобильной сети?",
+   "voiceModelMeteredBody": "Размер голосовой модели около {size} — будет использован мобильный трафик.",
+   "voiceModelDeleteTitle": "Удалить голосовую модель?",
+-  "voiceModelDeleteBody": "Голосовой ввод переключится на системный сервис. Модель можно скачать снова в любой момент.",
++  "voiceModelDeleteBody": "Место на устройстве освободится. Вы сможете продолжать пользоваться DeepClub Cloud или системным распознаванием и скачать модель снова в любое время.",
+   "voiceModelDeleteFailed": "Не удалось удалить голосовую модель. Повторите попытку.",
+   "voiceModelDeleteStopping": "Загрузка ещё останавливается. Повторите удаление через секунду.",
+   "voiceModelStartedToast": "Загрузка голосовой модели · около {size}",
+@@ -11495,8 +11620,8 @@
+   "voiceModelNoticeDownloading": "Загрузка голосовой модели: {percent}%",
+   "voiceModelNoticePreparing": "Проверка голосовой модели",
+   "voiceModelNoticeFailed": "Не удалось скачать голосовую модель. Откройте приложение, чтобы повторить.",
+-  "voiceModeDeepseek": "DeepSeek",
+-  "voiceModeDeepseekHint": "Распознавание DeepSeek — оплата с аккаунта или по API-ключу",
++  "voiceModeDeepseek": "DeepClub Cloud",
++  "voiceModeDeepseekHint": "Облачное распознавание речи DeepClub без загрузки моделей, оплата с баланса DeepClub",
+   "voiceModeCloud": "Другой облачный сервис",
+   "voiceModeCloudHint": "OpenAI-совместимый API транскрибации, например Whisper или SiliconFlow",
+   "voiceCloudSection": "Облачный сервис распознавания",
 diff --git a/app/lib/l10n/app_zh.arb b/app/lib/l10n/app_zh.arb
-index 4e1f7f6a..1234ca59 100644
+index 4e1f7f6a..f55ecfc9 100644
 --- a/app/lib/l10n/app_zh.arb
 +++ b/app/lib/l10n/app_zh.arb
 @@ -3,8 +3,8 @@
@@ -6164,6 +6484,32 @@ index 4e1f7f6a..1234ca59 100644
    "@shellSkillInstallPrompt": {
      "placeholders": {
        "skill": {
+@@ -18159,11 +18348,11 @@
+   "speechVoiceFollow": "跟朗读一样",
+   "speechVoiceFollowHint": "同「设置 › 语音」的朗读声音",
+   "speechNotSetUp": "还没选朗读声音，去「设置 › 语音」看看",
+-  "speechNoCredential": "要先登录 DeepSeek 账号，或在设置里填 API Key",
+-  "speechAccountUnusable": "当前 DeepSeek 账号无法直接用语音。\n请在设置里填 API Key。",
+-  "speechSignIn": "DeepSeek 账号暂不能用语音（登录过期或需 API Key）。请重登，或在设置填 API Key",
+-  "speechUnauthorized": "DeepSeek API Key 无效，请在设置里检查",
+-  "speechBalance": "DeepSeek 余额不足",
++  "speechNoCredential": "请先登录深云账号后再使用云端语音转文字",
++  "speechAccountUnusable": "当前深云账号暂时无法使用云端语音转文字，可改用本地语音模型或稍后重试",
++  "speechSignIn": "深云登录状态已失效，请重新登录深云账号",
++  "speechUnauthorized": "当前账号或服务凭证无权使用语音识别，请检查设置",
++  "speechBalance": "深云账户余额不足，请充值后再使用云端语音转文字",
+   "speechRateLimited": "请求太频繁，稍后再试",
+   "speechNothingToRead": "这条回复没有可以朗读的文字",
+   "speechNotHeard": "没听清，再说一次",
+@@ -18172,7 +18361,7 @@
+   "speechNetwork": "连不上语音服务，请检查网络",
+   "speechReadFailed": "朗读失败",
+   "speechListenFailed": "识别失败",
+-  "speechCloudNotice": "语音会发往 DeepSeek 识别；想本地识别，可换语音模型。",
++  "speechCloudNotice": "语音将由深云云端转写为文字；想离线本地识别，可换语音模型。",
+   "speechCloudNotSetUp": "还没设置云端识别服务",
+   "speechCallTile": "语音通话",
+   "speechCallSection": "语音通话",
 @@ -18281,7 +18470,7 @@
    "speechCallVisualMono": "细线",
    "speechCallVisualGlass": "光球",
@@ -6350,6 +6696,44 @@ index 4e1f7f6a..1234ca59 100644
    "viewShareWebHint": "任何浏览器都能打开，不用联网",
    "viewShareMarkdownHint": "纯文本，随处可读",
    "viewShareLinkHint": "端到端加密，服务器看不到内容",
+@@ -24153,7 +24351,7 @@
+   "voiceModeAuto": "自动",
+   "voiceModeSystem": "系统",
+   "voiceModeEngine": "语音模型",
+-  "voiceModeAutoHint": "有 DeepSeek 账号或 API Key 时用 DeepSeek，否则用语音模型或系统识别",
++  "voiceModeAutoHint": "登录后优先用深云云端转写，否则用本地语音模型或系统识别",
+   "voiceModeSystemHint": "使用手机设置中的识别服务",
+   "voiceModeEngineHint": "用引擎里的语音模型识别",
+   "voiceRemoteHint": "录音会发到当前远程主机，由主机上的模型或云端服务识别",
+@@ -24174,7 +24372,7 @@
+   "voiceErrorSpeechTimeout": "没有听到声音，请再说一次",
+   "voiceErrorNoMatch": "没有听清，再说一次",
+   "voiceErrorBusy": "系统识别正忙，请稍后再试",
+-  "voiceErrorPermission": "需要麦克风权限才能语音输入",
++  "voiceErrorPermission": "系统语音服务拒绝调用，请检查系统语音权限或改用深云云端 / 语音模型",
+   "voiceErrorTooManyRequests": "语音识别请求太频繁，请稍后再试",
+   "voiceErrorDisconnected": "系统识别服务已断开",
+   "voiceErrorLanguageUnsupported": "系统识别不支持这种语言",
+@@ -24256,7 +24454,7 @@
+     }
+   },
+   "voiceModelDeleteTitle": "删除语音模型？",
+-  "voiceModelDeleteBody": "删除后语音输入改用系统识别，需要时可以重新下载。",
++  "voiceModelDeleteBody": "删除后将释放本地空间，仍可使用深云云端或系统识别，需要时可以重新下载。",
+   "voiceModelDeleteFailed": "没能删除语音模型，请重试",
+   "voiceModelDeleteStopping": "下载还在停止，请稍后再删",
+   "voiceModelStartedToast": "语音模型开始下载 · 约 {size}",
+@@ -24294,8 +24492,8 @@
+   },
+   "voiceModelNoticePreparing": "正在校验语音模型",
+   "voiceModelNoticeFailed": "语音模型下载失败，打开 App 重试",
+-  "voiceModeDeepseek": "DeepSeek",
+-  "voiceModeDeepseekHint": "用 DeepSeek 的语音识别，登录的账号或 API Key 付费",
++  "voiceModeDeepseek": "深云云端",
++  "voiceModeDeepseekHint": "使用深云云端语音转文字，免下载模型，按深云账户余额按量计费",
+   "voiceModeCloud": "其他云端服务",
+   "voiceModeCloudHint": "OpenAI 兼容的语音转写接口，例如 Whisper、硅基流动",
+   "voiceCloudSection": "云端识别服务",
 @@ -24470,7 +24668,7 @@
    "workshopAbout": "简介",
    "workshopNoDescription": "作者没有写简介。",
@@ -6360,7 +6744,7 @@ index 4e1f7f6a..1234ca59 100644
      "placeholders": {
        "version": {
 diff --git a/app/lib/l10n/gen/app_localizations.dart b/app/lib/l10n/gen/app_localizations.dart
-index 903ba11a..1ffa098d 100644
+index 903ba11a..a2a02327 100644
 --- a/app/lib/l10n/gen/app_localizations.dart
 +++ b/app/lib/l10n/gen/app_localizations.dart
 @@ -124,13 +124,13 @@ abstract class L10n {
@@ -7938,6 +8322,52 @@ index 903ba11a..1ffa098d 100644
    String shellSkillInstallPrompt(String skill);
  
    /// No description provided for @shellSkillInstallDirectory.
+@@ -54128,31 +54866,31 @@ abstract class L10n {
+   /// No description provided for @speechNoCredential.
+   ///
+   /// In zh, this message translates to:
+-  /// **'要先登录 DeepSeek 账号，或在设置里填 API Key'**
++  /// **'请先登录深云账号后再使用云端语音转文字'**
+   String get speechNoCredential;
+ 
+   /// No description provided for @speechAccountUnusable.
+   ///
+   /// In zh, this message translates to:
+-  /// **'当前 DeepSeek 账号无法直接用语音。\n请在设置里填 API Key。'**
++  /// **'当前深云账号暂时无法使用云端语音转文字，可改用本地语音模型或稍后重试'**
+   String get speechAccountUnusable;
+ 
+   /// No description provided for @speechSignIn.
+   ///
+   /// In zh, this message translates to:
+-  /// **'DeepSeek 账号暂不能用语音（登录过期或需 API Key）。请重登，或在设置填 API Key'**
++  /// **'深云登录状态已失效，请重新登录深云账号'**
+   String get speechSignIn;
+ 
+   /// No description provided for @speechUnauthorized.
+   ///
+   /// In zh, this message translates to:
+-  /// **'DeepSeek API Key 无效，请在设置里检查'**
++  /// **'当前账号或服务凭证无权使用语音识别，请检查设置'**
+   String get speechUnauthorized;
+ 
+   /// No description provided for @speechBalance.
+   ///
+   /// In zh, this message translates to:
+-  /// **'DeepSeek 余额不足'**
++  /// **'深云账户余额不足，请充值后再使用云端语音转文字'**
+   String get speechBalance;
+ 
+   /// No description provided for @speechRateLimited.
+@@ -54206,7 +54944,7 @@ abstract class L10n {
+   /// No description provided for @speechCloudNotice.
+   ///
+   /// In zh, this message translates to:
+-  /// **'语音会发往 DeepSeek 识别；想本地识别，可换语音模型。'**
++  /// **'语音将由深云云端转写为文字；想离线本地识别，可换语音模型。'**
+   String get speechCloudNotice;
+ 
+   /// No description provided for @speechCloudNotSetUp.
 @@ -54692,7 +55430,7 @@ abstract class L10n {
    /// The star prompt's first line. hours is the whole hours of use so far, rounded down; 0 is half an hour (the first ask comes after 30 minutes). The word joiner keeps the ~ on the line of the word before it.
    ///
@@ -8208,6 +8638,49 @@ index 903ba11a..1ffa098d 100644
    String get viewShareFileHint;
  
    /// No description provided for @viewShareWebHint.
+@@ -68698,7 +69448,7 @@ abstract class L10n {
+   /// No description provided for @voiceModeAutoHint.
+   ///
+   /// In zh, this message translates to:
+-  /// **'有 DeepSeek 账号或 API Key 时用 DeepSeek，否则用语音模型或系统识别'**
++  /// **'登录后优先用深云云端转写，否则用本地语音模型或系统识别'**
+   String get voiceModeAutoHint;
+ 
+   /// No description provided for @voiceModeSystemHint.
+@@ -68824,7 +69574,7 @@ abstract class L10n {
+   /// No description provided for @voiceErrorPermission.
+   ///
+   /// In zh, this message translates to:
+-  /// **'需要麦克风权限才能语音输入'**
++  /// **'系统语音服务拒绝调用，请检查系统语音权限或改用深云云端 / 语音模型'**
+   String get voiceErrorPermission;
+ 
+   /// No description provided for @voiceErrorTooManyRequests.
+@@ -69046,7 +69796,7 @@ abstract class L10n {
+   /// No description provided for @voiceModelDeleteBody.
+   ///
+   /// In zh, this message translates to:
+-  /// **'删除后语音输入改用系统识别，需要时可以重新下载。'**
++  /// **'删除后将释放本地空间，仍可使用深云云端或系统识别，需要时可以重新下载。'**
+   String get voiceModelDeleteBody;
+ 
+   /// No description provided for @voiceModelDeleteFailed.
+@@ -69106,13 +69856,13 @@ abstract class L10n {
+   /// No description provided for @voiceModeDeepseek.
+   ///
+   /// In zh, this message translates to:
+-  /// **'DeepSeek'**
++  /// **'深云云端'**
+   String get voiceModeDeepseek;
+ 
+   /// No description provided for @voiceModeDeepseekHint.
+   ///
+   /// In zh, this message translates to:
+-  /// **'用 DeepSeek 的语音识别，登录的账号或 API Key 付费'**
++  /// **'使用深云云端语音转文字，免下载模型，按深云账户余额按量计费'**
+   String get voiceModeDeepseekHint;
+ 
+   /// No description provided for @voiceModeCloud.
 @@ -69994,7 +70744,7 @@ abstract class L10n {
    /// No description provided for @workshopMinApp.
    ///
@@ -8218,7 +8691,7 @@ index 903ba11a..1ffa098d 100644
  
    /// No description provided for @workshopInstalledVersion.
 diff --git a/app/lib/l10n/gen/app_localizations_en.dart b/app/lib/l10n/gen/app_localizations_en.dart
-index 8eba446b..d45f5e69 100644
+index 8eba446b..fcace019 100644
 --- a/app/lib/l10n/gen/app_localizations_en.dart
 +++ b/app/lib/l10n/gen/app_localizations_en.dart
 @@ -21,10 +21,10 @@ class L10nEn extends L10n {
@@ -9409,7 +9882,44 @@ index 8eba446b..d45f5e69 100644
    }
  
    @override
-@@ -31339,16 +31749,16 @@ class L10nEn extends L10n {
+@@ -31033,20 +31443,20 @@ class L10nEn extends L10n {
+   String get speechNotSetUp => 'No reading voice set—check Settings › Voice';
+ 
+   @override
+-  String get speechNoCredential => 'Sign in to DeepSeek or add an API key in Settings first';
++  String get speechNoCredential => 'Sign in to your DeepClub account to use cloud speech-to-text';
+ 
+   @override
+-  String get speechAccountUnusable => 'Your DeepSeek account can\'t use voice directly.\nAdd an API key in Settings.';
++  String get speechAccountUnusable =>
++      'This DeepClub account cannot use cloud speech-to-text right now. Try the on-device voice model or retry later.';
+ 
+   @override
+-  String get speechSignIn =>
+-      'DeepSeek account can\'t use speech (sign-in expired or API key required). Sign in again or add an API key';
++  String get speechSignIn => 'Your DeepClub session expired. Please sign in again.';
+ 
+   @override
+-  String get speechUnauthorized => 'The DeepSeek API key was refused. Check it in Settings';
++  String get speechUnauthorized => 'Voice recognition access was denied. Check your account or service settings.';
+ 
+   @override
+-  String get speechBalance => 'Not enough DeepSeek balance';
++  String get speechBalance => 'Insufficient DeepClub balance. Top up to continue using cloud speech-to-text.';
+ 
+   @override
+   String get speechRateLimited => 'Too many requests. Try again shortly';
+@@ -31073,7 +31483,8 @@ class L10nEn extends L10n {
+   String get speechListenFailed => 'Couldn\'t recognize it';
+ 
+   @override
+-  String get speechCloudNotice => 'Audio is sent to DeepSeek. Switch to the voice model to keep it on-device.';
++  String get speechCloudNotice =>
++      'Audio is transcribed via DeepClub Cloud. Switch to the voice model to keep it on-device.';
+ 
+   @override
+   String get speechCloudNotSetUp => 'No cloud recognition service is set up';
+@@ -31339,16 +31750,16 @@ class L10nEn extends L10n {
      String _temp0 = intl.Intl.pluralLogic(
        hours,
        locale: localeName,
@@ -9430,7 +9940,7 @@ index 8eba446b..d45f5e69 100644
  
    @override
    String get starPromptPlea => 'Pretty please~ It really matters!!';
-@@ -31391,14 +31801,14 @@ class L10nEn extends L10n {
+@@ -31391,14 +31802,14 @@ class L10nEn extends L10n {
    String get starPromptLater => 'Maybe later';
  
    @override
@@ -9448,7 +9958,7 @@ index 8eba446b..d45f5e69 100644
  
    @override
    String get starMonthPlea =>
-@@ -31432,7 +31842,7 @@ class L10nEn extends L10n {
+@@ -31432,7 +31843,7 @@ class L10nEn extends L10n {
        'Startup token received, but the local service port isn\'t ready. Check the logs.';
  
    @override
@@ -9457,7 +9967,7 @@ index 8eba446b..d45f5e69 100644
  
    @override
    String get stateStoragePermission => 'No storage permission to save to Downloads';
-@@ -31651,19 +32061,19 @@ class L10nEn extends L10n {
+@@ -31651,19 +32062,19 @@ class L10nEn extends L10n {
    String get statePreparing => 'Provisioning';
  
    @override
@@ -9482,7 +9992,7 @@ index 8eba446b..d45f5e69 100644
  
    @override
    String get stateWallpaper => 'Wallpaper';
-@@ -32744,19 +33154,19 @@ class L10nEn extends L10n {
+@@ -32744,19 +33155,19 @@ class L10nEn extends L10n {
    String get stateProviderTokenCountInvalid => 'Enter a number, like 128K';
  
    @override
@@ -9507,7 +10017,7 @@ index 8eba446b..d45f5e69 100644
  
    @override
    String get systemActionsTitle => 'System actions';
-@@ -34116,7 +34526,7 @@ class L10nEn extends L10n {
+@@ -34116,7 +34527,7 @@ class L10nEn extends L10n {
    }
  
    @override
@@ -9516,7 +10026,7 @@ index 8eba446b..d45f5e69 100644
  
    @override
    String get tavernStorybookContents => 'Contents';
-@@ -37074,7 +37484,7 @@ class L10nEn extends L10n {
+@@ -37074,7 +37485,7 @@ class L10nEn extends L10n {
  
    @override
    String get updateSettingsOpenFailedMessage =>
@@ -9525,7 +10035,7 @@ index 8eba446b..d45f5e69 100644
  
    @override
    String get updateInstallCancelled => 'Installation cancelled';
-@@ -37094,7 +37504,7 @@ class L10nEn extends L10n {
+@@ -37094,7 +37505,7 @@ class L10nEn extends L10n {
  
    @override
    String get updateSignatureMismatchMessage =>
@@ -9534,7 +10044,7 @@ index 8eba446b..d45f5e69 100644
  
    @override
    String get updateWrongPackage => 'This isn’t a DSH package';
-@@ -37159,7 +37569,7 @@ class L10nEn extends L10n {
+@@ -37159,7 +37570,7 @@ class L10nEn extends L10n {
    String get updateNoReleaseNotes => 'No release notes for this version.';
  
    @override
@@ -9543,7 +10053,7 @@ index 8eba446b..d45f5e69 100644
  
    @override
    String get updateNoCompatiblePackage => 'No package for this phone';
-@@ -37194,7 +37604,7 @@ class L10nEn extends L10n {
+@@ -37194,7 +37605,7 @@ class L10nEn extends L10n {
    String get updateReadyToInstall => 'Verified and ready to install.';
  
    @override
@@ -9552,7 +10062,7 @@ index 8eba446b..d45f5e69 100644
  
    @override
    String get updateAllowInstallMessage =>
-@@ -37223,7 +37633,7 @@ class L10nEn extends L10n {
+@@ -37223,7 +37634,7 @@ class L10nEn extends L10n {
  
    @override
    String get updateExportApkMessage =>
@@ -9561,7 +10071,7 @@ index 8eba446b..d45f5e69 100644
  
    @override
    String updateExportApkDone(String path) {
-@@ -37274,27 +37684,35 @@ class L10nEn extends L10n {
+@@ -37274,27 +37685,35 @@ class L10nEn extends L10n {
    @override
    String get updateDesktopOpenInstaller => 'Open installer manually';
  
@@ -9602,7 +10112,7 @@ index 8eba446b..d45f5e69 100644
  
    @override
    String get usageUpgradeLearn => 'Learn more';
-@@ -37443,7 +37861,7 @@ class L10nEn extends L10n {
+@@ -37443,7 +37862,7 @@ class L10nEn extends L10n {
    String get viewBalanceNoAlert => 'Off';
  
    @override
@@ -9611,7 +10121,7 @@ index 8eba446b..d45f5e69 100644
  
    @override
    String get viewBalanceTurnOff => 'Turn off';
-@@ -38036,7 +38454,7 @@ class L10nEn extends L10n {
+@@ -38036,7 +38455,7 @@ class L10nEn extends L10n {
    String get viewTipKeyboard => 'With a keyboard: Ctrl+Enter sends, Esc twice stops';
  
    @override
@@ -9620,7 +10130,7 @@ index 8eba446b..d45f5e69 100644
  
    @override
    String get viewTipShareSelect => 'When sharing a chat, long-press and slide to pick several messages at once';
-@@ -38277,7 +38695,7 @@ class L10nEn extends L10n {
+@@ -38277,7 +38696,7 @@ class L10nEn extends L10n {
  
    @override
    String viewContinueHeader(String value) {
@@ -9629,7 +10139,7 @@ index 8eba446b..d45f5e69 100644
    }
  
    @override
-@@ -38332,7 +38750,7 @@ class L10nEn extends L10n {
+@@ -38332,7 +38751,7 @@ class L10nEn extends L10n {
  
    @override
    String viewShareLinkText(String first, String second) {
@@ -9638,7 +10148,7 @@ index 8eba446b..d45f5e69 100644
    }
  
    @override
-@@ -38351,7 +38769,7 @@ class L10nEn extends L10n {
+@@ -38351,7 +38770,7 @@ class L10nEn extends L10n {
    }
  
    @override
@@ -9647,7 +10157,49 @@ index 8eba446b..d45f5e69 100644
  
    @override
    String get viewShareWebHint => 'Opens in any browser, even offline';
-@@ -40357,7 +40775,7 @@ class L10nEn extends L10n {
+@@ -39668,7 +40087,7 @@ class L10nEn extends L10n {
+ 
+   @override
+   String get voiceModeAutoHint =>
+-      'Uses DeepSeek when you’re signed in or have an API key, otherwise the voice model or the phone’s service';
++      'Uses DeepClub Cloud when signed in, otherwise the on-device voice model or system service';
+ 
+   @override
+   String get voiceModeSystemHint => 'Use the recognition service selected on this phone';
+@@ -39734,7 +40153,8 @@ class L10nEn extends L10n {
+   String get voiceErrorBusy => 'The system speech service is busy. Try again later.';
+ 
+   @override
+-  String get voiceErrorPermission => 'Voice input needs microphone access';
++  String get voiceErrorPermission =>
++      'The system speech service refused access. Check system speech permissions or switch to DeepClub Cloud / Voice model.';
+ 
+   @override
+   String get voiceErrorTooManyRequests => 'Too many speech requests. Try again later.';
+@@ -39859,7 +40279,7 @@ class L10nEn extends L10n {
+ 
+   @override
+   String get voiceModelDeleteBody =>
+-      'Voice input will use the phone’s service. You can download the model again any time.';
++      'Local storage will be freed. You can still use DeepClub Cloud or system recognition, or re-download any time.';
+ 
+   @override
+   String get voiceModelDeleteFailed => 'Couldn’t delete the voice model. Try again.';
+@@ -39897,10 +40317,11 @@ class L10nEn extends L10n {
+   String get voiceModelNoticeFailed => 'Voice model download failed. Open the app to retry.';
+ 
+   @override
+-  String get voiceModeDeepseek => 'DeepSeek';
++  String get voiceModeDeepseek => 'DeepClub Cloud';
+ 
+   @override
+-  String get voiceModeDeepseekHint => 'DeepSeek’s recognizer, paid by your signed-in account or API key';
++  String get voiceModeDeepseekHint =>
++      'Cloud speech-to-text powered by DeepClub, pay-as-you-go from your DeepClub balance';
+ 
+   @override
+   String get voiceModeCloud => 'Another cloud service';
+@@ -40357,7 +40778,7 @@ class L10nEn extends L10n {
  
    @override
    String workshopMinApp(String version) {
@@ -9657,7 +10209,7 @@ index 8eba446b..d45f5e69 100644
  
    @override
 diff --git a/app/lib/l10n/gen/app_localizations_es.dart b/app/lib/l10n/gen/app_localizations_es.dart
-index b0ba33ba..b3f905c0 100644
+index b0ba33ba..ca96772f 100644
 --- a/app/lib/l10n/gen/app_localizations_es.dart
 +++ b/app/lib/l10n/gen/app_localizations_es.dart
 @@ -11870,6 +11870,409 @@ class L10nEs extends L10n {
@@ -10080,6 +10632,43 @@ index b0ba33ba..b3f905c0 100644
    @override
    String get remoteDirectoryNewFolder => 'Nueva carpeta';
  
+@@ -31412,21 +31818,21 @@ class L10nEs extends L10n {
+   String get speechNotSetUp => 'Aún no elegiste voz de lectura; revisa Ajustes › Voz';
+ 
+   @override
+-  String get speechNoCredential => 'Inicia sesión en DeepSeek o añade una clave API en Ajustes';
++  String get speechNoCredential => 'Inicia sesión en tu cuenta de DeepClub para usar voz a texto en la nube';
+ 
+   @override
+   String get speechAccountUnusable =>
+-      'Tu cuenta de DeepSeek no puede usar voz directamente.\nAñade una clave API en Ajustes.';
++      'Esta cuenta de DeepClub no puede usar voz a texto en la nube ahora. Prueba el modelo local o inténtalo más tarde.';
+ 
+   @override
+-  String get speechSignIn =>
+-      'Tu cuenta de DeepSeek no puede usar voz ahora (sesión expirada o requiere clave API). Vuelve a iniciar sesión o añade una clave API';
++  String get speechSignIn => 'Tu sesión de DeepClub expiró. Vuelve a iniciar sesión.';
+ 
+   @override
+-  String get speechUnauthorized => 'La clave API de DeepSeek no es válida. Revísala en Ajustes';
++  String get speechUnauthorized =>
++      'Se denegó el acceso al reconocimiento de voz. Revisa tu cuenta o los ajustes del servicio.';
+ 
+   @override
+-  String get speechBalance => 'Saldo insuficiente en DeepSeek';
++  String get speechBalance => 'Saldo insuficiente en DeepClub. Recarga para seguir usando voz a texto en la nube.';
+ 
+   @override
+   String get speechRateLimited => 'Demasiadas solicitudes. Inténtalo en un momento';
+@@ -31454,7 +31860,7 @@ class L10nEs extends L10n {
+ 
+   @override
+   String get speechCloudNotice =>
+-      'El audio se envía a DeepSeek. Cambia al modelo de voz para mantenerlo en tu dispositivo.';
++      'El audio se transcribe con DeepClub Cloud. Cambia al modelo de voz para mantenerlo en tu dispositivo.';
+ 
+   @override
+   String get speechCloudNotSetUp => 'No hay ningún servicio de reconocimiento en la nube configurado';
 @@ -37837,6 +38243,14 @@ class L10nEs extends L10n {
    @override
    String get updateDesktopOpenInstaller => 'Abrir instalador manualmente';
@@ -10095,8 +10684,49 @@ index b0ba33ba..b3f905c0 100644
    @override
    String get usageStatsTitle => 'Enviar estadísticas anónimas de uso';
  
+@@ -40337,7 +40751,7 @@ class L10nEs extends L10n {
+ 
+   @override
+   String get voiceModeAutoHint =>
+-      'Usa DeepSeek si iniciaste sesión o tienes clave API; si no, usa el modelo de voz o el servicio del teléfono';
++      'Usa DeepClub Cloud al iniciar sesión; si no, el modelo de voz o el servicio del teléfono';
+ 
+   @override
+   String get voiceModeSystemHint => 'Usa el servicio de reconocimiento seleccionado en este teléfono';
+@@ -40404,7 +40818,8 @@ class L10nEs extends L10n {
+   String get voiceErrorBusy => 'El servicio de voz del sistema está ocupado. Inténtalo más tarde.';
+ 
+   @override
+-  String get voiceErrorPermission => 'La entrada de voz necesita permiso de micrófono';
++  String get voiceErrorPermission =>
++      'El servicio de voz del sistema rechazó el acceso. Revisa sus permisos o cambia a DeepClub Cloud o al modelo de voz.';
+ 
+   @override
+   String get voiceErrorTooManyRequests => 'Demasiadas solicitudes de voz. Inténtalo más tarde.';
+@@ -40529,7 +40944,7 @@ class L10nEs extends L10n {
+ 
+   @override
+   String get voiceModelDeleteBody =>
+-      'La entrada de voz volverá a usar el reconocimiento del sistema. Puedes descargarlo de nuevo cuando quieras.';
++      'Se liberará espacio local. Podrás seguir usando DeepClub Cloud o el reconocimiento del sistema, o volver a descargarlo cuando quieras.';
+ 
+   @override
+   String get voiceModelDeleteFailed => 'No se pudo eliminar el modelo de voz. Inténtalo de nuevo.';
+@@ -40567,10 +40982,10 @@ class L10nEs extends L10n {
+   String get voiceModelNoticeFailed => 'Error al descargar el modelo de voz. Abre la app para reintentar.';
+ 
+   @override
+-  String get voiceModeDeepseek => 'DeepSeek';
++  String get voiceModeDeepseek => 'DeepClub Cloud';
+ 
+   @override
+-  String get voiceModeDeepseekHint => 'Reconocimiento de DeepSeek, facturado a tu cuenta iniciada o clave API';
++  String get voiceModeDeepseekHint => 'Voz a texto en la nube de DeepClub, pago por uso con tu saldo de DeepClub';
+ 
+   @override
+   String get voiceModeCloud => 'Otro servicio en la nube';
 diff --git a/app/lib/l10n/gen/app_localizations_ja.dart b/app/lib/l10n/gen/app_localizations_ja.dart
-index 807b0918..437e8121 100644
+index 807b0918..b99380fe 100644
 --- a/app/lib/l10n/gen/app_localizations_ja.dart
 +++ b/app/lib/l10n/gen/app_localizations_ja.dart
 @@ -11210,6 +11210,407 @@ class L10nJa extends L10n {
@@ -10517,6 +11147,40 @@ index 807b0918..437e8121 100644
    @override
    String get remoteDirectoryNewFolder => '新規フォルダ';
  
+@@ -29688,19 +30092,19 @@ class L10nJa extends L10n {
+   String get speechNotSetUp => '読み上げ音声が未設定です。「設定 › 音声」を確認してください';
+ 
+   @override
+-  String get speechNoCredential => '先にDeepSeekアカウントにログインするか、設定でAPIキーを入力してください';
++  String get speechNoCredential => 'クラウド音声入力を使うには、先に DeepClub アカウントにログインしてください';
+ 
+   @override
+-  String get speechAccountUnusable => '現在のDeepSeekアカウントでは音声を直接利用できません。\n設定でAPIキーを入力してください。';
++  String get speechAccountUnusable => '現在の DeepClub アカウントではクラウド音声認識を利用できません。端末の音声モデルを使うか後でお試しください。';
+ 
+   @override
+-  String get speechSignIn => 'DeepSeekアカウントで音声を利用できません（ログイン期限切れ、またはAPIキーが必要です）。再ログインするか設定でAPIキーを入力してください';
++  String get speechSignIn => 'DeepClub のログイン期限が切れました。もう一度ログインしてください';
+ 
+   @override
+-  String get speechUnauthorized => 'DeepSeek APIキーが無効です。設定で確認してください';
++  String get speechUnauthorized => '音声認識へのアクセスが拒否されました。アカウントまたは設定を確認してください';
+ 
+   @override
+-  String get speechBalance => 'DeepSeekの残高が不足しています';
++  String get speechBalance => 'DeepClub の残高が不足しています。チャージしてから再度お試しください';
+ 
+   @override
+   String get speechRateLimited => 'リクエストが多すぎます。しばらくしてからお試しください';
+@@ -29727,7 +30131,7 @@ class L10nJa extends L10n {
+   String get speechListenFailed => '音声認識に失敗しました';
+ 
+   @override
+-  String get speechCloudNotice => '音声はDeepSeekへ送信して認識します。端末内で処理したい場合は音声モデルに切り替えてください。';
++  String get speechCloudNotice => '音声は DeepClub Cloud で文字起こしされます。端末内で処理したい場合は音声モデルに切り替えてください。';
+ 
+   @override
+   String get speechCloudNotSetUp => 'クラウド音声認識サービスが未設定です';
 @@ -35684,6 +36088,14 @@ class L10nJa extends L10n {
    @override
    String get updateDesktopOpenInstaller => 'インストーラーを手動で開く';
@@ -10532,8 +11196,48 @@ index 807b0918..437e8121 100644
    @override
    String get usageStatsTitle => '匿名の利用統計を送信';
  
+@@ -37930,7 +38342,7 @@ class L10nJa extends L10n {
+   String get voiceModeEngine => '音声モデル';
+ 
+   @override
+-  String get voiceModeAutoHint => 'DeepSeekアカウントまたはAPIキーがある場合はDeepSeekを使い、ない場合は音声モデルまたは端末の認識サービスを使います';
++  String get voiceModeAutoHint => 'DeepClub にログイン時はクラウド認識を優先し、未ログイン時は音声モデルまたは端末の認識を使います';
+ 
+   @override
+   String get voiceModeSystemHint => '端末の設定で選ばれている音声認識サービスを使用します';
+@@ -37993,7 +38405,7 @@ class L10nJa extends L10n {
+   String get voiceErrorBusy => 'システム認識が混み合っています。しばらくしてからお試しください';
+ 
+   @override
+-  String get voiceErrorPermission => '音声入力にはマイク権限が必要です';
++  String get voiceErrorPermission => 'システムの音声認識サービスにアクセスできませんでした。権限を確認するか、DeepClub Cloud または音声モデルに切り替えてください';
+ 
+   @override
+   String get voiceErrorTooManyRequests => '音声認識リクエストが多すぎます。しばらくしてからお試しください';
+@@ -38116,7 +38528,7 @@ class L10nJa extends L10n {
+   String get voiceModelDeleteTitle => '音声モデルを削除しますか？';
+ 
+   @override
+-  String get voiceModelDeleteBody => '削除すると音声入力はシステム認識を使用します。必要になったらいつでも再ダウンロードできます。';
++  String get voiceModelDeleteBody => '端末の空き容量を解放します。引き続き DeepClub Cloud やシステム認識を使え、いつでも再ダウンロードできます。';
+ 
+   @override
+   String get voiceModelDeleteFailed => '音声モデルを削除できませんでした。もう一度お試しください';
+@@ -38154,10 +38566,10 @@ class L10nJa extends L10n {
+   String get voiceModelNoticeFailed => '音声モデルのダウンロードに失敗しました。アプリを開いて再試行してください';
+ 
+   @override
+-  String get voiceModeDeepseek => 'DeepSeek';
++  String get voiceModeDeepseek => 'DeepClub Cloud';
+ 
+   @override
+-  String get voiceModeDeepseekHint => 'DeepSeekの音声認識を使用します。ログイン中のアカウントまたはAPIキーで課金されます';
++  String get voiceModeDeepseekHint => 'DeepClub クラウド音声文字起こし。モデル不要、DeepClub 残高から従量課金';
+ 
+   @override
+   String get voiceModeCloud => 'その他のクラウドサービス';
 diff --git a/app/lib/l10n/gen/app_localizations_ko.dart b/app/lib/l10n/gen/app_localizations_ko.dart
-index 19deef99..f5ee6921 100644
+index 19deef99..ccbcae2a 100644
 --- a/app/lib/l10n/gen/app_localizations_ko.dart
 +++ b/app/lib/l10n/gen/app_localizations_ko.dart
 @@ -11236,6 +11236,407 @@ class L10nKo extends L10n {
@@ -10954,6 +11658,40 @@ index 19deef99..f5ee6921 100644
    @override
    String get remoteDirectoryNewFolder => '새 폴더';
  
+@@ -29739,19 +30143,19 @@ class L10nKo extends L10n {
+   String get speechNotSetUp => '읽어주기 목소리가 아직 설정되지 않았어요. \'설정 › 음성\'을 확인해 주세요';
+ 
+   @override
+-  String get speechNoCredential => '먼저 DeepSeek 계정에 로그인하거나 설정에서 API 키를 입력해 주세요';
++  String get speechNoCredential => '클라우드 음성 입력을 사용하려면 먼저 DeepClub 계정에 로그인해 주세요';
+ 
+   @override
+-  String get speechAccountUnusable => '현재 DeepSeek 계정으로는 음성을 직접 사용할 수 없어요.\n설정에서 API 키를 입력해 주세요.';
++  String get speechAccountUnusable => '현재 DeepClub 계정으로는 클라우드 음성 인식을 사용할 수 없어요. 로컬 음성 모델을 사용하거나 나중에 다시 시도해 주세요.';
+ 
+   @override
+-  String get speechSignIn => 'DeepSeek 계정으로 음성을 사용할 수 없어요(로그인 만료 또는 API 키 필요). 다시 로그인하거나 설정에서 API 키를 입력해 주세요';
++  String get speechSignIn => 'DeepClub 로그인 세션이 만료되었어요. 다시 로그인해 주세요';
+ 
+   @override
+-  String get speechUnauthorized => 'DeepSeek API 키가 유효하지 않아요. 설정에서 확인해 주세요';
++  String get speechUnauthorized => '음성 인식 권한이 거부되었어요. 계정 또는 서비스 설정을 확인해 주세요';
+ 
+   @override
+-  String get speechBalance => 'DeepSeek 잔액이 부족해요';
++  String get speechBalance => 'DeepClub 잔액이 부족해요. 충전 후 클라우드 음성 입력을 이용해 주세요';
+ 
+   @override
+   String get speechRateLimited => '요청이 너무 많아요. 잠시 후 다시 시도해 주세요';
+@@ -29778,7 +30182,7 @@ class L10nKo extends L10n {
+   String get speechListenFailed => '음성 인식에 실패했어요';
+ 
+   @override
+-  String get speechCloudNotice => '음성이 인식을 위해 DeepSeek으로 전송돼요. 기기에서 직접 인식하려면 음성 모델로 변경하세요.';
++  String get speechCloudNotice => '음성은 DeepClub Cloud에서 텍스트로 변환돼요. 기기에서 오프라인으로 인식하려면 음성 모델로 변경하세요.';
+ 
+   @override
+   String get speechCloudNotSetUp => '클라우드 음성 인식 서비스가 아직 설정되지 않았어요';
 @@ -35743,6 +36147,14 @@ class L10nKo extends L10n {
    @override
    String get updateDesktopOpenInstaller => '설치 프로그램 직접 열기';
@@ -10969,8 +11707,48 @@ index 19deef99..f5ee6921 100644
    @override
    String get usageStatsTitle => '익명 사용 통계 보내기';
  
+@@ -37989,7 +38401,7 @@ class L10nKo extends L10n {
+   String get voiceModeEngine => '음성 모델';
+ 
+   @override
+-  String get voiceModeAutoHint => 'DeepSeek 계정이나 API 키가 있으면 DeepSeek을 사용하고, 없으면 음성 모델이나 시스템 인식을 사용해요';
++  String get voiceModeAutoHint => 'DeepClub 로그인 시 클라우드 인식을 우선 사용하고, 아니면 음성 모델이나 시스템 인식을 사용해요';
+ 
+   @override
+   String get voiceModeSystemHint => '기기 설정에 선택된 음성 인식 서비스를 사용해요';
+@@ -38052,7 +38464,7 @@ class L10nKo extends L10n {
+   String get voiceErrorBusy => '시스템 인식이 사용 중이에요. 잠시 후 다시 시도해 주세요';
+ 
+   @override
+-  String get voiceErrorPermission => '음성 입력을 사용하려면 마이크 권한이 필요해요';
++  String get voiceErrorPermission => '시스템 음성 인식 서비스가 호출을 거부했어요. 권한을 확인하거나 DeepClub Cloud 또는 음성 모델로 변경해 주세요';
+ 
+   @override
+   String get voiceErrorTooManyRequests => '음성 인식 요청이 너무 많아요. 잠시 후 다시 시도해 주세요';
+@@ -38175,7 +38587,7 @@ class L10nKo extends L10n {
+   String get voiceModelDeleteTitle => '음성 모델을 삭제할까요?';
+ 
+   @override
+-  String get voiceModelDeleteBody => '삭제하면 음성 입력은 시스템 인식으로 전환되며, 필요할 때 언제든 다시 다운로드할 수 있어요.';
++  String get voiceModelDeleteBody => '기기 저장 공간이 확보돼요. DeepClub Cloud나 시스템 인식을 계속 사용할 수 있고, 언제든 다시 다운로드할 수 있어요.';
+ 
+   @override
+   String get voiceModelDeleteFailed => '음성 모델을 삭제하지 못했어요. 다시 시도해 주세요';
+@@ -38213,10 +38625,10 @@ class L10nKo extends L10n {
+   String get voiceModelNoticeFailed => '음성 모델 다운로드 실패, 앱을 열어 다시 시도해 주세요';
+ 
+   @override
+-  String get voiceModeDeepseek => 'DeepSeek';
++  String get voiceModeDeepseek => 'DeepClub Cloud';
+ 
+   @override
+-  String get voiceModeDeepseekHint => 'DeepSeek 음성 인식을 사용하며 로그인한 계정 또는 API 키로 결제돼요';
++  String get voiceModeDeepseekHint => 'DeepClub 클라우드 음성 받아쓰기. 모델 다운로드 없이 DeepClub 잔액으로 종량제 결제';
+ 
+   @override
+   String get voiceModeCloud => '기타 클라우드 서비스';
 diff --git a/app/lib/l10n/gen/app_localizations_ru.dart b/app/lib/l10n/gen/app_localizations_ru.dart
-index 46f1d2ce..c4d9f0b7 100644
+index 46f1d2ce..5e6a511a 100644
 --- a/app/lib/l10n/gen/app_localizations_ru.dart
 +++ b/app/lib/l10n/gen/app_localizations_ru.dart
 @@ -12212,6 +12212,409 @@ class L10nRu extends L10n {
@@ -11393,7 +12171,43 @@ index 46f1d2ce..c4d9f0b7 100644
    @override
    String get remoteDirectoryNewFolder => 'Новая папка';
  
-@@ -38710,6 +39116,14 @@ class L10nRu extends L10n {
+@@ -32313,21 +32719,20 @@ class L10nRu extends L10n {
+   String get speechNotSetUp => 'Голос озвучивания не выбран — проверьте «Настройки › Голос»';
+ 
+   @override
+-  String get speechNoCredential => 'Сначала войдите в аккаунт DeepSeek или укажите API-ключ в настройках';
++  String get speechNoCredential => 'Войдите в аккаунт DeepClub, чтобы использовать облачное распознавание речи';
+ 
+   @override
+   String get speechAccountUnusable =>
+-      'Текущий аккаунт DeepSeek не может напрямую использовать голос.\nУкажите API-ключ в настройках.';
++      'Этот аккаунт DeepClub сейчас не может использовать облачное распознавание речи. Выберите локальную модель или повторите позже.';
+ 
+   @override
+-  String get speechSignIn =>
+-      'Аккаунт DeepSeek сейчас не может использовать голос (сессия истекла или нужен API-ключ). Войдите снова или добавьте API-ключ';
++  String get speechSignIn => 'Сессия DeepClub истекла. Войдите в аккаунт снова';
+ 
+   @override
+-  String get speechUnauthorized => 'API-ключ DeepSeek отклонён. Проверьте его в настройках';
++  String get speechUnauthorized => 'Доступ к распознаванию речи отклонён. Проверьте аккаунт или настройки сервиса';
+ 
+   @override
+-  String get speechBalance => 'Недостаточно средств на балансе DeepSeek';
++  String get speechBalance => 'Недостаточно средств на балансе DeepClub. Пополните счёт, чтобы продолжить';
+ 
+   @override
+   String get speechRateLimited => 'Слишком много запросов. Повторите чуть позже';
+@@ -32355,7 +32760,7 @@ class L10nRu extends L10n {
+ 
+   @override
+   String get speechCloudNotice =>
+-      'Аудио отправляется на распознавание в DeepSeek. Для локальной работы переключитесь на голосовую модель.';
++      'Аудио распознаётся через DeepClub Cloud. Для офлайн-распознавания переключитесь на голосовую модель.';
+ 
+   @override
+   String get speechCloudNotSetUp => 'Облачный сервис распознавания не настроен';
+@@ -38710,6 +39115,14 @@ class L10nRu extends L10n {
    @override
    String get updateDesktopOpenInstaller => 'Открыть установщик вручную';
  
@@ -11408,8 +12222,50 @@ index 46f1d2ce..c4d9f0b7 100644
    @override
    String get usageStatsTitle => 'Отправлять анонимную статистику';
  
+@@ -41648,7 +42061,7 @@ class L10nRu extends L10n {
+ 
+   @override
+   String get voiceModeAutoHint =>
+-      'Использует DeepSeek, если выполнен вход или указан API-ключ; иначе — голосовую модель или системный сервис';
++      'При входе в DeepClub использует DeepClub Cloud, иначе — локальную голосовую модель или системный сервис';
+ 
+   @override
+   String get voiceModeSystemHint => 'Использовать сервис распознавания из настроек телефона';
+@@ -41715,7 +42128,8 @@ class L10nRu extends L10n {
+   String get voiceErrorBusy => 'Системный сервис распознавания занят. Повторите позже.';
+ 
+   @override
+-  String get voiceErrorPermission => 'Для голосового ввода требуется доступ к микрофону';
++  String get voiceErrorPermission =>
++      'Системный сервис распознавания речи отклонил запрос. Проверьте разрешения или выберите DeepClub Cloud / голосовую модель';
+ 
+   @override
+   String get voiceErrorTooManyRequests => 'Слишком много запросов распознавания. Повторите позже.';
+@@ -41840,7 +42254,7 @@ class L10nRu extends L10n {
+ 
+   @override
+   String get voiceModelDeleteBody =>
+-      'Голосовой ввод переключится на системный сервис. Модель можно скачать снова в любой момент.';
++      'Место на устройстве освободится. Вы сможете продолжать пользоваться DeepClub Cloud или системным распознаванием и скачать модель снова в любое время.';
+ 
+   @override
+   String get voiceModelDeleteFailed => 'Не удалось удалить голосовую модель. Повторите попытку.';
+@@ -41878,10 +42292,11 @@ class L10nRu extends L10n {
+   String get voiceModelNoticeFailed => 'Не удалось скачать голосовую модель. Откройте приложение, чтобы повторить.';
+ 
+   @override
+-  String get voiceModeDeepseek => 'DeepSeek';
++  String get voiceModeDeepseek => 'DeepClub Cloud';
+ 
+   @override
+-  String get voiceModeDeepseekHint => 'Распознавание DeepSeek — оплата с аккаунта или по API-ключу';
++  String get voiceModeDeepseekHint =>
++      'Облачное распознавание речи DeepClub без загрузки моделей, оплата с баланса DeepClub';
+ 
+   @override
+   String get voiceModeCloud => 'Другой облачный сервис';
 diff --git a/app/lib/l10n/gen/app_localizations_zh.dart b/app/lib/l10n/gen/app_localizations_zh.dart
-index c5c032d6..785a7e09 100644
+index c5c032d6..67e1dc03 100644
 --- a/app/lib/l10n/gen/app_localizations_zh.dart
 +++ b/app/lib/l10n/gen/app_localizations_zh.dart
 @@ -19,10 +19,10 @@ class L10nZh extends L10n {
@@ -12534,6 +13390,40 @@ index c5c032d6..785a7e09 100644
    }
  
    @override
+@@ -29592,19 +29979,19 @@ class L10nZh extends L10n {
+   String get speechNotSetUp => '还没选朗读声音，去「设置 › 语音」看看';
+ 
+   @override
+-  String get speechNoCredential => '要先登录 DeepSeek 账号，或在设置里填 API Key';
++  String get speechNoCredential => '请先登录深云账号后再使用云端语音转文字';
+ 
+   @override
+-  String get speechAccountUnusable => '当前 DeepSeek 账号无法直接用语音。\n请在设置里填 API Key。';
++  String get speechAccountUnusable => '当前深云账号暂时无法使用云端语音转文字，可改用本地语音模型或稍后重试';
+ 
+   @override
+-  String get speechSignIn => 'DeepSeek 账号暂不能用语音（登录过期或需 API Key）。请重登，或在设置填 API Key';
++  String get speechSignIn => '深云登录状态已失效，请重新登录深云账号';
+ 
+   @override
+-  String get speechUnauthorized => 'DeepSeek API Key 无效，请在设置里检查';
++  String get speechUnauthorized => '当前账号或服务凭证无权使用语音识别，请检查设置';
+ 
+   @override
+-  String get speechBalance => 'DeepSeek 余额不足';
++  String get speechBalance => '深云账户余额不足，请充值后再使用云端语音转文字';
+ 
+   @override
+   String get speechRateLimited => '请求太频繁，稍后再试';
+@@ -29631,7 +30018,7 @@ class L10nZh extends L10n {
+   String get speechListenFailed => '识别失败';
+ 
+   @override
+-  String get speechCloudNotice => '语音会发往 DeepSeek 识别；想本地识别，可换语音模型。';
++  String get speechCloudNotice => '语音将由深云云端转写为文字；想离线本地识别，可换语音模型。';
+ 
+   @override
+   String get speechCloudNotSetUp => '还没设置云端识别服务';
 @@ -29887,9 +30274,9 @@ class L10nZh extends L10n {
      String _temp0 = intl.Intl.pluralLogic(
        hours,
@@ -12758,6 +13648,46 @@ index c5c032d6..785a7e09 100644
  
    @override
    String get viewShareWebHint => '任何浏览器都能打开，不用联网';
+@@ -37817,7 +38212,7 @@ class L10nZh extends L10n {
+   String get voiceModeEngine => '语音模型';
+ 
+   @override
+-  String get voiceModeAutoHint => '有 DeepSeek 账号或 API Key 时用 DeepSeek，否则用语音模型或系统识别';
++  String get voiceModeAutoHint => '登录后优先用深云云端转写，否则用本地语音模型或系统识别';
+ 
+   @override
+   String get voiceModeSystemHint => '使用手机设置中的识别服务';
+@@ -37880,7 +38275,7 @@ class L10nZh extends L10n {
+   String get voiceErrorBusy => '系统识别正忙，请稍后再试';
+ 
+   @override
+-  String get voiceErrorPermission => '需要麦克风权限才能语音输入';
++  String get voiceErrorPermission => '系统语音服务拒绝调用，请检查系统语音权限或改用深云云端 / 语音模型';
+ 
+   @override
+   String get voiceErrorTooManyRequests => '语音识别请求太频繁，请稍后再试';
+@@ -38003,7 +38398,7 @@ class L10nZh extends L10n {
+   String get voiceModelDeleteTitle => '删除语音模型？';
+ 
+   @override
+-  String get voiceModelDeleteBody => '删除后语音输入改用系统识别，需要时可以重新下载。';
++  String get voiceModelDeleteBody => '删除后将释放本地空间，仍可使用深云云端或系统识别，需要时可以重新下载。';
+ 
+   @override
+   String get voiceModelDeleteFailed => '没能删除语音模型，请重试';
+@@ -38041,10 +38436,10 @@ class L10nZh extends L10n {
+   String get voiceModelNoticeFailed => '语音模型下载失败，打开 App 重试';
+ 
+   @override
+-  String get voiceModeDeepseek => 'DeepSeek';
++  String get voiceModeDeepseek => '深云云端';
+ 
+   @override
+-  String get voiceModeDeepseekHint => '用 DeepSeek 的语音识别，登录的账号或 API Key 付费';
++  String get voiceModeDeepseekHint => '使用深云云端语音转文字，免下载模型，按深云账户余额按量计费';
+ 
+   @override
+   String get voiceModeCloud => '其他云端服务';
 @@ -38495,7 +38890,7 @@ class L10nZh extends L10n {
  
    @override
@@ -14240,6 +15170,186 @@ index 6a8941c8..e98df4f3 100644
    "@shellSkillInstallPrompt": {
      "placeholders": {
        "skill": {
+diff --git a/app/lib/l10n/parts/speech_en.arb b/app/lib/l10n/parts/speech_en.arb
+index a9ebc66b..fe2197b6 100644
+--- a/app/lib/l10n/parts/speech_en.arb
++++ b/app/lib/l10n/parts/speech_en.arb
+@@ -15,11 +15,11 @@
+   "speechVoiceFollow": "Same as read aloud",
+   "speechVoiceFollowHint": "Uses the voice in Settings › Voice",
+   "speechNotSetUp": "No reading voice set—check Settings › Voice",
+-  "speechNoCredential": "Sign in to DeepSeek or add an API key in Settings first",
+-  "speechAccountUnusable": "Your DeepSeek account can't use voice directly.\nAdd an API key in Settings.",
+-  "speechSignIn": "DeepSeek account can't use speech (sign-in expired or API key required). Sign in again or add an API key",
+-  "speechUnauthorized": "The DeepSeek API key was refused. Check it in Settings",
+-  "speechBalance": "Not enough DeepSeek balance",
++  "speechNoCredential": "Sign in to your DeepClub account to use cloud speech-to-text",
++  "speechAccountUnusable": "This DeepClub account cannot use cloud speech-to-text right now. Try the on-device voice model or retry later.",
++  "speechSignIn": "Your DeepClub session expired. Please sign in again.",
++  "speechUnauthorized": "Voice recognition access was denied. Check your account or service settings.",
++  "speechBalance": "Insufficient DeepClub balance. Top up to continue using cloud speech-to-text.",
+   "speechRateLimited": "Too many requests. Try again shortly",
+   "speechNothingToRead": "This reply has no text to read",
+   "speechNotHeard": "Didn't catch that. Say it again",
+@@ -28,7 +28,7 @@
+   "speechNetwork": "Can't reach the speech service. Check the network",
+   "speechReadFailed": "Couldn't read it aloud",
+   "speechListenFailed": "Couldn't recognize it",
+-  "speechCloudNotice": "Audio is sent to DeepSeek. Switch to the voice model to keep it on-device.",
++  "speechCloudNotice": "Audio is transcribed via DeepClub Cloud. Switch to the voice model to keep it on-device.",
+   "speechCloudNotSetUp": "No cloud recognition service is set up",
+   "speechCallTile": "Voice call",
+   "speechCallSection": "Voice calls",
+diff --git a/app/lib/l10n/parts/speech_es.arb b/app/lib/l10n/parts/speech_es.arb
+index 9a56d6be..f4e89bd8 100644
+--- a/app/lib/l10n/parts/speech_es.arb
++++ b/app/lib/l10n/parts/speech_es.arb
+@@ -15,11 +15,11 @@
+   "speechVoiceFollow": "Igual que lectura en voz alta",
+   "speechVoiceFollowHint": "Usa la voz de Ajustes › Voz",
+   "speechNotSetUp": "Aún no elegiste voz de lectura; revisa Ajustes › Voz",
+-  "speechNoCredential": "Inicia sesión en DeepSeek o añade una clave API en Ajustes",
+-  "speechAccountUnusable": "Tu cuenta de DeepSeek no puede usar voz directamente.\nAñade una clave API en Ajustes.",
+-  "speechSignIn": "Tu cuenta de DeepSeek no puede usar voz ahora (sesión expirada o requiere clave API). Vuelve a iniciar sesión o añade una clave API",
+-  "speechUnauthorized": "La clave API de DeepSeek no es válida. Revísala en Ajustes",
+-  "speechBalance": "Saldo insuficiente en DeepSeek",
++  "speechNoCredential": "Inicia sesión en tu cuenta de DeepClub para usar voz a texto en la nube",
++  "speechAccountUnusable": "Esta cuenta de DeepClub no puede usar voz a texto en la nube ahora. Prueba el modelo local o inténtalo más tarde.",
++  "speechSignIn": "Tu sesión de DeepClub expiró. Vuelve a iniciar sesión.",
++  "speechUnauthorized": "Se denegó el acceso al reconocimiento de voz. Revisa tu cuenta o los ajustes del servicio.",
++  "speechBalance": "Saldo insuficiente en DeepClub. Recarga para seguir usando voz a texto en la nube.",
+   "speechRateLimited": "Demasiadas solicitudes. Inténtalo en un momento",
+   "speechNothingToRead": "Esta respuesta no tiene texto para leer",
+   "speechNotHeard": "No te entendí bien. Repítelo",
+@@ -28,7 +28,7 @@
+   "speechNetwork": "No se pudo conectar al servicio de voz. Revisa tu red",
+   "speechReadFailed": "No se pudo leer en voz alta",
+   "speechListenFailed": "Error de reconocimiento",
+-  "speechCloudNotice": "El audio se envía a DeepSeek. Cambia al modelo de voz para mantenerlo en tu dispositivo.",
++  "speechCloudNotice": "El audio se transcribe con DeepClub Cloud. Cambia al modelo de voz para mantenerlo en tu dispositivo.",
+   "speechCloudNotSetUp": "No hay ningún servicio de reconocimiento en la nube configurado",
+   "speechCallTile": "Llamada de voz",
+   "speechCallSection": "Llamadas de voz",
+diff --git a/app/lib/l10n/parts/speech_ja.arb b/app/lib/l10n/parts/speech_ja.arb
+index 3f3b072e..2ff060f1 100644
+--- a/app/lib/l10n/parts/speech_ja.arb
++++ b/app/lib/l10n/parts/speech_ja.arb
+@@ -15,11 +15,11 @@
+   "speechVoiceFollow": "読み上げと同じ",
+   "speechVoiceFollowHint": "「設定 › 音声」の読み上げ音声を使用します",
+   "speechNotSetUp": "読み上げ音声が未設定です。「設定 › 音声」を確認してください",
+-  "speechNoCredential": "先にDeepSeekアカウントにログインするか、設定でAPIキーを入力してください",
+-  "speechAccountUnusable": "現在のDeepSeekアカウントでは音声を直接利用できません。\n設定でAPIキーを入力してください。",
+-  "speechSignIn": "DeepSeekアカウントで音声を利用できません（ログイン期限切れ、またはAPIキーが必要です）。再ログインするか設定でAPIキーを入力してください",
+-  "speechUnauthorized": "DeepSeek APIキーが無効です。設定で確認してください",
+-  "speechBalance": "DeepSeekの残高が不足しています",
++  "speechNoCredential": "クラウド音声入力を使うには、先に DeepClub アカウントにログインしてください",
++  "speechAccountUnusable": "現在の DeepClub アカウントではクラウド音声認識を利用できません。端末の音声モデルを使うか後でお試しください。",
++  "speechSignIn": "DeepClub のログイン期限が切れました。もう一度ログインしてください",
++  "speechUnauthorized": "音声認識へのアクセスが拒否されました。アカウントまたは設定を確認してください",
++  "speechBalance": "DeepClub の残高が不足しています。チャージしてから再度お試しください",
+   "speechRateLimited": "リクエストが多すぎます。しばらくしてからお試しください",
+   "speechNothingToRead": "この返信には読み上げられるテキストがありません",
+   "speechNotHeard": "聞き取れませんでした。もう一度話してください",
+@@ -28,7 +28,7 @@
+   "speechNetwork": "音声サービスに接続できません。ネットワークを確認してください",
+   "speechReadFailed": "読み上げに失敗しました",
+   "speechListenFailed": "音声認識に失敗しました",
+-  "speechCloudNotice": "音声はDeepSeekへ送信して認識します。端末内で処理したい場合は音声モデルに切り替えてください。",
++  "speechCloudNotice": "音声は DeepClub Cloud で文字起こしされます。端末内で処理したい場合は音声モデルに切り替えてください。",
+   "speechCloudNotSetUp": "クラウド音声認識サービスが未設定です",
+   "speechCallTile": "音声通話",
+   "speechCallSection": "音声通話",
+diff --git a/app/lib/l10n/parts/speech_ko.arb b/app/lib/l10n/parts/speech_ko.arb
+index fc6618e0..4272bb83 100644
+--- a/app/lib/l10n/parts/speech_ko.arb
++++ b/app/lib/l10n/parts/speech_ko.arb
+@@ -15,11 +15,11 @@
+   "speechVoiceFollow": "읽어주기와 동일",
+   "speechVoiceFollowHint": "'설정 › 음성'의 읽어주기 목소리 사용",
+   "speechNotSetUp": "읽어주기 목소리가 아직 설정되지 않았어요. '설정 › 음성'을 확인해 주세요",
+-  "speechNoCredential": "먼저 DeepSeek 계정에 로그인하거나 설정에서 API 키를 입력해 주세요",
+-  "speechAccountUnusable": "현재 DeepSeek 계정으로는 음성을 직접 사용할 수 없어요.\n설정에서 API 키를 입력해 주세요.",
+-  "speechSignIn": "DeepSeek 계정으로 음성을 사용할 수 없어요(로그인 만료 또는 API 키 필요). 다시 로그인하거나 설정에서 API 키를 입력해 주세요",
+-  "speechUnauthorized": "DeepSeek API 키가 유효하지 않아요. 설정에서 확인해 주세요",
+-  "speechBalance": "DeepSeek 잔액이 부족해요",
++  "speechNoCredential": "클라우드 음성 입력을 사용하려면 먼저 DeepClub 계정에 로그인해 주세요",
++  "speechAccountUnusable": "현재 DeepClub 계정으로는 클라우드 음성 인식을 사용할 수 없어요. 로컬 음성 모델을 사용하거나 나중에 다시 시도해 주세요.",
++  "speechSignIn": "DeepClub 로그인 세션이 만료되었어요. 다시 로그인해 주세요",
++  "speechUnauthorized": "음성 인식 권한이 거부되었어요. 계정 또는 서비스 설정을 확인해 주세요",
++  "speechBalance": "DeepClub 잔액이 부족해요. 충전 후 클라우드 음성 입력을 이용해 주세요",
+   "speechRateLimited": "요청이 너무 많아요. 잠시 후 다시 시도해 주세요",
+   "speechNothingToRead": "이 답변에는 읽어줄 텍스트가 없어요",
+   "speechNotHeard": "잘 못 들었어요. 다시 말씀해 주세요",
+@@ -28,7 +28,7 @@
+   "speechNetwork": "음성 서비스에 연결할 수 없어요. 네트워크를 확인해 주세요",
+   "speechReadFailed": "읽어주기에 실패했어요",
+   "speechListenFailed": "음성 인식에 실패했어요",
+-  "speechCloudNotice": "음성이 인식을 위해 DeepSeek으로 전송돼요. 기기에서 직접 인식하려면 음성 모델로 변경하세요.",
++  "speechCloudNotice": "음성은 DeepClub Cloud에서 텍스트로 변환돼요. 기기에서 오프라인으로 인식하려면 음성 모델로 변경하세요.",
+   "speechCloudNotSetUp": "클라우드 음성 인식 서비스가 아직 설정되지 않았어요",
+   "speechCallTile": "음성 통화",
+   "speechCallSection": "음성 통화",
+diff --git a/app/lib/l10n/parts/speech_ru.arb b/app/lib/l10n/parts/speech_ru.arb
+index 01d29579..af976afb 100644
+--- a/app/lib/l10n/parts/speech_ru.arb
++++ b/app/lib/l10n/parts/speech_ru.arb
+@@ -15,11 +15,11 @@
+   "speechVoiceFollow": "Как при озвучивании",
+   "speechVoiceFollowHint": "Используется голос из «Настройки › Голос»",
+   "speechNotSetUp": "Голос озвучивания не выбран — проверьте «Настройки › Голос»",
+-  "speechNoCredential": "Сначала войдите в аккаунт DeepSeek или укажите API-ключ в настройках",
+-  "speechAccountUnusable": "Текущий аккаунт DeepSeek не может напрямую использовать голос.\nУкажите API-ключ в настройках.",
+-  "speechSignIn": "Аккаунт DeepSeek сейчас не может использовать голос (сессия истекла или нужен API-ключ). Войдите снова или добавьте API-ключ",
+-  "speechUnauthorized": "API-ключ DeepSeek отклонён. Проверьте его в настройках",
+-  "speechBalance": "Недостаточно средств на балансе DeepSeek",
++  "speechNoCredential": "Войдите в аккаунт DeepClub, чтобы использовать облачное распознавание речи",
++  "speechAccountUnusable": "Этот аккаунт DeepClub сейчас не может использовать облачное распознавание речи. Выберите локальную модель или повторите позже.",
++  "speechSignIn": "Сессия DeepClub истекла. Войдите в аккаунт снова",
++  "speechUnauthorized": "Доступ к распознаванию речи отклонён. Проверьте аккаунт или настройки сервиса",
++  "speechBalance": "Недостаточно средств на балансе DeepClub. Пополните счёт, чтобы продолжить",
+   "speechRateLimited": "Слишком много запросов. Повторите чуть позже",
+   "speechNothingToRead": "В этом ответе нет текста для озвучивания",
+   "speechNotHeard": "Не удалось расслышать. Скажите ещё раз",
+@@ -28,7 +28,7 @@
+   "speechNetwork": "Нет подключения к голосовому сервису. Проверьте сеть",
+   "speechReadFailed": "Не удалось озвучить",
+   "speechListenFailed": "Не удалось распознать речь",
+-  "speechCloudNotice": "Аудио отправляется на распознавание в DeepSeek. Для локальной работы переключитесь на голосовую модель.",
++  "speechCloudNotice": "Аудио распознаётся через DeepClub Cloud. Для офлайн-распознавания переключитесь на голосовую модель.",
+   "speechCloudNotSetUp": "Облачный сервис распознавания не настроен",
+   "speechCallTile": "Голосовой звонок",
+   "speechCallSection": "Голосовые звонки",
+diff --git a/app/lib/l10n/parts/speech_zh.arb b/app/lib/l10n/parts/speech_zh.arb
+index bd358a09..ed2fa85b 100644
+--- a/app/lib/l10n/parts/speech_zh.arb
++++ b/app/lib/l10n/parts/speech_zh.arb
+@@ -15,11 +15,11 @@
+   "speechVoiceFollow": "跟朗读一样",
+   "speechVoiceFollowHint": "同「设置 › 语音」的朗读声音",
+   "speechNotSetUp": "还没选朗读声音，去「设置 › 语音」看看",
+-  "speechNoCredential": "要先登录 DeepSeek 账号，或在设置里填 API Key",
+-  "speechAccountUnusable": "当前 DeepSeek 账号无法直接用语音。\n请在设置里填 API Key。",
+-  "speechSignIn": "DeepSeek 账号暂不能用语音（登录过期或需 API Key）。请重登，或在设置填 API Key",
+-  "speechUnauthorized": "DeepSeek API Key 无效，请在设置里检查",
+-  "speechBalance": "DeepSeek 余额不足",
++  "speechNoCredential": "请先登录深云账号后再使用云端语音转文字",
++  "speechAccountUnusable": "当前深云账号暂时无法使用云端语音转文字，可改用本地语音模型或稍后重试",
++  "speechSignIn": "深云登录状态已失效，请重新登录深云账号",
++  "speechUnauthorized": "当前账号或服务凭证无权使用语音识别，请检查设置",
++  "speechBalance": "深云账户余额不足，请充值后再使用云端语音转文字",
+   "speechRateLimited": "请求太频繁，稍后再试",
+   "speechNothingToRead": "这条回复没有可以朗读的文字",
+   "speechNotHeard": "没听清，再说一次",
+@@ -28,7 +28,7 @@
+   "speechNetwork": "连不上语音服务，请检查网络",
+   "speechReadFailed": "朗读失败",
+   "speechListenFailed": "识别失败",
+-  "speechCloudNotice": "语音会发往 DeepSeek 识别；想本地识别，可换语音模型。",
++  "speechCloudNotice": "语音将由深云云端转写为文字；想离线本地识别，可换语音模型。",
+   "speechCloudNotSetUp": "还没设置云端识别服务",
+   "speechCallTile": "语音通话",
+   "speechCallSection": "语音通话",
 diff --git a/app/lib/l10n/parts/star_en.arb b/app/lib/l10n/parts/star_en.arb
 index 8f0705c2..1d9f4b4a 100644
 --- a/app/lib/l10n/parts/star_en.arb
@@ -14717,6 +15827,258 @@ index 7105d17c..6eb8a48a 100644
    "viewShareWebHint": "任何浏览器都能打开，不用联网",
    "viewShareMarkdownHint": "纯文本，随处可读",
    "viewShareLinkHint": "端到端加密，服务器看不到内容",
+diff --git a/app/lib/l10n/parts/voice_en.arb b/app/lib/l10n/parts/voice_en.arb
+index feee75f0..2a47d2e5 100644
+--- a/app/lib/l10n/parts/voice_en.arb
++++ b/app/lib/l10n/parts/voice_en.arb
+@@ -3,7 +3,7 @@
+   "voiceModeAuto": "Automatic",
+   "voiceModeSystem": "System",
+   "voiceModeEngine": "Voice model",
+-  "voiceModeAutoHint": "Uses DeepSeek when you’re signed in or have an API key, otherwise the voice model or the phone’s service",
++  "voiceModeAutoHint": "Uses DeepClub Cloud when signed in, otherwise the on-device voice model or system service",
+   "voiceModeSystemHint": "Use the recognition service selected on this phone",
+   "voiceModeEngineHint": "Recognizes speech with the engine’s voice model",
+   "voiceRemoteHint": "Send recordings to the current remote host for recognition by its model or cloud service",
+@@ -24,7 +24,7 @@
+   "voiceErrorSpeechTimeout": "No speech was detected. Please speak again.",
+   "voiceErrorNoMatch": "Didn’t catch that. Try again.",
+   "voiceErrorBusy": "The system speech service is busy. Try again later.",
+-  "voiceErrorPermission": "Voice input needs microphone access",
++  "voiceErrorPermission": "The system speech service refused access. Check system speech permissions or switch to DeepClub Cloud / Voice model.",
+   "voiceErrorTooManyRequests": "Too many speech requests. Try again later.",
+   "voiceErrorDisconnected": "The system speech service disconnected",
+   "voiceErrorLanguageUnsupported": "System recognition does not support this language",
+@@ -68,7 +68,7 @@
+   "voiceModelMeteredTitle": "Download over mobile data?",
+   "voiceModelMeteredBody": "The voice model is about {size} and will use mobile data.",
+   "voiceModelDeleteTitle": "Delete the voice model?",
+-  "voiceModelDeleteBody": "Voice input will use the phone’s service. You can download the model again any time.",
++  "voiceModelDeleteBody": "Local storage will be freed. You can still use DeepClub Cloud or system recognition, or re-download any time.",
+   "voiceModelDeleteFailed": "Couldn’t delete the voice model. Try again.",
+   "voiceModelDeleteStopping": "The download is still stopping. Delete again in a moment.",
+   "voiceModelStartedToast": "Downloading the voice model · about {size}",
+@@ -78,8 +78,8 @@
+   "voiceModelNoticeDownloading": "Downloading the voice model {percent}%",
+   "voiceModelNoticePreparing": "Checking the voice model",
+   "voiceModelNoticeFailed": "Voice model download failed. Open the app to retry.",
+-  "voiceModeDeepseek": "DeepSeek",
+-  "voiceModeDeepseekHint": "DeepSeek’s recognizer, paid by your signed-in account or API key",
++  "voiceModeDeepseek": "DeepClub Cloud",
++  "voiceModeDeepseekHint": "Cloud speech-to-text powered by DeepClub, pay-as-you-go from your DeepClub balance",
+   "voiceModeCloud": "Another cloud service",
+   "voiceModeCloudHint": "An OpenAI-compatible transcription API, such as Whisper or SiliconFlow",
+   "voiceCloudSection": "Cloud recognition service",
+diff --git a/app/lib/l10n/parts/voice_es.arb b/app/lib/l10n/parts/voice_es.arb
+index 9bd9b040..c6da8c7c 100644
+--- a/app/lib/l10n/parts/voice_es.arb
++++ b/app/lib/l10n/parts/voice_es.arb
+@@ -3,7 +3,7 @@
+   "voiceModeAuto": "Automático",
+   "voiceModeSystem": "Sistema",
+   "voiceModeEngine": "Modelo de voz",
+-  "voiceModeAutoHint": "Usa DeepSeek si iniciaste sesión o tienes clave API; si no, usa el modelo de voz o el servicio del teléfono",
++  "voiceModeAutoHint": "Usa DeepClub Cloud al iniciar sesión; si no, el modelo de voz o el servicio del teléfono",
+   "voiceModeSystemHint": "Usa el servicio de reconocimiento seleccionado en este teléfono",
+   "voiceModeEngineHint": "Reconoce voz con el modelo de voz del motor",
+   "voiceRemoteHint": "Las grabaciones se envían al host remoto actual para reconocerlas con su modelo o servicio en la nube",
+@@ -24,7 +24,7 @@
+   "voiceErrorSpeechTimeout": "No se detectó voz. Vuelve a hablar.",
+   "voiceErrorNoMatch": "No te entendí bien. Inténtalo de nuevo.",
+   "voiceErrorBusy": "El servicio de voz del sistema está ocupado. Inténtalo más tarde.",
+-  "voiceErrorPermission": "La entrada de voz necesita permiso de micrófono",
++  "voiceErrorPermission": "El servicio de voz del sistema rechazó el acceso. Revisa sus permisos o cambia a DeepClub Cloud o al modelo de voz.",
+   "voiceErrorTooManyRequests": "Demasiadas solicitudes de voz. Inténtalo más tarde.",
+   "voiceErrorDisconnected": "Se desconectó el servicio de voz del sistema",
+   "voiceErrorLanguageUnsupported": "El reconocimiento del sistema no admite este idioma",
+@@ -61,7 +61,7 @@
+   "voiceModelMeteredTitle": "¿Descargar con datos móviles?",
+   "voiceModelMeteredBody": "El modelo de voz pesa aprox. {size} y consumirá datos móviles.",
+   "voiceModelDeleteTitle": "¿Eliminar el modelo de voz?",
+-  "voiceModelDeleteBody": "La entrada de voz volverá a usar el reconocimiento del sistema. Puedes descargarlo de nuevo cuando quieras.",
++  "voiceModelDeleteBody": "Se liberará espacio local. Podrás seguir usando DeepClub Cloud o el reconocimiento del sistema, o volver a descargarlo cuando quieras.",
+   "voiceModelDeleteFailed": "No se pudo eliminar el modelo de voz. Inténtalo de nuevo.",
+   "voiceModelDeleteStopping": "La descarga aún se está deteniendo. Inténtalo de nuevo en un momento.",
+   "voiceModelStartedToast": "Descargando modelo de voz · aprox. {size}",
+@@ -71,8 +71,8 @@
+   "voiceModelNoticeDownloading": "Descargando modelo de voz {percent}%",
+   "voiceModelNoticePreparing": "Verificando modelo de voz",
+   "voiceModelNoticeFailed": "Error al descargar el modelo de voz. Abre la app para reintentar.",
+-  "voiceModeDeepseek": "DeepSeek",
+-  "voiceModeDeepseekHint": "Reconocimiento de DeepSeek, facturado a tu cuenta iniciada o clave API",
++  "voiceModeDeepseek": "DeepClub Cloud",
++  "voiceModeDeepseekHint": "Voz a texto en la nube de DeepClub, pago por uso con tu saldo de DeepClub",
+   "voiceModeCloud": "Otro servicio en la nube",
+   "voiceModeCloudHint": "API de transcripción compatible con OpenAI, como Whisper o SiliconFlow",
+   "voiceCloudSection": "Servicio de reconocimiento en la nube",
+diff --git a/app/lib/l10n/parts/voice_ja.arb b/app/lib/l10n/parts/voice_ja.arb
+index dff0453e..20ab515d 100644
+--- a/app/lib/l10n/parts/voice_ja.arb
++++ b/app/lib/l10n/parts/voice_ja.arb
+@@ -3,7 +3,7 @@
+   "voiceModeAuto": "自動",
+   "voiceModeSystem": "システム",
+   "voiceModeEngine": "音声モデル",
+-  "voiceModeAutoHint": "DeepSeekアカウントまたはAPIキーがある場合はDeepSeekを使い、ない場合は音声モデルまたは端末の認識サービスを使います",
++  "voiceModeAutoHint": "DeepClub にログイン時はクラウド認識を優先し、未ログイン時は音声モデルまたは端末の認識を使います",
+   "voiceModeSystemHint": "端末の設定で選ばれている音声認識サービスを使用します",
+   "voiceModeEngineHint": "エンジン内の音声モデルで認識します",
+   "voiceRemoteHint": "録音を現在のリモートホストへ送信し、ホスト上のモデルまたはクラウドサービスで認識します",
+@@ -24,7 +24,7 @@
+   "voiceErrorSpeechTimeout": "音声が検出されませんでした。もう一度話してください",
+   "voiceErrorNoMatch": "聞き取れませんでした。もう一度話してください",
+   "voiceErrorBusy": "システム認識が混み合っています。しばらくしてからお試しください",
+-  "voiceErrorPermission": "音声入力にはマイク権限が必要です",
++  "voiceErrorPermission": "システムの音声認識サービスにアクセスできませんでした。権限を確認するか、DeepClub Cloud または音声モデルに切り替えてください",
+   "voiceErrorTooManyRequests": "音声認識リクエストが多すぎます。しばらくしてからお試しください",
+   "voiceErrorDisconnected": "システムの認識サービスから切断されました",
+   "voiceErrorLanguageUnsupported": "システム認識はこの言語に対応していません",
+@@ -61,7 +61,7 @@
+   "voiceModelMeteredTitle": "モバイルデータ通信でダウンロードしますか？",
+   "voiceModelMeteredBody": "音声モデルは約{size}あり、モバイルデータ通信量を消費します。",
+   "voiceModelDeleteTitle": "音声モデルを削除しますか？",
+-  "voiceModelDeleteBody": "削除すると音声入力はシステム認識を使用します。必要になったらいつでも再ダウンロードできます。",
++  "voiceModelDeleteBody": "端末の空き容量を解放します。引き続き DeepClub Cloud やシステム認識を使え、いつでも再ダウンロードできます。",
+   "voiceModelDeleteFailed": "音声モデルを削除できませんでした。もう一度お試しください",
+   "voiceModelDeleteStopping": "ダウンロードを停止中です。少し待ってから削除してください",
+   "voiceModelStartedToast": "音声モデルのダウンロードを開始しました・約{size}",
+@@ -71,8 +71,8 @@
+   "voiceModelNoticeDownloading": "音声モデルをダウンロード中 {percent}%",
+   "voiceModelNoticePreparing": "音声モデルを検証中",
+   "voiceModelNoticeFailed": "音声モデルのダウンロードに失敗しました。アプリを開いて再試行してください",
+-  "voiceModeDeepseek": "DeepSeek",
+-  "voiceModeDeepseekHint": "DeepSeekの音声認識を使用します。ログイン中のアカウントまたはAPIキーで課金されます",
++  "voiceModeDeepseek": "DeepClub Cloud",
++  "voiceModeDeepseekHint": "DeepClub クラウド音声文字起こし。モデル不要、DeepClub 残高から従量課金",
+   "voiceModeCloud": "その他のクラウドサービス",
+   "voiceModeCloudHint": "WhisperやSiliconFlowなどのOpenAI互換音声文字起こしAPI",
+   "voiceCloudSection": "クラウド認識サービス",
+diff --git a/app/lib/l10n/parts/voice_ko.arb b/app/lib/l10n/parts/voice_ko.arb
+index 61163a67..7c86f542 100644
+--- a/app/lib/l10n/parts/voice_ko.arb
++++ b/app/lib/l10n/parts/voice_ko.arb
+@@ -3,7 +3,7 @@
+   "voiceModeAuto": "자동",
+   "voiceModeSystem": "시스템",
+   "voiceModeEngine": "음성 모델",
+-  "voiceModeAutoHint": "DeepSeek 계정이나 API 키가 있으면 DeepSeek을 사용하고, 없으면 음성 모델이나 시스템 인식을 사용해요",
++  "voiceModeAutoHint": "DeepClub 로그인 시 클라우드 인식을 우선 사용하고, 아니면 음성 모델이나 시스템 인식을 사용해요",
+   "voiceModeSystemHint": "기기 설정에 선택된 음성 인식 서비스를 사용해요",
+   "voiceModeEngineHint": "엔진에 내장된 음성 모델로 인식해요",
+   "voiceRemoteHint": "녹음을 현재 원격 호스트로 보내 호스트의 모델이나 클라우드 서비스로 인식해요",
+@@ -24,7 +24,7 @@
+   "voiceErrorSpeechTimeout": "목소리가 감지되지 않았어요. 다시 말씀해 주세요",
+   "voiceErrorNoMatch": "잘 못 들었어요. 다시 말씀해 주세요",
+   "voiceErrorBusy": "시스템 인식이 사용 중이에요. 잠시 후 다시 시도해 주세요",
+-  "voiceErrorPermission": "음성 입력을 사용하려면 마이크 권한이 필요해요",
++  "voiceErrorPermission": "시스템 음성 인식 서비스가 호출을 거부했어요. 권한을 확인하거나 DeepClub Cloud 또는 음성 모델로 변경해 주세요",
+   "voiceErrorTooManyRequests": "음성 인식 요청이 너무 많아요. 잠시 후 다시 시도해 주세요",
+   "voiceErrorDisconnected": "시스템 인식 서비스 연결이 끊어졌어요",
+   "voiceErrorLanguageUnsupported": "시스템 인식에서 이 언어를 지원하지 않아요",
+@@ -61,7 +61,7 @@
+   "voiceModelMeteredTitle": "모바일 데이터로 다운로드할까요?",
+   "voiceModelMeteredBody": "음성 모델 크기: 약 {size}. 모바일 데이터가 사용돼요.",
+   "voiceModelDeleteTitle": "음성 모델을 삭제할까요?",
+-  "voiceModelDeleteBody": "삭제하면 음성 입력은 시스템 인식으로 전환되며, 필요할 때 언제든 다시 다운로드할 수 있어요.",
++  "voiceModelDeleteBody": "기기 저장 공간이 확보돼요. DeepClub Cloud나 시스템 인식을 계속 사용할 수 있고, 언제든 다시 다운로드할 수 있어요.",
+   "voiceModelDeleteFailed": "음성 모델을 삭제하지 못했어요. 다시 시도해 주세요",
+   "voiceModelDeleteStopping": "다운로드 중지 처리 중이에요. 잠시 후 삭제해 주세요",
+   "voiceModelStartedToast": "음성 모델 다운로드 시작 · 약 {size}",
+@@ -71,8 +71,8 @@
+   "voiceModelNoticeDownloading": "음성 모델 다운로드 중 {percent}%",
+   "voiceModelNoticePreparing": "음성 모델 검증 중",
+   "voiceModelNoticeFailed": "음성 모델 다운로드 실패, 앱을 열어 다시 시도해 주세요",
+-  "voiceModeDeepseek": "DeepSeek",
+-  "voiceModeDeepseekHint": "DeepSeek 음성 인식을 사용하며 로그인한 계정 또는 API 키로 결제돼요",
++  "voiceModeDeepseek": "DeepClub Cloud",
++  "voiceModeDeepseekHint": "DeepClub 클라우드 음성 받아쓰기. 모델 다운로드 없이 DeepClub 잔액으로 종량제 결제",
+   "voiceModeCloud": "기타 클라우드 서비스",
+   "voiceModeCloudHint": "OpenAI 호환 음성 전사 API(예: Whisper, SiliconFlow)",
+   "voiceCloudSection": "클라우드 인식 서비스",
+diff --git a/app/lib/l10n/parts/voice_ru.arb b/app/lib/l10n/parts/voice_ru.arb
+index 5edfea33..b77e9442 100644
+--- a/app/lib/l10n/parts/voice_ru.arb
++++ b/app/lib/l10n/parts/voice_ru.arb
+@@ -3,7 +3,7 @@
+   "voiceModeAuto": "Авто",
+   "voiceModeSystem": "Система",
+   "voiceModeEngine": "Голосовая модель",
+-  "voiceModeAutoHint": "Использует DeepSeek, если выполнен вход или указан API-ключ; иначе — голосовую модель или системный сервис",
++  "voiceModeAutoHint": "При входе в DeepClub использует DeepClub Cloud, иначе — локальную голосовую модель или системный сервис",
+   "voiceModeSystemHint": "Использовать сервис распознавания из настроек телефона",
+   "voiceModeEngineHint": "Распознавание речи через голосовую модель движка",
+   "voiceRemoteHint": "Записи отправляются на текущий удалённый хост для распознавания его моделью или облачным сервисом",
+@@ -24,7 +24,7 @@
+   "voiceErrorSpeechTimeout": "Речь не обнаружена. Пожалуйста, скажите ещё раз.",
+   "voiceErrorNoMatch": "Не удалось распознать. Повторите ещё раз.",
+   "voiceErrorBusy": "Системный сервис распознавания занят. Повторите позже.",
+-  "voiceErrorPermission": "Для голосового ввода требуется доступ к микрофону",
++  "voiceErrorPermission": "Системный сервис распознавания речи отклонил запрос. Проверьте разрешения или выберите DeepClub Cloud / голосовую модель",
+   "voiceErrorTooManyRequests": "Слишком много запросов распознавания. Повторите позже.",
+   "voiceErrorDisconnected": "Системный сервис распознавания отключён",
+   "voiceErrorLanguageUnsupported": "Системное распознавание не поддерживает этот язык",
+@@ -61,7 +61,7 @@
+   "voiceModelMeteredTitle": "Скачать по мобильной сети?",
+   "voiceModelMeteredBody": "Размер голосовой модели около {size} — будет использован мобильный трафик.",
+   "voiceModelDeleteTitle": "Удалить голосовую модель?",
+-  "voiceModelDeleteBody": "Голосовой ввод переключится на системный сервис. Модель можно скачать снова в любой момент.",
++  "voiceModelDeleteBody": "Место на устройстве освободится. Вы сможете продолжать пользоваться DeepClub Cloud или системным распознаванием и скачать модель снова в любое время.",
+   "voiceModelDeleteFailed": "Не удалось удалить голосовую модель. Повторите попытку.",
+   "voiceModelDeleteStopping": "Загрузка ещё останавливается. Повторите удаление через секунду.",
+   "voiceModelStartedToast": "Загрузка голосовой модели · около {size}",
+@@ -71,8 +71,8 @@
+   "voiceModelNoticeDownloading": "Загрузка голосовой модели: {percent}%",
+   "voiceModelNoticePreparing": "Проверка голосовой модели",
+   "voiceModelNoticeFailed": "Не удалось скачать голосовую модель. Откройте приложение, чтобы повторить.",
+-  "voiceModeDeepseek": "DeepSeek",
+-  "voiceModeDeepseekHint": "Распознавание DeepSeek — оплата с аккаунта или по API-ключу",
++  "voiceModeDeepseek": "DeepClub Cloud",
++  "voiceModeDeepseekHint": "Облачное распознавание речи DeepClub без загрузки моделей, оплата с баланса DeepClub",
+   "voiceModeCloud": "Другой облачный сервис",
+   "voiceModeCloudHint": "OpenAI-совместимый API транскрибации, например Whisper или SiliconFlow",
+   "voiceCloudSection": "Облачный сервис распознавания",
+diff --git a/app/lib/l10n/parts/voice_zh.arb b/app/lib/l10n/parts/voice_zh.arb
+index 092bc3f6..454fa3a6 100644
+--- a/app/lib/l10n/parts/voice_zh.arb
++++ b/app/lib/l10n/parts/voice_zh.arb
+@@ -3,7 +3,7 @@
+   "voiceModeAuto": "自动",
+   "voiceModeSystem": "系统",
+   "voiceModeEngine": "语音模型",
+-  "voiceModeAutoHint": "有 DeepSeek 账号或 API Key 时用 DeepSeek，否则用语音模型或系统识别",
++  "voiceModeAutoHint": "登录后优先用深云云端转写，否则用本地语音模型或系统识别",
+   "voiceModeSystemHint": "使用手机设置中的识别服务",
+   "voiceModeEngineHint": "用引擎里的语音模型识别",
+   "voiceRemoteHint": "录音会发到当前远程主机，由主机上的模型或云端服务识别",
+@@ -24,7 +24,7 @@
+   "voiceErrorSpeechTimeout": "没有听到声音，请再说一次",
+   "voiceErrorNoMatch": "没有听清，再说一次",
+   "voiceErrorBusy": "系统识别正忙，请稍后再试",
+-  "voiceErrorPermission": "需要麦克风权限才能语音输入",
++  "voiceErrorPermission": "系统语音服务拒绝调用，请检查系统语音权限或改用深云云端 / 语音模型",
+   "voiceErrorTooManyRequests": "语音识别请求太频繁，请稍后再试",
+   "voiceErrorDisconnected": "系统识别服务已断开",
+   "voiceErrorLanguageUnsupported": "系统识别不支持这种语言",
+@@ -106,7 +106,7 @@
+     }
+   },
+   "voiceModelDeleteTitle": "删除语音模型？",
+-  "voiceModelDeleteBody": "删除后语音输入改用系统识别，需要时可以重新下载。",
++  "voiceModelDeleteBody": "删除后将释放本地空间，仍可使用深云云端或系统识别，需要时可以重新下载。",
+   "voiceModelDeleteFailed": "没能删除语音模型，请重试",
+   "voiceModelDeleteStopping": "下载还在停止，请稍后再删",
+   "voiceModelStartedToast": "语音模型开始下载 · 约 {size}",
+@@ -144,8 +144,8 @@
+   },
+   "voiceModelNoticePreparing": "正在校验语音模型",
+   "voiceModelNoticeFailed": "语音模型下载失败，打开 App 重试",
+-  "voiceModeDeepseek": "DeepSeek",
+-  "voiceModeDeepseekHint": "用 DeepSeek 的语音识别，登录的账号或 API Key 付费",
++  "voiceModeDeepseek": "深云云端",
++  "voiceModeDeepseekHint": "使用深云云端语音转文字，免下载模型，按深云账户余额按量计费",
+   "voiceModeCloud": "其他云端服务",
+   "voiceModeCloudHint": "OpenAI 兼容的语音转写接口，例如 Whisper、硅基流动",
+   "voiceCloudSection": "云端识别服务",
 diff --git a/app/lib/l10n/parts/workshop_en.arb b/app/lib/l10n/parts/workshop_en.arb
 index 0e535c4b..46d21a2b 100644
 --- a/app/lib/l10n/parts/workshop_en.arb
@@ -15766,6 +17128,47 @@ index 54b1d867..898e8ca7 100644
  DeepSeekSpeech? _resolveOhosSpeech(
    DeepSeekSpeechRoute? bridge,
    DshCarrier? carrier,
+diff --git a/app/lib/speech/voice_cloud.dart b/app/lib/speech/voice_cloud.dart
+index 007b2f05..eaad3f70 100644
+--- a/app/lib/speech/voice_cloud.dart
++++ b/app/lib/speech/voice_cloud.dart
+@@ -12,9 +12,9 @@ import 'package:flutter/foundation.dart';
+ import 'package:flutter_riverpod/flutter_riverpod.dart';
+ import 'package:http/http.dart' as http;
+ 
+-import '../state/account_state.dart';
++import '../deepclub/account_state.dart';
++import '../deepclub/voice_cloud.dart';
+ import '../state/connection_state.dart';
+-import '../state/settings_state.dart';
+ import '../state/voice_settings.dart';
+ import 'deepseek_speech.dart';
+ import 'speech_settings.dart';
+@@ -130,11 +130,8 @@ final voiceCloudProvider = Provider<VoiceCloudResolver>((ref) {
+   return (mode) async {
+     switch (mode) {
+       case VoiceMode.deepseek || VoiceMode.auto:
+-        final resolve = ref.read(deepSeekSpeechProvider);
+-        final speech = await resolve();
+-        if (speech == null) return null;
+-        speech.close();
+-        return DeepSeekVoiceCloud(resolve, gap: ref.read(deepSeekSpeechGapProvider));
++        if (!ref.read(deepClubAccountProvider).signedIn) return null;
++        return DeepClubVoiceCloud(ref.read(deepClubAccountProvider.notifier).service);
+       case VoiceMode.cloud:
+         final settings = await ref.read(cloudAsrProvider.notifier).ready();
+         return settings.configured ? OpenAiVoiceCloud(settings, ref.read(deepSeekSpeechHttpProvider)) : null;
+@@ -152,9 +149,7 @@ final voiceCloudLikelyProvider = Provider<bool Function()>(
+       () => switch (ref.read(voiceSettingsProvider)) {
+         VoiceMode.deepseek => true,
+         VoiceMode.cloud => ref.read(cloudAsrProvider).configured,
+-        VoiceMode.auto =>
+-          ref.read(settingsProvider).apiKey.trim().isNotEmpty ||
+-              ref.read(accountProvider).phase == AccountPhase.signedIn,
++        VoiceMode.auto => ref.read(deepClubAccountProvider).signedIn,
+         VoiceMode.system || VoiceMode.engine => false,
+       },
+ );
 diff --git a/app/lib/state/app_info.dart b/app/lib/state/app_info.dart
 index be2cf425..84f87856 100644
 --- a/app/lib/state/app_info.dart
@@ -18332,26 +19735,65 @@ index ee7d9fde..25b80986 100644
      );
    }
 diff --git a/app/lib/ui/chat/voice/chat_voice.dart b/app/lib/ui/chat/voice/chat_voice.dart
-index 9a1cd948..bb4453cc 100644
+index 9a1cd948..b367a04c 100644
 --- a/app/lib/ui/chat/voice/chat_voice.dart
 +++ b/app/lib/ui/chat/voice/chat_voice.dart
-@@ -7,7 +7,6 @@ import 'package:flutter/widgets.dart';
+@@ -6,11 +6,11 @@ import 'dart:async';
+ import 'package:flutter/widgets.dart';
  import 'package:flutter_riverpod/flutter_riverpod.dart';
  
++import '../../../deepclub/account_state.dart';
  import '../../../speech/voice_cloud.dart';
 -import '../../../state/account_state.dart';
  import '../../../state/android_features.dart';
  import '../../../state/connection_state.dart';
- import '../../../state/hosts_state.dart' show HostKind, activeHostProvider;
-@@ -39,7 +38,7 @@ VoiceInputController chatVoiceInput(WidgetRef ref, TextEditingController input,
+-import '../../../state/hosts_state.dart' show HostKind, activeHostProvider;
++import '../../../state/hosts_state.dart' show activeHostProvider;
+ import '../../../state/streaming_asr_state.dart';
+ import '../../../state/streaming_pcm_state.dart';
+ import '../../../state/voice_model_state.dart';
+@@ -39,7 +39,7 @@ VoiceInputController chatVoiceInput(WidgetRef ref, TextEditingController input,
      harmony: () => ref.read(operatingSystemProvider) == 'ohos',
      cloud: (mode) => ref.read(voiceCloudProvider)(mode),
      cloudLikely: () => ref.read(voiceCloudLikelyProvider)(),
 -    signedIn: () => ref.read(accountProvider).signedIn,
-+    signedIn: () => false,
++    signedIn: () => ref.read(deepClubAccountProvider).signedIn,
      liveWords: (onWords) async {
        final pcm = ref.read(streamingPcmCaptureProvider);
        final asr = ref.read(streamingAsrProvider);
+@@ -72,9 +72,15 @@ VoiceInputController chatVoiceInput(WidgetRef ref, TextEditingController input,
+       unawaited(voice.refreshAfterModelChange());
+     }
+   });
+-  // Opting into a Remote recognizer can make the microphone available.
++  // Signing in or out toggles DeepClub Cloud availability.
++  ref.listenManual(deepClubAccountProvider.select((s) => s.signedIn), (_, _) {
++    if (mounted()) {
++      unawaited(voice.refreshAfterModelChange());
++    }
++  });
++  // Changing recognition mode or opting into a Remote recognizer updates mic availability.
+   ref.listenManual(voiceSettingsProvider, (_, _) {
+-    if (mounted() && ref.read(passiveActiveConnectionProvider)?.kind == HostKind.relay) {
++    if (mounted()) {
+       unawaited(voice.refreshAfterModelChange());
+     }
+   });
+diff --git a/app/lib/ui/chat/voice/voice_controller.dart b/app/lib/ui/chat/voice/voice_controller.dart
+index b4eaaf0e..7f031a66 100644
+--- a/app/lib/ui/chat/voice/voice_controller.dart
++++ b/app/lib/ui/chat/voice/voice_controller.dart
+@@ -744,7 +744,9 @@ class VoiceInputController extends ChangeNotifier with WidgetsBindingObserver {
+       if (_apply(heard, provisional: false)) onRecognized?.call();
+     }
+     _finish();
+-    if (!VoiceError.noSpeech.contains(code) || heard.trim().isEmpty) _say(VoiceMessage(voiceErrorText(code)));
++    if (!VoiceError.noSpeech.contains(code) || heard.trim().isEmpty) {
++      _say(VoiceMessage(voiceErrorText(code), change: !VoiceError.noSpeech.contains(code)));
++    }
+   }
+ 
+   void _onEvent(int operation, VoiceEvent event) {
 diff --git a/app/lib/ui/chat/widgets/assistant_message.dart b/app/lib/ui/chat/widgets/assistant_message.dart
 index 74d36985..75b93e06 100644
 --- a/app/lib/ui/chat/widgets/assistant_message.dart
@@ -24147,7 +25589,7 @@ index 52154033..f059d570 100644
                    for (final item in accessItemsFor(feature, readings.vendor))
                      if (accessStateOf(item, readings, visited) case final state?)
 diff --git a/app/lib/ui/settings/voice_settings_page.dart b/app/lib/ui/settings/voice_settings_page.dart
-index 28978c91..31fa0494 100644
+index 28978c91..dc577765 100644
 --- a/app/lib/ui/settings/voice_settings_page.dart
 +++ b/app/lib/ui/settings/voice_settings_page.dart
 @@ -6,7 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -24196,19 +25638,17 @@ index 28978c91..31fa0494 100644
          SettingsSection(
            title: l10n.voiceModeSection,
            footer: harmonyLocal ? Text(l10n.harmonyVoiceLocalLine, key: const ValueKey('voice-local-line')) : null,
-@@ -175,7 +154,7 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
-               SettingsTile(title: voiceModeLabel(l10n, VoiceMode.system), subtitle: l10n.iosVoiceSystemHint),
-             if (!wordsForIos)
-               for (final mode in VoiceMode.values)
--                if (!harmonyLocal || mode != VoiceMode.engine)
-+                if (mode != VoiceMode.deepseek && (!harmonyLocal || mode != VoiceMode.engine))
-                   Semantics(
-                     checked: selected == mode,
-                     inMutuallyExclusiveGroup: true,
-@@ -221,65 +200,6 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
-             // HarmonyOS captions use its own recognizer: nothing to download.
-             children: [ohos ? const SystemAsrCard() : const StreamingAsrModelCard()],
+@@ -214,72 +193,6 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
+             footer: Text(l10n.voiceModelFooter),
+             children: const [VoiceModelCard()],
            ),
+-        if (!wordsForIos)
+-          SettingsSection(
+-            title: l10n.speechLiveSection,
+-            footer: Text(ohos ? l10n.speechLiveSystemFooter : l10n.speechLiveFooter),
+-            // HarmonyOS captions use its own recognizer: nothing to download.
+-            children: [ohos ? const SystemAsrCard() : const StreamingAsrModelCard()],
+-          ),
 -        SettingsSection(
 -          title: l10n.speechCallSection,
 -          footer: Text(l10n.speechCallFooter),
