@@ -331,16 +331,18 @@ export function selectRequest(catalog, toolName, args, loopbackBaseURL, context 
 
     if (argQuality !== undefined) {
       const matchedSpecRes = resolvedResolution && resolvedResolution.toLowerCase() === argQuality.toLowerCase();
-      if (body.quality !== undefined) {
+      if (matchedSpecRes) {
+        resolvedQuality = resolvedResolution;
+      } else if (body.quality !== undefined) {
         if (String(body.quality).toLowerCase() !== argQuality.toLowerCase()) fail('request');
         resolvedQuality = String(body.quality);
-      } else if (matchedSpecRes) {
-        resolvedQuality = resolvedResolution;
       } else {
         fail('request');
       }
     } else if (def.category === 'image' && resolvedResolution) {
       resolvedQuality = resolvedResolution;
+    } else if (def.category === 'image' && body.quality !== undefined) {
+      resolvedQuality = String(body.quality);
     }
 
     if (argResolution !== undefined) {

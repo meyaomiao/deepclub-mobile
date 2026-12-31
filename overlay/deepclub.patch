@@ -17332,7 +17332,7 @@ index 4ff8b03c..402d823b 100644
        trailingMax = room - share;
      }
 diff --git a/app/lib/ui/chat/chat_screen.dart b/app/lib/ui/chat/chat_screen.dart
-index d6022950..fb44653c 100644
+index d6022950..173266e0 100644
 --- a/app/lib/ui/chat/chat_screen.dart
 +++ b/app/lib/ui/chat/chat_screen.dart
 @@ -16,29 +16,25 @@ import '../agents/header_agents.dart' show HeaderBack;
@@ -17615,7 +17615,7 @@ index d6022950..fb44653c 100644
        if (choice is ContextChoice) {
          if (sessionId != null && ownsDraft()) _openUsage(sessionId, ref.read(chatProvider(sessionId)).model);
          return;
-@@ -1424,54 +1358,62 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -1424,54 +1358,63 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
    }
  
    // ---------------------------------------------------------------------------
@@ -17660,7 +17660,8 @@ index d6022950..fb44653c 100644
 -    if (!catalog.configured) {
 -      unawaited(_configureMedia(kind: kind, edit: edit));
 +    if (ref.read(mediaPluginProvider) != MediaPluginState.ready || !catalog.usable || !catalog.configured) {
-+      _toast(appL10n.deepClubModelsUnavailable);
++      final isLocal = ref.read(activeHostProvider).isLocal;
++      _toast(isLocal ? appL10n.deepClubModelsUnavailable : appL10n.mediaUnavailableTitle);
        return;
      }
      final modes = ref.read(generateModeProvider);
@@ -17700,7 +17701,7 @@ index d6022950..fb44653c 100644
    void _whenSettingsRead(VoidCallback then) {
      final key = _draftKey;
      unawaited(
-@@ -1483,26 +1425,17 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -1483,26 +1426,17 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
      );
    }
  
@@ -17732,7 +17733,7 @@ index d6022950..fb44653c 100644
    void _exitGenerate() {
      ref.read(generateModeProvider.notifier).set(_draftKey, null);
      setState(() => _editing = false);
-@@ -1523,43 +1456,45 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -1523,43 +1457,45 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
      );
    }
  
@@ -17789,7 +17790,7 @@ index d6022950..fb44653c 100644
        final text = catalog.resolve(params.model, params.kind) == null ? null : params.tryMessage(prompt).text;
        if (text != null) {
          Feel.tick();
-@@ -1570,21 +1505,21 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -1570,21 +1506,21 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
      _reviseMedia(meta);
    }
  
@@ -17815,7 +17816,7 @@ index d6022950..fb44653c 100644
    Future<void> _reuseMedia(String sessionId, MediaMeta meta, MediaItem item, {required bool video}) async {
      final scope = _draftScope;
      try {
-@@ -1745,51 +1680,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -1745,51 +1681,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
      showUsageSheet(context, sessionId: sessionId, model: model, speed: speedFigure(tracesTokensPerSecond(turns)));
    }
  
@@ -17867,7 +17868,7 @@ index d6022950..fb44653c 100644
    /// The stop key; what waits in the inbox goes right away (see
    /// [ChatController.cancel]).
    Future<void> _stop() async {
-@@ -1867,41 +1757,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -1867,41 +1758,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
      };
    }
  
@@ -17909,7 +17910,7 @@ index d6022950..fb44653c 100644
    @override
    Widget build(BuildContext context) {
      final l10n = context.l10n;
-@@ -2016,7 +1871,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -2016,7 +1872,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
        if (next != null) scheduleMicrotask(_takeCompose);
      });
      if (sessionId != null) {
@@ -17918,7 +17919,7 @@ index d6022950..fb44653c 100644
        ref.listen(chatProvider(sessionId).select((s) => s.running), (previous, running) {
          if (running) {
            _spoken = null;
-@@ -2034,7 +1889,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -2034,7 +1890,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
            // long enough to have looked away from, else barely; a stop was the person's own, felt
            // and heard at the stop key (composer.dart).
            if (ModalRoute.isCurrentOf(context) ?? true) feelTurnEnd(end, last?.duration);
@@ -17926,7 +17927,7 @@ index d6022950..fb44653c 100644
          }
        });
        // Something waits on the person in the conversation they are looking at (a call's too):
-@@ -2150,18 +2004,17 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -2150,18 +2005,17 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
            ),
          ),
      ];
@@ -17950,7 +17951,7 @@ index d6022950..fb44653c 100644
          ref.watch(
            mediaCatalogProvider.select(
              (c) => c.of(GenerateKind.video).any((e) => e.model.firstFrame || e.model.maxRefs > 0),
-@@ -2172,8 +2025,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -2172,8 +2026,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
          : ref.watch(mediaCatalogProvider.select((c) => c.resolve(generate.model, generate.kind)?.model));
      // 引用追问: the passage waiting above this conversation's composer.
      final quote = ref.watch(composerQuoteProvider.select((quotes) => quotes[_draftKey]));
@@ -17960,7 +17961,7 @@ index d6022950..fb44653c 100644
      final answerInComposer =
          (chat?.singleQuestion ?? false) && approval == null && _drafts.isEmpty && quote == null && generate == null;
      final modelDefaultWarning = sessionId != null && chat?.error == null && (chat?.defaultModelSaveFailed ?? false);
-@@ -2211,495 +2063,430 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -2211,495 +2064,430 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
          Scaffold(
            backgroundColor: Colors.transparent,
            resizeToAvoidBottomInset: true,
@@ -18843,7 +18844,7 @@ index d6022950..fb44653c 100644
              ),
            ),
          ),
-@@ -2714,10 +2501,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -2714,10 +2502,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
      return UiTrace(scope: 'chat', child: droppable);
    }
  
@@ -18855,7 +18856,7 @@ index d6022950..fb44653c 100644
    Widget? _composerPills(String? sessionId, {required bool autoApprove, GenerateParams? generate, bool risk = true}) {
      final capsule = generate == null
          ? null
-@@ -2726,11 +2510,13 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -2726,11 +2511,13 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
      if (!risk) {
        // Beside the activity strip ([_stripRisk]).
      } else if (sessionId != null && autoApprove) {
@@ -18871,7 +18872,7 @@ index d6022950..fb44653c 100644
          pill = PermissionPill(
            preset: risky,
            compact: capsule != null,
-@@ -2864,18 +2650,6 @@ class _ChatComposerHost implements NativeAttachmentComposerHost, NativeBackendCo
+@@ -2864,18 +2651,6 @@ class _ChatComposerHost implements NativeAttachmentComposerHost, NativeBackendCo
    BuildContext? get context => _state.mounted ? _state.context : null;
  }
  
@@ -18994,10 +18995,10 @@ index 61fc8ea4..758c4445 100644
 +  return out;
  }
 diff --git a/app/lib/ui/chat/media/generate_sheet.dart b/app/lib/ui/chat/media/generate_sheet.dart
-index 943046dc..dd83ff4e 100644
+index 943046dc..7bce8c1a 100644
 --- a/app/lib/ui/chat/media/generate_sheet.dart
 +++ b/app/lib/ui/chat/media/generate_sheet.dart
-@@ -1,26 +1,29 @@
+@@ -1,26 +1,30 @@
  // The parameter sheet of generation mode (docs/design/media-generation.md
  // §4.2–§4.3): [图像 | 视频], the model (a page of its own in the sheet,
  // grouped by service), then the choices the model allows — aspect, number and
@@ -19020,6 +19021,7 @@ index 943046dc..dd83ff4e 100644
 +import '../../../deepclub/media_catalog.dart';
  import '../../../feel/feel.dart';
  import '../../../l10n/l10n.dart';
++import '../../../state/hosts_state.dart' show activeHostProvider;
  import '../../../state/media_generation.dart';
  import '../../common/app_sheet.dart';
 +import '../../common/edge_fade.dart';
@@ -19032,7 +19034,7 @@ index 943046dc..dd83ff4e 100644
  import '../../theme/app_icons.dart';
  import '../../theme/theme.dart';
  import 'media_format.dart';
-@@ -38,7 +41,8 @@ Future<void> showGenerateSheet(
+@@ -38,7 +42,8 @@ Future<void> showGenerateSheet(
        isScrollControlled: true,
        builder: (sheet) => SafeArea(
          top: false,
@@ -19042,7 +19044,7 @@ index 943046dc..dd83ff4e 100644
            child: SheetNavigator(root: (_) => GenerateSheet(controller: controller)),
          ),
        ),
-@@ -59,8 +63,11 @@ class GenerateSheetController extends ValueNotifier<GenerateParams> {
+@@ -59,8 +64,11 @@ class GenerateSheetController extends ValueNotifier<GenerateParams> {
    final Map<GenerateKind, GenerateParams> _byKind;
  
    /// [next], fitted to what its model allows, applied at once.
@@ -19056,7 +19058,7 @@ index 943046dc..dd83ff4e 100644
      if (fitted == value) return;
      Feel.tick();
      value = fitted;
-@@ -70,9 +77,9 @@ class GenerateSheetController extends ValueNotifier<GenerateParams> {
+@@ -70,9 +78,9 @@ class GenerateSheetController extends ValueNotifier<GenerateParams> {
  
    /// [kind]'s values: as last left in this sheet, else [start] (on this
    /// host's models).
@@ -19068,7 +19070,7 @@ index 943046dc..dd83ff4e 100644
    }
  }
  
-@@ -98,124 +105,395 @@ class GenerateSheet extends ConsumerWidget {
+@@ -98,124 +106,395 @@ class GenerateSheet extends ConsumerWidget {
    );
  
    Widget _page(BuildContext context, WidgetRef ref, GenerateParams params) {
@@ -19560,7 +19562,7 @@ index 943046dc..dd83ff4e 100644
    '1k' => appL10n.mediaQualityStandard,
    '2k' => appL10n.mediaQualityHigh,
    '4k' => appL10n.mediaQuality4k,
-@@ -249,7 +527,7 @@ class _CostLine extends StatelessWidget {
+@@ -249,7 +528,7 @@ class _CostLine extends StatelessWidget {
  }
  
  /// 模型: grouped by service (one model on two services is a row under each),
@@ -19569,7 +19571,7 @@ index 943046dc..dd83ff4e 100644
  class _ModelPage extends ConsumerWidget {
    const _ModelPage({required this.kind, required this.selected, required this.onPick});
  
-@@ -257,13 +535,14 @@ class _ModelPage extends ConsumerWidget {
+@@ -257,13 +536,14 @@ class _ModelPage extends ConsumerWidget {
  
    /// [MediaEntry.key] of the mode's model.
    final String? selected;
@@ -19585,7 +19587,7 @@ index 943046dc..dd83ff4e 100644
      final namespaces = {for (final e in entries) e.namespace};
      final groups = <String, ({String title, List<MediaEntry> rows})>{};
      for (final e in entries) {
-@@ -276,8 +555,16 @@ class _ModelPage extends ConsumerWidget {
+@@ -276,8 +556,16 @@ class _ModelPage extends ConsumerWidget {
            .rows
            .add(e);
      }
@@ -19604,7 +19606,7 @@ index 943046dc..dd83ff4e 100644
        if (p == null) return null;
        final money = formatMoney(p.amount, p.currency);
        return p.perSecond ? l10n.mediaPricePerSecond(money) : l10n.mediaPricePerImage(money);
-@@ -288,40 +575,50 @@ class _ModelPage extends ConsumerWidget {
+@@ -288,40 +576,53 @@ class _ModelPage extends ConsumerWidget {
        crossAxisAlignment: CrossAxisAlignment.stretch,
        children: [
          SheetTitleBar(l10n.mediaParamModel),
@@ -19656,16 +19658,7 @@ index 943046dc..dd83ff4e 100644
 +                        ),
 +                    ],
                    ),
-+                SheetGroup(
-+                  children: [
-+                    ListPageRow(
-+                      title: l10n.deepClubAccount,
-+                      onTap: () => unawaited(
-+                        Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const DeepClubAccountPage())),
-+                      ),
-+                    ),
-+                  ],
-                 ),
+-                ),
 -            ],
 -          ),
 -        SheetGroup(
@@ -19675,6 +19668,19 @@ index 943046dc..dd83ff4e 100644
 -              onTap: () => unawaited(
 -                Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const MediaSettingsPage())),
 -              ),
++                if (ref.watch(activeHostProvider).isLocal && deepClubCatalog.isNotEmpty)
++                  SheetGroup(
++                    children: [
++                      ListPageRow(
++                        title: l10n.deepClubAccount,
++                        onTap: () => unawaited(
++                          Navigator.of(
++                            context,
++                          ).push(MaterialPageRoute<void>(builder: (_) => const DeepClubAccountPage())),
++                        ),
++                      ),
++                    ],
++                  ),
 +                const SizedBox(height: 16),
 +              ],
              ),
@@ -19686,10 +19692,16 @@ index 943046dc..dd83ff4e 100644
      );
    }
 diff --git a/app/lib/ui/chat/media/media_card.dart b/app/lib/ui/chat/media/media_card.dart
-index 6f21ebc6..8cb73a9f 100644
+index 6f21ebc6..26f409d5 100644
 --- a/app/lib/ui/chat/media/media_card.dart
 +++ b/app/lib/ui/chat/media/media_card.dart
-@@ -36,7 +36,7 @@ import '../../common/app_sheet.dart';
+@@ -31,12 +31,13 @@ import '../../../media/video.dart';
+ import '../../../state/artifact_files.dart';
+ import '../../../state/artifacts.dart';
+ import '../../../state/features_state.dart' show jobsProvider;
++import '../../../state/hosts_state.dart' show activeHostProvider;
+ import '../../../state/sessions_state.dart';
+ import '../../common/app_sheet.dart';
  import '../../common/bleed.dart';
  import '../../common/brief_notice.dart';
  import '../../fx/image_gen/image_generation.dart';
@@ -19698,7 +19710,7 @@ index 6f21ebc6..8cb73a9f 100644
  import '../../theme/app_icons.dart';
  import '../../theme/theme.dart';
  import '../artifact_preview.dart' show ArtifactPreviewPage;
-@@ -314,6 +314,13 @@ class _MediaCellState extends ConsumerState<MediaCell> {
+@@ -314,6 +315,13 @@ class _MediaCellState extends ConsumerState<MediaCell> {
      };
      final gone = _error != null && imageErrorText(_error!) == l10n.chatImageNotFound;
      Widget content;
@@ -19712,7 +19724,7 @@ index 6f21ebc6..8cb73a9f 100644
      if (provider != null) {
        content = Image(
          key: ValueKey((_sessionId, _path, _attempt)),
-@@ -343,30 +350,32 @@ class _MediaCellState extends ConsumerState<MediaCell> {
+@@ -343,30 +351,32 @@ class _MediaCellState extends ConsumerState<MediaCell> {
          errorBuilder: (_, error, _) => MediaImageFeedback(error: imageErrorText(error), onRetry: _retry),
        );
      } else if (item.isVideo) {
@@ -19758,12 +19770,49 @@ index 6f21ebc6..8cb73a9f 100644
            Positioned(left: 8, bottom: 8, child: MediaOverlayLabel(text: videoBadgeText(item))),
          ],
        );
-@@ -609,11 +618,12 @@ class _StateBox extends StatelessWidget {
+@@ -528,7 +538,7 @@ class _Missing extends StatelessWidget {
+ }
+ 
+ /// Running or failed: the target shape, a quiet ring or a warning, one line.
+-class _StateBox extends StatelessWidget {
++class _StateBox extends ConsumerWidget {
+   const _StateBox({required this.meta, required this.layout, this.progress});
+ 
+   final MediaMeta meta;
+@@ -536,7 +546,7 @@ class _StateBox extends StatelessWidget {
+   final String? progress;
+ 
+   @override
+-  Widget build(BuildContext context) {
++  Widget build(BuildContext context, WidgetRef ref) {
+     final theme = Theme.of(context);
+     final dsh = DshColors.of(context);
+     final failed = meta.status == MediaStatus.failed;
+@@ -590,7 +600,7 @@ class _StateBox extends StatelessWidget {
+                   const SizedBox(height: 8),
+                 ],
+                 label,
+-                if (failed && !cancelled) ?_failureAction(context),
++                if (failed && !cancelled) ?_failureAction(context, ref),
+               ],
+             ),
+           ),
+@@ -601,7 +611,7 @@ class _StateBox extends StatelessWidget {
+ 
+   /// The way on from a failure (§5.3): 修改 for a refused description,
+   /// 去设置 for a key or a limit. Elsewhere ↻ below the card is the way.
+-  Widget? _failureAction(BuildContext context) {
++  Widget? _failureAction(BuildContext context, WidgetRef ref) {
+     final l10n = context.l10n;
+     final (String label, VoidCallback onPressed) action;
+     switch (meta.error?.code) {
+@@ -609,11 +619,13 @@ class _StateBox extends StatelessWidget {
          final revise = MediaCardActions.maybeOf(context)?.revise;
          if (revise == null || (meta.prompt?.trim() ?? '').isEmpty) return null;
          action = (l10n.mediaRevise, () => revise(meta));
 -      case 'auth' || 'unauthorized' || 'quota' || 'daily-limit':
 +      case 'auth' || 'unauthorized' || 'balance' || 'insufficient-balance' || 'quota' || 'daily-limit':
++        if (!ref.watch(activeHostProvider).isLocal) return null;
          action = (
 -          l10n.chatGoToSettings,
 -          () =>

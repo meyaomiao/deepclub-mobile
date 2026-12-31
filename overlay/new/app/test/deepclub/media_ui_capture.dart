@@ -9,6 +9,7 @@
 import 'dart:io';
 
 import 'package:dsh_app/deepclub/media_catalog.dart';
+import 'package:dsh_app/state/attachments.dart' show DraftAttachment;
 import 'package:dsh_app/state/chat_state.dart';
 import 'package:dsh_app/state/media_generation.dart';
 import 'package:dsh_app/ui/chat/chat_screen.dart';
@@ -16,7 +17,6 @@ import 'package:dsh_app/ui/chat/media/generate_mode.dart';
 import 'package:dsh_app/ui/chat/media/generate_sheet.dart';
 import 'package:dsh_app/ui/chat/media/media_card.dart';
 import 'package:dsh_app/ui/chat/render/markdown_image.dart';
-import 'package:dsh_app/ui/chat/widgets/question_card.dart';
 import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -251,7 +251,6 @@ void main() {
 
     testWidgets('5_chat_approval_and_video_frame_$modeName', (tester) async {
       _useNarrowPhone(tester);
-      final sampleImg = await tester.runAsync(() => drawPicture(240, 240, index: 1));
       final request = UserQuestionRequest(
         eventId: 'ev-approval-1',
         sessionId: 's1',
@@ -260,10 +259,11 @@ void main() {
           UserQuestion(
             id: 'deepclub-media-approval',
             header: '费用确认',
-            question: '确认通过深云生成图像？',
-            detail: '模型：GPT Image 2 (gpt-image-2) · 规格 1K · 比例 3:2 · 1 张\n'
+            question: '确认提交本次图片生成（可能产生服务费用）？',
+            detail: '本次操作会向深云提交付费请求并可能产生服务费用。\n'
+                '模型：GPT Image 2 (gpt-image-2) · 比例 3:2 · 1 张 · 清晰度 1K\n'
                 '内容描述：画一只在海边灯塔旁看日落的橘猫\n'
-                '参考费用：约 ¥0.16（以实际结算为准）\n'
+                '参考费用：约 ¥0.16（实际收费以深云账单为准）。\n'
                 '停止等待、超时或失败不代表上游取消或退款。',
             options: [
               QuestionOption('允许本次生成', null),
@@ -274,6 +274,55 @@ void main() {
         ],
         raw: const {},
       );
+      final harness = ChatHarness(
+        session: 's1',
+        states: {
+          's1': ChatState(
+            title: '6.3A 对话生图确认',
+            loading: false,
+            running: true,
+            items: [
+              UserChatItem(
+                seq: 1,
+                time: DateTime(2026, 12, 31, 9, 30),
+                text: '帮我画一只在海边灯塔旁看日落的橘猫',
+                images: const [],
+                files: const [],
+              ),
+            ],
+            questions: [request],
+          ),
+        },
+      );
+
+      await tester.pumpWidget(
+        testApp(
+          const ChatScreen(),
+          brightness: brightness,
+          overrides: [
+            ...harness.overrides,
+            deepClubMediaCatalogProvider.overrideWithValue(dc),
+            mediaCatalogProvider.overrideWithValue(mediaCatalog),
+            mediaPluginProvider.overrideWithValue(MediaPluginState.ready),
+          ],
+        ),
+      );
+      await pumpFrames(tester);
+      expect(find.text('费用确认'), findsOneWidget);
+      expect(find.text('允许本次生成'), findsOneWidget);
+      expect(find.textContaining('发送文字将回答待答问题'), findsNothing);
+      expect(tester.takeException(), isNull);
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('$outDir/05_chat_approval_and_video_frame_$modeName.png'),
+      );
+      await tester.pumpWidget(const SizedBox.shrink());
+    });
+
+    testWidgets('6_video_first_last_frame_$modeName', (tester) async {
+      _useNarrowPhone(tester);
+      final sampleA = await tester.runAsync(() => drawPicture(240, 240, index: 1));
+      final sampleB = await tester.runAsync(() => drawPicture(240, 240, index: 2));
       final videoParams = const GenerateParams(
         kind: GenerateKind.video,
         model: MediaModelRef(
@@ -285,72 +334,42 @@ void main() {
         resolution: '480p',
         seconds: 5,
       ).fitTo(mediaCatalog).fitToDeepClub(dc);
+      final harness = ChatHarness(
+        session: 's1',
+        states: {
+          's1': ChatState(title: '首尾帧视频创作', loading: false, items: const []),
+        },
+      )
+        ..picker.images = [
+          DraftAttachment.sniff('start_frame.png', sampleA!),
+          DraftAttachment.sniff('end_frame.png', sampleB!),
+        ];
 
       await tester.pumpWidget(
         testApp(
-          Scaffold(
-            body: SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    QuestionCard(
-                      request: request,
-                      onAnswer: (_, _) async {},
-                      onReject: (_) async {},
-                    ),
-                    const Spacer(),
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: GenerateCapsule(params: videoParams, onTap: () {}, onExit: () {}),
-                    ),
-                    const SizedBox(height: 10),
-                    Row(
-                      children: [
-                        SizedBox(
-                          width: 64,
-                          height: 64,
-                          child: Stack(
-                            children: [
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(12),
-                                child: Image.memory(sampleImg!, width: 64, height: 64, fit: BoxFit.cover),
-                              ),
-                              const Positioned(left: 6, bottom: 6, child: FrameLabel(text: '首帧')),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                        SizedBox(
-                          width: 64,
-                          height: 64,
-                          child: Stack(
-                            children: [
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(12),
-                                child: Image.memory(sampleImg, width: 64, height: 64, fit: BoxFit.cover),
-                              ),
-                              const Positioned(left: 6, bottom: 6, child: FrameLabel(text: '尾帧')),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
+          const ChatScreen(),
           brightness: brightness,
+          overrides: [
+            ...harness.overrides,
+            deepClubMediaCatalogProvider.overrideWithValue(dc),
+            mediaCatalogProvider.overrideWithValue(mediaCatalog),
+            mediaPluginProvider.overrideWithValue(MediaPluginState.ready),
+            generateModeProvider.overrideWith(() => _PresetGenerateMode(GenerateModes(byKey: {'s1': videoParams}))),
+          ],
         ),
       );
       await pumpFrames(tester);
+      await tester.tap(find.bySemanticsLabel('添加图片或文件'));
+      await pumpFrames(tester);
+      await tester.tap(find.text('相册'));
+      await pumpFrames(tester);
       await settlePictures(tester, find.byType(MaterialApp));
+      expect(find.text('首帧'), findsOneWidget);
+      expect(find.text('尾帧'), findsOneWidget);
       expect(tester.takeException(), isNull);
       await expectLater(
         find.byType(MaterialApp),
-        matchesGoldenFile('$outDir/05_chat_approval_and_video_frame_$modeName.png'),
+        matchesGoldenFile('$outDir/06_video_first_last_frame_$modeName.png'),
       );
       await tester.pumpWidget(const SizedBox.shrink());
     });

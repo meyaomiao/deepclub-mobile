@@ -732,5 +732,67 @@ void main() {
       expect(fileSize.height, lessThanOrEqualTo(26.0));
       expect(tester.takeException(), isNull);
     });
+
+    testWidgets('Paired remote host never leaks DeepClub account CTA on model picker or MediaCard', (tester) async {
+      usePhoneView(tester);
+      const remoteService = MediaService(id: 'ark', label: 'Ark Remote', provider: 'ark');
+      const remoteModel = MediaModel(
+        id: 'seedream-remote',
+        label: 'Seedream Remote',
+        kind: GenerateKind.image,
+        ratios: ['1:1'],
+      );
+      const remoteCatalog = MediaCatalog(
+        status: MediaCatalogStatus.ready,
+        entries: [MediaEntry(namespace: 'dsh-media', service: remoteService, model: remoteModel)],
+        models: {'seedream-remote': remoteModel},
+        defaults: [MediaDefault(namespace: 'dsh-media', service: 'ark', model: 'seedream-remote', kind: GenerateKind.image)],
+      );
+      final params = const GenerateParams(kind: GenerateKind.image).startOn(remoteCatalog);
+      await tester.pumpWidget(
+        testApp(
+          Scaffold(
+            body: Builder(
+              builder: (context) => Column(
+                children: [
+                  ElevatedButton(
+                    onPressed: () => showGenerateSheet(context, params: params, onChanged: (_) {}),
+                    child: const Text('open-sheet'),
+                  ),
+                  MediaCard(
+                    meta: MediaMeta.fromJson({
+                      'v': 1,
+                      'rid': 'm_remote_bal',
+                      'kind': 'image',
+                      'status': 'failed',
+                      'items': <Object?>[],
+                      'request': {'provider': 'ark', 'n': 1},
+                      'error': {'code': 'balance', 'message': 'Insufficient balance'},
+                    })!,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          overrides: [
+            activeHostProvider.overrideWith(() => _FixedActiveHost(const HostRef.gateway('pc-1'))),
+            mediaCatalogProvider.overrideWithValue(remoteCatalog),
+            deepClubMediaCatalogProvider.overrideWithValue(DeepClubMediaCatalog.empty),
+          ],
+        ),
+      );
+
+      // Remote host balance-failure MediaCard must NOT expose local DeepClubAccountPage CTA.
+      expect(find.text(appL10n.mediaErrorBalance), findsOneWidget);
+      expect(find.text(appL10n.deepClubAccount), findsNothing);
+
+      // Remote host model picker must NOT expose local DeepClubAccountPage footer row.
+      await tester.tap(find.text('open-sheet'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(appL10n.mediaParamModel));
+      await tester.pumpAndSettle();
+      expect(find.text('Seedream Remote'), findsOneWidget);
+      expect(find.text(appL10n.deepClubAccount), findsNothing);
+    });
   });
 }

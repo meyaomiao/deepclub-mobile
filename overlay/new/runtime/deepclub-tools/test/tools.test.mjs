@@ -543,6 +543,63 @@ test('natural chat call (e.g. 6.3A) works with omitted model/specification/user_
   assert.equal(value.meta.prompt, 'cyberpunk orange cat');
 });
 
+test('image spec pinning parameters.quality alongside media.resolution accepts 2K/4K via chat and HEADER-V1', async t => {
+  const h = await harness(t);
+  const pinnedCat = catalog();
+  pinnedCat.models[0] = {
+    id: 'gpt-image-2.6',
+    name: 'GPT Image 2.6',
+    category: 'image',
+    endpoints: ['/v1/images/generations'],
+    price: { currency: 'CNY', unit: 'usd_per_call', quantity: 'image', min: { per_call: 0.16 }, max: { per_call: 0.25 } },
+    media: { resolution: '1K', max_images: 4, ratios: [{ ratio: '1:1', size: '1024x1024' }] },
+    specifications: [
+      {
+        key: '1K',
+        parameters: { quality: 'medium' },
+        media: { resolution: '1K', max_images: 4, ratios: [{ ratio: '1:1', size: '1024x1024' }] },
+        price: { currency: 'CNY', unit: 'usd_per_call', quantity: 'image', min: { per_call: 0.16 }, max: { per_call: 0.16 } },
+      },
+      {
+        key: '2K',
+        parameters: { quality: 'high' },
+        media: { resolution: '2K', max_images: 4, ratios: [{ ratio: '1:1', size: '2048x2048' }] },
+        price: { currency: 'CNY', unit: 'usd_per_call', quantity: 'image', min: { per_call: 0.25 }, max: { per_call: 0.25 } },
+      },
+    ],
+  };
+  pinnedCat.tools.image_generation.model_ids = ['gpt-image-2.6'];
+  await h.setCatalog(pinnedCat);
+
+  // 1) Natural chat call (e.g. 6.3A) passing quality: '2K' keeps pinned upstream quality: 'high'.
+  h.user('帮我画一张 2K 海边灯塔');
+  const chatRes = await h.invoke('deepclub_generate_image', { prompt: 'lighthouse by the sea', quality: '2K', ratio: '1:1' });
+  assert.equal(h.requests.length, 1);
+  const chatBody = JSON.parse(h.requests[0].body);
+  assert.equal(chatBody.quality, 'high');
+  assert.equal(chatBody.resolution, '2K');
+  assert.equal(chatBody.size, '2048x2048');
+  assert.equal(chatRes.meta.request.quality, '2K');
+  assert.equal(chatRes.meta.cost.estimate, 0.25);
+
+  // 2) Native Generation Mode HEADER-V1 emitting 质量=2K also succeeds and preserves pinned quality: 'high'.
+  h.user('〔生成图像 · 1:1 · 1 张 · 质量=2K · GPT Image 2.6〈deepclub/gpt-image-2.6〉〕\n清晨竹林咖啡馆');
+  const hdrRes = await h.invoke('deepclub_generate_image', { prompt: '清晨竹林咖啡馆' });
+  assert.equal(h.requests.length, 2);
+  const hdrBody = JSON.parse(h.requests[1].body);
+  assert.equal(hdrBody.quality, 'high');
+  assert.equal(hdrBody.resolution, '2K');
+  assert.equal(hdrRes.meta.request.quality, '2K');
+
+  // 3) Invalid quality that matches neither media.resolution nor pinned parameters.quality still fails closed.
+  h.user('画一只猫');
+  await assert.rejects(
+    h.invoke('deepclub_generate_image', { prompt: 'a cat', quality: '8K', ratio: '1:1' }),
+    isCode('request'),
+  );
+  assert.equal(h.requests.length, 2);
+});
+
 test('Option A userQuestions approval succeeds even when approval.policy rejects, and falls back on NO_PROVIDER', async t => {
   const h = await harness(t);
   const asked = [];

@@ -383,8 +383,8 @@
   "app/test/deepclub/goldens/macos/zeroBalance_light_zh_phone_large.png": "d091d64181134b6efa1b92ca7935470f04c2bab24c8f15238ad6a8bbc6614dc6",
   "app/test/deepclub/goldens/macos/zeroBalance_light_zh_wide.png": "cfc692db6a4302bdb4f8e0e3695f6a02dd9a6d10ed6aad75c6e0398fed69224d",
   "app/test/deepclub/local_engine_affinity_test.dart": "bb745c2a1fe9ff64f1fa333b075b4f348acc3993268a82351491bedaefaf239e",
-  "app/test/deepclub/media_generation_test.dart": "7eabaaf17effbd185be8a7dce0dead46119426d4b645e7892c0b3f983733b00b",
-  "app/test/deepclub/media_ui_capture.dart": "672a5727324da5b71b244d7a5f297ba1a0bac013375f030959614be586496e78",
+  "app/test/deepclub/media_generation_test.dart": "bba53bfe5cd8e9eabb2023fb271bc106c343a4fefcb4f774b2caefb90153289a",
+  "app/test/deepclub/media_ui_capture.dart": "ff3fa00915f554e9a1fd27adf3b234466e5c224349d6d0fdf1528c279647a804",
   "app/test/deepclub/p4_host_status_transition_test.dart": "9a77f37fc155c0138f907297d617be096eaf38ad823cef57972d8810686d215e",
   "app/test/deepclub/pkce_test.dart": "408b6611b202cfcd265d07a02af56a65da640692a5e3ef7e770d1aa6930e68e5",
   "app/test/deepclub/real_gateway_probe.dart": "de19db287b476590e0dc444f230f5264d0212d3ee8ab1104b7381dd73065fd3a",
@@ -414,7 +414,7 @@
   "runtime/deepclub-tools/cordis.patch.yml": "2db8c4a082a28d31a65da725fa053577c791b038620d9365505ffdd024867f0e",
   "runtime/deepclub-tools/package.json": "9b28a0098ce90348b034363994c43b400edf4705b7abe66aca9267464f7cd80e",
   "runtime/deepclub-tools/src/client.js": "62bdd0924d454d627546cddb568ae6d694f864f4af9ee7b54a2dacaa1a87864b",
-  "runtime/deepclub-tools/src/config.js": "b3d00e67edc749f15c98016c476472765a1988783e2d0d9bc1ad242e5a1de9d5",
+  "runtime/deepclub-tools/src/config.js": "8e9f0f1a423d912780587aa8f71ae7c29d96fe0c69f7a19c3da6d02bf437399b",
   "runtime/deepclub-tools/src/errors.js": "0bb87bec11bf8c6b113d44f6ed2cee981f5b0f04416d8b03c5de80aaec6a72e9",
   "runtime/deepclub-tools/src/files.js": "fd6835f1d1f70615c398a9107473292d25aa6149036c01b2f9f70e6c9a81b2d4",
   "runtime/deepclub-tools/src/header.js": "ba2d52d812550b79bac4d0f8be0be9ad2b98b24a5fdad9abb0a590b9e4f37404",
@@ -423,6 +423,6 @@
   "runtime/deepclub-tools/src/video-store.js": "64df88445ca8337331da9fb5023636547dd8644b69ca5d58863304231feb1e9e",
   "runtime/deepclub-tools/test/route-tiers.test.mjs": "1ff8a1588135947e013a31c7c3bb44e5c209658b6b4eda0ef9b7b4ee9279dfef",
   "runtime/deepclub-tools/test/settings.test.mjs": "0227102fd1bb620b713b36e2c85572c49fde8109f03d65a047c45970f57bc8c1",
-  "runtime/deepclub-tools/test/tools.test.mjs": "40037b73226adf60f1ddde6ac8fe3eeda06f5fa0295bb72750befbabbcaa7fc8",
+  "runtime/deepclub-tools/test/tools.test.mjs": "6bada94b7552ee039920b3723ade61b96a62e2fb535949f3ecd881b6bf025fd6",
   "runtime/deepclub-tools/test/web-search-scope.test.mjs": "095a2fb5967ca464c459c7e024842de1198d94d71ad7bc01d652c87332ee47af"
 }
