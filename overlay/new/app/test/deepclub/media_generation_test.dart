@@ -10,6 +10,7 @@ import 'package:dsh_app/ui/chat/chat_screen.dart';
 import 'package:dsh_app/ui/chat/media/generate_mode.dart';
 import 'package:dsh_app/ui/chat/media/generate_sheet.dart';
 import 'package:dsh_app/ui/chat/media/media_card.dart';
+import 'package:dsh_app/ui/chat/media/media_viewer.dart';
 import 'package:dsh_app/ui/chat/tool_view.dart';
 import 'package:dsh_app/ui/common/tool_glyph.dart';
 import 'package:dsh_app/ui/theme/app_icons.dart';
@@ -688,6 +689,47 @@ void main() {
       await tester.pumpWidget(testApp(Scaffold(body: MediaCard(meta: meta))));
       expect(find.text(appL10n.mediaErrorBalance), findsOneWidget);
       expect(find.text(appL10n.deepClubAccount), findsOneWidget);
+    });
+
+    testWidgets('MediaDetails sheet at 360dp keeps provenance label untruncated and filename on one line', (
+      tester,
+    ) async {
+      usePhoneView(tester);
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(360, 780);
+      final meta = MediaMeta.fromJson({
+        'v': 1,
+        'rid': 'm_det',
+        'kind': 'image',
+        'status': 'done',
+        'prompt': 'Test prompt',
+        'cost': {'amount': 0.75, 'currency': 'CNY'},
+        'provenance': {'c2pa': true, 'implicit_label': true, 'visible_mark': true},
+        'request': {'provider': 'deepclub', 'model_name': 'GPT Image 2.6 - 最新版', 'n': 1},
+        'items': [
+          {'path': '/w/sample_portrait_tall.png', 'mime': 'image/png', 'width': 240, 'height': 600},
+        ],
+      })!;
+      await tester.pumpWidget(
+        testApp(
+          Scaffold(
+            body: Builder(
+              builder: (context) => ElevatedButton(
+                onPressed: () => showMediaDetails(context, sessionId: 's1', meta: meta, item: meta.items.first),
+                child: const Text('open'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+
+      final provLabel = tester.getSize(find.text(appL10n.mediaDetailProvenance));
+      expect(provLabel.width, greaterThanOrEqualTo(58.0));
+      final fileSize = tester.getSize(find.text('sample_portrait_tall.png'));
+      expect(fileSize.height, lessThanOrEqualTo(26.0));
+      expect(tester.takeException(), isNull);
     });
   });
 }

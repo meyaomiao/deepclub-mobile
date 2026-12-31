@@ -19651,6 +19651,18 @@ index 6f21ebc6..8cb73a9f 100644
          );
        default:
          return null;
+diff --git a/app/lib/ui/chat/media/media_viewer.dart b/app/lib/ui/chat/media/media_viewer.dart
+index ab1d44df..0fb5cbac 100644
+--- a/app/lib/ui/chat/media/media_viewer.dart
++++ b/app/lib/ui/chat/media/media_viewer.dart
+@@ -647,6 +647,7 @@ class _MediaDetailsState extends State<MediaDetails> {
+               ListPageRow(
+                 title: l10n.mediaDetailFile,
+                 value: item.name,
++                valueMaxLines: 1,
+                 onTap: () => Navigator.of(context).push(
+                   ArtifactPreviewPage.route(
+                     sessionId: widget.sessionId,
 diff --git a/app/lib/ui/chat/model_sheet.dart b/app/lib/ui/chat/model_sheet.dart
 index ee7d9fde..79afe206 100644
 --- a/app/lib/ui/chat/model_sheet.dart
@@ -20677,20 +20689,84 @@ index 59516889..829d6df3 100644
 +  );
  }
 diff --git a/app/lib/ui/common/list_page_row.dart b/app/lib/ui/common/list_page_row.dart
-index 49a6c989..f6c37489 100644
+index 49a6c989..1cb6f669 100644
 --- a/app/lib/ui/common/list_page_row.dart
 +++ b/app/lib/ui/common/list_page_row.dart
-@@ -226,9 +226,11 @@ class ListPageRow extends StatelessWidget {
+@@ -1,6 +1,8 @@
+ // The one row anatomy of the list pages (automation, background jobs, skills,
+ // the phone app list and action log).
+ 
++import 'dart:math' as math;
++
+ import 'package:flutter/material.dart';
+ 
+ import '../../feel/feel.dart';
+@@ -38,6 +40,7 @@ class ListPageRow extends StatelessWidget {
+     this.subtitleMaxLines = 1,
+     this.badge,
+     this.value,
++    this.valueMaxLines = 2,
+     this.meta,
+     this.metaColor,
+     this.trailing,
+@@ -80,6 +83,7 @@ class ListPageRow extends StatelessWidget {
+   /// Right-aligned current value (a setting, a fact): body size, secondary
+   /// colour.
+   final String? value;
++  final int valueMaxLines;
+ 
+   /// Right-aligned secondary text (a time, a count): small, tertiary.
+   final String? meta;
+@@ -196,7 +200,7 @@ class ListPageRow extends StatelessWidget {
+                   constraints: BoxConstraints(maxWidth: maxValueWidth),
+                   child: Text(
+                     value,
+-                    maxLines: 2,
++                    maxLines: valueMaxLines,
+                     overflow: TextOverflow.ellipsis,
+                     textAlign: TextAlign.end,
+                     style: AppType.tabular(theme.textTheme.bodyMedium!.copyWith(color: scheme.onSurfaceVariant)),
+@@ -226,9 +230,41 @@ class ListPageRow extends StatelessWidget {
        ),
      );
      // Only rows with a value need their width (a LayoutBuilder can't report
 -    // intrinsics, which dialogs ask for).
-+    // intrinsics, which dialogs ask for). Short labels (e.g. 模型 / 文件 / 尺寸)
-+    // yield more horizontal space to long model names and filenames.
++    // intrinsics, which dialogs ask for). Measure simple single-line titles so
++    // short labels (e.g. 模型 / 文件) yield unused space to long values without
++    // ever squeezing medium labels (e.g. 来源标记) into truncation.
      if (value == null || value!.isEmpty) return anchorSpot(spot, row(double.infinity));
 -    return anchorSpot(spot, LayoutBuilder(builder: (context, c) => row(c.maxWidth * 0.45)));
-+    final valueShare = subtitle == null && resolvedTitle.runes.length <= 6 ? 0.62 : 0.45;
-+    return anchorSpot(spot, LayoutBuilder(builder: (context, c) => row(c.maxWidth * valueShare)));
++    final canMeasureTitle =
++        !two && badge == null && (meta == null || meta!.isEmpty) && trailing == null && (note == null || note.isEmpty);
++    double? measuredTitleWidth;
++    if (canMeasureTitle) {
++      final painter = TextPainter(
++        text: TextSpan(
++          text: resolvedTitle,
++          style: DefaultTextStyle.of(context).style.merge(resolvedTitleStyle),
++        ),
++        maxLines: 1,
++        textDirection: Directionality.of(context),
++        textScaler: MediaQuery.textScalerOf(context),
++      )..layout();
++      measuredTitleWidth = painter.width.ceilToDouble() + 2;
++      painter.dispose();
++    }
++    return anchorSpot(
++      spot,
++      LayoutBuilder(
++        builder: (context, c) {
++          if (measuredTitleWidth == null || !c.maxWidth.isFinite) {
++            return row(c.maxWidth * 0.45);
++          }
++          final rightPad = showChevron ? trailingPad + 24 : horizontal;
++          final leadingExtra = glyph != null ? leadingWidth + gap : 0.0;
++          final inner = math.max(0.0, c.maxWidth - horizontal - rightPad - leadingExtra - 12);
++          final reservedTitle = math.min(measuredTitleWidth, inner * 0.55);
++          return row(math.max(0.0, inner - reservedTitle));
++        },
++      ),
++    );
    }
  }
  
