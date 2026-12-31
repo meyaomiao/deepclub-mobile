@@ -120,5 +120,17 @@
   "deepClubRouteTierCurrent": "Текущий",
   "deepClubRouteTierSaleOnly": "Только выгодный маршрут",
   "deepClubRouteTierTriggerSemantics": "Сменить маршрут (сейчас: {tier})",
-  "deepClubRouteTierSaveFailed": "Не удалось сохранить выбор маршрута. Повторите попытку."
+  "deepClubRouteTierSaveFailed": "Не удалось сохранить выбор маршрута. Повторите попытку.",
+  "deepClubToolGenerateImage": "Создать изображение",
+  "deepClubToolEditImage": "Редактировать изображение",
+  "deepClubToolGenerateVideo": "Создать видео",
+  "deepClubToolGetResult": "Проверить статус",
+  "deepClubToolResumeMedia": "Возобновить генерацию",
+  "deepClubToolListModels": "Показать модели генерации",
+  "deepClubToolListImages": "Показать изображения чата",
+  "deepClubToolEmbed": "Создать эмбеддинг",
+  "deepClubMediaPriceFrom": "От {price}",
+  "deepClubMediaPricePerCall": "{price} / раз",
+  "deepClubMediaDynamicBilling": "По фактическому расходу",
+  "deepClubMediaNoEditModel": "Эта модель не поддерживает редактирование изображений. Выберите другую."
 }

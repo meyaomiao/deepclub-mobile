@@ -2,6 +2,7 @@ import 'package:dsh_client/dsh_client.dart';
 
 import '../state/connection_state.dart';
 import 'client_api.dart';
+import 'media_catalog.dart';
 import 'route_tiers.dart';
 
 class DeepClubAgentConfig {
@@ -42,6 +43,7 @@ class DeepClubAgentConfig {
   final Map<String, Object?>? recommendation;
 
   late final DeepClubRouteTierCatalog routeTierCatalog = DeepClubRouteTierCatalog.fromRawCatalog(raw);
+  late final DeepClubMediaCatalog mediaCatalog = DeepClubMediaCatalog.fromRawCatalog(raw);
 }
 
 /// Replaces only the service-owned routes, including withdrawn models, without

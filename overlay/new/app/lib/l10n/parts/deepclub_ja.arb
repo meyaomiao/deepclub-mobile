@@ -120,5 +120,17 @@
   "deepClubRouteTierCurrent": "現在",
   "deepClubRouteTierSaleOnly": "お得ルート専用",
   "deepClubRouteTierTriggerSemantics": "ルートを切り替え（現在：{tier}）",
-  "deepClubRouteTierSaveFailed": "ルートの保存に失敗しました。もう一度お試しください。"
+  "deepClubRouteTierSaveFailed": "ルートの保存に失敗しました。もう一度お試しください。",
+  "deepClubToolGenerateImage": "画像を生成",
+  "deepClubToolEditImage": "画像を編集",
+  "deepClubToolGenerateVideo": "動画を生成",
+  "deepClubToolGetResult": "生成状況を確認",
+  "deepClubToolResumeMedia": "生成タスクを再開",
+  "deepClubToolListModels": "生成モデルを確認",
+  "deepClubToolListImages": "会話内の画像を確認",
+  "deepClubToolEmbed": "埋め込みを生成",
+  "deepClubMediaPriceFrom": "{price}〜",
+  "deepClubMediaPricePerCall": "{price} / 回",
+  "deepClubMediaDynamicBilling": "実利用量に応じて課金",
+  "deepClubMediaNoEditModel": "このモデルは画像編集に対応していません。別のモデルを選択してください。"
 }

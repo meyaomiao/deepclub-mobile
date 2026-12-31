@@ -2,21 +2,42 @@ import { createHash, randomUUID } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
 import { credentialRef } from '@deepseek-ai/dsh-credentials';
 import { defineTool } from '@deepseek-ai/dsh-tools';
-import { Config, KEY, ROUTE_TIER_HEADER, TOOLS, baseURL, controlledTestOrigin, modelsFor, object, resolveRouteTierHeader, selectRequest, snapshot } from './config.js';
+import {
+  Config, KEY, ROUTE_TIER_HEADER, TOOLS, baseURL, controlledTestOrigin,
+  formatMoneyCny, modelsFor, object, resolveRouteTierHeader, selectRequest, snapshot,
+} from './config.js';
 import { createClient } from './client.js';
-import { createWorkspace, latestUserText } from './files.js';
-import { check, fail, safeError, ToolError } from './errors.js';
+import { createWorkspace, latestUserMessage, sessionMediaImages } from './files.js';
+import { check, fail, mediaErrorCode, safeError, ToolError } from './errors.js';
+import { parseGenerationHeader } from './header.js';
+import { createVideoStore } from './video-store.js';
 
 export { Config };
 export const name = 'deepclub-tools';
-// user-approval's service key in DSH 0.2.2-rc.1 is "approval".
+// user-approval's service key in DSH is "approval".
+// Optional DSH 0.3 services ("userQuestions", "attachments") are read via ctx.get?.()
+// so both live DSH 0.3 runtimes and older/headless test harnesses work seamlessly.
 export const inject = ['credentials', 'tools', 'fs', 'workingDirectory', 'sandboxPolicy', 'jobs', 'approval', 'systemPrompt'];
 const ref = credentialRef(KEY);
 const digest = value => createHash('sha256').update(value).digest('hex');
+
+const APPROVAL_QUESTION_ID = 'deepclub-media-approval';
+const APPROVAL_FALLBACK_CODES = new Set(['NO_PROVIDER', 'BAD_INTENT']);
+
+const SYSTEM_PROMPT_TEXT = [
+  '深云媒体工具（deepclub_*）可用于在普通对话或生成模式下为用户生图、改图、生成视频或计算嵌入：',
+  '1. 当用户明确要求生成/修改图片或制作视频时，直接调用 deepclub_generate_image / deepclub_edit_image / deepclub_generate_video；可省略 model 和 specification 使用当前账号默认授权模型与规格，或在需要特定模型/分辨率/时长时先调用 deepclub_list_media_models 查询。',
+  '2. 若用户当前消息第一行以〔生成图像或〔生成视频开头（生成模式参数头），立即按参数头里的模型、比例、张数、质量/清晰度、秒数和下一行原始描述调用对应工具，不要先讨论或改写描述，也不要把〔...〕参数头放进 prompt；若用户同时附带了图片且要求生图/改图，调用 deepclub_edit_image。',
+  '3. 改图或图生视频支持直接使用当前消息附带的手机相册图片（省略 references 时会自动读取），也可先调用 deepclub_list_media_images 获取本会话已上传图片附件 ID（sha256:...）或本会话已生成图片路径；也可使用用户在请求中明确指定的工作区文件路径。',
+  '4. 所有付费生成都会由主机弹出确认卡片；失败、拒绝或超时严禁自动重试 POST。',
+  '5. 视频提交后会返回后台任务 job_id 与恢复标识 rid；等待完成通知后调用 deepclub_get_result(job_id)，引擎重启后调用 deepclub_resume_media(rid) 续查，不要重复生成。job_kill 只停止本地等待，不代表上游取消或退款。',
+  '6. 成图或成片完成后用简短一句话回复说明由 AI 生成即可（原生媒体卡片会自动渲染）。不得读取或输出登录 Key。',
+].join('\n');
+
 const output = {
   schema: { type: 'object', additionalProperties: false, properties: {
     text: { type: 'string', required: true }, files: { type: 'json', required: true },
-    meta: { type: 'json', required: true }, job_id: { type: 'string' },
+    meta: { type: 'json', required: true }, job_id: { type: 'string' }, rid: { type: 'string' },
   } },
   render: (_args, value) => [{ type: 'text', text: value.text }],
   presentationMeta: (_args, value) => value.meta ? { 'dsh-go/media': value.meta } : {},
@@ -27,31 +48,168 @@ const listOutput = {
   } },
   render: (_args, value) => [{ type: 'text', text: value.text }],
 };
+const imagesOutput = {
+  schema: { type: 'object', additionalProperties: false, properties: {
+    text: { type: 'string', required: true }, images: { type: 'json', required: true },
+  } },
+  render: (_args, value) => [{ type: 'text', text: value.text }],
+};
+
 function result(request, status, files = [], jobId, error) {
   const meta = request.category === 'embedding' ? null : {
-    v: 1, rid: request.rid, kind: request.category, status, ...(jobId ? { job: jobId } : {}),
-    items: files, request: { provider: 'deepclub', model: request.model, label: request.model,
-      n: request.body.n ?? 1, refs: request.references.length },
-    ...(error ? { error: { code: error.code, text: error.message } } : {}),
+    v: 1,
+    rid: request.rid,
+    kind: request.category,
+    status,
+    ...(jobId ? { job: jobId } : {}),
+    items: files,
+    request: {
+      provider: 'deepclub',
+      model: request.model,
+      label: request.modelLabel ?? request.model,
+      n: request.body?.n ?? 1,
+      refs: Array.isArray(request.references) ? request.references.length : 0,
+      ...(request.aspect ? { aspect: request.aspect } : {}),
+      ...(request.quality ? { quality: request.quality } : {}),
+      ...(request.resolution ? { resolution: request.resolution } : {}),
+      ...(request.seconds ? { seconds: request.seconds } : {}),
+    },
+    ...(request.body?.prompt ? { prompt: request.body.prompt } : {}),
+    ...(request.costEstimate ? { cost: request.costEstimate } : {}),
+    ...(error ? { error: { code: mediaErrorCode(error.kind), text: error.message } } : {}),
   };
-  return { files, meta, ...(jobId ? { job_id: jobId } : {}), text: error ? error.message
-    : status === 'running' ? `视频已进入后台任务 ${jobId}。等待完成通知后调用 deepclub_get_result；不要重新提交。停止等待不代表上游取消或退款。`
-      : '深云结果已保存：\n' + files.map(file => `[${file.mime}](<${file.path}>)`).join('\n') };
+  return {
+    files,
+    meta,
+    ...(jobId ? { job_id: jobId } : {}),
+    ...(request.rid ? { rid: request.rid } : {}),
+    text: error ? error.message
+      : status === 'running'
+        ? `视频已进入后台任务 ${jobId}（恢复标识 ${request.rid}）。等待完成通知后调用 deepclub_get_result；引擎重启后可用 deepclub_resume_media 续查，不要重新提交。停止等待不代表上游取消或退款。`
+        : '深云结果已保存：\n' + files.map(file => `[${file.mime}](<${file.path}>)`).join('\n'),
+  };
 }
-function approvalReason(request) {
+
+function priceLine(request) {
+  const summary = request.priceSummary;
+  if (summary?.exact !== undefined) {
+    return `参考费用：约 ${formatMoneyCny(summary.exact, summary.currency)}（实际收费以深云账单为准）。`;
+  }
+  if (summary?.min !== undefined && summary?.max !== undefined) {
+    return `参考费用：约 ${formatMoneyCny(summary.min, summary.currency)}–${formatMoneyCny(summary.max, summary.currency)}（实际收费以深云账单为准）。`;
+  }
+  if (summary?.min !== undefined) {
+    return `参考费用：${formatMoneyCny(summary.min, summary.currency)} 起（实际收费以深云账单为准）。`;
+  }
+  return '参考费用：按实际用量计费（实际收费以深云账单为准）。';
+}
+
+function approvalPrompts(toolName) {
+  if (toolName === 'deepclub_generate_video') {
+    return {
+      zh: '确认提交本次视频生成（可能产生服务费用）？',
+      en: 'Allow this video generation request (may incur charges)?',
+    };
+  }
+  if (toolName === 'deepclub_edit_image') {
+    return {
+      zh: '确认提交本次图片编辑（可能产生服务费用）？',
+      en: 'Allow this image edit request (may incur charges)?',
+    };
+  }
+  if (toolName === 'deepclub_embed') {
+    return {
+      zh: '确认提交本次文本嵌入（可能产生服务费用）？',
+      en: 'Allow this embedding request (may incur charges)?',
+    };
+  }
+  return {
+    zh: '确认提交本次图片生成（可能产生服务费用）？',
+    en: 'Allow this image generation request (may incur charges)?',
+  };
+}
+
+function approvalReason(request, resolvedRefs = []) {
+  const specParts = [
+    request.specification ? `规格 ${request.specification}` : null,
+    request.aspect ? `比例 ${request.aspect}` : null,
+    request.category === 'image' ? `${request.body.n ?? 1} 张` : null,
+    request.seconds ? `${request.seconds} 秒` : null,
+    request.resolution && request.resolution !== request.specification ? request.resolution : null,
+  ].filter(Boolean);
+  const promptPreview = request.body?.prompt
+    ? (request.body.prompt.length > 240 ? request.body.prompt.slice(0, 240) + '…' : request.body.prompt)
+    : undefined;
   return [
-    '本次操作会向深云发送输入并可能产生服务费用。',
-    `用户请求原文：${request.userIntent}`,
-    `模型：${request.model}；规格：${request.specification ?? '默认'}；端点：${request.endpoint}。`,
-    `参数：${JSON.stringify(request.body)}`,
-    request.references.length ? '将发送以下用户指定文件的已读取内容：\n' + request.references.join('\n') : '',
-    '本次没有可靠的总费用估算；实际收费以服务账单为准。停止等待、超时或失败不代表上游取消或退款。',
+    '本次操作会向深云提交付费请求并可能产生服务费用。',
+    `模型：${request.modelLabel ?? request.model}${request.modelLabel && request.modelLabel !== request.model ? ` (${request.model})` : ''}${specParts.length ? ` · ${specParts.join(' · ')}` : ''}`,
+    promptPreview ? `内容描述：${promptPreview}` : '',
+    resolvedRefs.length
+      ? `参考图（${resolvedRefs.length} 张）：${resolvedRefs.map(r => r.label).join('、')}`
+      : '',
+    priceLine(request),
+    '停止等待、超时或失败不代表上游取消或退款。',
   ].filter(Boolean).join('\n');
 }
 
-/** Optional loopbackBaseURL/pollMs/timeoutMs are in-process test seams, never settings. */
+/**
+ * Option A: always confirm paid media generation via interactive userQuestions
+ * approval card (works even when approval.policy === 'never' / danger-full-access),
+ * falling back to ctx.approval.request when userQuestions is unavailable.
+ */
+async function requestMediaApproval(ctx, { agent, toolName, callId, reason, signal }) {
+  check(signal);
+  const questions = typeof ctx.get === 'function' ? ctx.get('userQuestions') : ctx.userQuestions;
+  if (questions && typeof questions.ask === 'function') {
+    const prompt = approvalPrompts(toolName);
+    const approve = '允许本次生成';
+    const reject = '拒绝';
+    try {
+      const reply = await questions.ask({
+        agent,
+        signal,
+        questions: [{
+          id: APPROVAL_QUESTION_ID,
+          header: '费用确认',
+          question: prompt.zh,
+          detail: reason,
+          options: [{ label: approve }, { label: reject }],
+          intent: {
+            kind: 'approval',
+            approve,
+            reject,
+            display: {
+              question: prompt,
+              detail: { zh: reason, en: reason },
+              approve: { zh: approve, en: 'Allow once' },
+              reject: { zh: reject, en: 'Deny' },
+            },
+          },
+        }],
+      });
+      check(signal);
+      const answers = Array.isArray(reply?.answers) ? reply.answers : [];
+      const [answer] = answers;
+      const granted = answers.length === 1
+        && answer?.id === APPROVAL_QUESTION_ID
+        && !answer.custom?.trim()
+        && Array.isArray(answer.selected)
+        && answer.selected.length === 1
+        && answer.selected[0] === approve;
+      return granted ? 'allowed-once' : 'rejected';
+    } catch (error) {
+      if (signal?.aborted || error?.code === 'ASK_ABORTED') fail('cancelled');
+      if (error?.code === 'ASK_CANCELLED') return 'rejected';
+      if (!APPROVAL_FALLBACK_CODES.has(error?.code)) return 'rejected';
+    }
+  }
+  return ctx.approval.request({ agent, toolName, callId, reason, signal });
+}
+
+/** Optional loopbackBaseURL/pollMs/timeoutMs/stateDir are in-process test seams, never settings. */
 export function installDeepclubTools(ctx, config, options = {}) {
   const lifetime = new AbortController(), operations = new Set(), results = new Map();
+  const videoStore = createVideoStore(options.stateDir);
   let registration, closed = false, epoch = 0, pending;
   const track = promise => {
     operations.add(promise);
@@ -65,18 +223,21 @@ export function installDeepclubTools(ctx, config, options = {}) {
     for (const dispose of previous.disposers.reverse()) dispose();
     results.clear();
   }
-  function contextFor(toolName, args, exec, lease, signal) {
+  function getAttachments() {
+    return typeof ctx.get === 'function' ? ctx.get('attachments') : ctx.attachments;
+  }
+  function contextFor(toolName, args, exec, lease, signal, selectContext) {
     const agent = exec.agent, session = agent?.session;
     if (!session?.id) fail('permission');
     const before = snapshot(config), fingerprint = JSON.stringify(before);
-    const selected = selectRequest(before, toolName, args, options.loopbackBaseURL);
+    const selected = selectRequest(before, toolName, args, options.loopbackBaseURL, selectContext);
     let keyFingerprint;
     function authorize() {
       if (closed || registration !== lease || agent.session !== session) fail('authorization');
       ctx.fiber.assertActive(); agent.ctx.fiber.assertActive();
       if (JSON.stringify(snapshot(config)) !== fingerprint) fail('authorization');
       // Re-evaluate model, endpoint and specification on every network/file operation.
-      selectRequest(snapshot(config), toolName, args, options.loopbackBaseURL);
+      selectRequest(snapshot(config), toolName, args, options.loopbackBaseURL, selectContext);
     }
     async function validate() { check(signal); authorize(); }
     async function resolveKey(allowStopped = false) {
@@ -95,17 +256,47 @@ export function installDeepclubTools(ctx, config, options = {}) {
       async checkAccess() { await resolveKey(true); } };
   }
   async function prepare(toolName, args, exec, lease, signal) {
-    const context = contextFor(toolName, args, exec, lease, signal);
+    const session = exec.agent?.session;
+    if (!session?.id) fail('permission');
+    const userMsg = latestUserMessage(session);
+    if (!userMsg.found || (!userMsg.text.trim() && userMsg.images.length === 0)) fail('permission');
+    const header = parseGenerationHeader(userMsg.text);
+    const autoReferences = userMsg.images.map(img => img.attachmentId);
+    // If user used Image Generation Mode with attached photo(s), steer to deepclub_edit_image
+    // when the model supports editing so attached references are never silently ignored.
+    if (toolName === 'deepclub_generate_image' && header?.kind === 'image' && autoReferences.length > 0) {
+      const current = snapshot(config);
+      const editModels = modelsFor(current, 'deepclub_edit_image');
+      const targetId = (typeof args?.model === 'string' && args.model.trim()) || header.model?.id;
+      if (editModels.length > 0 && (!targetId || editModels.some(m => m.id === targetId))) {
+        fail('use_edit_image');
+      }
+    }
+    const selectContext = { header, autoReferences };
+    const context = contextFor(toolName, args, exec, lease, signal, selectContext);
     const request = { ...context.selected, rid: 'm_' + randomUUID() };
-    const userText = latestUserText(context.session);
-    if (!userText.includes(request.userIntent)) fail('permission');
     await context.resolveKey();
     const workspace = await createWorkspace(ctx, { ...exec, signal }, async () => { await context.resolveKey(); });
-    const references = await workspace.references(request.references, userText);
+    const sessionImages = sessionMediaImages(context.session);
+    const references = await workspace.references(request.references, {
+      userText: userMsg.text,
+      sessionImages,
+      attachments: getAttachments(),
+    });
     await workspace.preflight();
     let approval;
-    try { approval = await ctx.approval.request({ agent: exec.agent, toolName, callId: exec.callId,
-      reason: approvalReason(request), signal: exec.signal }); } catch { fail('approval'); }
+    try {
+      approval = await requestMediaApproval(ctx, {
+        agent: exec.agent,
+        toolName,
+        callId: exec.callId,
+        reason: approvalReason(request, references),
+        signal: exec.signal,
+      });
+    } catch (error) {
+      if (error instanceof ToolError) throw error;
+      fail('approval');
+    }
     if (approval !== 'allowed-once') fail('approval');
     check(exec.signal);
     await context.resolveKey();
@@ -117,26 +308,34 @@ export function installDeepclubTools(ctx, config, options = {}) {
     if (!models.length) return;
     const category = TOOLS[toolName].category;
     const parameters = {
-      model: { type: 'string', required: true, description: '授权模型 ID；调用前先通过 deepclub_list_media_models 查询。' },
-      user_intent: { type: 'string', required: true, description: '逐字引用当前用户明确要求此付费操作的一段原文；工具将再次请求主机审批。' },
-      specification: { type: 'string', description: '所选模型的授权规格 key；有多个规格时必须指定。' },
+      model: { type: 'string', description: '授权模型 ID；省略时使用默认模型，可先用 deepclub_list_media_models 查询。' },
+      user_intent: { type: 'string', description: '可选，用户请求摘要。' },
+      specification: { type: 'string', description: '可选，授权规格 key；省略时按清晰度/时长或默认规格匹配。' },
       ...(category === 'embedding' ? {
-        input: { type: 'json', required: true, description: '用户要求嵌入的字符串或字符串数组；向量保存为工作区 JSON。' },
+        input: { type: 'json', required: true, description: '要嵌入的字符串或字符串数组。' },
       } : {
-        prompt: { type: 'string', required: true, description: '完整生成或编辑要求。' },
-        size: { type: 'string', description: '仅可选择该规格公布的尺寸；未指定时使用该规格默认值。' },
-        quality: { type: 'string', description: '仅可使用所选规格的 quality。' },
-        ratio: { type: 'string', description: '所选规格允许的 ratio。' },
-        n: { type: 'integer', description: '图片张数，默认1，受当前规格与4张上限约束；视频只能1。' },
-        ...(category === 'video' ? { seconds: { type: 'integer', description: '所选规格公布的秒数。' } } : {}),
+        prompt: { type: 'string', required: true, description: '生成或编辑描述（不要包含〔生成...〕参数头）。' },
+        size: { type: 'string', description: '可选，规格允许的像素尺寸。' },
+        quality: { type: 'string', description: '可选，画质或清晰度（如 1K/2K/4K）。' },
+        resolution: { type: 'string', description: '可选，分辨率（如 1K/2K/4K 或 720p/1080p）。' },
+        ratio: { type: 'string', description: '可选，画面比例（如 1:1、3:4、16:9）。' },
+        n: { type: 'integer', description: '可选，图片张数（默认 1，视频只能 1）。' },
+        ...(category === 'video' ? { seconds: { type: 'integer', description: '可选，视频秒数。' } } : {}),
         ...(['deepclub_edit_image', 'deepclub_generate_video'].includes(toolName) ? {
-          references: { type: 'array', items: { type: 'string' }, ...(toolName === 'deepclub_edit_image' ? { required: true } : {}),
-            description: '当前用户请求里明确指定的工作区图片绝对路径；不接受URL、目录或猜测文件。' },
+          references: { type: 'array', items: { type: 'string' },
+            description: '可选，参考图引用列表（相册附件 sha256:...、本会话成图路径或用户指定的工作区路径）；省略时自动读取当前消息附带的图片。' },
         } : {}),
       }),
     };
+    const desc = category === 'embedding'
+      ? '计算文本嵌入并保存工作区 JSON；付费 POST 不自动重试。'
+      : category === 'video'
+        ? '提交深云后台视频任务（可选自动附带当前消息图片作首帧），完成后保存 MP4；付费 POST 不自动重试。'
+        : toolName === 'deepclub_edit_image'
+          ? '按要求编辑或参考图生图（支持当前消息相册图、历史成图与工作区文件）；付费 POST 不自动重试。'
+          : '按要求文生图并保存到工作区（若用户附带参考图请改用 deepclub_edit_image）；付费 POST 不自动重试。';
     const tool = defineTool({ name: toolName, parameters, output, timeoutMs: 180000, isConcurrencySafe: () => false,
-      description: `${category === 'embedding' ? '按用户要求计算文本嵌入' : category === 'video' ? '按用户要求提交后台视频任务' : toolName === 'deepclub_edit_image' ? '按用户要求编辑图片' : '按用户要求生成图片'}，结果保存到工作区。调用前先用 deepclub_list_media_models 查询可用模型和授权规格；付费POST绝不自动重试。`,
+      description: desc,
       execute(args, exec) {
         return track((async () => {
           const controller = new AbortController();
@@ -170,23 +369,43 @@ export function installDeepclubTools(ctx, config, options = {}) {
     tool.parameters.additionalProperties = false;
     return tool;
   }
-  function startVideo({ request, context, client, workspace, references }, exec, controller, lease) {
-    const jobId = ctx.jobs.start({ kind: 'deepclub-video', label: request.model, owner: context.session.id,
+  function startVideo({ request, context, client, workspace, references, resumeTaskId }, exec, controller, lease) {
+    const jobId = ctx.jobs.start({ kind: 'deepclub-video', label: request.modelLabel ?? request.model, owner: context.session.id,
       toolCall: { callId: exec.callId, rootCallId: exec.rootCallId ?? exec.callId }, outputLimitBytes: 4096,
       run(job) {
-        const entry = { session: context.session, lease, value: result(request, 'running', [], job.id), checkAccess: context.checkAccess };
+        const entry = { session: context.session, lease, rid: request.rid, value: result(request, 'running', [], job.id), checkAccess: context.checkAccess };
         results.set(job.id, entry);
         const done = track(Promise.resolve().then(async () => {
           try {
-            await workspace.validateReferences(references);
-            const id = await client.submitVideo(references);
+            let id = resumeTaskId;
+            if (!id) {
+              await workspace.validateReferences(references);
+              id = await client.submitVideo(references);
+              await videoStore.save({
+                rid: request.rid,
+                sessionId: context.session.id,
+                cwd: workspace.cwd,
+                model: request.model,
+                modelLabel: request.modelLabel ?? request.model,
+                specification: request.specification,
+                endpoint: request.endpoint,
+                taskId: id,
+                prompt: request.body?.prompt ?? '',
+                aspect: request.aspect,
+                resolution: request.resolution,
+                seconds: request.seconds,
+                costEstimate: request.costEstimate,
+                status: 'running',
+              }).catch(() => {});
+            }
             while (true) {
               const task = await client.videoStatus(id);
               if (task.done) {
                 const file = await workspace.save(task.asset);
                 await context.validate();
                 entry.value = result(request, 'done', [file], job.id);
-                return { status: 'completed', result: `视频已保存；调用 deepclub_get_result(job_id="${job.id}") 获取媒体卡片。` };
+                await videoStore.update(request.rid, { status: 'done', file }).catch(() => {});
+                return { status: 'completed', result: `视频已保存；调用 deepclub_get_result(job_id="${job.id}") 展示媒体卡片。` };
               }
               job.updateProgress('视频正在排队或生成');
               await delay(options.pollMs ?? 5000, undefined, { signal: context.signal });
@@ -194,6 +413,9 @@ export function installDeepclubTools(ctx, config, options = {}) {
           } catch (error) {
             const safe = safeError(error, context.signal);
             entry.value = result(request, 'failed', [], job.id, safe);
+            if (!controller.signal.aborted && !['network', 'timeout', 'cancelled'].includes(safe.kind)) {
+              await videoStore.update(request.rid, { status: 'failed', error: { kind: safe.kind, message: safe.message } }).catch(() => {});
+            }
             return { status: controller.signal.aborted ? 'killed' : 'failed', detail: safe.message, result: safe.message };
           }
         }));
@@ -205,9 +427,9 @@ export function installDeepclubTools(ctx, config, options = {}) {
   function listModelsTool(lease) {
     const tool = defineTool({
       name: 'deepclub_list_media_models',
-      description: '查询当前账号已授权的深云生图、改图、视频或嵌入模型及其规格参数（本地只读、不收费）。在调用 deepclub_generate_image / deepclub_edit_image / deepclub_generate_video / deepclub_embed 之前按需调用。',
+      description: '查询已授权的深云生图、改图、视频与嵌入模型、规格及人民币参考单价（只读不收费）。',
       parameters: {
-        tool: { type: 'string', enum: Object.keys(TOOLS), description: '按媒体工具名筛选；省略时返回全部已授权媒体工具的模型与规格。' },
+        tool: { type: 'string', enum: Object.keys(TOOLS), description: '按工具名筛选；省略返回全部。' },
         model: { type: 'string', description: '按模型 ID 精确筛选。' },
       },
       output: listOutput,
@@ -240,7 +462,7 @@ export function installDeepclubTools(ctx, config, options = {}) {
           for (const toolName of requestedTools) {
             const models = modelsFor(current, toolName)
               .filter(m => !modelFilter || m.id === modelFilter)
-              .map(m => ({ model: m.id, parameters: m.parameters, media: m.media, specifications: m.specifications }));
+              .map(m => ({ model: m.id, name: m.name, price: m.price, parameters: m.parameters, media: m.media, specifications: m.specifications }));
             if (models.length) listed[toolName] = models;
           }
           const text = Object.keys(listed).length ? JSON.stringify(listed) : '当前没有匹配的已授权深云媒体模型。';
@@ -253,8 +475,41 @@ export function installDeepclubTools(ctx, config, options = {}) {
     tool.parameters.additionalProperties = false;
     return tool;
   }
+  function listImagesTool(lease) {
+    const tool = defineTool({
+      name: 'deepclub_list_media_images',
+      description: '列出当前会话已上传的图片附件（sha256:...）及深云生成的图片路径（只读不收费），供改图或图生视频使用。',
+      parameters: {
+        limit: { type: 'integer', description: '最多返回条数（1–50，默认 20）。' },
+      },
+      output: imagesOutput,
+      timeoutMs: 15000,
+      isConcurrencySafe: () => true,
+      async execute(args, exec) {
+        check(exec.signal);
+        const input = args ?? {};
+        if (!object(input) || Object.keys(input).some(k => k !== 'limit')) fail('request');
+        const limit = input.limit ?? 20;
+        if (!Number.isInteger(limit) || limit < 1 || limit > 50) fail('request');
+        const agent = exec.agent, session = agent?.session;
+        if (!session?.id) fail('permission');
+        try {
+          if (closed || registration !== lease || lease.abort.signal.aborted || agent.session !== session) fail('authorization');
+          ctx.fiber.assertActive(); agent.ctx.fiber.assertActive();
+          const { items } = sessionMediaImages(session);
+          const sliced = items.slice(-limit);
+          const text = sliced.length ? JSON.stringify(sliced) : '当前会话暂无已上传或已生成的图片。';
+          return { text, images: sliced };
+        } catch (error) {
+          throw safeError(error, exec.signal);
+        }
+      },
+    });
+    tool.parameters.additionalProperties = false;
+    return tool;
+  }
   function resultTool(lease) {
-    const tool = defineTool({ name: 'deepclub_get_result', description: '读取本会话后台视频任务状态与媒体卡片；不接受供应商task id，不创建新任务。使用 job_kill 停止本地等待，上游可能继续收费。',
+    const tool = defineTool({ name: 'deepclub_get_result', description: '读取本会话后台视频任务状态与媒体卡片；不创建新任务或再次收费。',
       parameters: { job_id: { type: 'string', required: true } }, output, isConcurrencySafe: () => true,
       async execute(args, exec) {
         check(exec.signal);
@@ -272,6 +527,99 @@ export function installDeepclubTools(ctx, config, options = {}) {
     tool.parameters.additionalProperties = false;
     return tool;
   }
+  function resumeVideoTool(lease) {
+    const tool = defineTool({
+      name: 'deepclub_resume_media',
+      description: '引擎重启后续查本会话已提交的深云后台视频任务（传入 rid）；绝不重新提交或再次收费。',
+      parameters: { rid: { type: 'string', required: true } },
+      output,
+      isConcurrencySafe: () => false,
+      execute(args, exec) {
+        return track((async () => {
+          const controller = new AbortController();
+          const timeout = AbortSignal.timeout(options.timeoutMs ?? 30 * 60000);
+          const signal = AbortSignal.any([lifetime.signal, lease.abort.signal, controller.signal, timeout]);
+          try {
+            check(exec.signal);
+            if (!object(args) || Object.keys(args).some(k => k !== 'rid') || typeof args.rid !== 'string' || !args.rid.trim()) fail('request');
+            const agent = exec.agent, session = agent?.session;
+            if (!session?.id) fail('permission');
+            if (closed || registration !== lease || lease.abort.signal.aborted || agent.session !== session) fail('authorization');
+            for (const entry of results.values()) {
+              if (entry.session === session && entry.lease === lease && entry.rid === args.rid) {
+                await entry.checkAccess();
+                return structuredClone(entry.value);
+              }
+            }
+            const saved = await videoStore.get(args.rid.trim());
+            if (!saved || saved.sessionId !== session.id) fail('video_not_found');
+            const current = snapshot(config);
+            const base = baseURL(current, options.loopbackBaseURL);
+            const allowedModels = modelsFor(current, 'deepclub_generate_video');
+            const model = allowedModels.find(m => m.id === saved.model);
+            if (!model || !Array.isArray(model.endpoints) || !model.endpoints.includes(saved.endpoint)) fail('authorization');
+            const fingerprint = JSON.stringify(current);
+            let keyFingerprint;
+            const authorize = () => {
+              if (closed || registration !== lease || agent.session !== session) fail('authorization');
+              ctx.fiber.assertActive(); agent.ctx.fiber.assertActive();
+              if (JSON.stringify(snapshot(config)) !== fingerprint) fail('authorization');
+            };
+            const resolveKey = async (allowStopped = false) => {
+              if (!allowStopped) check(signal);
+              authorize();
+              const credential = await ctx.credentials.resolve(ref);
+              authorize();
+              if (!allowStopped) check(signal);
+              if (typeof credential?.value !== 'string' || !credential.value.trim()) fail('credential');
+              const hash = digest(credential.value);
+              if (keyFingerprint !== undefined && hash !== keyFingerprint) fail('credential');
+              keyFingerprint = hash;
+              return credential.value;
+            };
+            await resolveKey();
+            const request = {
+              toolName: 'deepclub_generate_video',
+              category: 'video',
+              base,
+              endpoint: saved.endpoint,
+              body: { model: saved.model, prompt: saved.prompt ?? '' },
+              model: saved.model,
+              modelLabel: saved.modelLabel ?? saved.model,
+              specification: saved.specification,
+              references: [],
+              rid: saved.rid,
+              aspect: saved.aspect,
+              resolution: saved.resolution,
+              seconds: saved.seconds,
+              costEstimate: saved.costEstimate ?? null,
+            };
+            if (saved.status === 'done' && saved.file) {
+              return result(request, 'done', [saved.file]);
+            }
+            const context = {
+              ...options,
+              selected: request,
+              session,
+              signal,
+              async validate() { check(signal); authorize(); },
+              resolveKey,
+              async checkAccess() { await resolveKey(true); },
+            };
+            const workspace = await createWorkspace(ctx, { ...exec, signal }, async () => { await resolveKey(); });
+            if (saved.cwd && workspace.cwd !== saved.cwd) fail('permission');
+            const client = createClient(request, context);
+            return startVideo({ request, context, client, workspace, references: [], resumeTaskId: saved.taskId }, exec, controller, lease);
+          } catch (error) {
+            if (timeout.aborted) throw new ToolError('timeout');
+            throw safeError(error, signal);
+          }
+        })());
+      },
+    });
+    tool.parameters.additionalProperties = false;
+    return tool;
+  }
   async function refresh() {
     const mine = ++epoch;
     retire();
@@ -279,7 +627,11 @@ export function installDeepclubTools(ctx, config, options = {}) {
     let catalog;
     try { catalog = snapshot(config); baseURL(catalog, options.loopbackBaseURL); } catch { return; }
     const info = await ctx.credentials.describe(ref);
-    if (closed || epoch !== mine || !info.configured) return;
+    if (closed || epoch !== mine) return;
+    if (!info.configured) {
+      await videoStore.clear().catch(() => {});
+      return;
+    }
     const next = { abort: new AbortController(), disposers: [] };
     registration = next;
     try {
@@ -288,11 +640,18 @@ export function installDeepclubTools(ctx, config, options = {}) {
         const tool = capability(toolName, catalog, next);
         if (tool) next.disposers.push(ctx.tools.register(tool));
       }
-      if (modelsFor(catalog, 'deepclub_generate_video').length) next.disposers.push(ctx.tools.register(resultTool(next)));
+      const hasVideo = modelsFor(catalog, 'deepclub_generate_video').length > 0;
+      const hasImage = modelsFor(catalog, 'deepclub_generate_image').length > 0 || modelsFor(catalog, 'deepclub_edit_image').length > 0;
+      if (hasVideo) {
+        next.disposers.push(ctx.tools.register(resultTool(next)));
+        next.disposers.push(ctx.tools.register(resumeVideoTool(next)));
+      }
+      if (hasImage || hasVideo) {
+        next.disposers.push(ctx.tools.register(listImagesTool(next)));
+      }
       if (next.disposers.length) {
         next.disposers.push(ctx.tools.register(listModelsTool(next)));
-        next.disposers.push(ctx.systemPrompt.section({ name, order: 520, interpolate: false,
-          text: 'deepclub_* 工具仅在当前用户明确要求对应生图、改图、视频或嵌入操作时使用。调用生图、改图、视频或嵌入前先调用deepclub_list_media_models查询当前授权模型与规格。user_intent逐字引用用户原文。只用当前catalog列出的模型、端点和规格。参考图仅用用户指定的工作区文件。付费请求由主机逐次审批；失败或超时禁止自动重试POST。视频返回job后等待完成通知再调用deepclub_get_result；job_kill只停止本地等待，不能声称上游退款或取消成功。不得读取或显示登录Key。' }));
+        next.disposers.push(ctx.systemPrompt.section({ name, order: 520, interpolate: false, text: SYSTEM_PROMPT_TEXT }));
       }
     } catch (error) { retire(); throw error; }
   }

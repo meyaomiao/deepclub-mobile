@@ -134,5 +134,17 @@
   "deepClubRouteTierCurrent": "Current",
   "deepClubRouteTierSaleOnly": "Budget route only",
   "deepClubRouteTierTriggerSemantics": "Switch route tier (current: {tier})",
-  "deepClubRouteTierSaveFailed": "Could not save route tier. Please try again."
+  "deepClubRouteTierSaveFailed": "Could not save route tier. Please try again.",
+  "deepClubToolGenerateImage": "Generate image",
+  "deepClubToolEditImage": "Edit image",
+  "deepClubToolGenerateVideo": "Generate video",
+  "deepClubToolGetResult": "Check generation status",
+  "deepClubToolResumeMedia": "Resume generation",
+  "deepClubToolListModels": "List media models",
+  "deepClubToolListImages": "List session images",
+  "deepClubToolEmbed": "Create embedding",
+  "deepClubMediaPriceFrom": "From {price}",
+  "deepClubMediaPricePerCall": "{price} / call",
+  "deepClubMediaDynamicBilling": "Billed by usage",
+  "deepClubMediaNoEditModel": "This model does not support image editing. Choose another model."
 }

@@ -120,5 +120,17 @@
   "deepClubRouteTierCurrent": "현재",
   "deepClubRouteTierSaleOnly": "특가 회선 전용",
   "deepClubRouteTierTriggerSemantics": "회선 전환 (현재: {tier})",
-  "deepClubRouteTierSaveFailed": "회선 설정을 저장하지 못했습니다. 다시 시도해 주세요."
+  "deepClubRouteTierSaveFailed": "회선 설정을 저장하지 못했습니다. 다시 시도해 주세요.",
+  "deepClubToolGenerateImage": "이미지 생성",
+  "deepClubToolEditImage": "이미지 편집",
+  "deepClubToolGenerateVideo": "동영상 생성",
+  "deepClubToolGetResult": "생성 상태 확인",
+  "deepClubToolResumeMedia": "생성 작업 재개",
+  "deepClubToolListModels": "생성 모델 목록 보기",
+  "deepClubToolListImages": "대화 이미지 확인",
+  "deepClubToolEmbed": "임베딩 생성",
+  "deepClubMediaPriceFrom": "{price}부터",
+  "deepClubMediaPricePerCall": "{price} / 회",
+  "deepClubMediaDynamicBilling": "실제 사용량 기준 과금",
+  "deepClubMediaNoEditModel": "이 모델은 이미지 편집을 지원하지 않습니다. 다른 모델을 선택해 주세요."
 }

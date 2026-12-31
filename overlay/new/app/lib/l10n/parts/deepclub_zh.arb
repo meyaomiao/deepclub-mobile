@@ -135,6 +135,32 @@
   "deepClubRouteTierSaleOnly": "仅特价线路",
   "deepClubRouteTierTriggerSemantics": "切换线路档位（当前：{tier}）",
   "deepClubRouteTierSaveFailed": "线路切换保存失败，请稍后重试。",
+  "deepClubToolGenerateImage": "生成图像",
+  "deepClubToolEditImage": "编辑图像",
+  "deepClubToolGenerateVideo": "生成视频",
+  "deepClubToolGetResult": "查看生成进度",
+  "deepClubToolResumeMedia": "恢复生成任务",
+  "deepClubToolListModels": "查看可用创作模型",
+  "deepClubToolListImages": "查看会话图片",
+  "deepClubToolEmbed": "生成向量",
+  "deepClubMediaPriceFrom": "{price} 起",
+  "deepClubMediaPricePerCall": "{price} / 次",
+  "deepClubMediaDynamicBilling": "按实际用量计费",
+  "deepClubMediaNoEditModel": "当前模型不支持参考图编辑，请换一个支持图生图的模型",
+  "@deepClubMediaPriceFrom": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@deepClubMediaPricePerCall": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "@deepClubSubscriptionRemaining": {
     "placeholders": {
       "remaining": {

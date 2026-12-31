@@ -120,5 +120,17 @@
   "deepClubRouteTierCurrent": "Actual",
   "deepClubRouteTierSaleOnly": "Solo ruta oferta",
   "deepClubRouteTierTriggerSemantics": "Cambiar ruta (actual: {tier})",
-  "deepClubRouteTierSaveFailed": "No se pudo guardar la ruta. Inténtalo de nuevo."
+  "deepClubRouteTierSaveFailed": "No se pudo guardar la ruta. Inténtalo de nuevo.",
+  "deepClubToolGenerateImage": "Generar imagen",
+  "deepClubToolEditImage": "Editar imagen",
+  "deepClubToolGenerateVideo": "Generar video",
+  "deepClubToolGetResult": "Consultar progreso",
+  "deepClubToolResumeMedia": "Reanudar generación",
+  "deepClubToolListModels": "Ver modelos disponibles",
+  "deepClubToolListImages": "Ver imágenes de la sesión",
+  "deepClubToolEmbed": "Generar embedding",
+  "deepClubMediaPriceFrom": "Desde {price}",
+  "deepClubMediaPricePerCall": "{price} / vez",
+  "deepClubMediaDynamicBilling": "Según uso real",
+  "deepClubMediaNoEditModel": "Este modelo no admite edición de imágenes. Elige otro modelo."
 }
