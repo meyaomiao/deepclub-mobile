@@ -1031,5 +1031,171 @@ void main() {
       expect(msgsFast, hasLength(1));
       expect(msgsFast.single.text, appL10n.chatVoiceNotHeard);
     });
+
+    testWidgets(
+      'in-flight off-route voice transcription errors never leak onto SettingsScreen, and deferred close never kills a newer route SnackBar',
+      (tester) async {
+        SharedPreferences.setMockInitialValues({'voice_cloud_notice_shown': true});
+        final fixture = DeepClubUiFixture(
+          DeepClubUiScene.account,
+          accountState: const DeepClubAccountState(loaded: true, signedIn: true, remoteOnly: true),
+        );
+        addTearDown(fixture.close);
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = const Size(360, 800);
+        addTearDown(tester.view.reset);
+        final input = TextEditingController();
+        addTearDown(input.dispose);
+        final bridge = _FakeVoiceBridge(
+          caps: const VoiceCapabilities(recognizer: false, recorder: true),
+          recordedWav: _fakeWav(),
+        );
+        addTearDown(bridge.close);
+        final pendingTranscribe = Completer<String>();
+        final voice = VoiceInputController(
+          input: input,
+          bridge: bridge,
+          client: () => null,
+          mode: () async => VoiceMode.deepseek,
+          cloud: (_) async => _CompleterVoiceCloud(pendingTranscribe.future),
+          cloudLikely: () => true,
+          signedIn: () => true,
+          observeLifecycle: false,
+        );
+        addTearDown(voice.dispose);
+
+        await tester.pumpWidget(
+          fixture.app(
+            home: Builder(
+              builder: (context) => Scaffold(
+                appBar: AppBar(
+                  actions: [
+                    TextButton(
+                      key: const ValueKey('push-settings'),
+                      onPressed: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
+                        );
+                      },
+                      child: const Text('Settings'),
+                    ),
+                    TextButton(
+                      key: const ValueKey('push-settings-with-snack'),
+                      onPressed: () {
+                        final messenger = ScaffoldMessenger.of(context);
+                        // Register BEFORE Navigator.push so this post-frame callback runs BEFORE
+                        // Composer.didChangeDependencies's deferred close callback in the same pass.
+                        WidgetsBinding.instance.addPostFrameCallback((_) {
+                          messenger
+                            ..removeCurrentSnackBar()
+                            ..showSnackBar(const SnackBar(content: Text('route-own-snack')));
+                        });
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(builder: (_) => const _ImmediateSnackRoute()),
+                        );
+                      },
+                      child: const Text('SnackRoute'),
+                    ),
+                  ],
+                ),
+                body: Align(
+                  alignment: Alignment.bottomCenter,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                    child: Composer(
+                      controller: input,
+                      voice: voice,
+                      connected: true,
+                      sessionReady: true,
+                      running: false,
+                      onSend: () {},
+                      onStop: () {},
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        // 1. Start and stop cloud recording so _transcribeCloud is actively in flight, then push SettingsScreen.
+        await voice.start();
+        final stopFuture = voice.stop();
+        await tester.pump();
+        await tester.tap(find.byKey(const ValueKey('push-settings')));
+        await tester.pumpAndSettle();
+        expect(find.byType(SettingsScreen), findsOneWidget);
+
+        // Show an unrelated SnackBar on SettingsScreen, then fail the off-route in-flight transcription.
+        final settingsMessenger = ScaffoldMessenger.of(tester.element(find.byType(SettingsScreen)));
+        settingsMessenger.showSnackBar(const SnackBar(content: Text('settings-own-snack')));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 200));
+        expect(
+          find.descendant(of: find.byType(SnackBar), matching: find.text('settings-own-snack')),
+          findsOneWidget,
+        );
+
+        pendingTranscribe.completeError(const DeepSeekSpeechError(DeepSeekSpeechFailure.insufficientBalance));
+        await stopFuture;
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 200));
+
+        // SettingsScreen's own SnackBar must remain intact and zero voice SnackBar may leak.
+        expect(
+          find.descendant(of: find.byType(SnackBar), matching: find.text('settings-own-snack')),
+          findsOneWidget,
+        );
+        expect(find.text(lookupL10n(AppLocale.zhCN).speechBalance), findsNothing);
+        settingsMessenger.removeCurrentSnackBar();
+        await tester.pumpAndSettle();
+
+        // Pop back to ChatScreen -> still zero leaked SnackBar.
+        Navigator.of(tester.element(find.byType(SettingsScreen))).pop();
+        await tester.pumpAndSettle();
+        expect(find.byType(SnackBar), findsNothing);
+
+        // 2. Same-frame deferred close race: Composer has an active voice SnackBar S1; pushing a new route whose
+        // post-frame callback runs BEFORE Composer's deferred close callback replaces S1 with S2. Composer's
+        // deferred close must see S1 was superseded and leave S2 alive in the SnackBar.
+        voice.onMessage?.call(VoiceMessage(lookupL10n(AppLocale.zhCN).speechInsecure, change: true));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 200));
+        expect(
+          find.descendant(of: find.byType(SnackBar), matching: find.text(lookupL10n(AppLocale.zhCN).speechInsecure)),
+          findsOneWidget,
+        );
+
+        await tester.tap(find.byKey(const ValueKey('push-settings-with-snack')));
+        await tester.pump();
+        await tester.pumpAndSettle();
+        expect(find.text('SnackRouteBody'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        expect(
+          find.descendant(of: find.byType(SnackBar), matching: find.text('route-own-snack')),
+          findsOneWidget,
+        );
+        expect(find.text(lookupL10n(AppLocale.zhCN).speechInsecure), findsNothing);
+      },
+    );
   });
+}
+
+class _CompleterVoiceCloud implements VoiceCloud {
+  _CompleterVoiceCloud(this._future);
+  final Future<String> _future;
+
+  @override
+  int get maxSeconds => 120;
+
+  @override
+  Future<String> transcribe(Uint8List wav) => _future;
+}
+
+class _ImmediateSnackRoute extends StatelessWidget {
+  const _ImmediateSnackRoute();
+
+  @override
+  Widget build(BuildContext context) => const Scaffold(body: Center(child: Text('SnackRouteBody')));
 }

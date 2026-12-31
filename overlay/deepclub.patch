@@ -20967,45 +20967,28 @@ index d6022950..f22f238a 100644
  /// its own build scope so [ChatScreen.build] does not subscribe to [MediaQuery.of].
  class _ZeroInsetPluginOverlay extends StatelessWidget {
 diff --git a/app/lib/ui/chat/composer.dart b/app/lib/ui/chat/composer.dart
-index 3cd43988..d82621c2 100644
+index 3cd43988..cee5616d 100644
 --- a/app/lib/ui/chat/composer.dart
 +++ b/app/lib/ui/chat/composer.dart
-@@ -229,6 +229,52 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
+@@ -229,6 +229,35 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
    // Keep the editor and its input connection when the footer changes the layout.
    final _fieldKey = GlobalKey();
    late final _draftEmpty = ValueNotifier(widget.controller.text.trim().isEmpty);
 +  bool _voiceWasActive = false;
 +  bool _dismissNoticeOnVoiceDone = false;
 +  bool _routeCurrent = true;
-+  ScaffoldMessengerState? _voiceMessenger;
-+  ScaffoldFeatureController<SnackBar, SnackBarClosedReason>? _voiceSnack;
-+  bool _voiceSnackClosed = false;
++  int _voiceSnackGen = 0;
++  void Function({required bool immediate, required bool deferred})? _dismissVoiceSnack;
 +
 +  void _closeVoiceSnack({bool immediate = false, bool defer = false}) {
-+    final snack = _voiceSnack;
-+    final messenger = _voiceMessenger;
-+    _voiceSnack = null;
-+    _voiceMessenger = null;
-+    if (snack == null || _voiceSnackClosed) return;
-+    void run() {
-+      if (_voiceSnackClosed) return;
-+      _voiceSnackClosed = true;
-+      try {
-+        if (immediate && messenger != null && messenger.mounted) {
-+          messenger.removeCurrentSnackBar();
-+        } else {
-+          snack.close();
-+        }
-+      } catch (_) {
-+        // ScaffoldMessenger already disposed with the ancestor route.
-+      }
-+    }
-+
++    final dismiss = _dismissVoiceSnack;
++    _dismissVoiceSnack = null;
++    if (dismiss == null) return;
 +    if (defer || WidgetsBinding.instance.schedulerPhase == SchedulerPhase.persistentCallbacks) {
-+      WidgetsBinding.instance.addPostFrameCallback((_) => run());
++      WidgetsBinding.instance.addPostFrameCallback((_) => dismiss(immediate: immediate, deferred: true));
 +      WidgetsBinding.instance.ensureVisualUpdate();
 +    } else {
-+      run();
++      dismiss(immediate: immediate, deferred: false);
 +    }
 +  }
 +
@@ -21023,7 +21006,7 @@ index 3cd43988..d82621c2 100644
  
    void _draftChanged() {
      _draftEmpty.value = widget.controller.text.trimLeft().isEmpty;
-@@ -369,6 +415,12 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
+@@ -369,6 +398,12 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
    @override
    void didChangeDependencies() {
      super.didChangeDependencies();
@@ -21036,7 +21019,7 @@ index 3cd43988..d82621c2 100644
      WidgetsBinding.instance.addPostFrameCallback((_) => _syncOpen(canMeasure: true));
    }
  
-@@ -402,8 +454,8 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
+@@ -402,8 +437,8 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
      if (isDesktop && onDesktopPaste != null && !dictating && isDesktopPasteKeyEvent(event)) {
        if (!_pasting) {
          _pasting = true;
@@ -21047,7 +21030,7 @@ index 3cd43988..d82621c2 100644
          unawaited(
            performDesktopPaste(
              editable: editable,
-@@ -455,6 +507,8 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
+@@ -455,6 +490,8 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
      super.initState();
      widget.controller.addListener(_draftChanged);
      widget.voice?.onMessage = _voiceMessage;
@@ -21056,7 +21039,7 @@ index 3cd43988..d82621c2 100644
      widget.focusNode?.addListener(_focusChanged);
    }
  
-@@ -498,7 +552,11 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
+@@ -498,7 +535,11 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
        if (oldWidget.voice?.onMessage == _voiceMessage) {
          oldWidget.voice?.onMessage = null;
        }
@@ -21068,7 +21051,7 @@ index 3cd43988..d82621c2 100644
      }
    }
  
-@@ -513,34 +571,81 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
+@@ -513,34 +554,109 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
      if (widget.voice?.onMessage == _voiceMessage) {
        widget.voice?.onMessage = null;
      }
@@ -21078,7 +21061,8 @@ index 3cd43988..d82621c2 100644
    }
  
    void _voiceMessage(VoiceMessage message) {
-     if (!mounted) return;
+-    if (!mounted) return;
++    if (!mounted || !(ModalRoute.of(context)?.isCurrent ?? true)) return;
      final voice = widget.voice;
 -    ScaffoldMessenger.maybeOf(context)
 -      ?..hideCurrentSnackBar()
@@ -21116,7 +21100,9 @@ index 3cd43988..d82621c2 100644
 +    final bottomMargin = math.min(composerTopFromBottom + 12.0, maxMargin);
 +    final messenger = ScaffoldMessenger.maybeOf(context);
 +    if (messenger == null) return;
++    _dismissVoiceSnack = null;
 +    messenger.removeCurrentSnackBar();
++    final gen = ++_voiceSnackGen;
 +    final controller = messenger.showSnackBar(
 +      SnackBar(
 +        behavior: SnackBarBehavior.floating,
@@ -21128,7 +21114,7 @@ index 3cd43988..d82621c2 100644
 +            ? SnackBarAction(
 +                label: appL10n.chatGoToSettings,
 +                onPressed: () {
-+                  if (!mounted) return;
++                  if (!mounted || !(ModalRoute.of(context)?.isCurrent ?? true)) return;
 +                  if (voice.active) unawaited(voice.cancel());
 +                  unawaited(voice.bridge.openSettings());
 +                },
@@ -21137,7 +21123,7 @@ index 3cd43988..d82621c2 100644
 +            ? SnackBarAction(
 +                label: appL10n.nearbyChange,
 +                onPressed: () {
-+                  if (!mounted) return;
++                  if (!mounted || !(ModalRoute.of(context)?.isCurrent ?? true)) return;
 +                  if (voice != null && voice.active) unawaited(voice.cancel());
 +                  Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const VoiceSettingsPage()));
 +                },
@@ -21145,15 +21131,41 @@ index 3cd43988..d82621c2 100644
 +            : null,
 +      ),
 +    );
-+    _voiceMessenger = messenger;
-+    _voiceSnack = controller;
-+    _voiceSnackClosed = false;
++    var closed = false;
++    void closeNow({required bool immediate}) {
++      if (closed || _voiceSnackGen != gen) return;
++      closed = true;
++      try {
++        if (immediate && messenger.mounted) {
++          messenger.removeCurrentSnackBar();
++        } else {
++          controller.close();
++        }
++      } catch (_) {
++        // ScaffoldMessenger already disposed with the ancestor route.
++      }
++    }
++
++    void dismiss({required bool immediate, required bool deferred}) {
++      if (closed || _voiceSnackGen != gen) return;
++      if (deferred && messenger.mounted) {
++        final element = messenger.context;
++        if (element is Element && element.dirty) {
++          // Another post-frame callback already mutated ScaffoldMessenger;
++          // let controller.closed microtasks settle before checking `closed`.
++          scheduleMicrotask(() => closeNow(immediate: immediate));
++          return;
++        }
++      }
++      closeNow(immediate: immediate);
++    }
++
++    _dismissVoiceSnack = dismiss;
 +    unawaited(
 +      controller.closed.whenComplete(() {
-+        if (identical(_voiceSnack, controller)) {
-+          _voiceSnack = null;
-+          _voiceMessenger = null;
-+          _voiceSnackClosed = true;
++        closed = true;
++        if (_voiceSnackGen == gen) {
++          _dismissVoiceSnack = null;
 +        }
 +      }),
 +    );
@@ -27665,7 +27677,7 @@ index 52154033..f059d570 100644
                    for (final item in accessItemsFor(feature, readings.vendor))
                      if (accessStateOf(item, readings, visited) case final state?)
 diff --git a/app/lib/ui/settings/voice_settings_page.dart b/app/lib/ui/settings/voice_settings_page.dart
-index 28978c91..aa0b6ddc 100644
+index 28978c91..ed82a5f1 100644
 --- a/app/lib/ui/settings/voice_settings_page.dart
 +++ b/app/lib/ui/settings/voice_settings_page.dart
 @@ -1,13 +1,15 @@
@@ -27695,38 +27707,23 @@ index 28978c91..aa0b6ddc 100644
  import '../shell/page_frame.dart';
  import '../theme/app_icons.dart';
  import '../theme/theme.dart';
-@@ -117,22 +117,77 @@ class VoiceSettingsPage extends ConsumerStatefulWidget {
+@@ -117,22 +117,64 @@ class VoiceSettingsPage extends ConsumerStatefulWidget {
  }
  
  class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
-+  ScaffoldMessengerState? _remoteMessenger;
-+  ScaffoldFeatureController<SnackBar, SnackBarClosedReason>? _remoteSnack;
-+  bool _remoteSnackClosed = false;
++  int _remoteSnackGen = 0;
++  void Function({required bool immediate, required bool deferred})? _dismissRemoteSnack;
 +  bool _routeCurrent = true;
 +
 +  void _closeRemoteSnack({bool immediate = false, bool defer = false}) {
-+    final snack = _remoteSnack;
-+    final messenger = _remoteMessenger;
-+    _remoteSnack = null;
-+    _remoteMessenger = null;
-+    if (snack == null || _remoteSnackClosed) return;
-+    void run() {
-+      if (_remoteSnackClosed) return;
-+      _remoteSnackClosed = true;
-+      try {
-+        if (immediate && messenger != null && messenger.mounted) {
-+          messenger.removeCurrentSnackBar();
-+        } else {
-+          snack.close();
-+        }
-+      } catch (_) {}
-+    }
-+
++    final dismiss = _dismissRemoteSnack;
++    _dismissRemoteSnack = null;
++    if (dismiss == null) return;
 +    if (defer || WidgetsBinding.instance.schedulerPhase == SchedulerPhase.persistentCallbacks) {
-+      WidgetsBinding.instance.addPostFrameCallback((_) => run());
++      WidgetsBinding.instance.addPostFrameCallback((_) => dismiss(immediate: immediate, deferred: true));
 +      WidgetsBinding.instance.ensureVisualUpdate();
 +    } else {
-+      run();
++      dismiss(immediate: immediate, deferred: false);
 +    }
 +  }
 +
@@ -27738,7 +27735,9 @@ index 28978c91..aa0b6ddc 100644
 -      if (mounted && ref.read(activeHostProvider).kind != HostKind.relay) {
 +      if (!mounted) return;
 +      // Dismiss any stale voice error SnackBar carried over from the chat screen.
-+      ScaffoldMessenger.maybeOf(context)?.removeCurrentSnackBar();
++      if (_dismissRemoteSnack == null && (ModalRoute.of(context)?.isCurrent ?? true)) {
++        ScaffoldMessenger.maybeOf(context)?.removeCurrentSnackBar();
++      }
 +      final kind = ref.read(activeHostProvider).kind;
 +      final remoteOnly = ref.read(deepClubAccountProvider).remoteOnly;
 +      if (kind != HostKind.relay && kind != HostKind.gateway && !remoteOnly) {
@@ -27775,7 +27774,7 @@ index 28978c91..aa0b6ddc 100644
      final host = remote ? ref.watch(activeConnectionProvider).asData?.value : null;
      final stored = ref.watch(voiceSettingsProvider);
      final settings = ref.read(voiceSettingsProvider.notifier);
-@@ -140,147 +195,95 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
+@@ -140,147 +182,120 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
      final ready = catalog?.selected?.usable == true;
      final selected = remote && stored == VoiceMode.engine && (host == null || !settings.allowsRemote(host.client))
          ? null
@@ -27880,21 +27879,46 @@ index 28978c91..aa0b6ddc 100644
 +                          ),
 +                          onTap: remote && mode == VoiceMode.engine && !ready
 +                              ? () {
++                                  if (!(ModalRoute.of(context)?.isCurrent ?? true)) return;
 +                                  final messenger = ScaffoldMessenger.maybeOf(context);
 +                                  if (messenger == null) return;
++                                  _dismissRemoteSnack = null;
 +                                  messenger.removeCurrentSnackBar();
++                                  final gen = ++_remoteSnackGen;
 +                                  final controller = messenger.showSnackBar(
 +                                    SnackBar(content: Text(l10n.voiceRemoteNotReady)),
 +                                  );
-+                                  _remoteMessenger = messenger;
-+                                  _remoteSnack = controller;
-+                                  _remoteSnackClosed = false;
++                                  var closed = false;
++                                  void closeNow({required bool immediate}) {
++                                    if (closed || _remoteSnackGen != gen) return;
++                                    closed = true;
++                                    try {
++                                      if (immediate && messenger.mounted) {
++                                        messenger.removeCurrentSnackBar();
++                                      } else {
++                                        controller.close();
++                                      }
++                                    } catch (_) {}
++                                  }
++
++                                  void dismiss({required bool immediate, required bool deferred}) {
++                                    if (closed || _remoteSnackGen != gen) return;
++                                    if (deferred && messenger.mounted) {
++                                      final element = messenger.context;
++                                      if (element is Element && element.dirty) {
++                                        scheduleMicrotask(() => closeNow(immediate: immediate));
++                                        return;
++                                      }
++                                    }
++                                    closeNow(immediate: immediate);
++                                  }
++
++                                  _dismissRemoteSnack = dismiss;
 +                                  unawaited(
 +                                    controller.closed.whenComplete(() {
-+                                      if (identical(_remoteSnack, controller)) {
-+                                        _remoteSnack = null;
-+                                        _remoteMessenger = null;
-+                                        _remoteSnackClosed = true;
++                                      closed = true;
++                                      if (_remoteSnackGen == gen) {
++                                        _dismissRemoteSnack = null;
 +                                      }
 +                                    }),
 +                                  );
@@ -28003,7 +28027,7 @@ index 28978c91..aa0b6ddc 100644
      );
    }
  }
-@@ -335,6 +338,8 @@ class _CloudAsrFormState extends ConsumerState<_CloudAsrForm> {
+@@ -335,6 +350,8 @@ class _CloudAsrFormState extends ConsumerState<_CloudAsrForm> {
  
    void _edited() {
      if (!_filled) return;
@@ -28012,7 +28036,7 @@ index 28978c91..aa0b6ddc 100644
      _save?.cancel();
      _save = Timer(const Duration(milliseconds: 400), () => unawaited(_store.update(_typed)));
    }
-@@ -342,11 +347,29 @@ class _CloudAsrFormState extends ConsumerState<_CloudAsrForm> {
+@@ -342,11 +359,29 @@ class _CloudAsrFormState extends ConsumerState<_CloudAsrForm> {
    @override
    Widget build(BuildContext context) {
      final l10n = context.l10n;
@@ -28042,7 +28066,7 @@ index 28978c91..aa0b6ddc 100644
        obscureText: secret && _obscure,
        obscuringCharacter: '•',
        autocorrect: false,
-@@ -367,7 +390,21 @@ class _CloudAsrFormState extends ConsumerState<_CloudAsrForm> {
+@@ -367,7 +402,21 @@ class _CloudAsrFormState extends ConsumerState<_CloudAsrForm> {
      return SettingsSection(
        key: const ValueKey('voice-cloud-form'),
        title: l10n.voiceCloudSection,
@@ -28065,7 +28089,7 @@ index 28978c91..aa0b6ddc 100644
        children: [
          FormFieldGroup(
            children: [
-@@ -453,7 +490,14 @@ class VoiceModelCard extends ConsumerWidget {
+@@ -453,7 +502,14 @@ class VoiceModelCard extends ConsumerWidget {
        VoiceModelStatus.waiting when model.wanted => [
          secondary(l10n.commonCancel, () => unawaited(controller.cancel()), key: const ValueKey('voice-model-cancel')),
        ],
@@ -28081,7 +28105,7 @@ index 28978c91..aa0b6ddc 100644
          primary(
            partial ? l10n.voiceModelResume : l10n.voiceModelDownload,
            () => unawaited(downloadVoiceModel(context, ref)),
-@@ -494,23 +538,48 @@ class VoiceModelCard extends ConsumerWidget {
+@@ -494,23 +550,48 @@ class VoiceModelCard extends ConsumerWidget {
          crossAxisAlignment: CrossAxisAlignment.stretch,
          mainAxisSize: MainAxisSize.min,
          children: [
@@ -28147,7 +28171,16 @@ index 28978c91..aa0b6ddc 100644
            ),
            if (model.busy) ...[
              const SizedBox(height: 10),
-@@ -776,13 +845,15 @@ class _Actions extends StatelessWidget {
+@@ -565,7 +646,7 @@ class VoiceModelCard extends ConsumerWidget {
+     Feel.thud();
+     final controller = ref.read(voiceModelProvider.notifier);
+     final deleted = await controller.delete();
+-    if (!deleted && context.mounted) {
++    if (!deleted && context.mounted && (ModalRoute.of(context)?.isCurrent ?? true)) {
+       // A download that has not stopped yet: nothing was touched, later works.
+       final text = controller.downloadStopping ? l10n.voiceModelDeleteStopping : l10n.voiceModelDeleteFailed;
+       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+@@ -776,13 +857,15 @@ class _Actions extends StatelessWidget {
    final List<String> labels;
    final List<Widget> children;
  
