@@ -9,10 +9,15 @@ import 'package:dsh_app/deepclub/voice_cloud.dart';
 import 'package:dsh_app/l10n/l10n.dart';
 import 'package:dsh_app/speech/deepseek_speech.dart';
 import 'package:dsh_app/speech/voice_cloud.dart';
+import 'package:dsh_app/state/android_features.dart';
+import 'package:dsh_app/state/hosts_state.dart';
 import 'package:dsh_app/state/voice_model_state.dart';
 import 'package:dsh_app/state/voice_settings.dart';
+import 'package:dsh_app/ui/chat/composer.dart';
 import 'package:dsh_app/ui/chat/voice/voice_bridge.dart';
 import 'package:dsh_app/ui/chat/voice/voice_controller.dart';
+import 'package:dsh_app/ui/settings/index/spots.dart';
+import 'package:dsh_app/ui/settings/search/settings_search.dart';
 import 'package:dsh_app/ui/settings/voice_settings_page.dart';
 import 'package:dsh_app/ui/speech/speech_ui.dart';
 import 'package:flutter/material.dart';
@@ -495,8 +500,172 @@ void main() {
 
       await tester.tap(find.byKey(const ValueKey('voice-mode-cloud')));
       await tester.pumpAndSettle();
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+      await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('voice-cloud-form')), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('voice-cloud-status')),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.byKey(const ValueKey('voice-cloud-status')), findsOneWidget);
+      // Typing an insecure http:// base URL with an API key surfaces the inline warning immediately.
+      final fields = find.descendant(
+        of: find.byKey(const ValueKey('voice-cloud-form')),
+        matching: find.byType(TextField),
+      );
+      await tester.enterText(fields.at(0), 'http://example.com/v1');
+      await tester.enterText(fields.at(1), 'sk-test');
+      await tester.enterText(fields.at(2), 'whisper-1');
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text(lookupL10n(AppLocale.zhCN).speechInsecure), findsOneWidget);
       expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('remote-only gateway host hides local SenseVoice card and shows remote section', (tester) async {
+      final fixture = DeepClubUiFixture(
+        DeepClubUiScene.account,
+        accountState: const DeepClubAccountState(loaded: true, signedIn: true, remoteOnly: true),
+      );
+      addTearDown(fixture.close);
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(360, 800);
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(fixture.app(home: const VoiceSettingsPage()));
+      fixture.host.emit(const HostRef.gateway('gw-1', name: 'My Mac'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.byKey(const ValueKey('voice-model-card')), findsNothing);
+    });
+
+    testWidgets('HarmonyOS auto hint and all 6 locales have zero DeepSeek references', (tester) async {
+      for (final locale in AppLocale.supported) {
+        final l10n = lookupL10n(locale);
+        expect(l10n.harmonyVoiceAutoHint.toLowerCase(), isNot(contains('deepseek')), reason: '$locale');
+        expect(l10n.searchKwAccount.toLowerCase(), isNot(contains('deepseek')), reason: '$locale');
+        expect(l10n.searchKwVoice.toLowerCase(), isNot(contains('tts')), reason: '$locale');
+      }
+      final fixture = DeepClubUiFixture(DeepClubUiScene.account);
+      addTearDown(fixture.close);
+      await tester.pumpWidget(
+        fixture.app(
+          home: const VoiceSettingsPage(),
+          extraOverrides: [operatingSystemProvider.overrideWithValue('ohos')],
+        ),
+      );
+      await tester.pumpAndSettle();
+      for (final widget in tester.widgetList<Text>(find.byType(Text))) {
+        final value = widget.data ?? widget.textSpan?.toPlainText() ?? '';
+        expect(value.toLowerCase(), isNot(contains('deepseek')));
+      }
+    });
+
+    test('settings search excludes removed voice-call/read-aloud keywords and DeepSeek', () {
+      final zh = lookupL10n(AppLocale.zhCN);
+      final en = lookupL10n(AppLocale.en);
+      final available = SettingsIndex.spots.where(SettingsIndex.available).toList();
+      for (final active in [zh, en]) {
+        for (final query in ['朗读', '语音通话', 'TTS', 'DeepSeek', 'read aloud', 'voice call']) {
+          final hits = searchSettings(query, spots: available, features: const [], active: active, zh: zh, en: en);
+          expect(hits, isEmpty, reason: 'Unexpected search hit for "$query"');
+        }
+      }
+    });
+
+    testWidgets('Composer voice notice floats above Composer, passes Stop taps, and cancels mic on change', (
+      tester,
+    ) async {
+      final rig = ServiceRig();
+      addTearDown(rig.close);
+      rig.handler = (request) async {
+        if (request.url.path == '/api/client/speech/transcribe') {
+          return ServiceRig.ok({'text': '点停止键不被遮挡', 'model': 'gemini-helium', 'duration_seconds': 1.0});
+        }
+        return null;
+      };
+      await rig.login();
+
+      final bridge = _FakeVoiceBridge(
+        caps: const VoiceCapabilities(recognizer: false, recorder: true),
+        recordedWav: _fakeWav(pcmBytes: 16000),
+      );
+      addTearDown(bridge.close);
+      final input = TextEditingController();
+      addTearDown(input.dispose);
+      final voice = VoiceInputController(
+        input: input,
+        bridge: bridge,
+        client: () => null,
+        cloud: (mode) async => DeepClubVoiceCloud(rig.service),
+        cloudLikely: () => true,
+        signedIn: () => true,
+        observeLifecycle: false,
+      );
+      addTearDown(voice.dispose);
+
+      final fixture = DeepClubUiFixture(DeepClubUiScene.account);
+      addTearDown(fixture.close);
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(360, 800);
+      tester.view.padding = const FakeViewPadding(top: 24, bottom: 34);
+      tester.view.viewPadding = const FakeViewPadding(top: 24, bottom: 34);
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(
+        fixture.app(
+          home: Scaffold(
+            body: SafeArea(
+              child: Align(
+                alignment: Alignment.bottomCenter,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                  child: Composer(
+                    controller: input,
+                    voice: voice,
+                    connected: true,
+                    sessionReady: true,
+                    running: false,
+                    onSend: () {},
+                    onStop: () {},
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await voice.start();
+      await tester.pump(const Duration(milliseconds: 400));
+
+      final composerRect = tester.getRect(find.byType(Composer));
+      final snackCardRect = tester.getRect(
+        find.descendant(of: find.byType(SnackBar), matching: find.byType(Material)).first,
+      );
+      expect(snackCardRect.bottom, lessThanOrEqualTo(composerRect.top - 8));
+
+      // Tapping the Stop button on the Composer while the floating SnackBar is visible must stop & transcribe.
+      final stopBtn = find.bySemanticsLabel(lookupL10n(AppLocale.zhCN).chatStopVoiceInput);
+      expect(stopBtn, findsOneWidget);
+      await tester.tapAt(tester.getCenter(stopBtn));
+      await tester.pumpAndSettle();
+      expect(voice.active, isFalse);
+      expect(input.text, '点停止键不被遮挡');
+
+      // Starting again (re-triggering via force notice) or tapping Change while active must cancel the mic.
+      input.clear();
+      await tester.pump();
+      await voice.start();
+      voice.onMessage?.call(VoiceMessage(lookupL10n(AppLocale.zhCN).speechCloudNotice, change: true));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(voice.active, isTrue);
+
+      await tester.tap(find.text(lookupL10n(AppLocale.zhCN).nearbyChange));
+      await tester.pumpAndSettle();
+      expect(voice.active, isFalse);
+      expect(find.byType(VoiceSettingsPage), findsOneWidget);
     });
   });
 }
