@@ -734,6 +734,89 @@ void main() {
       await tester.pumpAndSettle();
       expect(voice.active, isFalse);
       expect(find.byType(VoiceSettingsPage), findsOneWidget);
+      expect(find.byType(SnackBar), findsNothing);
+    });
+
+    testWidgets('starting a new recording clears stale error SnackBar from an earlier failed attempt', (tester) async {
+      final rig = ServiceRig();
+      addTearDown(rig.close);
+      rig.handler = (request) async {
+        if (request.url.path == '/api/client/speech/transcribe') {
+          return ServiceRig.ok({
+            'text': '这是第一行长文本，用来确保输入框自动撑高到多行后不会被陈旧的错误提示条遮挡住。',
+            'model': 'gemini-helium',
+            'duration_seconds': 2.0,
+          });
+        }
+        return null;
+      };
+      await rig.login();
+      SharedPreferences.setMockInitialValues({VoiceInputController.cloudNoticeKey: true});
+
+      final bridge = _FakeVoiceBridge(
+        caps: const VoiceCapabilities(recognizer: false, recorder: true),
+        recordedWav: _fakeWav(pcmBytes: 16000),
+      );
+      addTearDown(bridge.close);
+      final input = TextEditingController();
+      addTearDown(input.dispose);
+      final voice = VoiceInputController(
+        input: input,
+        bridge: bridge,
+        client: () => null,
+        cloud: (mode) async => DeepClubVoiceCloud(rig.service),
+        cloudLikely: () => true,
+        signedIn: () => true,
+        observeLifecycle: false,
+      );
+      addTearDown(voice.dispose);
+
+      final fixture = DeepClubUiFixture(DeepClubUiScene.account);
+      addTearDown(fixture.close);
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(360, 800);
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(
+        fixture.app(
+          home: Scaffold(
+            body: Align(
+              alignment: Alignment.bottomCenter,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                child: Composer(
+                  controller: input,
+                  voice: voice,
+                  connected: true,
+                  sessionReady: true,
+                  running: false,
+                  onSend: () {},
+                  onStop: () {},
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Emit a stale post-failure error notice while voice is idle.
+      voice.onMessage?.call(VoiceMessage(lookupL10n(AppLocale.zhCN).speechInsecure, change: true));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byType(SnackBar), findsOneWidget);
+
+      // Starting a new recording immediately clears the stale error notice.
+      await voice.start();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.byType(SnackBar), findsNothing);
+
+      // Completing multi-line transcription keeps zero SnackBars occluding the text.
+      await voice.stop();
+      await tester.pumpAndSettle();
+      expect(input.text, contains('这是第一行长文本'));
+      expect(find.byType(SnackBar), findsNothing);
     });
 
     test('cloud mode blocks insecure HTTP+key and invalid URL before recording; 401 omits change; fast stop never overwrites not-heard', () async {

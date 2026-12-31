@@ -20967,10 +20967,10 @@ index d6022950..f22f238a 100644
  /// its own build scope so [ChatScreen.build] does not subscribe to [MediaQuery.of].
  class _ZeroInsetPluginOverlay extends StatelessWidget {
 diff --git a/app/lib/ui/chat/composer.dart b/app/lib/ui/chat/composer.dart
-index 3cd43988..532b1df1 100644
+index 3cd43988..4f67f933 100644
 --- a/app/lib/ui/chat/composer.dart
 +++ b/app/lib/ui/chat/composer.dart
-@@ -229,6 +229,29 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
+@@ -229,6 +229,32 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
    // Keep the editor and its input connection when the footer changes the layout.
    final _fieldKey = GlobalKey();
    late final _draftEmpty = ValueNotifier(widget.controller.text.trim().isEmpty);
@@ -20991,7 +20991,10 @@ index 3cd43988..532b1df1 100644
 +
 +  void _voiceChanged() {
 +    final active = widget.voice?.active ?? false;
-+    if (_voiceWasActive && !active && _dismissNoticeOnVoiceDone) {
++    if (!_voiceWasActive && active) {
++      _dismissNoticeOnVoiceDone = false;
++      _closeVoiceSnack();
++    } else if (_voiceWasActive && !active && _dismissNoticeOnVoiceDone) {
 +      _dismissNoticeOnVoiceDone = false;
 +      _closeVoiceSnack();
 +    }
@@ -21000,7 +21003,7 @@ index 3cd43988..532b1df1 100644
  
    void _draftChanged() {
      _draftEmpty.value = widget.controller.text.trimLeft().isEmpty;
-@@ -402,8 +425,8 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
+@@ -402,8 +428,8 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
      if (isDesktop && onDesktopPaste != null && !dictating && isDesktopPasteKeyEvent(event)) {
        if (!_pasting) {
          _pasting = true;
@@ -21011,7 +21014,7 @@ index 3cd43988..532b1df1 100644
          unawaited(
            performDesktopPaste(
              editable: editable,
-@@ -455,6 +478,8 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
+@@ -455,6 +481,8 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
      super.initState();
      widget.controller.addListener(_draftChanged);
      widget.voice?.onMessage = _voiceMessage;
@@ -21020,7 +21023,7 @@ index 3cd43988..532b1df1 100644
      widget.focusNode?.addListener(_focusChanged);
    }
  
-@@ -498,7 +523,11 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
+@@ -498,7 +526,11 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
        if (oldWidget.voice?.onMessage == _voiceMessage) {
          oldWidget.voice?.onMessage = null;
        }
@@ -21032,7 +21035,7 @@ index 3cd43988..532b1df1 100644
      }
    }
  
-@@ -513,29 +542,68 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
+@@ -513,34 +545,75 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
      if (widget.voice?.onMessage == _voiceMessage) {
        widget.voice?.onMessage = null;
      }
@@ -21118,6 +21121,13 @@ index 3cd43988..532b1df1 100644
    }
  
    void _startVoice({bool hold = false}) {
+     final voice = widget.voice;
+     if (voice == null) return;
++    _dismissNoticeOnVoiceDone = false;
++    _closeVoiceSnack();
+     // Dictation shows the text in the field; the keyboard only covers it.
+     (widget.focusNode ?? FocusManager.instance.primaryFocus)?.unfocus();
+     unawaited(voice.start(hold: hold));
 diff --git a/app/lib/ui/chat/media/generate_sheet.dart b/app/lib/ui/chat/media/generate_sheet.dart
 index 943046dc..dd46cabc 100644
 --- a/app/lib/ui/chat/media/generate_sheet.dart
@@ -27616,7 +27626,7 @@ index 52154033..f059d570 100644
                    for (final item in accessItemsFor(feature, readings.vendor))
                      if (accessStateOf(item, readings, visited) case final state?)
 diff --git a/app/lib/ui/settings/voice_settings_page.dart b/app/lib/ui/settings/voice_settings_page.dart
-index 28978c91..83b91b75 100644
+index 28978c91..d14fe434 100644
 --- a/app/lib/ui/settings/voice_settings_page.dart
 +++ b/app/lib/ui/settings/voice_settings_page.dart
 @@ -4,10 +4,11 @@ import 'package:flutter/material.dart';
@@ -27642,19 +27652,45 @@ index 28978c91..83b91b75 100644
  import '../shell/page_frame.dart';
  import '../theme/app_icons.dart';
  import '../theme/theme.dart';
-@@ -122,7 +121,10 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
+@@ -117,22 +116,47 @@ class VoiceSettingsPage extends ConsumerStatefulWidget {
+ }
+ 
+ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
++  ScaffoldFeatureController<SnackBar, SnackBarClosedReason>? _remoteSnack;
++
++  void _closeRemoteSnack() {
++    final snack = _remoteSnack;
++    _remoteSnack = null;
++    if (snack == null) return;
++    try {
++      snack.close();
++    } catch (_) {}
++  }
++
+   @override
+   void initState() {
      super.initState();
      // What is on disk may have changed since the controller last looked.
      WidgetsBinding.instance.addPostFrameCallback((_) {
 -      if (mounted && ref.read(activeHostProvider).kind != HostKind.relay) {
 +      if (!mounted) return;
++      // Dismiss any stale voice error SnackBar carried over from the chat screen.
++      ScaffoldMessenger.maybeOf(context)?.hideCurrentSnackBar();
 +      final kind = ref.read(activeHostProvider).kind;
 +      final remoteOnly = ref.read(deepClubAccountProvider).remoteOnly;
 +      if (kind != HostKind.relay && kind != HostKind.gateway && !remoteOnly) {
          unawaited(ref.read(voiceModelProvider.notifier).refresh());
        }
      });
-@@ -132,7 +134,10 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
+   }
+ 
++  @override
++  void dispose() {
++    _closeRemoteSnack();
++    super.dispose();
++  }
++
+   @override
    Widget build(BuildContext context) {
      final l10n = context.l10n;
      final harmonyLocal = ref.watch(harmonyLocalVoiceProvider);
@@ -27666,7 +27702,7 @@ index 28978c91..83b91b75 100644
      final host = remote ? ref.watch(activeConnectionProvider).asData?.value : null;
      final stored = ref.watch(voiceSettingsProvider);
      final settings = ref.read(voiceSettingsProvider.notifier);
-@@ -140,33 +145,15 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
+@@ -140,33 +164,15 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
      final ready = catalog?.selected?.usable == true;
      final selected = remote && stored == VoiceMode.engine && (host == null || !settings.allowsRemote(host.client))
          ? null
@@ -27701,7 +27737,7 @@ index 28978c91..83b91b75 100644
          SettingsSection(
            title: l10n.voiceModeSection,
            footer: harmonyLocal ? Text(l10n.harmonyVoiceLocalLine, key: const ValueKey('voice-local-line')) : null,
-@@ -175,32 +162,41 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
+@@ -175,32 +181,53 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
                SettingsTile(title: voiceModeLabel(l10n, VoiceMode.system), subtitle: l10n.iosVoiceSystemHint),
              if (!wordsForIos)
                for (final mode in VoiceMode.values)
@@ -27751,10 +27787,22 @@ index 28978c91..83b91b75 100644
 +                          child: Icon(selected == mode ? AppIcons.radioOn : AppIcons.radioOff, size: 24),
 +                        ),
 +                        onTap: remote && mode == VoiceMode.engine && !ready
-+                            ? () => ScaffoldMessenger.maybeOf(context)
-+                                ?..hideCurrentSnackBar()
-+                                ..showSnackBar(SnackBar(content: Text(l10n.voiceRemoteNotReady)))
++                            ? () {
++                                final messenger = ScaffoldMessenger.maybeOf(context);
++                                if (messenger == null) return;
++                                messenger.removeCurrentSnackBar();
++                                final controller = messenger.showSnackBar(
++                                  SnackBar(content: Text(l10n.voiceRemoteNotReady)),
++                                );
++                                _remoteSnack = controller;
++                                unawaited(
++                                  controller.closed.whenComplete(() {
++                                    if (identical(_remoteSnack, controller)) _remoteSnack = null;
++                                  }),
++                                );
++                              }
 +                            : () {
++                                _closeRemoteSnack();
 +                                ScaffoldMessenger.maybeOf(context)?.hideCurrentSnackBar();
 +                                unawaited(settings.setMode(mode, remote: host?.client));
 +                              },
@@ -27765,7 +27813,7 @@ index 28978c91..83b91b75 100644
                      ),
                    ),
            ],
-@@ -208,78 +204,12 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
+@@ -208,78 +235,12 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
          if (!wordsForIos && selected == VoiceMode.cloud) const _CloudAsrForm(),
          if (remote)
            RemoteSpeechSettings(key: ObjectKey(host?.client), host: host)
@@ -27845,15 +27893,16 @@ index 28978c91..83b91b75 100644
        ],
      );
    }
-@@ -335,6 +265,7 @@ class _CloudAsrFormState extends ConsumerState<_CloudAsrForm> {
+@@ -335,6 +296,8 @@ class _CloudAsrFormState extends ConsumerState<_CloudAsrForm> {
  
    void _edited() {
      if (!_filled) return;
++    ScaffoldMessenger.maybeOf(context)?.hideCurrentSnackBar();
 +    setState(() {});
      _save?.cancel();
      _save = Timer(const Duration(milliseconds: 400), () => unawaited(_store.update(_typed)));
    }
-@@ -342,11 +273,29 @@ class _CloudAsrFormState extends ConsumerState<_CloudAsrForm> {
+@@ -342,11 +305,29 @@ class _CloudAsrFormState extends ConsumerState<_CloudAsrForm> {
    @override
    Widget build(BuildContext context) {
      final l10n = context.l10n;
@@ -27883,7 +27932,7 @@ index 28978c91..83b91b75 100644
        obscureText: secret && _obscure,
        obscuringCharacter: '•',
        autocorrect: false,
-@@ -367,7 +316,21 @@ class _CloudAsrFormState extends ConsumerState<_CloudAsrForm> {
+@@ -367,7 +348,21 @@ class _CloudAsrFormState extends ConsumerState<_CloudAsrForm> {
      return SettingsSection(
        key: const ValueKey('voice-cloud-form'),
        title: l10n.voiceCloudSection,
@@ -27906,7 +27955,7 @@ index 28978c91..83b91b75 100644
        children: [
          FormFieldGroup(
            children: [
-@@ -453,7 +416,14 @@ class VoiceModelCard extends ConsumerWidget {
+@@ -453,7 +448,14 @@ class VoiceModelCard extends ConsumerWidget {
        VoiceModelStatus.waiting when model.wanted => [
          secondary(l10n.commonCancel, () => unawaited(controller.cancel()), key: const ValueKey('voice-model-cancel')),
        ],
@@ -27922,7 +27971,7 @@ index 28978c91..83b91b75 100644
          primary(
            partial ? l10n.voiceModelResume : l10n.voiceModelDownload,
            () => unawaited(downloadVoiceModel(context, ref)),
-@@ -494,23 +464,48 @@ class VoiceModelCard extends ConsumerWidget {
+@@ -494,23 +496,48 @@ class VoiceModelCard extends ConsumerWidget {
          crossAxisAlignment: CrossAxisAlignment.stretch,
          mainAxisSize: MainAxisSize.min,
          children: [
@@ -27988,7 +28037,7 @@ index 28978c91..83b91b75 100644
            ),
            if (model.busy) ...[
              const SizedBox(height: 10),
-@@ -776,13 +771,15 @@ class _Actions extends StatelessWidget {
+@@ -776,13 +803,15 @@ class _Actions extends StatelessWidget {
    final List<String> labels;
    final List<Widget> children;
  

@@ -413,7 +413,7 @@
   "app/test/deepclub/ui_capture.dart": "993fc352029714c11e7a2b4be5f2b41b71a3998a97c8bc43d6aa6f8b40e0e20a",
   "app/test/deepclub/ui_fixture.dart": "3844cce631784f455ae24c19fa7d0c32d88cbd4526a3173f52a23441eae64fb4",
   "app/test/deepclub/ui_geometry_test.dart": "ad6bec379748984ab2d5bf33b250e569f474d84b7dc21636fd0da47c02bdbd0e",
-  "app/test/deepclub/voice_cloud_test.dart": "d8364ee5a1cf981e8bc61f2b0bbcf5159b6603781b550ef9a2483565df626aeb",
+  "app/test/deepclub/voice_cloud_test.dart": "2cdca7c0a47477d537c66015b28c5e48f5146740ef3c6d13a47ec3e845a105f7",
   "app/test/deepclub/voice_ui_capture.dart": "1a39fae66e95e851d03f7f56f63384c2dad0021673248443b0f3a922dc42838b",
   "app/test/deepclub_surface/flutter_test_config.dart": "1b5416aab362afedc3b2426059613e6defc63c45f22db94f86124871b8913fb5",
   "app/test/deepclub_surface/local_share_policy_test.dart": "d858ed467d92ddbf9eac81563b7d668fdc3535a27b5abee7365b56a3473a028f",
