@@ -130,12 +130,25 @@ function approvalPrompts(toolName) {
 }
 
 function approvalReason(request, resolvedRefs = []) {
+  const specKey = request.specification;
+  const specLower = specKey?.toLowerCase();
+  const resLower = request.resolution?.toLowerCase();
+  const qualLower = request.quality?.toLowerCase();
+  const secTag = request.seconds !== undefined ? `${request.seconds}s` : undefined;
+  const specRedundant = Boolean(
+    specLower && (
+      specLower === resLower
+      || specLower === qualLower
+      || (resLower && secTag && specLower === `${resLower}-${secTag}`)
+    ),
+  );
   const specParts = [
-    request.specification ? `规格 ${request.specification}` : null,
+    specKey && !specRedundant ? `规格 ${specKey}` : null,
     request.aspect ? `比例 ${request.aspect}` : null,
     request.category === 'image' ? `${request.body.n ?? 1} 张` : null,
+    request.category === 'image' && request.quality ? `清晰度 ${request.quality}` : null,
     request.seconds ? `${request.seconds} 秒` : null,
-    request.resolution && request.resolution !== request.specification ? request.resolution : null,
+    request.category === 'video' && request.resolution ? request.resolution : null,
   ].filter(Boolean);
   const promptPreview = request.body?.prompt
     ? (request.body.prompt.length > 240 ? request.body.prompt.slice(0, 240) + '…' : request.body.prompt)

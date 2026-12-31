@@ -635,6 +635,29 @@ test('phone gallery attachments auto-pickup for edit/video and deepclub_list_med
   assert.ok(vidPost);
   assert.equal(JSON.parse(vidPost.body).images.length, 1);
 
+  // Corrupt local attachment bytes fail cleanly as DEEPCLUB_TOOLS_REFERENCE (never upstream RESPONSE).
+  const corruptId = 'sha256:' + 'd'.repeat(64);
+  const prevAttachments = h.ctx.attachments;
+  h.ctx.attachments = {
+    readImage: async ref => (ref.attachmentId === corruptId
+      ? { data: Buffer.from('NOT_A_VALID_IMAGE_HEADER'), mimeType: 'image/jpeg' }
+      : prevAttachments.readImage(ref)),
+  };
+  h.session.append('user/message', {
+    role: 'user',
+    id: 'msg-corrupt-1',
+    source: { kind: 'user' },
+    content: [
+      { type: 'text', text: '把这张损坏图片修一下' },
+      { type: 'image', attachment: { attachmentId: corruptId, mediaType: 'image/jpeg', bytes: 24, name: 'corrupt.jpg' } },
+    ],
+  }, { surfaceOp: 'append' });
+  await assert.rejects(
+    h.invoke('deepclub_edit_image', { model: 'fixture-image', prompt: 'fix', references: [corruptId] }),
+    isCode('reference'),
+  );
+  h.ctx.attachments = prevAttachments;
+
   // Foreign attachment ID not present in this session must fail before HTTP.
   await assert.rejects(
     h.invoke('deepclub_edit_image', { model: 'fixture-image', prompt: 'steal', references: [foreignId] }),

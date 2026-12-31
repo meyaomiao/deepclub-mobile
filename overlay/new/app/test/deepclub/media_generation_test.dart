@@ -2,11 +2,14 @@ import 'package:dsh_app/deepclub/account_state.dart';
 import 'package:dsh_app/deepclub/agent_config.dart';
 import 'package:dsh_app/deepclub/media_catalog.dart';
 import 'package:dsh_app/l10n/l10n.dart';
+import 'package:dsh_app/media/media_format.dart';
+import 'package:dsh_app/state/chat_state.dart';
 import 'package:dsh_app/state/hosts_state.dart';
 import 'package:dsh_app/state/media_generation.dart';
 import 'package:dsh_app/ui/chat/chat_screen.dart';
 import 'package:dsh_app/ui/chat/media/generate_mode.dart';
 import 'package:dsh_app/ui/chat/media/generate_sheet.dart';
+import 'package:dsh_app/ui/chat/media/media_card.dart';
 import 'package:dsh_app/ui/chat/tool_view.dart';
 import 'package:dsh_app/ui/common/tool_glyph.dart';
 import 'package:dsh_app/ui/theme/app_icons.dart';
@@ -596,6 +599,95 @@ void main() {
       );
       expect(view.verb, '生成图像');
       expect(view.summary, 'gpt-image-2 · 日落海边灯塔');
+
+      final listModelsView = ToolView.of(
+        ToolChatItem(
+          seq: 2,
+          callId: 'c2',
+          name: 'deepclub_list_media_models',
+          arguments: '{"tool":"deepclub_generate_image","model":"gpt-image-2"}',
+          status: ToolStatus.succeeded,
+        ),
+      );
+      expect(listModelsView.verb, '查看可用创作模型');
+      expect(listModelsView.summary, '生成图像 · gpt-image-2');
+    });
+
+    test('QA regressions: approval singleQuestion exclusion, imageMask frameLabels, and mixed-aspect grid', () {
+      final approvalReq = UserQuestionRequest(
+        eventId: 'ev-1',
+        sessionId: 's1',
+        questions: const [
+          UserQuestion(
+            id: 'deepclub-media-approval',
+            header: '费用确认',
+            question: '确认提交？',
+            options: [QuestionOption('允许本次生成', null), QuestionOption('拒绝', null)],
+            intent: {'kind': 'approval', 'approve': '允许本次生成', 'reject': '拒绝'},
+          ),
+        ],
+      );
+      expect(ChatState(questions: [approvalReq]).singleQuestion, isNull);
+
+      const singleFrameModel = MediaModel(
+        id: 'Muse-Video',
+        label: 'Muse Video',
+        kind: GenerateKind.video,
+        maxRefs: 1,
+        firstFrame: true,
+        lastFrame: false,
+      );
+      final mixedLabels = frameLabels(
+        GenerateParams.video,
+        singleFrameModel,
+        3,
+        imageMask: const [false, true, true],
+      );
+      expect(mixedLabels[0], isNull);
+      expect(mixedLabels[1]!.text, '首帧');
+      expect(mixedLabels[1]!.dimmed, isFalse);
+      expect(mixedLabels[2]!.text, '尾帧');
+      expect(mixedLabels[2]!.dimmed, isTrue);
+
+      const textOnlyVideo = MediaModel(
+        id: 'text-only',
+        label: 'Text Only',
+        kind: GenerateKind.video,
+        maxRefs: 0,
+        firstFrame: false,
+        lastFrame: false,
+      );
+      final dimmedFirst = frameLabels(GenerateParams.video, textOnlyVideo, 1, imageMask: const [true]);
+      expect(dimmedFirst.single!.dimmed, isTrue);
+
+      final mixedMeta = MediaMeta.fromJson({
+        'v': 1,
+        'rid': 'm_mixed',
+        'kind': 'image',
+        'status': 'done',
+        'request': {'aspect': '1:1', 'n': 2},
+        'items': [
+          {'path': '/w/a.png', 'mime': 'image/png', 'width': 240, 'height': 600},
+          {'path': '/w/b.png', 'mime': 'image/png', 'width': 720, 'height': 240},
+        ],
+      })!;
+      expect(mediaAspectOf(mixedMeta), 1.0);
+    });
+
+    testWidgets('balance-insufficient MediaCard exposes DeepClub account action', (tester) async {
+      usePhoneView(tester);
+      final meta = MediaMeta.fromJson({
+        'v': 1,
+        'rid': 'm_bal',
+        'kind': 'image',
+        'status': 'failed',
+        'items': <Object?>[],
+        'request': {'provider': 'deepclub', 'n': 1},
+        'error': {'code': 'balance', 'message': 'Insufficient balance'},
+      })!;
+      await tester.pumpWidget(testApp(Scaffold(body: MediaCard(meta: meta))));
+      expect(find.text(appL10n.mediaErrorBalance), findsOneWidget);
+      expect(find.text(appL10n.deepClubAccount), findsOneWidget);
     });
   });
 }

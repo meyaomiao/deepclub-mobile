@@ -4755,14 +4755,14 @@ index 855f4e36..e9fd8517 100644
    "workshopUpdateTo": "Update to {version}",
    "workshopInstalledWithdrawn": "The version you installed has been withdrawn. It still works; update if a newer version is listed, otherwise consider removing it.",
 diff --git a/app/lib/l10n/app_es.arb b/app/lib/l10n/app_es.arb
-index e654d972..a0cd5cb6 100644
+index e654d972..df0ace1b 100644
 --- a/app/lib/l10n/app_es.arb
 +++ b/app/lib/l10n/app_es.arb
 @@ -3412,6 +3412,140 @@
    "computerPairRelayCrossNetHint": "Conecta directamente en la misma LAN y cambia automáticamente a tu relevo cifrado propio fuera de casa.",
    "computerSectionLanOnlyFooter": "Los ordenadores marcados como Solo LAN requieren el mismo Wi-Fi que este teléfono. Para acceso remoto, activa el relevo propio (sin inicio de sesión) o DSH Remote en Dispositivos del ordenador, o edita el relevo a la derecha.",
    "computerPairedLanOnlyNotice": "Conectado a «{name}» (solo LAN) · Activa el relevo propio o DSH Remote en el ordenador para acceso remoto",
-+  "deepClubAccount": "DeepClub account",
++  "deepClubAccount": "Cuenta de DeepClub",
 +  "deepClubAnnouncement": "Announcement",
 +  "deepClubLoginTitle": "Sign in to DeepClub",
 +  "deepClubLoginDescription": "Sign in to configure models and tools automatically.",
@@ -4917,14 +4917,14 @@ index e654d972..a0cd5cb6 100644
    "usageStatsSection": "Mejorar DSH Go",
    "usageStatsFooter": "Solo registra recuentos de funciones, consumo de tokens e información de dispositivo/versión; sin chats, tarjetas, archivos ni cuentas. No controla las estadísticas de Google ML Kit SDK.",
 diff --git a/app/lib/l10n/app_ja.arb b/app/lib/l10n/app_ja.arb
-index 0c22e2de..5a19d333 100644
+index 0c22e2de..ea4257f3 100644
 --- a/app/lib/l10n/app_ja.arb
 +++ b/app/lib/l10n/app_ja.arb
 @@ -3412,6 +3412,140 @@
    "computerPairRelayCrossNetHint": "同一 LAN では直接接続し、外出時は自動で暗号化セルフホストリレーに切り替わります。",
    "computerSectionLanOnlyFooter": "「LAN のみ」のパソコンはスマホと同じ Wi-Fi が必要です。外出先から接続するには PC の「デバイス」でセルフホストリレー（ログイン不要）または DSH Remote を有効にするか、右側の設定からリレー URL を追加してください。",
    "computerPairedLanOnlyNotice": "「{name}」に接続しました（LAN のみ）· 外出先からの接続は PC でセルフホストリレーまたは DSH Remote を有効にしてください",
-+  "deepClubAccount": "DeepClub account",
++  "deepClubAccount": "DeepClub アカウント",
 +  "deepClubAnnouncement": "Announcement",
 +  "deepClubLoginTitle": "Sign in to DeepClub",
 +  "deepClubLoginDescription": "Sign in to configure models and tools automatically.",
@@ -5079,14 +5079,14 @@ index 0c22e2de..5a19d333 100644
    "usageStatsSection": "DSH Goの改善に協力",
    "usageStatsFooter": "DSH Goの機能利用回数、トークン使用量、端末・バージョン情報のみを集計します。チャット内容、キャラクターカード、ファイル、アカウント情報は含まれません。Google ML Kit SDKの計測には影響しません。",
 diff --git a/app/lib/l10n/app_ko.arb b/app/lib/l10n/app_ko.arb
-index 87d872dc..d3a977b9 100644
+index 87d872dc..9c7433d1 100644
 --- a/app/lib/l10n/app_ko.arb
 +++ b/app/lib/l10n/app_ko.arb
 @@ -3412,6 +3412,140 @@
    "computerPairRelayCrossNetHint": "같은 LAN에서는 직접 연결되고, 외부 네트워크에서는 암호화된 자체 릴레이로 자동 전환됩니다.",
    "computerSectionLanOnlyFooter": "‘LAN 전용’ 컴퓨터는 휴대폰과 같은 Wi-Fi가 필요합니다. 외부에서 접속하려면 PC의 ‘기기’에서 자체 릴레이(로그인 불필요)나 DSH Remote를 켜거나 오른쪽 설정에서 릴레이 주소를 입력하세요.",
    "computerPairedLanOnlyNotice": "‘{name}’ 연결됨(LAN 전용) · 외부 접속은 PC에서 자체 릴레이 또는 DSH Remote를 켜세요",
-+  "deepClubAccount": "DeepClub account",
++  "deepClubAccount": "DeepClub 계정",
 +  "deepClubAnnouncement": "Announcement",
 +  "deepClubLoginTitle": "Sign in to DeepClub",
 +  "deepClubLoginDescription": "Sign in to configure models and tools automatically.",
@@ -5241,14 +5241,14 @@ index 87d872dc..d3a977b9 100644
    "usageStatsSection": "DSH Go 개선",
    "usageStatsFooter": "기능 사용 횟수, 토큰 사용량, 기기/버전 정보만 집계하며 대화, 캐릭터 카드, 파일, 계정은 포함되지 않아요. Google ML Kit SDK 통계에는 영향을 주지 않아요.",
 diff --git a/app/lib/l10n/app_ru.arb b/app/lib/l10n/app_ru.arb
-index 05cc0a26..648b7b4d 100644
+index 05cc0a26..aa1b5eba 100644
 --- a/app/lib/l10n/app_ru.arb
 +++ b/app/lib/l10n/app_ru.arb
 @@ -3412,6 +3412,140 @@
    "computerPairRelayCrossNetHint": "В одной LAN подключается напрямую, а вне дома автоматически переходит на зашифрованный свой ретранслятор.",
    "computerSectionLanOnlyFooter": "Компьютерам с пометкой «Только LAN» нужна та же сеть Wi-Fi. Для доступа извне включите «Свой ретранслятор» (без входа) или DSH Remote в «Устройствах» на компьютере либо укажите адрес ретранслятора справа.",
    "computerPairedLanOnlyNotice": "Подключено к «{name}» (только LAN) · Для доступа извне включите свой ретранслятор или DSH Remote на компьютере",
-+  "deepClubAccount": "DeepClub account",
++  "deepClubAccount": "Аккаунт DeepClub",
 +  "deepClubAnnouncement": "Announcement",
 +  "deepClubLoginTitle": "Sign in to DeepClub",
 +  "deepClubLoginDescription": "Sign in to configure models and tools automatically.",
@@ -9855,7 +9855,7 @@ index 8eba446b..e6df6a5a 100644
  
    @override
 diff --git a/app/lib/l10n/gen/app_localizations_es.dart b/app/lib/l10n/gen/app_localizations_es.dart
-index b0ba33ba..b070cb7f 100644
+index b0ba33ba..7205e972 100644
 --- a/app/lib/l10n/gen/app_localizations_es.dart
 +++ b/app/lib/l10n/gen/app_localizations_es.dart
 @@ -11870,6 +11870,449 @@ class L10nEs extends L10n {
@@ -9863,7 +9863,7 @@ index b0ba33ba..b070cb7f 100644
    }
  
 +  @override
-+  String get deepClubAccount => 'DeepClub account';
++  String get deepClubAccount => 'Cuenta de DeepClub';
 +
 +  @override
 +  String get deepClubAnnouncement => 'Announcement';
@@ -10334,7 +10334,7 @@ index b0ba33ba..b070cb7f 100644
    String get usageStatsTitle => 'Enviar estadísticas anónimas de uso';
  
 diff --git a/app/lib/l10n/gen/app_localizations_ja.dart b/app/lib/l10n/gen/app_localizations_ja.dart
-index 807b0918..a7afd944 100644
+index 807b0918..a962bdb8 100644
 --- a/app/lib/l10n/gen/app_localizations_ja.dart
 +++ b/app/lib/l10n/gen/app_localizations_ja.dart
 @@ -11210,6 +11210,447 @@ class L10nJa extends L10n {
@@ -10342,7 +10342,7 @@ index 807b0918..a7afd944 100644
    }
  
 +  @override
-+  String get deepClubAccount => 'DeepClub account';
++  String get deepClubAccount => 'DeepClub アカウント';
 +
 +  @override
 +  String get deepClubAnnouncement => 'Announcement';
@@ -10811,7 +10811,7 @@ index 807b0918..a7afd944 100644
    String get usageStatsTitle => '匿名の利用統計を送信';
  
 diff --git a/app/lib/l10n/gen/app_localizations_ko.dart b/app/lib/l10n/gen/app_localizations_ko.dart
-index 19deef99..5c3a61f1 100644
+index 19deef99..641c456e 100644
 --- a/app/lib/l10n/gen/app_localizations_ko.dart
 +++ b/app/lib/l10n/gen/app_localizations_ko.dart
 @@ -11236,6 +11236,447 @@ class L10nKo extends L10n {
@@ -10819,7 +10819,7 @@ index 19deef99..5c3a61f1 100644
    }
  
 +  @override
-+  String get deepClubAccount => 'DeepClub account';
++  String get deepClubAccount => 'DeepClub 계정';
 +
 +  @override
 +  String get deepClubAnnouncement => 'Announcement';
@@ -11288,7 +11288,7 @@ index 19deef99..5c3a61f1 100644
    String get usageStatsTitle => '익명 사용 통계 보내기';
  
 diff --git a/app/lib/l10n/gen/app_localizations_ru.dart b/app/lib/l10n/gen/app_localizations_ru.dart
-index 46f1d2ce..ccfd6c2c 100644
+index 46f1d2ce..8f0cfaf8 100644
 --- a/app/lib/l10n/gen/app_localizations_ru.dart
 +++ b/app/lib/l10n/gen/app_localizations_ru.dart
 @@ -12212,6 +12212,449 @@ class L10nRu extends L10n {
@@ -11296,7 +11296,7 @@ index 46f1d2ce..ccfd6c2c 100644
    }
  
 +  @override
-+  String get deepClubAccount => 'DeepClub account';
++  String get deepClubAccount => 'Аккаунт DeepClub';
 +
 +  @override
 +  String get deepClubAnnouncement => 'Announcement';
@@ -15321,6 +15321,38 @@ index 16e604aa..b38a642c 100644
 -  });
 +  WidgetsBinding.instance.addPostFrameCallback((_) => runWarmup());
  }
+diff --git a/app/lib/media/media_format.dart b/app/lib/media/media_format.dart
+index 291f8782..2a15c75c 100644
+--- a/app/lib/media/media_format.dart
++++ b/app/lib/media/media_format.dart
+@@ -6,12 +6,23 @@ import 'package:dsh_client/dsh_client.dart';
+ import '../l10n/l10n.dart';
+ import 'generate_header.dart';
+ 
+-/// The batch's width / height: the first item's when known, else the
+-/// requested aspect, else square.
++/// The batch's width / height: the first item's when known (or the requested
++/// aspect / square when a multi-image batch mixes extreme heterogeneous
++/// aspects so 2×2 grids don't collapse and over-crop), else requested aspect,
++/// else square.
+ double mediaAspectOf(MediaMeta meta) {
+-  for (final item in meta.items) {
+-    if (item.aspect case final a? when a > 0) return a;
++  final aspects = [
++    for (final item in meta.items)
++      if (item.aspect case final a? when a > 0) a,
++  ];
++  if (aspects.length > 1) {
++    final minA = aspects.reduce((a, b) => a < b ? a : b);
++    final maxA = aspects.reduce((a, b) => a > b ? a : b);
++    if (maxA / minA > 1.35) {
++      return (meta.request.ratio ?? 1.0).clamp(0.75, 1.5);
++    }
+   }
++  if (aspects.isNotEmpty) return aspects.first;
+   return meta.request.ratio ?? (meta.kind == MediaKind.video ? 16 / 9 : 1);
+ }
+ 
 diff --git a/app/lib/share_code/conversation_html.dart b/app/lib/share_code/conversation_html.dart
 index 6ee8e146..f00e6f60 100644
 --- a/app/lib/share_code/conversation_html.dart
@@ -16299,6 +16331,30 @@ index 64ef3cdc..55e6c306 100644
        requestFullMetadata: false,
      );
      if (x == null) return null;
+diff --git a/app/lib/state/chat_state.dart b/app/lib/state/chat_state.dart
+index c58a2786..09c4c5f3 100644
+--- a/app/lib/state/chat_state.dart
++++ b/app/lib/state/chat_state.dart
+@@ -405,10 +405,16 @@ class ChatState {
+   /// The first approval waiting on the person (auto-allowed ones run).
+   ApprovalRequest? get openApproval => approvals.where((a) => !autoAnswered.contains(a.eventId)).firstOrNull;
+ 
+-  /// The open question when exactly one request asks exactly one: what is
+-  /// typed in the composer answers it.
++  /// The open question when exactly one request asks exactly one free-text
++  /// question: what is typed in the composer answers it. Choice-only approval
++  /// and schedule-authorization cards are excluded so typed text never cancels
++  /// an explicit approval card.
+   UserQuestionRequest? get singleQuestion => switch (questions) {
+-    [final request] when request.questions.length == 1 => request,
++    [final request]
++        when request.questions.length == 1 &&
++            request.questions.single.intent?['kind'] != 'approval' &&
++            request.raw['purpose'] != 'schedule-authorization' =>
++      request,
+     _ => null,
+   };
+ 
 diff --git a/app/lib/state/community_state.dart b/app/lib/state/community_state.dart
 index 4870051d..91aa781a 100644
 --- a/app/lib/state/community_state.dart
@@ -17010,8 +17066,26 @@ index 235664a0..7c7b0b68 100644
        ],
      );
    }
+diff --git a/app/lib/ui/chat/agent_chat_screen.dart b/app/lib/ui/chat/agent_chat_screen.dart
+index 98c736b6..210f29cb 100644
+--- a/app/lib/ui/chat/agent_chat_screen.dart
++++ b/app/lib/ui/chat/agent_chat_screen.dart
+@@ -409,7 +409,12 @@ class _AgentChatScreenState extends ConsumerState<AgentChatScreen> with WidgetsB
+   /// One open question that typed text can answer (not a plan to approve or
+   /// a sign-in step), and nothing else waiting: as DSH's composer answers it.
+   static UserQuestionRequest? _composerQuestion(AgentChatView view) => switch (view.questions) {
+-    [final request] when request.questions.length == 1 && !request.isPlanReview && !request.isSignIn =>
++    [final request]
++        when request.questions.length == 1 &&
++            !request.isPlanReview &&
++            !request.isSignIn &&
++            request.questions.single.intent?['kind'] != 'approval' &&
++            request.raw['purpose'] != 'schedule-authorization' =>
+       view.approvals.isEmpty ? request : null,
+     _ => null,
+   };
 diff --git a/app/lib/ui/chat/chat_header.dart b/app/lib/ui/chat/chat_header.dart
-index 4ff8b03c..530e83cf 100644
+index 4ff8b03c..402d823b 100644
 --- a/app/lib/ui/chat/chat_header.dart
 +++ b/app/lib/ui/chat/chat_header.dart
 @@ -63,6 +63,7 @@ class ChatHeader extends ConsumerStatefulWidget {
@@ -17033,7 +17107,23 @@ index 4ff8b03c..530e83cf 100644
    final VoidCallback? onOpenDrawer;
  
    /// Set when the chat was opened over another page: 「‹」 back to it.
-@@ -360,6 +365,7 @@ class _ChatHeaderState extends ConsumerState<ChatHeader> {
+@@ -167,6 +172,7 @@ class _ChatHeaderState extends ConsumerState<ChatHeader> {
+     final titleStyle = baseTitleStyle == null ? null : themeStyle.headerTitleTextStyle(baseTitleStyle);
+     final statusStyle = theme.textTheme.labelSmall?.copyWith(fontSize: 11, height: 1.25);
+     final titleFloor = _titleFloor(context, statusStyle);
++    final readableChipWidth = ModelChip.compactWidth + 5 + MediaQuery.textScalerOf(context).scale(13) * 4.5;
+     // The schedule clock widens the pill by this much over its plain right
+     // padding, while the bar can afford it (see [_HeaderRow]).
+     final scheduled = widget.dshSession && ref.watch(headerSchedulesProvider.select((s) => s.shown));
+@@ -244,6 +250,7 @@ class _ChatHeaderState extends ConsumerState<ChatHeader> {
+               child: _HeaderRow(
+                 titleFloor: titleFloor,
+                 clockExtra: clockExtra,
++                readableChipWidth: widget.trailingAccessory != null ? readableChipWidth : 0,
+                 children: [
+                   // A subagent conversation shows 「‹ 上级对话」 here.
+                   HeaderLeadSlot(
+@@ -360,6 +367,7 @@ class _ChatHeaderState extends ConsumerState<ChatHeader> {
                        final trailing? => Flexible(child: _ChipSlot(child: trailing)),
                        null => null,
                      },
@@ -17041,8 +17131,84 @@ index 4ff8b03c..530e83cf 100644
                    ),
                    // 语音通话, then 新对话: it mirrors the menu key and is gone on
                    // the new-chat screen. On a wide window the key that unfolds
+@@ -564,22 +572,32 @@ class _RenderDesktopHeaderPadding extends RenderShiftedBox {
+ /// The title pill sits 8 after the left key; the trailing pieces end at the
+ /// 新对话 key (they carry their own 8s); everything centred on one line.
+ class _HeaderRow extends MultiChildRenderObjectWidget {
+-  const _HeaderRow({required this.titleFloor, required this.clockExtra, required super.children})
+-    : assert(children.length == 4);
++  const _HeaderRow({
++    required this.titleFloor,
++    required this.clockExtra,
++    required this.readableChipWidth,
++    required super.children,
++  }) : assert(children.length == 4);
+ 
+   final double titleFloor;
+ 
+   /// How much the schedule clock widens the title pill; 0 without one.
+   final double clockExtra;
+ 
++  /// Minimum width reserved for [ModelChip] to keep a readable model label
++  /// when a trailing accessory (e.g. route-tier pill) also shares the header.
++  final double readableChipWidth;
++
+   @override
+-  RenderObject createRenderObject(BuildContext context) => _RenderHeaderRow(titleFloor, clockExtra);
++  RenderObject createRenderObject(BuildContext context) =>
++      _RenderHeaderRow(titleFloor, clockExtra, readableChipWidth);
+ 
+   @override
+   void updateRenderObject(BuildContext context, _RenderHeaderRow renderObject) {
+     renderObject
+       ..titleFloor = titleFloor
+-      ..clockExtra = clockExtra;
++      ..clockExtra = clockExtra
++      ..readableChipWidth = readableChipWidth;
+   }
+ }
+ 
+@@ -589,7 +607,7 @@ class _RenderHeaderRow extends RenderBox
+     with
+         ContainerRenderObjectMixin<RenderBox, _HeaderRowParentData>,
+         RenderBoxContainerDefaultsMixin<RenderBox, _HeaderRowParentData> {
+-  _RenderHeaderRow(this._titleFloor, this._clockExtra);
++  _RenderHeaderRow(this._titleFloor, this._clockExtra, this._readableChipWidth);
+ 
+   static const _gap = HeaderTrailingSlot.gap;
+ 
+@@ -607,6 +625,13 @@ class _RenderHeaderRow extends RenderBox
+     markNeedsLayout();
+   }
+ 
++  double _readableChipWidth;
++  set readableChipWidth(double value) {
++    if (value == _readableChipWidth) return;
++    _readableChipWidth = value;
++    markNeedsLayout();
++  }
++
+   @override
+   void setupParentData(RenderBox child) {
+     if (child.parentData is! _HeaderRowParentData) {
+@@ -679,7 +704,14 @@ class _RenderHeaderRow extends RenderBox
+       // with the chip down to ✦ ⌄.
+       final clock = _clockExtra > 0 && plainFloor + _clockExtra <= room - compact;
+       final whole = clock ? titleWhole : plainWhole;
+-      final floor = clock ? plainFloor + _clockExtra : plainFloor;
++      var floor = clock ? plainFloor + _clockExtra : plainFloor;
++      if (_readableChipWidth > 0 && others > _gap) {
++        final readable = math.min(chip.getMinIntrinsicWidth(height), _readableChipWidth);
++        if (floor + others + readable > room) {
++          final tightFloor = math.min(floor, 88.0);
++          floor = math.max(tightFloor, room - others - readable);
++        }
++      }
+       final share = math.min(math.max(floor, math.min(whole, room - named)), math.max(0.0, room - compact));
+       trailingMax = room - share;
+     }
 diff --git a/app/lib/ui/chat/chat_screen.dart b/app/lib/ui/chat/chat_screen.dart
-index d6022950..3129f694 100644
+index d6022950..fb44653c 100644
 --- a/app/lib/ui/chat/chat_screen.dart
 +++ b/app/lib/ui/chat/chat_screen.dart
 @@ -16,29 +16,25 @@ import '../agents/header_agents.dart' show HeaderBack;
@@ -17246,28 +17412,40 @@ index d6022950..3129f694 100644
        if (!ownsCreation() || _draftKey != sessionId || ref.read(currentSessionProvider) != sessionId) return null;
        return sessionId;
      } finally {
-@@ -801,9 +742,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -800,10 +741,16 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+     if (_mentions.pickHighlighted()) return;
      final typed = _input.text.trim();
      final drafts = _drafts;
-     if ((typed.isEmpty && drafts.isEmpty) || _creating != null || _syncWait != null) return;
+-    if ((typed.isEmpty && drafts.isEmpty) || _creating != null || _syncWait != null) return;
 -    // Generation mode: an ordinary message whose first line is the
 -    // parameter header (media-generation §8, revision of 2026-10-28).
 -    final generate = ref.read(generateModeProvider).byKey[_draftKey];
++    if (_creating != null || _syncWait != null) return;
 +    // Generation mode: an ordinary message whose first line is the parameter
 +    // header (HEADER-V1). Only active when this host can generate.
 +    final generate = _generationOn ? ref.read(generateModeProvider).byKey[_draftKey] : null;
++    if (typed.isEmpty && drafts.isEmpty) {
++      if (generate != null && _input.text.isNotEmpty) {
++        _composerToast(appL10n.mediaNoDescription);
++      }
++      return;
++    }
      if (generate != null && !_generateReady(generate, typed, drafts)) return;
      final client = ref.read(activeConnectionProvider).value?.client;
      if (client == null) return;
-@@ -813,7 +754,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -813,10 +760,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
      // 引用追问: the passage above the composer goes in front, as a quote.
      final quote = ref.read(composerQuoteProvider)[_draftKey];
      final asked = quote == null ? typed : withQuote(quote, typed);
 -    // The header grammar refuses what it can't carry (§4.6.4): nothing goes.
      final written = generate?.tryMessage(asked);
      if (written != null && written.text == null) {
-       _toast(switch (written.code) {
-@@ -919,8 +859,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+-      _toast(switch (written.code) {
++      _composerToast(switch (written.code) {
+         GenerateHeaderCode.missingPrompt => appL10n.mediaNoDescription,
+         GenerateHeaderCode.tooLong => appL10n.mediaDescriptionTooLong,
+         _ => appL10n.mediaErrorGeneric,
+@@ -919,8 +865,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
        ok = await chat.answer(request, [QuestionAnswer(request.questions.single.id, custom: sendText)]);
      } else {
        ok = await _sendVersionPrompt(chat, sessionId, sendText, client, attachments: drafts, mode: mode);
@@ -17276,7 +17454,7 @@ index d6022950..3129f694 100644
      }
      // The send sound once it has really gone: not for a slash command, an @ pick, or a failed send.
      if (ok) Feel.cue(Cue.send);
-@@ -1033,17 +971,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -1033,17 +977,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
      _focus.requestFocus();
    }
  
@@ -17297,7 +17475,7 @@ index d6022950..3129f694 100644
      if (quoteChip && restoreMode && _generationOn) {
        if (GenerateHeader.parse(text) case (:final header, :final description)) {
          _restoreGenerate(header);
-@@ -1261,13 +1193,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -1261,13 +1199,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
          files: canStageFiles(ref.read(activeConnectionProvider).value, ref.read(activeHostProvider)),
          sessionId: sessionId,
          contextUse: (fraction: usage?.contextFraction, used: usage?.contextTokens, window: usage?.contextWindow),
@@ -17313,7 +17491,7 @@ index d6022950..3129f694 100644
        if (choice is ContextChoice) {
          if (sessionId != null && ownsDraft()) _openUsage(sessionId, ref.read(chatProvider(sessionId)).model);
          return;
-@@ -1424,54 +1352,62 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -1424,54 +1358,62 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
    }
  
    // ---------------------------------------------------------------------------
@@ -17398,7 +17576,7 @@ index d6022950..3129f694 100644
    void _whenSettingsRead(VoidCallback then) {
      final key = _draftKey;
      unawaited(
-@@ -1483,26 +1419,17 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -1483,26 +1425,17 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
      );
    }
  
@@ -17430,7 +17608,7 @@ index d6022950..3129f694 100644
    void _exitGenerate() {
      ref.read(generateModeProvider.notifier).set(_draftKey, null);
      setState(() => _editing = false);
-@@ -1523,19 +1450,22 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -1523,43 +1456,45 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
      );
    }
  
@@ -17438,24 +17616,37 @@ index d6022950..3129f694 100644
 +  /// Validates [params], [typed] and [drafts] before sending a generation request.
    bool _generateReady(GenerateParams params, String typed, List<DraftAttachment> drafts) {
      if (typed.isEmpty) {
-       _toast(appL10n.mediaNoDescription);
+-      _toast(appL10n.mediaNoDescription);
++      _composerToast(appL10n.mediaNoDescription);
        return false;
      }
 -    // A model this host can't pin to one service is never guessed (§4.6.5).
      final model = ref.read(mediaCatalogProvider).resolve(params.model, params.kind)?.model;
      if (model == null) {
-       _toast(appL10n.mediaPickModelFirst);
+-      _toast(appL10n.mediaPickModelFirst);
++      _composerToast(appL10n.mediaPickModelFirst);
        return false;
      }
      final pictures = drafts.where((d) => d.isImage).length;
 +    if (!params.isVideo && pictures > 0 && !model.edit && model.maxRefs == 0) {
-+      _toast(appL10n.deepClubMediaNoEditModel);
++      _composerToast(appL10n.deepClubMediaNoEditModel);
 +      return false;
 +    }
      if (pictures > 0 && model.maxRefs == 0) {
-       _toast(appL10n.mediaNoRefs);
+-      _toast(appL10n.mediaNoRefs);
++      _composerToast(appL10n.mediaNoRefs);
        return false;
-@@ -1551,15 +1481,14 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+     }
+     if (params.isVideo && pictures >= 2 && !model.lastFrame) {
+-      _toast(appL10n.mediaNoLastFrame);
++      _composerToast(appL10n.mediaNoLastFrame);
+       return false;
+     }
+     if (pictures > model.maxRefs) {
+-      _toast(appL10n.mediaRefLimit(model.maxRefs));
++      _composerToast(appL10n.mediaRefLimit(model.maxRefs));
+       return false;
+     }
      return true;
    }
  
@@ -17474,7 +17665,7 @@ index d6022950..3129f694 100644
        final text = catalog.resolve(params.model, params.kind) == null ? null : params.tryMessage(prompt).text;
        if (text != null) {
          Feel.tick();
-@@ -1570,21 +1499,21 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -1570,21 +1505,21 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
      _reviseMedia(meta);
    }
  
@@ -17500,7 +17691,7 @@ index d6022950..3129f694 100644
    Future<void> _reuseMedia(String sessionId, MediaMeta meta, MediaItem item, {required bool video}) async {
      final scope = _draftScope;
      try {
-@@ -1745,51 +1674,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -1745,51 +1680,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
      showUsageSheet(context, sessionId: sessionId, model: model, speed: speedFigure(tracesTokensPerSecond(turns)));
    }
  
@@ -17552,7 +17743,7 @@ index d6022950..3129f694 100644
    /// The stop key; what waits in the inbox goes right away (see
    /// [ChatController.cancel]).
    Future<void> _stop() async {
-@@ -1867,41 +1751,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -1867,41 +1757,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
      };
    }
  
@@ -17594,7 +17785,7 @@ index d6022950..3129f694 100644
    @override
    Widget build(BuildContext context) {
      final l10n = context.l10n;
-@@ -2016,7 +1865,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -2016,7 +1871,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
        if (next != null) scheduleMicrotask(_takeCompose);
      });
      if (sessionId != null) {
@@ -17603,7 +17794,7 @@ index d6022950..3129f694 100644
        ref.listen(chatProvider(sessionId).select((s) => s.running), (previous, running) {
          if (running) {
            _spoken = null;
-@@ -2034,7 +1883,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -2034,7 +1889,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
            // long enough to have looked away from, else barely; a stop was the person's own, felt
            // and heard at the stop key (composer.dart).
            if (ModalRoute.isCurrentOf(context) ?? true) feelTurnEnd(end, last?.duration);
@@ -17611,7 +17802,7 @@ index d6022950..3129f694 100644
          }
        });
        // Something waits on the person in the conversation they are looking at (a call's too):
-@@ -2150,18 +1998,17 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -2150,18 +2004,17 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
            ),
          ),
      ];
@@ -17635,7 +17826,7 @@ index d6022950..3129f694 100644
          ref.watch(
            mediaCatalogProvider.select(
              (c) => c.of(GenerateKind.video).any((e) => e.model.firstFrame || e.model.maxRefs > 0),
-@@ -2172,8 +2019,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -2172,8 +2025,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
          : ref.watch(mediaCatalogProvider.select((c) => c.resolve(generate.model, generate.kind)?.model));
      // 引用追问: the passage waiting above this conversation's composer.
      final quote = ref.watch(composerQuoteProvider.select((quotes) => quotes[_draftKey]));
@@ -17645,7 +17836,7 @@ index d6022950..3129f694 100644
      final answerInComposer =
          (chat?.singleQuestion ?? false) && approval == null && _drafts.isEmpty && quote == null && generate == null;
      final modelDefaultWarning = sessionId != null && chat?.error == null && (chat?.defaultModelSaveFailed ?? false);
-@@ -2211,495 +2057,424 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -2211,495 +2063,430 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
          Scaffold(
            backgroundColor: Colors.transparent,
            resizeToAvoidBottomInset: true,
@@ -18292,6 +18483,7 @@ index d6022950..3129f694 100644
 +                      hardwareEnterSends: ref.watch(settingsProvider.select((s) => s.hardwareEnterSends)),
 +                      // The send sound plays from _send, once the message has gone.
 +                      sendSound: false,
++                      allowWhitespaceSend: generate != null,
 +                      controller: _input,
 +                      groupId: _composerGroup,
 +                      // The page's context: Scaffold drops the keyboard inset below.
@@ -18511,7 +18703,12 @@ index d6022950..3129f694 100644
 +                            : ComposerTray(
 +                                items: _drafts,
 +                                onRemove: _removeDraft,
-+                                labels: frameLabels(generate, generateModel, _drafts.length),
++                                labels: frameLabels(
++                                  generate,
++                                  generateModel,
++                                  _drafts.length,
++                                  imageMask: [for (final d in _drafts) d.isImage],
++                                ),
 +                              ),
                        ),
                      ),
@@ -18522,7 +18719,7 @@ index d6022950..3129f694 100644
              ),
            ),
          ),
-@@ -2714,10 +2489,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -2714,10 +2501,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
      return UiTrace(scope: 'chat', child: droppable);
    }
  
@@ -18534,7 +18731,15 @@ index d6022950..3129f694 100644
    Widget? _composerPills(String? sessionId, {required bool autoApprove, GenerateParams? generate, bool risk = true}) {
      final capsule = generate == null
          ? null
-@@ -2730,7 +2502,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -2726,11 +2510,13 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+     if (!risk) {
+       // Beside the activity strip ([_stripRisk]).
+     } else if (sessionId != null && autoApprove) {
+-      pill = AutoApprovePill(onDisable: () => ref.read(chatProvider(sessionId).notifier).setAutoApprove(false));
++      pill = AutoApprovePill(
++        compact: capsule != null,
++        onDisable: () => ref.read(chatProvider(sessionId).notifier).setAutoApprove(false),
++      );
      } else if (sessionId != null) {
        final risky = ref.watch(sessionModesProvider(sessionId).select((m) => m.risky ? m.preset : null));
        if (risky != null) {
@@ -18542,7 +18747,7 @@ index d6022950..3129f694 100644
          pill = PermissionPill(
            preset: risky,
            compact: capsule != null,
-@@ -2864,18 +2635,6 @@ class _ChatComposerHost implements NativeAttachmentComposerHost, NativeBackendCo
+@@ -2864,18 +2650,6 @@ class _ChatComposerHost implements NativeAttachmentComposerHost, NativeBackendCo
    BuildContext? get context => _state.mounted ? _state.context : null;
  }
  
@@ -18561,8 +18766,111 @@ index d6022950..3129f694 100644
  /// Strips outer padding and keyboard viewInsets for [PluginOverlayLayer] inside
  /// its own build scope so [ChatScreen.build] does not subscribe to [MediaQuery.of].
  class _ZeroInsetPluginOverlay extends StatelessWidget {
+diff --git a/app/lib/ui/chat/composer.dart b/app/lib/ui/chat/composer.dart
+index 3cd43988..a7e208d7 100644
+--- a/app/lib/ui/chat/composer.dart
++++ b/app/lib/ui/chat/composer.dart
+@@ -79,6 +79,7 @@ class Composer extends StatefulWidget {
+     this.maxLines = 6,
+     this.hardwareEnterSends = false,
+     this.sendWhenEmpty = false,
++    this.allowWhitespaceSend = false,
+     this.emptySendLabel,
+     this.sendSound = true,
+   }) : assert(!fullscreen || onFullscreenChanged != null);
+@@ -174,6 +175,9 @@ class Composer extends StatefulWidget {
+   /// is drawn quietly then, and labelled [emptySendLabel]; the mic, when
+   /// there is one, still comes first.
+   final bool sendWhenEmpty;
++  /// Keeps the send button active on whitespace-only text so generation mode
++  /// can display its missing-description validation hint instead of ignoring taps.
++  final bool allowWhitespaceSend;
+   final String? emptySendLabel;
+ 
+   /// The send key plays the send sound with its haptic. Off where the page plays it itself, only
+@@ -228,10 +232,14 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
+   bool _pasting = false;
+   // Keep the editor and its input connection when the footer changes the layout.
+   final _fieldKey = GlobalKey();
+-  late final _draftEmpty = ValueNotifier(widget.controller.text.trim().isEmpty);
++  late final _draftEmpty = ValueNotifier(
++    widget.allowWhitespaceSend ? widget.controller.text.isEmpty : widget.controller.text.trim().isEmpty,
++  );
+ 
+   void _draftChanged() {
+-    _draftEmpty.value = widget.controller.text.trimLeft().isEmpty;
++    _draftEmpty.value = widget.allowWhitespaceSend
++        ? widget.controller.text.isEmpty
++        : widget.controller.text.trimLeft().isEmpty;
+     if (!_typing) _syncOpen(fromDraft: true);
+   }
+ 
+@@ -427,7 +435,10 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
+         (widget.hardwareEnterSends && !keys.isShiftPressed && !keys.isAltPressed);
+     if (sendEnter && (key == LogicalKeyboardKey.enter || key == LogicalKeyboardKey.numpadEnter)) {
+       if (event is KeyRepeatEvent) return KeyEventResult.handled;
+-      final draft = widget.controller.text.trim().isNotEmpty || widget.hasAttachments || widget.sendWhenEmpty;
++      final draft =
++          (widget.allowWhitespaceSend ? widget.controller.text.isNotEmpty : widget.controller.text.trim().isNotEmpty) ||
++          widget.hasAttachments ||
++          widget.sendWhenEmpty;
+       final dictating = widget.voice?.active ?? false;
+       if (draft && widget.connected && !widget.busy && !dictating) _send();
+       return KeyEventResult.handled;
+@@ -465,6 +476,8 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
+       oldWidget.controller.removeListener(_draftChanged);
+       widget.controller.addListener(_draftChanged);
+       _draftChanged();
++    } else if (oldWidget.allowWhitespaceSend != widget.allowWhitespaceSend) {
++      _draftChanged();
+     }
+     if (oldWidget.sessionReady != widget.sessionReady ||
+         oldWidget.fullscreen != widget.fullscreen ||
+diff --git a/app/lib/ui/chat/media/generate_mode.dart b/app/lib/ui/chat/media/generate_mode.dart
+index 61fc8ea4..758c4445 100644
+--- a/app/lib/ui/chat/media/generate_mode.dart
++++ b/app/lib/ui/chat/media/generate_mode.dart
+@@ -164,15 +164,28 @@ class FrameLabel extends StatelessWidget {
+   }
+ }
+ 
+-/// The labels a video's tray shows, by position: 首帧, 尾帧, then none.
+-List<FrameLabel?> frameLabels(GenerateParams? params, MediaModel? model, int count) {
++/// The labels a video's tray shows, by picture position: 首帧, 尾帧, then none.
++/// Non-image attachments (when [imageMask] is provided) receive no frame badge,
++/// and frames unsupported by [model] are dimmed.
++List<FrameLabel?> frameLabels(GenerateParams? params, MediaModel? model, int count, {List<bool>? imageMask}) {
+   if (params == null || !params.isVideo) return List.filled(count, null);
+-  return [
+-    for (var i = 0; i < count; i++)
+-      switch (i) {
+-        0 => FrameLabel(text: appL10n.mediaFirstFrame),
+-        1 => FrameLabel(text: appL10n.mediaLastFrame, dimmed: model != null && !model.lastFrame),
+-        _ => null,
+-      },
+-  ];
++  final out = List<FrameLabel?>.filled(count, null);
++  var pictureIndex = 0;
++  for (var i = 0; i < count; i++) {
++    final isImage = imageMask == null || i >= imageMask.length || imageMask[i];
++    if (!isImage) continue;
++    out[i] = switch (pictureIndex) {
++      0 => FrameLabel(
++        text: appL10n.mediaFirstFrame,
++        dimmed: model != null && (!model.firstFrame || model.maxRefs == 0),
++      ),
++      1 => FrameLabel(
++        text: appL10n.mediaLastFrame,
++        dimmed: model != null && (!model.lastFrame || model.maxRefs < 2),
++      ),
++      _ => null,
++    };
++    pictureIndex++;
++  }
++  return out;
+ }
 diff --git a/app/lib/ui/chat/media/generate_sheet.dart b/app/lib/ui/chat/media/generate_sheet.dart
-index 943046dc..a1244acb 100644
+index 943046dc..dd83ff4e 100644
 --- a/app/lib/ui/chat/media/generate_sheet.dart
 +++ b/app/lib/ui/chat/media/generate_sheet.dart
 @@ -1,26 +1,29 @@
@@ -18600,7 +18908,17 @@ index 943046dc..a1244acb 100644
  import '../../theme/app_icons.dart';
  import '../../theme/theme.dart';
  import 'media_format.dart';
-@@ -59,8 +62,11 @@ class GenerateSheetController extends ValueNotifier<GenerateParams> {
+@@ -38,7 +41,8 @@ Future<void> showGenerateSheet(
+       isScrollControlled: true,
+       builder: (sheet) => SafeArea(
+         top: false,
+-        child: SingleChildScrollView(
++        child: ConstrainedBox(
++          constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(sheet).height * 0.85),
+           child: SheetNavigator(root: (_) => GenerateSheet(controller: controller)),
+         ),
+       ),
+@@ -59,8 +63,11 @@ class GenerateSheetController extends ValueNotifier<GenerateParams> {
    final Map<GenerateKind, GenerateParams> _byKind;
  
    /// [next], fitted to what its model allows, applied at once.
@@ -18614,7 +18932,7 @@ index 943046dc..a1244acb 100644
      if (fitted == value) return;
      Feel.tick();
      value = fitted;
-@@ -70,9 +76,9 @@ class GenerateSheetController extends ValueNotifier<GenerateParams> {
+@@ -70,9 +77,9 @@ class GenerateSheetController extends ValueNotifier<GenerateParams> {
  
    /// [kind]'s values: as last left in this sheet, else [start] (on this
    /// host's models).
@@ -18626,7 +18944,7 @@ index 943046dc..a1244acb 100644
    }
  }
  
-@@ -98,40 +104,100 @@ class GenerateSheet extends ConsumerWidget {
+@@ -98,124 +105,395 @@ class GenerateSheet extends ConsumerWidget {
    );
  
    Widget _page(BuildContext context, WidgetRef ref, GenerateParams params) {
@@ -18712,6 +19030,25 @@ index 943046dc..a1244acb 100644
      final qualities = model?.qualities ?? const <String>[];
 -    final durations = (model?.durations ?? const <int>[]).take(3).toList();
 -    final resolutions = (model?.resolutions ?? const <String>[]).where((r) => r != '4k' && r != '2160p').toList();
+-    return Column(
+-      mainAxisSize: MainAxisSize.min,
+-      crossAxisAlignment: CrossAxisAlignment.stretch,
+-      children: [
+-        // [图像 | 视频] only where the host has models of both.
+-        if (catalog.kinds.length == 1)
+-          const SizedBox(height: 4)
+-        else
+-          Padding(
+-            padding: const EdgeInsets.fromLTRB(inset, 4, inset, 12),
+-            child: SegmentedPill<GenerateKind>(
+-              height: 40,
+-              expand: true,
+-              segments: [
+-                PillSegment(GenerateKind.image, l10n.mediaKindImage),
+-                PillSegment(GenerateKind.video, l10n.mediaKindVideo),
+-              ],
+-              selected: params.kind,
+-              onChanged: kind,
 +    final resolutions = deepClubModel != null
 +        ? deepClubModel.resolutions
 +        : (model?.resolutions ?? const <String>[]).where((r) => r != '4k' && r != '2160p').toList();
@@ -18749,87 +19086,131 @@ index 943046dc..a1244acb 100644
 +    String deepClubQualityLabel(String q) =>
 +        RegExp(r'^\d+(?:\.\d+)?[kK]$').hasMatch(q) ? q.toUpperCase() : qualityWord(q);
 +
-     return Column(
-       mainAxisSize: MainAxisSize.min,
-       crossAxisAlignment: CrossAxisAlignment.stretch,
-@@ -164,7 +230,8 @@ class GenerateSheet extends ConsumerWidget {
-                   kind: params.kind,
-                   selected: entry?.key,
-                   // The model page outlives this one: it applies with its own ref.
++    return SingleChildScrollView(
++      child: Column(
++        mainAxisSize: MainAxisSize.min,
++        crossAxisAlignment: CrossAxisAlignment.stretch,
++        children: [
++          // [图像 | 视频] only where the host has models of both.
++          if (catalog.kinds.length == 1)
++            const SizedBox(height: 4)
++          else
++            Padding(
++              padding: const EdgeInsets.fromLTRB(inset, 4, inset, 12),
++              child: SegmentedPill<GenerateKind>(
++                height: 40,
++                expand: true,
++                segments: [
++                  PillSegment(GenerateKind.image, l10n.mediaKindImage),
++                  PillSegment(GenerateKind.video, l10n.mediaKindVideo),
++                ],
++                selected: params.kind,
++                onChanged: kind,
++              ),
+             ),
+-          ),
+-        SheetGroup(
+-          margin: const EdgeInsets.symmetric(horizontal: inset),
+-          children: [
+-            ListPageRow(
+-              title: l10n.mediaParamModel,
+-              value: model?.label ?? l10n.mediaModelPick,
+-              onTap: () => SheetNavigator.of(context).push(
+-                (_) => _ModelPage(
+-                  kind: params.kind,
+-                  selected: entry?.key,
+-                  // The model page outlives this one: it applies with its own ref.
 -                  onPick: (e, catalog) => controller.apply(controller.value.copyWith(model: e.ref), catalog),
-+                  onPick: (e, catalog, deepClub) =>
-+                      controller.apply(controller.value.copyWith(model: e.ref), catalog, deepClub),
++          SheetGroup(
++            margin: const EdgeInsets.symmetric(horizontal: inset),
++            children: [
++              ListPageRow(
++                title: l10n.mediaParamModel,
++                value: model?.label ?? l10n.mediaModelPick,
++                onTap: () => SheetNavigator.of(context).push(
++                  (_) => _ModelPage(
++                    kind: params.kind,
++                    selected: entry?.key,
++                    // The model page outlives this one: it applies with its own ref.
++                    onPick: (e, catalog, deepClub) =>
++                        controller.apply(controller.value.copyWith(model: e.ref), catalog, deepClub),
++                  ),
                  ),
                ),
-             ),
-@@ -184,13 +251,42 @@ class GenerateSheet extends ConsumerWidget {
-             params.count,
-             (v) => set(params.copyWith(count: v)),
-           ),
--        if (!params.isVideo && qualities.isNotEmpty)
-+        if (!params.isVideo && deepClubModel != null && qualities.length > 1)
-+          choices<String>(
-+            l10n.mediaParamQuality,
-+            [for (final q in qualities) (q, deepClubQualityLabel(q))],
-+            params.quality ?? deepClubModel.defaultQuality ?? qualities.first,
-+            (v) => set(params.copyWith(quality: v)),
-+          )
-+        else if (!params.isVideo && deepClubModel == null && qualities.isNotEmpty)
-           choices<String?>(
-             l10n.mediaParamQuality,
-             [(null, l10n.mediaQualityAuto), for (final q in qualities) (q, qualityWord(q))],
-             params.quality,
-             (v) => set(params.copyWith(quality: v)),
-           ),
-+        if (params.isVideo && resolutions.length > 1)
-+          choices(
-+            l10n.mediaParamQuality,
-+            [for (final r in resolutions) (r, r)],
-+            activeResolution ?? resolutions.first,
-+            (v) {
-+              if (deepClubModel != null) {
-+                final allowed = deepClubCatalog.durationsFor(deepClubModel.id, resolution: v);
-+                final nextSeconds = allowed.isEmpty
-+                    ? params.seconds
-+                    : (params.seconds != null && allowed.contains(params.seconds)
-+                          ? params.seconds
-+                          : allowed.reduce((a, b) => (a - (params.seconds ?? allowed.first)).abs() <=
-+                                  (b - (params.seconds ?? allowed.first)).abs()
-+                              ? a
-+                              : b));
-+                set(params.copyWith(resolution: v, seconds: nextSeconds));
-+              } else {
-+                set(params.copyWith(resolution: v));
-+              }
-+            },
++            ],
 +          ),
-         if (params.isVideo && durations.length > 1)
-           choices(
-             l10n.mediaParamDuration,
-@@ -198,24 +294,143 @@ class GenerateSheet extends ConsumerWidget {
-             params.seconds ?? durations.first,
-             (v) => set(params.copyWith(seconds: v)),
-           ),
--        if (params.isVideo && resolutions.length > 1)
--          choices(
--            l10n.mediaParamQuality,
--            [for (final r in resolutions) (r, r)],
--            params.resolution ?? resolutions.first,
--            (v) => set(params.copyWith(resolution: v)),
--          ),
-         const SizedBox(height: 12),
--        _CostLine(text: cost == null ? null : mediaCostText(MediaCost(cost, model!.price!.currency))),
-+        _CostLine(text: costText),
-         const SizedBox(height: 12),
-       ],
-     );
-   }
- }
- 
++          if (ratios.length > 1)
++            choices(
++              l10n.mediaParamAspect,
++              [for (final r in ratios) (r, r)],
++              params.aspect,
++              (v) => set(params.copyWith(aspect: v)),
+             ),
+-          ],
++          if (!params.isVideo && (model?.maxN ?? 1) > 1)
++            choices(
++              l10n.mediaParamCount,
++              [for (var n = 1; n <= (model?.maxN ?? 1); n++) (n, '$n')],
++              params.count,
++              (v) => set(params.copyWith(count: v)),
++            ),
++          if (!params.isVideo && deepClubModel != null && qualities.length > 1)
++            choices<String>(
++              l10n.mediaParamQuality,
++              [for (final q in qualities) (q, deepClubQualityLabel(q))],
++              params.quality ?? deepClubModel.defaultQuality ?? qualities.first,
++              (v) => set(params.copyWith(quality: v)),
++            )
++          else if (!params.isVideo && deepClubModel == null && qualities.isNotEmpty)
++            choices<String?>(
++              l10n.mediaParamQuality,
++              [(null, l10n.mediaQualityAuto), for (final q in qualities) (q, qualityWord(q))],
++              params.quality,
++              (v) => set(params.copyWith(quality: v)),
++            ),
++          if (params.isVideo && resolutions.length > 1)
++            choices(
++              l10n.mediaParamQuality,
++              [for (final r in resolutions) (r, r)],
++              activeResolution ?? resolutions.first,
++              (v) {
++                if (deepClubModel != null) {
++                  final allowed = deepClubCatalog.durationsFor(deepClubModel.id, resolution: v);
++                  final nextSeconds = allowed.isEmpty
++                      ? params.seconds
++                      : (params.seconds != null && allowed.contains(params.seconds)
++                            ? params.seconds
++                            : allowed.reduce((a, b) => (a - (params.seconds ?? allowed.first)).abs() <=
++                                    (b - (params.seconds ?? allowed.first)).abs()
++                                ? a
++                                : b));
++                  set(params.copyWith(resolution: v, seconds: nextSeconds));
++                } else {
++                  set(params.copyWith(resolution: v));
++                }
++              },
++            ),
++          if (params.isVideo && durations.length > 1)
++            choices(
++              l10n.mediaParamDuration,
++              [for (final s in durations) (s, l10n.mediaSeconds(s))],
++              params.seconds ?? durations.first,
++              (v) => set(params.copyWith(seconds: v)),
++            ),
++          const SizedBox(height: 12),
++          _CostLine(text: costText),
++          const SizedBox(height: 12),
++        ],
++      ),
++    );
++  }
++}
++
 +/// Horizontally scrollable pill strip for choice sets with >4 options (e.g.
 +/// 10 aspect ratios or 12 video durations) so narrow 360dp phones keep full
-+/// tap targets and legible labels without horizontal drag conflict.
-+class _ScrollableChoiceBar<T> extends StatelessWidget {
++/// tap targets and legible labels without horizontal drag conflict, and
++/// automatically scrolls the active selection into view on open and updates.
++class _ScrollableChoiceBar<T> extends StatefulWidget {
 +  const _ScrollableChoiceBar({
 +    required this.inset,
 +    required this.options,
@@ -18843,7 +19224,89 @@ index 943046dc..a1244acb 100644
 +  final ValueChanged<T> onChanged;
 +
 +  @override
++  State<_ScrollableChoiceBar<T>> createState() => _ScrollableChoiceBarState<T>();
++}
++
++class _ScrollableChoiceBarState<T> extends State<_ScrollableChoiceBar<T>> {
++  final _scroll = ScrollController();
++  List<GlobalKey> _keys = const [];
++
++  void _syncKeys() {
++    if (_keys.length != widget.options.length) {
++      _keys = [for (var i = 0; i < widget.options.length; i++) GlobalKey()];
++    }
++  }
++
++  void _scrollToSelected({required bool animate}) {
++    WidgetsBinding.instance.addPostFrameCallback((_) {
++      if (!mounted || !_scroll.hasClients) return;
++      final index = widget.options.indexWhere((o) => o.$1 == widget.selected);
++      if (index < 0 || index >= _keys.length) return;
++      final targetContext = _keys[index].currentContext;
++      if (targetContext == null) return;
++      unawaited(
++        Scrollable.ensureVisible(
++          targetContext,
++          alignment: 0.5,
++          duration: animate ? AppMotion.of(context, AppMotion.quick) : Duration.zero,
++          curve: AppMotion.std,
+         ),
+-        if (ratios.length > 1)
+-          choices(
+-            l10n.mediaParamAspect,
+-            [for (final r in ratios) (r, r)],
+-            params.aspect,
+-            (v) => set(params.copyWith(aspect: v)),
+-          ),
+-        if (!params.isVideo && (model?.maxN ?? 1) > 1)
+-          choices(
+-            l10n.mediaParamCount,
+-            [for (var n = 1; n <= (model?.maxN ?? 1); n++) (n, '$n')],
+-            params.count,
+-            (v) => set(params.copyWith(count: v)),
+-          ),
+-        if (!params.isVideo && qualities.isNotEmpty)
+-          choices<String?>(
+-            l10n.mediaParamQuality,
+-            [(null, l10n.mediaQualityAuto), for (final q in qualities) (q, qualityWord(q))],
+-            params.quality,
+-            (v) => set(params.copyWith(quality: v)),
+-          ),
+-        if (params.isVideo && durations.length > 1)
+-          choices(
+-            l10n.mediaParamDuration,
+-            [for (final s in durations) (s, l10n.mediaSeconds(s))],
+-            params.seconds ?? durations.first,
+-            (v) => set(params.copyWith(seconds: v)),
++      );
++    });
++  }
++
++  @override
++  void initState() {
++    super.initState();
++    _syncKeys();
++    _scrollToSelected(animate: false);
++  }
++
++  @override
++  void didUpdateWidget(covariant _ScrollableChoiceBar<T> oldWidget) {
++    super.didUpdateWidget(oldWidget);
++    _syncKeys();
++    if (oldWidget.selected != widget.selected || oldWidget.options.length != widget.options.length) {
++      _scrollToSelected(animate: true);
++    }
++  }
++
++  @override
++  void dispose() {
++    _scroll.dispose();
++    super.dispose();
++  }
++
++  @override
 +  Widget build(BuildContext context) {
++    _syncKeys();
 +    final theme = Theme.of(context);
 +    final colors = theme.colorScheme;
 +    final dark = theme.brightness == Brightness.dark;
@@ -18856,8 +19319,9 @@ index 943046dc..a1244acb 100644
 +    );
 +    return HorizontalEdgeFade(
 +      child: SingleChildScrollView(
++        controller: _scroll,
 +        scrollDirection: Axis.horizontal,
-+        padding: EdgeInsets.symmetric(horizontal: inset),
++        padding: EdgeInsets.symmetric(horizontal: widget.inset),
 +        child: Container(
 +          height: height,
 +          padding: const EdgeInsets.all(SegmentedPill.inset),
@@ -18865,22 +19329,30 @@ index 943046dc..a1244acb 100644
 +          child: Row(
 +            mainAxisSize: MainAxisSize.min,
 +            children: [
-+              for (final (value, text) in options)
++              for (var i = 0; i < widget.options.length; i++)
 +                _ScrollableChoicePill(
-+                  label: text,
-+                  selected: value == selected,
++                  key: _keys[i],
++                  label: widget.options[i].$2,
++                  selected: widget.options[i].$1 == widget.selected,
 +                  thumbColor: thumb,
 +                  dark: dark,
 +                  style: style,
 +                  onTap: () {
-+                    if (value != selected) {
++                    final value = widget.options[i].$1;
++                    if (value != widget.selected) {
 +                      Feel.tick();
-+                      onChanged(value);
++                      widget.onChanged(value);
 +                    }
 +                  },
 +                ),
 +            ],
-+          ),
+           ),
+-        if (params.isVideo && resolutions.length > 1)
+-          choices(
+-            l10n.mediaParamQuality,
+-            [for (final r in resolutions) (r, r)],
+-            params.resolution ?? resolutions.first,
+-            (v) => set(params.copyWith(resolution: v)),
 +        ),
 +      ),
 +    );
@@ -18889,6 +19361,7 @@ index 943046dc..a1244acb 100644
 +
 +class _ScrollableChoicePill extends StatelessWidget {
 +  const _ScrollableChoicePill({
++    super.key,
 +    required this.label,
 +    required this.selected,
 +    required this.thumbColor,
@@ -18945,13 +19418,17 @@ index 943046dc..a1244acb 100644
 +              fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
 +              color: selected ? colors.onSurface : colors.onSurfaceVariant,
 +            ),
-+          ),
+           ),
+-        const SizedBox(height: 12),
+-        _CostLine(text: cost == null ? null : mediaCostText(MediaCost(cost, model!.price!.currency))),
+-        const SizedBox(height: 12),
+-      ],
 +        ),
 +      ),
-+    );
-+  }
-+}
-+
+     );
+   }
+ }
+ 
  /// A catalogue quality in words: 「标准」 · 「高清」 · 「4K」, 「低」 · 「中」 ·
  /// 「高」; any other value as it is. The header carries the value itself.
 -String qualityWord(String id) => switch (id) {
@@ -18959,7 +19436,7 @@ index 943046dc..a1244acb 100644
    '1k' => appL10n.mediaQualityStandard,
    '2k' => appL10n.mediaQualityHigh,
    '4k' => appL10n.mediaQuality4k,
-@@ -249,7 +464,7 @@ class _CostLine extends StatelessWidget {
+@@ -249,7 +527,7 @@ class _CostLine extends StatelessWidget {
  }
  
  /// 模型: grouped by service (one model on two services is a row under each),
@@ -18968,7 +19445,7 @@ index 943046dc..a1244acb 100644
  class _ModelPage extends ConsumerWidget {
    const _ModelPage({required this.kind, required this.selected, required this.onPick});
  
-@@ -257,13 +472,14 @@ class _ModelPage extends ConsumerWidget {
+@@ -257,13 +535,14 @@ class _ModelPage extends ConsumerWidget {
  
    /// [MediaEntry.key] of the mode's model.
    final String? selected;
@@ -18984,7 +19461,7 @@ index 943046dc..a1244acb 100644
      final namespaces = {for (final e in entries) e.namespace};
      final groups = <String, ({String title, List<MediaEntry> rows})>{};
      for (final e in entries) {
-@@ -276,8 +492,16 @@ class _ModelPage extends ConsumerWidget {
+@@ -276,8 +555,16 @@ class _ModelPage extends ConsumerWidget {
            .rows
            .add(e);
      }
@@ -19003,36 +19480,89 @@ index 943046dc..a1244acb 100644
        if (p == null) return null;
        final money = formatMoney(p.amount, p.currency);
        return p.perSecond ? l10n.mediaPricePerSecond(money) : l10n.mediaPricePerImage(money);
-@@ -298,13 +522,13 @@ class _ModelPage extends ConsumerWidget {
-                   inMutuallyExclusiveGroup: true,
-                   child: ListPageRow(
-                     title: e.model.label,
+@@ -288,40 +575,50 @@ class _ModelPage extends ConsumerWidget {
+       crossAxisAlignment: CrossAxisAlignment.stretch,
+       children: [
+         SheetTitleBar(l10n.mediaParamModel),
+-        for (final (:title, :rows) in groups.values)
+-          SheetGroup(
+-            title: title,
+-            children: [
+-              for (final e in rows)
+-                Semantics(
+-                  selected: e.key == selected,
+-                  inMutuallyExclusiveGroup: true,
+-                  child: ListPageRow(
+-                    title: e.model.label,
 -                    meta: price(e.model),
-+                    subtitle: price(e),
-                     chevron: false,
-                     trailing: e.key == selected
-                         ? Icon(AppIcons.selected, size: 22, color: theme.colorScheme.primary)
-                         : const SizedBox.square(dimension: 22),
-                     onTap: () {
+-                    chevron: false,
+-                    trailing: e.key == selected
+-                        ? Icon(AppIcons.selected, size: 22, color: theme.colorScheme.primary)
+-                        : const SizedBox.square(dimension: 22),
+-                    onTap: () {
 -                      onPick(e, ref.read(mediaCatalogProvider));
-+                      onPick(e, ref.read(mediaCatalogProvider), ref.read(deepClubMediaCatalogProvider));
-                       SheetNavigator.of(context).pop();
-                     },
+-                      SheetNavigator.of(context).pop();
+-                    },
++        Flexible(
++          child: SingleChildScrollView(
++            child: Column(
++              mainAxisSize: MainAxisSize.min,
++              crossAxisAlignment: CrossAxisAlignment.stretch,
++              children: [
++                for (final (:title, :rows) in groups.values)
++                  SheetGroup(
++                    title: title,
++                    children: [
++                      for (final e in rows)
++                        Semantics(
++                          selected: e.key == selected,
++                          inMutuallyExclusiveGroup: true,
++                          child: ListPageRow(
++                            title: e.model.label,
++                            subtitle: price(e),
++                            chevron: false,
++                            trailing: e.key == selected
++                                ? Icon(AppIcons.selected, size: 22, color: theme.colorScheme.primary)
++                                : const SizedBox.square(dimension: 22),
++                            onTap: () {
++                              onPick(e, ref.read(mediaCatalogProvider), ref.read(deepClubMediaCatalogProvider));
++                              SheetNavigator.of(context).pop();
++                            },
++                          ),
++                        ),
++                    ],
                    ),
-@@ -314,9 +538,9 @@ class _ModelPage extends ConsumerWidget {
-         SheetGroup(
-           children: [
-             ListPageRow(
++                SheetGroup(
++                  children: [
++                    ListPageRow(
++                      title: l10n.deepClubAccount,
++                      onTap: () => unawaited(
++                        Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const DeepClubAccountPage())),
++                      ),
++                    ),
++                  ],
+                 ),
+-            ],
+-          ),
+-        SheetGroup(
+-          children: [
+-            ListPageRow(
 -              title: l10n.mediaManageModels,
-+              title: l10n.deepClubAccount,
-               onTap: () => unawaited(
+-              onTap: () => unawaited(
 -                Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const MediaSettingsPage())),
-+                Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const DeepClubAccountPage())),
-               ),
+-              ),
++                const SizedBox(height: 16),
++              ],
              ),
-           ],
+-          ],
++          ),
+         ),
+-        const SizedBox(height: 16),
+       ],
+     );
+   }
 diff --git a/app/lib/ui/chat/media/media_card.dart b/app/lib/ui/chat/media/media_card.dart
-index 6f21ebc6..333e63da 100644
+index 6f21ebc6..8cb73a9f 100644
 --- a/app/lib/ui/chat/media/media_card.dart
 +++ b/app/lib/ui/chat/media/media_card.dart
 @@ -36,7 +36,7 @@ import '../../common/app_sheet.dart';
@@ -19044,9 +19574,72 @@ index 6f21ebc6..333e63da 100644
  import '../../theme/app_icons.dart';
  import '../../theme/theme.dart';
  import '../artifact_preview.dart' show ArtifactPreviewPage;
-@@ -611,9 +611,10 @@ class _StateBox extends StatelessWidget {
+@@ -314,6 +314,13 @@ class _MediaCellState extends ConsumerState<MediaCell> {
+     };
+     final gone = _error != null && imageErrorText(_error!) == l10n.chatImageNotFound;
+     Widget content;
++    const playCircle = DecoratedBox(
++      decoration: BoxDecoration(color: Colors.black54, shape: BoxShape.circle),
++      child: Padding(
++        padding: EdgeInsets.all(10),
++        child: Icon(AppIcons.play, size: 28, color: Colors.white),
++      ),
++    );
+     if (provider != null) {
+       content = Image(
+         key: ValueKey((_sessionId, _path, _attempt)),
+@@ -343,30 +350,32 @@ class _MediaCellState extends ConsumerState<MediaCell> {
+         errorBuilder: (_, error, _) => MediaImageFeedback(error: imageErrorText(error), onRetry: _retry),
+       );
+     } else if (item.isVideo) {
+-      content = Center(child: Text(l10n.mediaVideoNoPoster, style: Theme.of(context).textTheme.labelMedium));
++      content = Center(
++        child: Column(
++          mainAxisSize: MainAxisSize.min,
++          children: [
++            playCircle,
++            const SizedBox(height: 8),
++            Text(
++              l10n.mediaVideoNoPoster,
++              style: Theme.of(context).textTheme.labelMedium?.copyWith(color: dsh.textTertiary),
++            ),
++          ],
++        ),
++      );
+     } else if (gone) {
+       content = MediaImageFeedback(error: l10n.mediaFileGone, caption: widget.meta.prompt, onRetry: _retry);
+     } else if (_error != null) {
+       content = MediaImageFeedback(error: imageErrorText(_error!), onRetry: _retry);
+     } else {
+-      content = item.isVideo
+-          ? Center(child: Text(l10n.mediaVideoNoPoster, style: Theme.of(context).textTheme.labelMedium))
+-          : const MediaImageFeedback();
++      content = const MediaImageFeedback();
+     }
+     if (item.isVideo) {
+       content = Stack(
+         fit: StackFit.expand,
+         children: [
+           content,
+-          const Center(
+-            child: DecoratedBox(
+-              decoration: BoxDecoration(color: Colors.black54, shape: BoxShape.circle),
+-              child: Padding(
+-                padding: EdgeInsets.all(10),
+-                child: Icon(AppIcons.play, size: 28, color: Colors.white),
+-              ),
+-            ),
+-          ),
++          if (provider != null) const Center(child: playCircle),
+           Positioned(left: 8, bottom: 8, child: MediaOverlayLabel(text: videoBadgeText(item))),
+         ],
+       );
+@@ -609,11 +618,12 @@ class _StateBox extends StatelessWidget {
+         final revise = MediaCardActions.maybeOf(context)?.revise;
+         if (revise == null || (meta.prompt?.trim() ?? '').isEmpty) return null;
          action = (l10n.mediaRevise, () => revise(meta));
-       case 'auth' || 'unauthorized' || 'quota' || 'daily-limit':
+-      case 'auth' || 'unauthorized' || 'quota' || 'daily-limit':
++      case 'auth' || 'unauthorized' || 'balance' || 'insufficient-balance' || 'quota' || 'daily-limit':
          action = (
 -          l10n.chatGoToSettings,
 -          () =>
@@ -19059,7 +19652,7 @@ index 6f21ebc6..333e63da 100644
        default:
          return null;
 diff --git a/app/lib/ui/chat/model_sheet.dart b/app/lib/ui/chat/model_sheet.dart
-index ee7d9fde..25b80986 100644
+index ee7d9fde..79afe206 100644
 --- a/app/lib/ui/chat/model_sheet.dart
 +++ b/app/lib/ui/chat/model_sheet.dart
 @@ -12,9 +12,9 @@ import 'package:flutter/material.dart';
@@ -19083,7 +19676,29 @@ index ee7d9fde..25b80986 100644
  import '../theme/app_icons.dart';
  import '../theme/theme.dart';
  import 'composer.dart';
-@@ -595,11 +592,7 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
+@@ -191,10 +188,11 @@ class ModelChip extends ConsumerWidget {
+     final em = MediaQuery.textScalerOf(context).scale(13);
+     final style = theme.textTheme.labelMedium?.copyWith(fontSize: 13);
+     void open() => showModelSheet(context, current: effective, onSelected: onSelected);
++    final minChipTextWidth = math.min(em * 2.0, 28.0);
+     final chipLabel = scramble
+         ? _ChipLabel(
+             gap: 5,
+-            minTextWidth: em * 2.5,
++            minTextWidth: minChipTextWidth,
+             maxTextWidth: em * 10,
+             children: [
+               if (effort != null)
+@@ -234,7 +232,7 @@ class ModelChip extends ConsumerWidget {
+               gap: 5,
+               // About two letters and an ellipsis; a long name
+               // stops at ten characters' width.
+-              minTextWidth: em * 2.5,
++              minTextWidth: minChipTextWidth,
+               maxTextWidth: em * 10,
+               children: [
+                 if (effort != null)
+@@ -595,11 +593,7 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
            if (group.models.isNotEmpty) group,
        ];
        if (groups.isEmpty) {
@@ -19096,7 +19711,7 @@ index ee7d9fde..25b80986 100644
        } else {
          picking = true;
          body = _picker(groups, findModel(catalog, _selection), readOnly: view.readOnly || !active);
-@@ -646,7 +639,7 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
+@@ -646,7 +640,7 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
                    child: Text(l10n.commonSave),
                  ),
                ),
@@ -19105,7 +19720,7 @@ index ee7d9fde..25b80986 100644
              if (picking) ...[const SizedBox(height: 12), const ManageModelsLink()],
            ],
          ),
-@@ -748,7 +741,7 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
+@@ -748,7 +742,7 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
    }
  }
  
@@ -19114,7 +19729,7 @@ index ee7d9fde..25b80986 100644
  class ManageModelsLink extends StatelessWidget {
    const ManageModelsLink({super.key});
  
-@@ -757,14 +750,11 @@ class ManageModelsLink extends StatelessWidget {
+@@ -757,14 +751,11 @@ class ManageModelsLink extends StatelessWidget {
      final l10n = context.l10n;
      return Center(
        child: TextButton(
@@ -19132,7 +19747,7 @@ index ee7d9fde..25b80986 100644
          ),
        ),
      );
-@@ -1134,51 +1124,26 @@ class _Loading extends StatelessWidget {
+@@ -1134,51 +1125,26 @@ class _Loading extends StatelessWidget {
    );
  }
  
@@ -19191,10 +19806,10 @@ index ee7d9fde..25b80986 100644
      );
    }
 diff --git a/app/lib/ui/chat/tool_view.dart b/app/lib/ui/chat/tool_view.dart
-index f160f434..2ea4fe96 100644
+index f160f434..12b557e7 100644
 --- a/app/lib/ui/chat/tool_view.dart
 +++ b/app/lib/ui/chat/tool_view.dart
-@@ -408,6 +408,25 @@ class ToolView {
+@@ -408,6 +408,34 @@ class ToolView {
          return oneLine(arg('address') ?? arg('query') ?? arg('place') ?? arg('name') ?? arg('destination') ?? '');
        case 'photo_view':
          return oneLine(arg('question') ?? arg('query') ?? arg('label') ?? '');
@@ -19208,11 +19823,20 @@ index f160f434..2ea4fe96 100644
 +      case 'deepclub_resume_media':
 +        return arg('rid') ?? '';
 +      case 'deepclub_list_media_models':
-+        return switch (arg('category')) {
-+          'image' => appL10n.mediaKindImage,
-+          'video' => appL10n.mediaKindVideo,
-+          _ => '',
++        final toolLabel = switch (arg('tool')) {
++          'deepclub_generate_image' => appL10n.deepClubToolGenerateImage,
++          'deepclub_edit_image' => appL10n.deepClubToolEditImage,
++          'deepclub_generate_video' => appL10n.deepClubToolGenerateVideo,
++          'deepclub_embed' => appL10n.deepClubToolEmbed,
++          _ => switch (arg('category')) {
++            'image' => appL10n.mediaKindImage,
++            'video' => appL10n.mediaKindVideo,
++            _ => '',
++          },
 +        };
++        final model = arg('model')?.trim();
++        if (toolLabel.isNotEmpty && model != null && model.isNotEmpty) return '$toolLabel · $model';
++        return toolLabel.isNotEmpty ? toolLabel : (model ?? '');
 +      case 'deepclub_list_media_images':
 +        return '';
 +      case 'deepclub_embed':
@@ -19309,6 +19933,94 @@ index 74d36985..75b93e06 100644
        case MessageAction.secondLook:
          widget.onSecondLook?.call();
        case MessageAction.regenerate:
+diff --git a/app/lib/ui/chat/widgets/auto_approve_pill.dart b/app/lib/ui/chat/widgets/auto_approve_pill.dart
+index 7a48be0f..4ddfcb91 100644
+--- a/app/lib/ui/chat/widgets/auto_approve_pill.dart
++++ b/app/lib/ui/chat/widgets/auto_approve_pill.dart
+@@ -11,11 +11,13 @@ import 'permission_pill.dart' show PermissionPillMetrics;
+ /// ([PermissionPillMetrics.height])。
+ ///
+ /// 自动允许意味着命令不再逐条询问,所以它必须一直看得见,而且一点就关。
+-/// 两端都是图标(左 ✓✓、右 ⓧ),左右内边距相等。
++/// 两端都是图标(左 ✓✓、右 ⓧ),左右内边距相等。[compact]（与生成模式胶囊并排）
++/// 收成 34 圆键,点一下同样关闭自动允许。
+ class AutoApprovePill extends StatelessWidget {
+-  const AutoApprovePill({super.key, required this.onDisable});
++  const AutoApprovePill({super.key, required this.onDisable, this.compact = false});
+ 
+   final VoidCallback onDisable;
++  final bool compact;
+ 
+   @override
+   Widget build(BuildContext context) {
+@@ -24,6 +26,7 @@ class AutoApprovePill extends StatelessWidget {
+     final dsh = DshColors.of(context);
+     final fg = dsh.onWarningContainer;
+     final style = theme.textTheme.labelMedium?.copyWith(color: fg);
++    final glyph = Icon(AppIcons.autoApprove, size: 16, color: fg);
+     return Semantics(
+       button: true,
+       label: l10n.chatAutoApproveCommands,
+@@ -32,31 +35,38 @@ class AutoApprovePill extends StatelessWidget {
+       excludeSemantics: true,
+       child: Material(
+         color: Color.alphaBlend(dsh.warningContainer.withValues(alpha: 0.94), theme.colorScheme.surface),
+-        shape: StadiumBorder(side: BorderSide(color: dsh.warning.withValues(alpha: 0.35), width: 0.5)),
++        shape: compact
++            ? CircleBorder(side: BorderSide(color: dsh.warning.withValues(alpha: 0.35), width: 0.5))
++            : StadiumBorder(side: BorderSide(color: dsh.warning.withValues(alpha: 0.35), width: 0.5)),
+         clipBehavior: Clip.antiAlias,
+         child: InkWell(
+           onTap: onDisable,
+-          child: SizedBox(
+-            height: PermissionPillMetrics.height,
+-            child: Padding(
+-              padding: const EdgeInsets.symmetric(horizontal: 10),
+-              child: Row(
+-                mainAxisSize: MainAxisSize.min,
+-                children: [
+-                  Icon(AppIcons.autoApprove, size: 16, color: fg),
+-                  const SizedBox(width: 6),
+-                  Text(l10n.chatAutoApproving, style: style),
+-                  const SizedBox(width: 8),
+-                  Container(
+-                    width: 16,
+-                    height: 16,
+-                    decoration: BoxDecoration(color: fg.withValues(alpha: 0.12), shape: BoxShape.circle),
+-                    child: Icon(AppIcons.close, size: 12, color: fg),
++          child: compact
++              ? SizedBox.square(
++                  dimension: PermissionPillMetrics.height,
++                  child: Center(child: glyph),
++                )
++              : SizedBox(
++                  height: PermissionPillMetrics.height,
++                  child: Padding(
++                    padding: const EdgeInsets.symmetric(horizontal: 10),
++                    child: Row(
++                      mainAxisSize: MainAxisSize.min,
++                      children: [
++                        glyph,
++                        const SizedBox(width: 6),
++                        Text(l10n.chatAutoApproving, style: style),
++                        const SizedBox(width: 8),
++                        Container(
++                          width: 16,
++                          height: 16,
++                          decoration: BoxDecoration(color: fg.withValues(alpha: 0.12), shape: BoxShape.circle),
++                          child: Icon(AppIcons.close, size: 12, color: fg),
++                        ),
++                      ],
++                    ),
+                   ),
+-                ],
+-              ),
+-            ),
+-          ),
++                ),
+         ),
+       ),
+     );
 diff --git a/app/lib/ui/chat/widgets/message_selection.dart b/app/lib/ui/chat/widgets/message_selection.dart
 index 3d37ef98..bf94120c 100644
 --- a/app/lib/ui/chat/widgets/message_selection.dart
@@ -19402,7 +20114,7 @@ index 4e81075a..578b9f98 100644
      } else {
        action = widget.action;
 diff --git a/app/lib/ui/chat/widgets/plus_panel.dart b/app/lib/ui/chat/widgets/plus_panel.dart
-index ebf870ec..88099c4d 100644
+index ebf870ec..18af1a42 100644
 --- a/app/lib/ui/chat/widgets/plus_panel.dart
 +++ b/app/lib/ui/chat/widgets/plus_panel.dart
 @@ -1,6 +1,6 @@
@@ -19460,7 +20172,19 @@ index ebf870ec..88099c4d 100644
          const SizedBox(height: 20),
        ],
      );
-@@ -397,53 +383,6 @@ class _PlanModeRowState extends ConsumerState<PlanModeRow> {
+@@ -296,7 +282,10 @@ class PlusTile extends StatelessWidget {
+                 child: Icon(icon, size: 26, color: fg),
+               ),
+               const SizedBox(height: 8),
+-              Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.labelLarge),
++              FittedBox(
++                fit: BoxFit.scaleDown,
++                child: Text(label, maxLines: 1, softWrap: false, style: theme.textTheme.labelLarge),
++              ),
+             ],
+           ),
+         ),
+@@ -397,53 +386,6 @@ class _PlanModeRowState extends ConsumerState<PlanModeRow> {
    }
  }
  
@@ -19514,7 +20238,7 @@ index ebf870ec..88099c4d 100644
  /// 本对话的权限: the four presets, then what new conversations start with.
  class SessionPermissionPage extends ConsumerStatefulWidget {
    const SessionPermissionPage({super.key, required this.sessionId});
-@@ -579,58 +518,3 @@ class _SessionPermissionPageState extends ConsumerState<SessionPermissionPage> {
+@@ -579,58 +521,3 @@ class _SessionPermissionPageState extends ConsumerState<SessionPermissionPage> {
      );
    }
  }
@@ -19952,6 +20676,24 @@ index 59516889..829d6df3 100644
 +    ),
 +  );
  }
+diff --git a/app/lib/ui/common/list_page_row.dart b/app/lib/ui/common/list_page_row.dart
+index 49a6c989..f6c37489 100644
+--- a/app/lib/ui/common/list_page_row.dart
++++ b/app/lib/ui/common/list_page_row.dart
+@@ -226,9 +226,11 @@ class ListPageRow extends StatelessWidget {
+       ),
+     );
+     // Only rows with a value need their width (a LayoutBuilder can't report
+-    // intrinsics, which dialogs ask for).
++    // intrinsics, which dialogs ask for). Short labels (e.g. 模型 / 文件 / 尺寸)
++    // yield more horizontal space to long model names and filenames.
+     if (value == null || value!.isEmpty) return anchorSpot(spot, row(double.infinity));
+-    return anchorSpot(spot, LayoutBuilder(builder: (context, c) => row(c.maxWidth * 0.45)));
++    final valueShare = subtitle == null && resolvedTitle.runes.length <= 6 ? 0.62 : 0.45;
++    return anchorSpot(spot, LayoutBuilder(builder: (context, c) => row(c.maxWidth * valueShare)));
+   }
+ }
+ 
 diff --git a/app/lib/ui/common/third_party_licenses.dart b/app/lib/ui/common/third_party_licenses.dart
 index b13424b7..05eda460 100644
 --- a/app/lib/ui/common/third_party_licenses.dart
@@ -21876,6 +22618,23 @@ index 81230822..81d3f104 100644
        return null;
    }
  });
+diff --git a/app/lib/ui/plugins/native/composer_capsules.dart b/app/lib/ui/plugins/native/composer_capsules.dart
+index c026d0dd..9f1156da 100644
+--- a/app/lib/ui/plugins/native/composer_capsules.dart
++++ b/app/lib/ui/plugins/native/composer_capsules.dart
+@@ -179,8 +179,10 @@ class ComposerCapsuleRow extends StatelessWidget {
+             ? _band(left: bleed)
+             : Row(
+                 children: [
+-                  leading,
+-                  if (items.isNotEmpty) ...[
++                  if (items.isEmpty)
++                    Flexible(child: leading)
++                  else ...[
++                    Flexible(flex: 0, child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 240), child: leading)),
+                     const SizedBox(width: CapsuleMetrics.gap),
+                     // Under the pinned pills nothing slides: the band starts here.
+                     Expanded(child: _band(left: 0)),
 diff --git a/app/lib/ui/remote/host_status.dart b/app/lib/ui/remote/host_status.dart
 index 35ccd09c..ed0ca830 100644
 --- a/app/lib/ui/remote/host_status.dart

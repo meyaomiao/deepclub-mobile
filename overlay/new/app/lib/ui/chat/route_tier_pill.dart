@@ -91,37 +91,40 @@ class RouteTierPill extends ConsumerWidget {
     final colors = _tierPalette(context, activeTier);
     final label = _tierShortLabel(l10n, activeTier);
     final minHeight = compact ? 32.0 : 36.0;
-    final hPad = compact ? AppSpace.sm : AppSpace.md;
+    final hPad = compact ? 6.0 : AppSpace.md;
 
     final content = Container(
       key: ValueKey('route-tier-pill-${activeTier.wireValue}'),
-      constraints: BoxConstraints(minHeight: minHeight),
+      constraints: BoxConstraints(minHeight: minHeight, maxWidth: compact ? 70 : double.infinity),
       padding: EdgeInsets.symmetric(horizontal: hPad),
       decoration: ShapeDecoration(color: colors.bg, shape: const StadiumBorder()),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: 6,
-            height: 6,
-            decoration: BoxDecoration(color: colors.dot, shape: BoxShape.circle),
-          ),
-          const SizedBox(width: AppSpace.xs),
-          Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: theme.textTheme.labelMedium?.copyWith(
-              fontSize: compact ? 12 : 12.5,
-              color: colors.fg,
-              fontWeight: FontWeight.w500,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 6,
+              height: 6,
+              decoration: BoxDecoration(color: colors.dot, shape: BoxShape.circle),
             ),
-          ),
-          if (info.isMultiTier) ...[
-            const SizedBox(width: 2),
-            Icon(AppIcons.expand, size: 13, color: colors.fg.withValues(alpha: 0.78)),
+            const SizedBox(width: AppSpace.xs),
+            Text(
+              label,
+              maxLines: 1,
+              softWrap: false,
+              style: theme.textTheme.labelMedium?.copyWith(
+                fontSize: compact ? 12 : 12.5,
+                color: colors.fg,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+            if (info.isMultiTier) ...[
+              const SizedBox(width: 2),
+              Icon(AppIcons.expand, size: 13, color: colors.fg.withValues(alpha: 0.78)),
+            ],
           ],
-        ],
+        ),
       ),
     );
 
@@ -372,26 +375,34 @@ class _TierOptionCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Expanded(
-                      child: Row(
+                      child: Wrap(
+                        spacing: AppSpace.xs,
+                        runSpacing: 4,
+                        crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
-                          Container(
-                            width: 8,
-                            height: 8,
-                            decoration: BoxDecoration(color: palette.dot, shape: BoxShape.circle),
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Container(
+                                width: 8,
+                                height: 8,
+                                decoration: BoxDecoration(color: palette.dot, shape: BoxShape.circle),
+                              ),
+                              const SizedBox(width: AppSpace.sm),
+                              Flexible(
+                                child: Text(
+                                  _tierFullName(l10n, tier),
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+                                ),
+                              ),
+                            ],
                           ),
-                          const SizedBox(width: AppSpace.sm),
-                          Flexible(
-                            child: Text(
-                              _tierFullName(l10n, tier),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
-                            ),
-                          ),
-                          if (selected) ...[
-                            const SizedBox(width: AppSpace.xs),
+                          if (selected)
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: AppSpace.sm, vertical: 2),
                               decoration: ShapeDecoration(
@@ -406,7 +417,6 @@ class _TierOptionCard extends StatelessWidget {
                                 ),
                               ),
                             ),
-                          ],
                         ],
                       ),
                     ),
