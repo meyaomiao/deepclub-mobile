@@ -4755,7 +4755,7 @@ index 855f4e36..e9fd8517 100644
    "workshopUpdateTo": "Update to {version}",
    "workshopInstalledWithdrawn": "The version you installed has been withdrawn. It still works; update if a newer version is listed, otherwise consider removing it.",
 diff --git a/app/lib/l10n/app_es.arb b/app/lib/l10n/app_es.arb
-index e654d972..df0ace1b 100644
+index e654d972..f98e9ce1 100644
 --- a/app/lib/l10n/app_es.arb
 +++ b/app/lib/l10n/app_es.arb
 @@ -3412,6 +3412,140 @@
@@ -4778,8 +4778,8 @@ index e654d972..df0ace1b 100644
 +  "deepClubCancel": "Cancel",
 +  "deepClubRetry": "Retry",
 +  "deepClubRefresh": "Refresh account and models",
-+  "deepClubConnected": "This phone · Engine ready",
-+  "deepClubPreparing": "Preparing this phone",
++  "deepClubConnected": "Este teléfono · Motor listo",
++  "deepClubPreparing": "Preparando este teléfono",
 +  "deepClubLocalCredentialsOnly": "DeepClub credentials are used only by this phone's local engine. Remote hosts keep their own configuration.",
 +  "deepClubBalance": "Saldo disponible: {amount}",
 +  "deepClubDevices": "Signed-in devices",
@@ -4806,7 +4806,7 @@ index e654d972..df0ace1b 100644
 +  "deepClubModelsUnavailable": "No models available. Refresh authorization in your DeepClub account.",
 +  "deepClubCurrentModelUnavailable": "The current model is unavailable. Refresh your account or choose another model.",
 +  "deepClubInstalling": "Preparing the runtime",
-+  "deepClubLocalRuntime": "Your Agent runs on this phone",
++  "deepClubLocalRuntime": "Tu Agent funciona en este teléfono",
 +  "deepClubRuntimeFailed": "Runtime preparation failed. Retry to continue.",
 +  "deepClubRemoteSettings": "Remote host settings",
 +  "deepClubAppName": "DeepClub",
@@ -4814,7 +4814,7 @@ index e654d972..df0ace1b 100644
 +  "deepClubRemoteOnly": "Only connect to my computer",
 +  "deepClubUseLocal": "Run an Agent on this phone",
 +  "deepClubRemoteLoginDescription": "Sign in with the same DeepClub account as your computer. The local engine stays uninstalled.",
-+  "deepClubRemoteReady": "Ready to connect to your computer",
++  "deepClubRemoteReady": "Listo para conectar a tu PC",
 +  "deepClubRemoteCredentialsOnly": "This sign-in connects to your computers. Their models and credentials stay on each computer.",
 +  "deepClubRefreshAccount": "Refresh account",
 +  "deepClubInstallLocal": "Install the local engine",
@@ -4856,7 +4856,7 @@ index e654d972..df0ace1b 100644
 +  "deepClubStepActive": "In progress",
 +  "deepClubStepComplete": "Complete",
 +  "deepClubStepFailed": "Failed",
-+  "deepClubSignInToContinue": "Sign in to get started",
++  "deepClubSignInToContinue": "Inicia sesión para comenzar",
 +  "deepClubNeedsAttention": "Action needed",
 +  "deepClubNoDevices": "No signed-in devices",
 +  "deepClubInsufficientQuota": "Saldo o cuota semanal insuficiente. Comprueba tu cuota en la web de DeepClub e inténtalo de nuevo.",
@@ -4899,6 +4899,15 @@ index e654d972..df0ace1b 100644
    "desktopChats": "Chats",
    "desktopDevices": "Dispositivos",
    "desktopAgents": "Agentes",
+@@ -6349,7 +6483,7 @@
+   "phoneSafeStartSettingsHint": "Omite plugins para diagnosticar problemas de inicio",
+   "phoneSafeAutoSettings": "Modo seguro automático",
+   "phoneSafeAutoSettingsHint": "Se activa automáticamente tras fallos de inicio repetidos",
+-  "phoneAccentMist": "Bruma",
++  "phoneAccentMist": "Rojo DeepClub",
+   "phoneAccentDaiqing": "Verdiazul",
+   "phoneAccentDusk": "Ocaso",
+   "phoneAccentTurquoise": "Turquesa",
 @@ -7806,6 +7940,7 @@
    "remoteDirectoryEnterPath": "Introducir ruta",
    "remoteDirectoryGo": "Ir",
@@ -4917,7 +4926,7 @@ index e654d972..df0ace1b 100644
    "usageStatsSection": "Mejorar DSH Go",
    "usageStatsFooter": "Solo registra recuentos de funciones, consumo de tokens e información de dispositivo/versión; sin chats, tarjetas, archivos ni cuentas. No controla las estadísticas de Google ML Kit SDK.",
 diff --git a/app/lib/l10n/app_ja.arb b/app/lib/l10n/app_ja.arb
-index 0c22e2de..ea4257f3 100644
+index 0c22e2de..4f193e0f 100644
 --- a/app/lib/l10n/app_ja.arb
 +++ b/app/lib/l10n/app_ja.arb
 @@ -3412,6 +3412,140 @@
@@ -4940,8 +4949,8 @@ index 0c22e2de..ea4257f3 100644
 +  "deepClubCancel": "Cancel",
 +  "deepClubRetry": "Retry",
 +  "deepClubRefresh": "Refresh account and models",
-+  "deepClubConnected": "This phone · Engine ready",
-+  "deepClubPreparing": "Preparing this phone",
++  "deepClubConnected": "この端末 · エンジン準備完了",
++  "deepClubPreparing": "この端末を準備中",
 +  "deepClubLocalCredentialsOnly": "DeepClub credentials are used only by this phone's local engine. Remote hosts keep their own configuration.",
 +  "deepClubBalance": "利用可能残高：{amount}",
 +  "deepClubDevices": "Signed-in devices",
@@ -4968,7 +4977,7 @@ index 0c22e2de..ea4257f3 100644
 +  "deepClubModelsUnavailable": "No models available. Refresh authorization in your DeepClub account.",
 +  "deepClubCurrentModelUnavailable": "The current model is unavailable. Refresh your account or choose another model.",
 +  "deepClubInstalling": "Preparing the runtime",
-+  "deepClubLocalRuntime": "Your Agent runs on this phone",
++  "deepClubLocalRuntime": "この端末で Agent を実行",
 +  "deepClubRuntimeFailed": "Runtime preparation failed. Retry to continue.",
 +  "deepClubRemoteSettings": "Remote host settings",
 +  "deepClubAppName": "DeepClub",
@@ -4976,7 +4985,7 @@ index 0c22e2de..ea4257f3 100644
 +  "deepClubRemoteOnly": "Only connect to my computer",
 +  "deepClubUseLocal": "Run an Agent on this phone",
 +  "deepClubRemoteLoginDescription": "Sign in with the same DeepClub account as your computer. The local engine stays uninstalled.",
-+  "deepClubRemoteReady": "Ready to connect to your computer",
++  "deepClubRemoteReady": "パソコンに接続できます",
 +  "deepClubRemoteCredentialsOnly": "This sign-in connects to your computers. Their models and credentials stay on each computer.",
 +  "deepClubRefreshAccount": "Refresh account",
 +  "deepClubInstallLocal": "Install the local engine",
@@ -5018,7 +5027,7 @@ index 0c22e2de..ea4257f3 100644
 +  "deepClubStepActive": "In progress",
 +  "deepClubStepComplete": "Complete",
 +  "deepClubStepFailed": "Failed",
-+  "deepClubSignInToContinue": "Sign in to get started",
++  "deepClubSignInToContinue": "サインインして開始",
 +  "deepClubNeedsAttention": "Action needed",
 +  "deepClubNoDevices": "No signed-in devices",
 +  "deepClubInsufficientQuota": "残高または週間プランの上限が不足しています。DeepClub ウェブページで残高を確認してから再試行してください。",
@@ -5061,6 +5070,15 @@ index 0c22e2de..ea4257f3 100644
    "desktopChats": "チャット",
    "desktopDevices": "デバイス",
    "desktopAgents": "エージェント",
+@@ -6349,7 +6483,7 @@
+   "phoneSafeStartSettingsHint": "プラグインを読み込まずに起動問題を切り分け",
+   "phoneSafeAutoSettings": "自動でセーフモードに入る",
+   "phoneSafeAutoSettingsHint": "起動失敗が続いたときに自動で有効化",
+-  "phoneAccentMist": "ミストブルー",
++  "phoneAccentMist": "DeepClub レッド",
+   "phoneAccentDaiqing": "藍緑",
+   "phoneAccentDusk": "ダスクパープル",
+   "phoneAccentTurquoise": "ターコイズ",
 @@ -7806,6 +7940,7 @@
    "remoteDirectoryEnterPath": "パスを入力",
    "remoteDirectoryGo": "移動",
@@ -5079,7 +5097,7 @@ index 0c22e2de..ea4257f3 100644
    "usageStatsSection": "DSH Goの改善に協力",
    "usageStatsFooter": "DSH Goの機能利用回数、トークン使用量、端末・バージョン情報のみを集計します。チャット内容、キャラクターカード、ファイル、アカウント情報は含まれません。Google ML Kit SDKの計測には影響しません。",
 diff --git a/app/lib/l10n/app_ko.arb b/app/lib/l10n/app_ko.arb
-index 87d872dc..9c7433d1 100644
+index 87d872dc..53779f17 100644
 --- a/app/lib/l10n/app_ko.arb
 +++ b/app/lib/l10n/app_ko.arb
 @@ -3412,6 +3412,140 @@
@@ -5102,8 +5120,8 @@ index 87d872dc..9c7433d1 100644
 +  "deepClubCancel": "Cancel",
 +  "deepClubRetry": "Retry",
 +  "deepClubRefresh": "Refresh account and models",
-+  "deepClubConnected": "This phone · Engine ready",
-+  "deepClubPreparing": "Preparing this phone",
++  "deepClubConnected": "이 기기 · 엔진 준비 완료",
++  "deepClubPreparing": "이 기기 준비 중",
 +  "deepClubLocalCredentialsOnly": "DeepClub credentials are used only by this phone's local engine. Remote hosts keep their own configuration.",
 +  "deepClubBalance": "사용 가능 잔액: {amount}",
 +  "deepClubDevices": "Signed-in devices",
@@ -5130,7 +5148,7 @@ index 87d872dc..9c7433d1 100644
 +  "deepClubModelsUnavailable": "No models available. Refresh authorization in your DeepClub account.",
 +  "deepClubCurrentModelUnavailable": "The current model is unavailable. Refresh your account or choose another model.",
 +  "deepClubInstalling": "Preparing the runtime",
-+  "deepClubLocalRuntime": "Your Agent runs on this phone",
++  "deepClubLocalRuntime": "이 기기에서 Agent 실행",
 +  "deepClubRuntimeFailed": "Runtime preparation failed. Retry to continue.",
 +  "deepClubRemoteSettings": "Remote host settings",
 +  "deepClubAppName": "DeepClub",
@@ -5138,7 +5156,7 @@ index 87d872dc..9c7433d1 100644
 +  "deepClubRemoteOnly": "Only connect to my computer",
 +  "deepClubUseLocal": "Run an Agent on this phone",
 +  "deepClubRemoteLoginDescription": "Sign in with the same DeepClub account as your computer. The local engine stays uninstalled.",
-+  "deepClubRemoteReady": "Ready to connect to your computer",
++  "deepClubRemoteReady": "컴퓨터 연결 준비 완료",
 +  "deepClubRemoteCredentialsOnly": "This sign-in connects to your computers. Their models and credentials stay on each computer.",
 +  "deepClubRefreshAccount": "Refresh account",
 +  "deepClubInstallLocal": "Install the local engine",
@@ -5180,7 +5198,7 @@ index 87d872dc..9c7433d1 100644
 +  "deepClubStepActive": "In progress",
 +  "deepClubStepComplete": "Complete",
 +  "deepClubStepFailed": "Failed",
-+  "deepClubSignInToContinue": "Sign in to get started",
++  "deepClubSignInToContinue": "로그인하여 시작",
 +  "deepClubNeedsAttention": "Action needed",
 +  "deepClubNoDevices": "No signed-in devices",
 +  "deepClubInsufficientQuota": "계정 잔액 또는 주간 구독 한도가 부족합니다. DeepClub 웹에서 한도를 확인한 뒤 다시 시도해 주세요.",
@@ -5223,6 +5241,15 @@ index 87d872dc..9c7433d1 100644
    "desktopChats": "채팅",
    "desktopDevices": "기기",
    "desktopAgents": "에이전트",
+@@ -6349,7 +6483,7 @@
+   "phoneSafeStartSettingsHint": "플러그인을 로드하지 않고 시작 문제 점검",
+   "phoneSafeAutoSettings": "자동 안전 모드",
+   "phoneSafeAutoSettingsHint": "시작이 연속 실패하면 자동으로 전환",
+-  "phoneAccentMist": "미스트",
++  "phoneAccentMist": "DeepClub 레드",
+   "phoneAccentDaiqing": "청록",
+   "phoneAccentDusk": "더스크",
+   "phoneAccentTurquoise": "터쿼이즈",
 @@ -7806,6 +7940,7 @@
    "remoteDirectoryEnterPath": "경로 입력",
    "remoteDirectoryGo": "이동",
@@ -5241,7 +5268,7 @@ index 87d872dc..9c7433d1 100644
    "usageStatsSection": "DSH Go 개선",
    "usageStatsFooter": "기능 사용 횟수, 토큰 사용량, 기기/버전 정보만 집계하며 대화, 캐릭터 카드, 파일, 계정은 포함되지 않아요. Google ML Kit SDK 통계에는 영향을 주지 않아요.",
 diff --git a/app/lib/l10n/app_ru.arb b/app/lib/l10n/app_ru.arb
-index 05cc0a26..aa1b5eba 100644
+index 05cc0a26..4167db8d 100644
 --- a/app/lib/l10n/app_ru.arb
 +++ b/app/lib/l10n/app_ru.arb
 @@ -3412,6 +3412,140 @@
@@ -5264,8 +5291,8 @@ index 05cc0a26..aa1b5eba 100644
 +  "deepClubCancel": "Cancel",
 +  "deepClubRetry": "Retry",
 +  "deepClubRefresh": "Refresh account and models",
-+  "deepClubConnected": "This phone · Engine ready",
-+  "deepClubPreparing": "Preparing this phone",
++  "deepClubConnected": "Этот телефон · Движок готов",
++  "deepClubPreparing": "Подготовка телефона",
 +  "deepClubLocalCredentialsOnly": "DeepClub credentials are used only by this phone's local engine. Remote hosts keep their own configuration.",
 +  "deepClubBalance": "Доступный баланс: {amount}",
 +  "deepClubDevices": "Signed-in devices",
@@ -5292,7 +5319,7 @@ index 05cc0a26..aa1b5eba 100644
 +  "deepClubModelsUnavailable": "No models available. Refresh authorization in your DeepClub account.",
 +  "deepClubCurrentModelUnavailable": "The current model is unavailable. Refresh your account or choose another model.",
 +  "deepClubInstalling": "Preparing the runtime",
-+  "deepClubLocalRuntime": "Your Agent runs on this phone",
++  "deepClubLocalRuntime": "Agent работает на этом телефоне",
 +  "deepClubRuntimeFailed": "Runtime preparation failed. Retry to continue.",
 +  "deepClubRemoteSettings": "Remote host settings",
 +  "deepClubAppName": "DeepClub",
@@ -5300,7 +5327,7 @@ index 05cc0a26..aa1b5eba 100644
 +  "deepClubRemoteOnly": "Only connect to my computer",
 +  "deepClubUseLocal": "Run an Agent on this phone",
 +  "deepClubRemoteLoginDescription": "Sign in with the same DeepClub account as your computer. The local engine stays uninstalled.",
-+  "deepClubRemoteReady": "Ready to connect to your computer",
++  "deepClubRemoteReady": "Готово к подключению к ПК",
 +  "deepClubRemoteCredentialsOnly": "This sign-in connects to your computers. Their models and credentials stay on each computer.",
 +  "deepClubRefreshAccount": "Refresh account",
 +  "deepClubInstallLocal": "Install the local engine",
@@ -5342,7 +5369,7 @@ index 05cc0a26..aa1b5eba 100644
 +  "deepClubStepActive": "In progress",
 +  "deepClubStepComplete": "Complete",
 +  "deepClubStepFailed": "Failed",
-+  "deepClubSignInToContinue": "Sign in to get started",
++  "deepClubSignInToContinue": "Войдите, чтобы начать",
 +  "deepClubNeedsAttention": "Action needed",
 +  "deepClubNoDevices": "No signed-in devices",
 +  "deepClubInsufficientQuota": "Недостаточно баланса или недельного лимита подписки. Проверьте квоту на сайте DeepClub и повторите попытку.",
@@ -5385,6 +5412,15 @@ index 05cc0a26..aa1b5eba 100644
    "desktopChats": "Чаты",
    "desktopDevices": "Устройства",
    "desktopAgents": "Агенты",
+@@ -6349,7 +6483,7 @@
+   "phoneSafeStartSettingsHint": "Без плагинов, для диагностики проблем запуска",
+   "phoneSafeAutoSettings": "Автоматический безопасный режим",
+   "phoneSafeAutoSettingsHint": "Включать после повторных сбоев запуска",
+-  "phoneAccentMist": "Туман",
++  "phoneAccentMist": "Красный DeepClub",
+   "phoneAccentDaiqing": "Морская волна",
+   "phoneAccentDusk": "Сумерки",
+   "phoneAccentTurquoise": "Бирюза",
 @@ -7806,6 +7940,7 @@
    "remoteDirectoryEnterPath": "Ввести путь",
    "remoteDirectoryGo": "Перейти",
@@ -9855,7 +9891,7 @@ index 8eba446b..e6df6a5a 100644
  
    @override
 diff --git a/app/lib/l10n/gen/app_localizations_es.dart b/app/lib/l10n/gen/app_localizations_es.dart
-index b0ba33ba..7205e972 100644
+index b0ba33ba..9d07cb1a 100644
 --- a/app/lib/l10n/gen/app_localizations_es.dart
 +++ b/app/lib/l10n/gen/app_localizations_es.dart
 @@ -11870,6 +11870,449 @@ class L10nEs extends L10n {
@@ -9911,10 +9947,10 @@ index b0ba33ba..7205e972 100644
 +  String get deepClubRefresh => 'Refresh account and models';
 +
 +  @override
-+  String get deepClubConnected => 'This phone · Engine ready';
++  String get deepClubConnected => 'Este teléfono · Motor listo';
 +
 +  @override
-+  String get deepClubPreparing => 'Preparing this phone';
++  String get deepClubPreparing => 'Preparando este teléfono';
 +
 +  @override
 +  String get deepClubLocalCredentialsOnly =>
@@ -10006,7 +10042,7 @@ index b0ba33ba..7205e972 100644
 +  String get deepClubInstalling => 'Preparing the runtime';
 +
 +  @override
-+  String get deepClubLocalRuntime => 'Your Agent runs on this phone';
++  String get deepClubLocalRuntime => 'Tu Agent funciona en este teléfono';
 +
 +  @override
 +  String get deepClubRuntimeFailed => 'Runtime preparation failed. Retry to continue.';
@@ -10031,7 +10067,7 @@ index b0ba33ba..7205e972 100644
 +      'Sign in with the same DeepClub account as your computer. The local engine stays uninstalled.';
 +
 +  @override
-+  String get deepClubRemoteReady => 'Ready to connect to your computer';
++  String get deepClubRemoteReady => 'Listo para conectar a tu PC';
 +
 +  @override
 +  String get deepClubRemoteCredentialsOnly =>
@@ -10166,7 +10202,7 @@ index b0ba33ba..7205e972 100644
 +  String get deepClubStepFailed => 'Failed';
 +
 +  @override
-+  String get deepClubSignInToContinue => 'Sign in to get started';
++  String get deepClubSignInToContinue => 'Inicia sesión para comenzar';
 +
 +  @override
 +  String get deepClubNeedsAttention => 'Action needed';
@@ -10308,6 +10344,15 @@ index b0ba33ba..7205e972 100644
    @override
    String get desktopChats => 'Chats';
  
+@@ -21840,7 +22283,7 @@ class L10nEs extends L10n {
+   String get phoneSafeAutoSettingsHint => 'Se activa automáticamente tras fallos de inicio repetidos';
+ 
+   @override
+-  String get phoneAccentMist => 'Bruma';
++  String get phoneAccentMist => 'Rojo DeepClub';
+ 
+   @override
+   String get phoneAccentDaiqing => 'Verdiazul';
 @@ -27162,6 +27605,9 @@ class L10nEs extends L10n {
    @override
    String get remoteDirectoryAbsolutePath => 'Escribe la ruta completa, p. ej., /root/workspace o C:/Users/me';
@@ -10334,7 +10379,7 @@ index b0ba33ba..7205e972 100644
    String get usageStatsTitle => 'Enviar estadísticas anónimas de uso';
  
 diff --git a/app/lib/l10n/gen/app_localizations_ja.dart b/app/lib/l10n/gen/app_localizations_ja.dart
-index 807b0918..a962bdb8 100644
+index 807b0918..a8a2e2a4 100644
 --- a/app/lib/l10n/gen/app_localizations_ja.dart
 +++ b/app/lib/l10n/gen/app_localizations_ja.dart
 @@ -11210,6 +11210,447 @@ class L10nJa extends L10n {
@@ -10390,10 +10435,10 @@ index 807b0918..a962bdb8 100644
 +  String get deepClubRefresh => 'Refresh account and models';
 +
 +  @override
-+  String get deepClubConnected => 'This phone · Engine ready';
++  String get deepClubConnected => 'この端末 · エンジン準備完了';
 +
 +  @override
-+  String get deepClubPreparing => 'Preparing this phone';
++  String get deepClubPreparing => 'この端末を準備中';
 +
 +  @override
 +  String get deepClubLocalCredentialsOnly =>
@@ -10485,7 +10530,7 @@ index 807b0918..a962bdb8 100644
 +  String get deepClubInstalling => 'Preparing the runtime';
 +
 +  @override
-+  String get deepClubLocalRuntime => 'Your Agent runs on this phone';
++  String get deepClubLocalRuntime => 'この端末で Agent を実行';
 +
 +  @override
 +  String get deepClubRuntimeFailed => 'Runtime preparation failed. Retry to continue.';
@@ -10510,7 +10555,7 @@ index 807b0918..a962bdb8 100644
 +      'Sign in with the same DeepClub account as your computer. The local engine stays uninstalled.';
 +
 +  @override
-+  String get deepClubRemoteReady => 'Ready to connect to your computer';
++  String get deepClubRemoteReady => 'パソコンに接続できます';
 +
 +  @override
 +  String get deepClubRemoteCredentialsOnly =>
@@ -10645,7 +10690,7 @@ index 807b0918..a962bdb8 100644
 +  String get deepClubStepFailed => 'Failed';
 +
 +  @override
-+  String get deepClubSignInToContinue => 'Sign in to get started';
++  String get deepClubSignInToContinue => 'サインインして開始';
 +
 +  @override
 +  String get deepClubNeedsAttention => 'Action needed';
@@ -10785,6 +10830,15 @@ index 807b0918..a962bdb8 100644
    @override
    String get desktopChats => 'チャット';
  
+@@ -20714,7 +21155,7 @@ class L10nJa extends L10n {
+   String get phoneSafeAutoSettingsHint => '起動失敗が続いたときに自動で有効化';
+ 
+   @override
+-  String get phoneAccentMist => 'ミストブルー';
++  String get phoneAccentMist => 'DeepClub レッド';
+ 
+   @override
+   String get phoneAccentDaiqing => '藍緑';
 @@ -25755,6 +26196,9 @@ class L10nJa extends L10n {
    @override
    String get remoteDirectoryAbsolutePath => 'フルパスを入力（例：/root/workspace または C:/Users/me）';
@@ -10811,7 +10865,7 @@ index 807b0918..a962bdb8 100644
    String get usageStatsTitle => '匿名の利用統計を送信';
  
 diff --git a/app/lib/l10n/gen/app_localizations_ko.dart b/app/lib/l10n/gen/app_localizations_ko.dart
-index 19deef99..641c456e 100644
+index 19deef99..11f8e91f 100644
 --- a/app/lib/l10n/gen/app_localizations_ko.dart
 +++ b/app/lib/l10n/gen/app_localizations_ko.dart
 @@ -11236,6 +11236,447 @@ class L10nKo extends L10n {
@@ -10867,10 +10921,10 @@ index 19deef99..641c456e 100644
 +  String get deepClubRefresh => 'Refresh account and models';
 +
 +  @override
-+  String get deepClubConnected => 'This phone · Engine ready';
++  String get deepClubConnected => '이 기기 · 엔진 준비 완료';
 +
 +  @override
-+  String get deepClubPreparing => 'Preparing this phone';
++  String get deepClubPreparing => '이 기기 준비 중';
 +
 +  @override
 +  String get deepClubLocalCredentialsOnly =>
@@ -10962,7 +11016,7 @@ index 19deef99..641c456e 100644
 +  String get deepClubInstalling => 'Preparing the runtime';
 +
 +  @override
-+  String get deepClubLocalRuntime => 'Your Agent runs on this phone';
++  String get deepClubLocalRuntime => '이 기기에서 Agent 실행';
 +
 +  @override
 +  String get deepClubRuntimeFailed => 'Runtime preparation failed. Retry to continue.';
@@ -10987,7 +11041,7 @@ index 19deef99..641c456e 100644
 +      'Sign in with the same DeepClub account as your computer. The local engine stays uninstalled.';
 +
 +  @override
-+  String get deepClubRemoteReady => 'Ready to connect to your computer';
++  String get deepClubRemoteReady => '컴퓨터 연결 준비 완료';
 +
 +  @override
 +  String get deepClubRemoteCredentialsOnly =>
@@ -11122,7 +11176,7 @@ index 19deef99..641c456e 100644
 +  String get deepClubStepFailed => 'Failed';
 +
 +  @override
-+  String get deepClubSignInToContinue => 'Sign in to get started';
++  String get deepClubSignInToContinue => '로그인하여 시작';
 +
 +  @override
 +  String get deepClubNeedsAttention => 'Action needed';
@@ -11262,6 +11316,15 @@ index 19deef99..641c456e 100644
    @override
    String get desktopChats => '채팅';
  
+@@ -20749,7 +21190,7 @@ class L10nKo extends L10n {
+   String get phoneSafeAutoSettingsHint => '시작이 연속 실패하면 자동으로 전환';
+ 
+   @override
+-  String get phoneAccentMist => '미스트';
++  String get phoneAccentMist => 'DeepClub 레드';
+ 
+   @override
+   String get phoneAccentDaiqing => '청록';
 @@ -25803,6 +26244,9 @@ class L10nKo extends L10n {
    @override
    String get remoteDirectoryAbsolutePath => '/root/workspace 또는 C:/Users/me 같은 전체 경로를 입력하세요';
@@ -11288,7 +11351,7 @@ index 19deef99..641c456e 100644
    String get usageStatsTitle => '익명 사용 통계 보내기';
  
 diff --git a/app/lib/l10n/gen/app_localizations_ru.dart b/app/lib/l10n/gen/app_localizations_ru.dart
-index 46f1d2ce..8f0cfaf8 100644
+index 46f1d2ce..cc387ceb 100644
 --- a/app/lib/l10n/gen/app_localizations_ru.dart
 +++ b/app/lib/l10n/gen/app_localizations_ru.dart
 @@ -12212,6 +12212,449 @@ class L10nRu extends L10n {
@@ -11344,10 +11407,10 @@ index 46f1d2ce..8f0cfaf8 100644
 +  String get deepClubRefresh => 'Refresh account and models';
 +
 +  @override
-+  String get deepClubConnected => 'This phone · Engine ready';
++  String get deepClubConnected => 'Этот телефон · Движок готов';
 +
 +  @override
-+  String get deepClubPreparing => 'Preparing this phone';
++  String get deepClubPreparing => 'Подготовка телефона';
 +
 +  @override
 +  String get deepClubLocalCredentialsOnly =>
@@ -11439,7 +11502,7 @@ index 46f1d2ce..8f0cfaf8 100644
 +  String get deepClubInstalling => 'Preparing the runtime';
 +
 +  @override
-+  String get deepClubLocalRuntime => 'Your Agent runs on this phone';
++  String get deepClubLocalRuntime => 'Agent работает на этом телефоне';
 +
 +  @override
 +  String get deepClubRuntimeFailed => 'Runtime preparation failed. Retry to continue.';
@@ -11464,7 +11527,7 @@ index 46f1d2ce..8f0cfaf8 100644
 +      'Sign in with the same DeepClub account as your computer. The local engine stays uninstalled.';
 +
 +  @override
-+  String get deepClubRemoteReady => 'Ready to connect to your computer';
++  String get deepClubRemoteReady => 'Готово к подключению к ПК';
 +
 +  @override
 +  String get deepClubRemoteCredentialsOnly =>
@@ -11599,7 +11662,7 @@ index 46f1d2ce..8f0cfaf8 100644
 +  String get deepClubStepFailed => 'Failed';
 +
 +  @override
-+  String get deepClubSignInToContinue => 'Sign in to get started';
++  String get deepClubSignInToContinue => 'Войдите, чтобы начать';
 +
 +  @override
 +  String get deepClubNeedsAttention => 'Action needed';
@@ -11741,6 +11804,15 @@ index 46f1d2ce..8f0cfaf8 100644
    @override
    String get desktopChats => 'Чаты';
  
+@@ -22393,7 +22836,7 @@ class L10nRu extends L10n {
+   String get phoneSafeAutoSettingsHint => 'Включать после повторных сбоев запуска';
+ 
+   @override
+-  String get phoneAccentMist => 'Туман';
++  String get phoneAccentMist => 'Красный DeepClub';
+ 
+   @override
+   String get phoneAccentDaiqing => 'Морская волна';
 @@ -27948,6 +28391,9 @@ class L10nRu extends L10n {
    @override
    String get remoteDirectoryAbsolutePath => 'Укажите полный путь, например /root/workspace или C:/Users/me';
@@ -13985,6 +14057,32 @@ index d166e9a1..267df208 100644
    "phoneSelfCheckSaveFailed": "Could not save the report.",
    "phoneSelfCheckReportHint": "Exported only when you save. Contains fixed results only—no screenshots, recognized text, logs, account data, or run IDs.",
    "phoneSelfCheckRunState": "{state, select, idle{Not started} running{Running partial check} cleaning{Cleaning up (cancel won’t undo sent input)} done{Check ended; see Technical details} cancelled{Cancelled; observed actions stay recorded} other{Status unavailable}}",
+diff --git a/app/lib/l10n/parts/phone_es.arb b/app/lib/l10n/parts/phone_es.arb
+index 76235f0b..aa9c7405 100644
+--- a/app/lib/l10n/parts/phone_es.arb
++++ b/app/lib/l10n/parts/phone_es.arb
+@@ -387,7 +387,7 @@
+   "phoneSafeStartSettingsHint": "Omite plugins para diagnosticar problemas de inicio",
+   "phoneSafeAutoSettings": "Modo seguro automático",
+   "phoneSafeAutoSettingsHint": "Se activa automáticamente tras fallos de inicio repetidos",
+-  "phoneAccentMist": "Bruma",
++  "phoneAccentMist": "Rojo DeepClub",
+   "phoneAccentDaiqing": "Verdiazul",
+   "phoneAccentDusk": "Ocaso",
+   "phoneAccentTurquoise": "Turquesa",
+diff --git a/app/lib/l10n/parts/phone_ja.arb b/app/lib/l10n/parts/phone_ja.arb
+index 24b01f52..f8a1c16d 100644
+--- a/app/lib/l10n/parts/phone_ja.arb
++++ b/app/lib/l10n/parts/phone_ja.arb
+@@ -387,7 +387,7 @@
+   "phoneSafeStartSettingsHint": "プラグインを読み込まずに起動問題を切り分け",
+   "phoneSafeAutoSettings": "自動でセーフモードに入る",
+   "phoneSafeAutoSettingsHint": "起動失敗が続いたときに自動で有効化",
+-  "phoneAccentMist": "ミストブルー",
++  "phoneAccentMist": "DeepClub レッド",
+   "phoneAccentDaiqing": "藍緑",
+   "phoneAccentDusk": "ダスクパープル",
+   "phoneAccentTurquoise": "ターコイズ",
 diff --git a/app/lib/l10n/parts/phone_keep_en.arb b/app/lib/l10n/parts/phone_keep_en.arb
 index 87da7c30..6e12d83e 100644
 --- a/app/lib/l10n/parts/phone_keep_en.arb
@@ -14019,6 +14117,32 @@ index 0f54347f..e343fc01 100644
    "phoneKeepRestoring": "正在重新连接",
    "phoneKeepWaiting": "等通道可用后再连",
    "phoneKeepWaitingService": "等所选服务运行后再连",
+diff --git a/app/lib/l10n/parts/phone_ko.arb b/app/lib/l10n/parts/phone_ko.arb
+index c2a1e176..abb2aa72 100644
+--- a/app/lib/l10n/parts/phone_ko.arb
++++ b/app/lib/l10n/parts/phone_ko.arb
+@@ -387,7 +387,7 @@
+   "phoneSafeStartSettingsHint": "플러그인을 로드하지 않고 시작 문제 점검",
+   "phoneSafeAutoSettings": "자동 안전 모드",
+   "phoneSafeAutoSettingsHint": "시작이 연속 실패하면 자동으로 전환",
+-  "phoneAccentMist": "미스트",
++  "phoneAccentMist": "DeepClub 레드",
+   "phoneAccentDaiqing": "청록",
+   "phoneAccentDusk": "더스크",
+   "phoneAccentTurquoise": "터쿼이즈",
+diff --git a/app/lib/l10n/parts/phone_ru.arb b/app/lib/l10n/parts/phone_ru.arb
+index 27f52864..6fe9820c 100644
+--- a/app/lib/l10n/parts/phone_ru.arb
++++ b/app/lib/l10n/parts/phone_ru.arb
+@@ -387,7 +387,7 @@
+   "phoneSafeStartSettingsHint": "Без плагинов, для диагностики проблем запуска",
+   "phoneSafeAutoSettings": "Автоматический безопасный режим",
+   "phoneSafeAutoSettingsHint": "Включать после повторных сбоев запуска",
+-  "phoneAccentMist": "Туман",
++  "phoneAccentMist": "Красный DeepClub",
+   "phoneAccentDaiqing": "Морская волна",
+   "phoneAccentDusk": "Сумерки",
+   "phoneAccentTurquoise": "Бирюза",
 diff --git a/app/lib/l10n/parts/phone_zh.arb b/app/lib/l10n/parts/phone_zh.arb
 index fb854e1f..7fd14165 100644
 --- a/app/lib/l10n/parts/phone_zh.arb
@@ -24831,7 +24955,7 @@ index 4e1b7667..778e27bb 100644
        ..restore()
        // Half of it falls outside the clip: a 1 px line just inside the edge.
 diff --git a/app/lib/ui/settings/appearance/appearance_page.dart b/app/lib/ui/settings/appearance/appearance_page.dart
-index 59799aac..e7b5ce76 100644
+index 59799aac..5353abf7 100644
 --- a/app/lib/ui/settings/appearance/appearance_page.dart
 +++ b/app/lib/ui/settings/appearance/appearance_page.dart
 @@ -27,7 +27,6 @@ import '../settings_widgets.dart';
@@ -24842,7 +24966,22 @@ index 59799aac..e7b5ce76 100644
  import 'theme_packs_section.dart';
  import 'tile_style_picker.dart';
  import 'wallpaper_section.dart';
-@@ -114,11 +113,6 @@ class AppearancePage extends ConsumerWidget {
+@@ -60,7 +59,13 @@ class AppearanceEntryTile extends ConsumerWidget {
+         children: [
+           AccentDot(color: seed, size: 10),
+           const SizedBox(width: 6),
+-          Text('${accent.label} · $mode'),
++          Flexible(
++            child: Text(
++              '${accent.label} · $mode',
++              maxLines: 1,
++              overflow: TextOverflow.ellipsis,
++            ),
++          ),
+         ],
+       ),
+       onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AppearancePage())),
+@@ -114,11 +119,6 @@ class AppearancePage extends ConsumerWidget {
              if (pictureShortcut) const IconShortcutTile(),
            ],
          ),
@@ -24854,7 +24993,7 @@ index 59799aac..e7b5ce76 100644
          SettingsSection(
            title: l10n.wallpaperTitle,
            footer: Text(WallpaperImport.videosHere ? l10n.wallpaperFooterMedia : l10n.wallpaperFooter),
-@@ -126,7 +120,7 @@ class AppearancePage extends ConsumerWidget {
+@@ -126,7 +126,7 @@ class AppearancePage extends ConsumerWidget {
          ),
          if (includeThemePacks)
            SettingsSection(
@@ -25916,6 +26055,192 @@ index b016c035..e7f169a1 100644
 -  }
 +  Widget build(BuildContext context) => const DeepClubAccountOverview();
  }
+diff --git a/app/lib/ui/settings/settings_widgets.dart b/app/lib/ui/settings/settings_widgets.dart
+index 00bb3b3c..a6fc5ed1 100644
+--- a/app/lib/ui/settings/settings_widgets.dart
++++ b/app/lib/ui/settings/settings_widgets.dart
+@@ -2,6 +2,8 @@
+ // SPDX-License-Identifier: MIT
+ // See THIRD_PARTY_NOTICES.md.
+ 
++import 'dart:math' as math;
++
+ import 'package:flutter/material.dart';
+ 
+ import '../../feel/feel.dart';
+@@ -171,76 +173,113 @@ class SettingsTile extends StatelessWidget {
+     final endsInGlyph = showChevron || trailing != null;
+     final icon = this.icon;
+     final title = this.title ?? spot!.title(context.l10n);
+-    return anchorSpot(
+-      spot,
+-      InkWell(
+-        // Felt as a tap unless the row's own handler feels it (a switch's toggle).
+-        onTap: feelTap(onTap),
+-        onLongPress: feelPress(onLongPress),
+-        splashFactory: rowSplash(context),
+-        highlightColor: scheme.onSurface.withValues(alpha: 0.05),
+-        child: ConstrainedBox(
+-          constraints: BoxConstraints(
+-            minHeight: subtitle == null ? SettingsMetrics.rowHeight : SettingsMetrics.rowHeightTwoLine,
++    final resolvedTitleStyle = settingsTitleStyle(context)?.copyWith(color: danger ? colors.danger : scheme.onSurface);
++    final resolvedTitleMaxLines = titleMaxLines ?? (value != null ? 1 : null);
++
++    Widget buildRow(double? maxValueWidth) => InkWell(
++      // Felt as a tap unless the row's own handler feels it (a switch's toggle).
++      onTap: feelTap(onTap),
++      onLongPress: feelPress(onLongPress),
++      splashFactory: rowSplash(context),
++      highlightColor: scheme.onSurface.withValues(alpha: 0.05),
++      child: ConstrainedBox(
++        constraints: BoxConstraints(
++          minHeight: subtitle == null ? SettingsMetrics.rowHeight : SettingsMetrics.rowHeightTwoLine,
++        ),
++        child: Padding(
++          padding: EdgeInsets.fromLTRB(
++            SettingsMetrics.inset,
++            6,
++            endsInGlyph ? SettingsMetrics.trailingPad : SettingsMetrics.inset,
++            6,
+           ),
+-          child: Padding(
+-            padding: EdgeInsets.fromLTRB(
+-              SettingsMetrics.inset,
+-              6,
+-              endsInGlyph ? SettingsMetrics.trailingPad : SettingsMetrics.inset,
+-              6,
+-            ),
+-            child: Row(
+-              children: [
+-                if (leading != null) ...[
+-                  SizedBox.square(
+-                    dimension: SettingsMetrics.icon,
+-                    child: Center(child: leading),
+-                  ),
+-                  const SizedBox(width: SettingsMetrics.iconGap),
+-                ] else if (icon != null) ...[
+-                  tinted ? SettingsIcon(icon, tint: tint, danger: danger) : SettingsLineIcon(icon, danger: danger),
+-                  const SizedBox(width: SettingsMetrics.iconGap),
+-                ],
+-                Expanded(
+-                  child: Column(
+-                    crossAxisAlignment: CrossAxisAlignment.start,
+-                    mainAxisSize: MainAxisSize.min,
+-                    children: [
+-                      Text(
+-                        title,
+-                        maxLines: titleMaxLines,
+-                        overflow: titleMaxLines == null ? null : TextOverflow.ellipsis,
+-                        style: settingsTitleStyle(context)?.copyWith(color: danger ? colors.danger : scheme.onSurface),
+-                      ),
+-                      if (subtitle case final sub?) ...[
+-                        const SizedBox(height: 1),
+-                        Text(sub, style: theme.textTheme.bodySmall?.copyWith(color: colors.textTertiary)),
+-                      ],
++          child: Row(
++            children: [
++              if (leading != null) ...[
++                SizedBox.square(
++                  dimension: SettingsMetrics.icon,
++                  child: Center(child: leading),
++                ),
++                const SizedBox(width: SettingsMetrics.iconGap),
++              ] else if (icon != null) ...[
++                tinted ? SettingsIcon(icon, tint: tint, danger: danger) : SettingsLineIcon(icon, danger: danger),
++                const SizedBox(width: SettingsMetrics.iconGap),
++              ],
++              Expanded(
++                child: Column(
++                  crossAxisAlignment: CrossAxisAlignment.start,
++                  mainAxisSize: MainAxisSize.min,
++                  children: [
++                    Text(
++                      title,
++                      maxLines: resolvedTitleMaxLines,
++                      overflow: resolvedTitleMaxLines == null ? null : TextOverflow.ellipsis,
++                      style: resolvedTitleStyle,
++                    ),
++                    if (subtitle case final sub?) ...[
++                      const SizedBox(height: 1),
++                      Text(sub, style: theme.textTheme.bodySmall?.copyWith(color: colors.textTertiary)),
+                     ],
+-                  ),
++                  ],
+                 ),
+-                if (value case final value?) ...[
+-                  const SizedBox(width: 12),
+-                  DefaultTextStyle.merge(
++              ),
++              if (value case final value?) ...[
++                const SizedBox(width: 12),
++                ConstrainedBox(
++                  constraints: BoxConstraints(maxWidth: maxValueWidth ?? double.infinity),
++                  child: DefaultTextStyle.merge(
++                    maxLines: 1,
++                    overflow: TextOverflow.ellipsis,
+                     style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+                     child: value,
+                   ),
+-                ],
+-                if (trailing case final trailing?) ...[
+-                  const SizedBox(width: 8),
+-                  SwitchTheme(
+-                    data: SwitchTheme.of(context).copyWith(materialTapTargetSize: MaterialTapTargetSize.shrinkWrap),
+-                    child: trailing,
+-                  ),
+-                ],
+-                if (showChevron) ...[const SizedBox(width: 4), const OverviewChevron()],
++                ),
+               ],
+-            ),
++              if (trailing case final trailing?) ...[
++                const SizedBox(width: 8),
++                SwitchTheme(
++                  data: SwitchTheme.of(context).copyWith(materialTapTargetSize: MaterialTapTargetSize.shrinkWrap),
++                  child: trailing,
++                ),
++              ],
++              if (showChevron) ...[const SizedBox(width: 4), const OverviewChevron()],
++            ],
+           ),
+         ),
+       ),
+     );
++
++    if (value == null) return anchorSpot(spot, buildRow(null));
++    final titlePainter = TextPainter(
++      text: TextSpan(
++        text: title,
++        style: DefaultTextStyle.of(context).style.merge(resolvedTitleStyle),
++      ),
++      maxLines: 1,
++      textDirection: Directionality.of(context),
++      textScaler: MediaQuery.textScalerOf(context),
++    )..layout();
++    final measuredTitleWidth = titlePainter.width.ceilToDouble() + 2;
++    titlePainter.dispose();
++
++    return anchorSpot(
++      spot,
++      LayoutBuilder(
++        builder: (context, c) {
++          if (!c.maxWidth.isFinite) return buildRow(null);
++          final leadingExtra = (leading != null || icon != null) ? SettingsMetrics.icon + SettingsMetrics.iconGap : 0.0;
++          final rightPad = endsInGlyph ? SettingsMetrics.trailingPad : SettingsMetrics.inset;
++          final chevronExtra = showChevron ? 24.0 : 0.0;
++          final trailingExtra = trailing != null ? 56.0 : 0.0;
++          final inner = math.max(
++            0.0,
++            c.maxWidth - SettingsMetrics.inset - rightPad - leadingExtra - chevronExtra - trailingExtra - 12,
++          );
++          final reservedTitle = math.min(measuredTitleWidth, inner * 0.55);
++          return buildRow(math.max(0.0, inner - reservedTitle));
++        },
++      ),
++    );
+   }
+ }
+ 
 diff --git a/app/lib/ui/settings/system_access_page.dart b/app/lib/ui/settings/system_access_page.dart
 index 52154033..f059d570 100644
 --- a/app/lib/ui/settings/system_access_page.dart

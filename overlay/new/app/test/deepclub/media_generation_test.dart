@@ -703,9 +703,9 @@ void main() {
         'kind': 'image',
         'status': 'done',
         'prompt': 'Test prompt',
-        'cost': {'amount': 0.75, 'currency': 'CNY'},
-        'provenance': {'c2pa': true, 'implicit_label': true, 'visible_mark': true},
-        'request': {'provider': 'deepclub', 'model_name': 'GPT Image 2.6 - 最新版', 'n': 1},
+        'cost': {'estimate': 0.75, 'currency': 'CNY'},
+        'provenance': {'c2pa': true, 'implicitLabel': true, 'visibleMark': true},
+        'request': {'provider': 'deepclub', 'label': 'GPT Image 2.6 - 最新版', 'n': 1},
         'items': [
           {'path': '/w/sample_portrait_tall.png', 'mime': 'image/png', 'width': 240, 'height': 600},
         ],
@@ -727,6 +727,7 @@ void main() {
 
       final provLabel = tester.getSize(find.text(appL10n.mediaDetailProvenance));
       expect(provLabel.width, greaterThanOrEqualTo(58.0));
+      expect(find.textContaining('C2PA'), findsOneWidget);
       final fileSize = tester.getSize(find.text('sample_portrait_tall.png'));
       expect(fileSize.height, lessThanOrEqualTo(26.0));
       expect(tester.takeException(), isNull);
