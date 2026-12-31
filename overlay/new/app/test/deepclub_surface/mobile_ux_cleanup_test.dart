@@ -37,9 +37,12 @@ import 'package:dsh_app/ui/engine/engine_screen.dart';
 import 'package:dsh_app/ui/features/feature_catalog.dart';
 import 'package:dsh_app/ui/settings/about_page.dart';
 import 'package:dsh_app/ui/settings/appearance/app_icon_picker.dart';
+import 'package:dsh_app/ui/settings/appearance/appearance_page.dart';
+import 'package:dsh_app/ui/settings/appearance/theme_packs_section.dart';
 import 'package:dsh_app/ui/settings/diagnostics_page.dart';
 import 'package:dsh_app/ui/settings/index/spots.dart';
 import 'package:dsh_app/ui/settings/search/settings_search_page.dart';
+import 'package:dsh_app/ui/settings/settings_screen.dart';
 import 'package:dsh_app/ui/share/qr_code.dart';
 import 'package:dsh_app/ui/share/share_card.dart';
 import 'package:dsh_app/ui/share/share_content.dart';
@@ -688,6 +691,24 @@ void main() {
       }
       expect(l10n.stateSafeRepairPrompt('crash'), contains('DeepClub'));
       expect(l10n.stateSafeRepairPrompt('crash'), isNot(contains(RegExp(r'\bDSH\b'))));
+      expect(l10n.voiceModeAutoHint, isNot(contains('DeepSeek')));
+      expect(l10n.voiceModeAutoHint, isNot(contains('API')));
+      expect(l10n.harmonyVoiceAutoHint, isNot(contains('DeepSeek')));
+      expect(l10n.deepClubEngineCore, isNot(contains('DSH')));
+      if (locale.languageCode != 'zh') {
+        expect(l10n.deepClubThemePackPaperInkDesc, isNot(contains('宣纸')));
+        expect(l10n.deepClubThemePackBambooCeladonDesc, isNot(contains('一汪青瓷')));
+        expect(l10n.deepClubThemePackTerminalNoirDesc, isNot(contains('切角荧光')));
+        expect(l10n.deepClubThemePackSakuraJournalDesc, isNot(contains('斜向樱粉')));
+        expect(l10n.deepClubThemePackAmberCafeDesc, isNot(contains('头顶一盏')));
+        if (locale.languageCode != 'ja') {
+          expect(RegExp(r'[\u4E00-\u9FFF]').hasMatch(l10n.deepClubThemePackPaperInkDesc), isFalse);
+          expect(RegExp(r'[\u4E00-\u9FFF]').hasMatch(l10n.deepClubThemePackBambooCeladonDesc), isFalse);
+          expect(RegExp(r'[\u4E00-\u9FFF]').hasMatch(l10n.deepClubThemePackTerminalNoirDesc), isFalse);
+          expect(RegExp(r'[\u4E00-\u9FFF]').hasMatch(l10n.deepClubThemePackSakuraJournalDesc), isFalse);
+          expect(RegExp(r'[\u4E00-\u9FFF]').hasMatch(l10n.deepClubThemePackAmberCafeDesc), isFalse);
+        }
+      }
     }
   });
 
@@ -773,6 +794,143 @@ void main() {
     expect(redactText('{"accessToken":"camelAccessToken777888"}'), isNot(contains('777888')));
     expect(redactText('{"tokens":["inlineListToken555"]}'), isNot(contains('555')));
     expect(redactStructuredText('{"dbPassword":"camelDbPassword999000"}'), isNot(contains('999000')));
+
+    // Prose label before secret assignment, quoted values with spaces, short secrets, and split chunks.
+    const advSecrets = [
+      'UserColonDbPass_U02B',
+      'AsstColonAccess_X03C',
+      'ColonApiKeyVal_C01A',
+      'TailAfterSpace_Q01A',
+      'pw995',
+      'SplitPlainChunkLeak_L01A',
+      'split_plain_bearer_L02B',
+      'split_prefixed_json_L03C',
+      'split_prefixed_tok_L04D',
+    ];
+    final advShare = ConversationExport(
+      ConversationSource(
+        title: 'Adversarial Redaction Check',
+        items: [
+          UserChatItem(
+            seq: 1,
+            text: 'Check credentials: dbPassword=UserColonDbPass_U02B and dbPassword=pw995',
+            images: const [],
+            files: const [],
+            time: t,
+          ),
+          const ToolChatItem(
+            seq: 2,
+            callId: 'a1',
+            name: 'bash',
+            arguments: '{}',
+            status: ToolStatus.succeeded,
+            resultParts: [
+              TextPart('Note: api_key=ColonApiKeyVal_C01A\ndbPassword="headPart TailAfterSpace_Q01A"\nHTTP/1.1 200 OK\ndbPassword='),
+              TextPart('SplitPlainChunkLeak_L01A\nAuthorization: Bearer '),
+              TextPart('split_plain_bearer_L02B\nConfig: accessToken=AsstColonAccess_X03C\nResponse:\n{"accessToken":"'),
+              TextPart('split_prefixed_json_L03C","tokens":["split_prefixed_tok_'),
+              TextPart('L04D"]}'),
+            ],
+          ),
+        ],
+        events: [
+          SessionLogEvent.fromJson({'seq': 1, 'type': 'turn/start', 'time': t.millisecondsSinceEpoch, 'data': <String, Object?>{}}),
+          SessionLogEvent.fromJson({'seq': 2, 'type': 'tool/call', 'time': t.add(const Duration(seconds: 1)).millisecondsSinceEpoch, 'data': <String, Object?>{}}),
+        ],
+      ),
+    ).build(now: t, tools: true, toolOutput: true);
+    final advJson = jsonEncode(advShare.toJson());
+    final advHtml = conversationHtml(encodeConversationFile(advShare, const []), title: advShare.title);
+    final advMd = conversationMarkdown(advShare);
+    for (final secret in advSecrets) {
+      expect(advJson, isNot(contains(secret)), reason: 'Adversarial JSON leaked $secret');
+      expect(advHtml, isNot(contains(secret)), reason: 'Adversarial HTML leaked $secret');
+      expect(advMd, isNot(contains(secret)), reason: 'Adversarial MD leaked $secret');
+    }
+  });
+
+  test('diagnosticsMarkdown and DiagnosticsBundle report DeepClub sign-in without retired API Key or phone fields', () {
+    final snap = DiagnosticsSnapshot(
+      at: DateTime.utc(2026, 12, 31, 10, 0),
+      status: const RuntimeStatus(phase: RuntimePhase.running, dshVersion: '0.3.2', nodeVersion: '24.22.1'),
+      settings: const AppSettings(),
+      deepClubSignedIn: true,
+    );
+    final md = diagnosticsMarkdown(snap);
+    expect(md, contains('# DeepClub 本机诊断'));
+    expect(md, contains('深云账号：已登录'));
+    expect(md, isNot(contains('API Key')));
+    expect(md, isNot(contains('自定义服务商')));
+    expect(md, isNot(contains('对话字号')));
+    expect(md, isNot(contains('手机操控')));
+    expect(md, isNot(contains('DSH')));
+
+    final summary = DiagnosticsBundle.summary(snap);
+    expect(summary.containsKey('phone'), isFalse);
+    final settings = DiagnosticsBundle.settingsSummary(snap.settings, deepClubSignedIn: snap.deepClubSignedIn);
+    expect(settings['deepClubSignedIn'], isTrue);
+    expect(settings.containsKey('hasApiKey'), isFalse);
+    expect(settings.containsKey('customProviders'), isFalse);
+    expect(settings.containsKey('chatTextScale'), isFalse);
+    expect(settings.containsKey('webPhoneLayout'), isFalse);
+  });
+
+  testWidgets('SettingsScreen AppearanceEntryTile fits 360dp across all 6 locales with zero overflow', (tester) async {
+    final prevLocale = AppLocale.current;
+    addTearDown(() => AppLocale.use(prevLocale));
+    for (final locale in AppLocale.all) {
+      AppLocale.use(locale);
+      usePhoneView(tester);
+      await tester.pumpWidget(
+        testApp(
+          const SettingsScreen(),
+          overrides: [
+            deepClubAccountProvider.overrideWith(() => _StaticAccountController(_signedInAccount())),
+            settingsProvider.overrideWith(() => TestSettings()),
+            activeConnectionProvider.overrideWithValue(const AsyncData<HostConnection?>(null)),
+            localConnectionProvider.overrideWith(NoLocalEngine.new),
+            localRuntimeProvider.overrideWith(StaticRuntime.new),
+          ],
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull, reason: 'SettingsScreen overflowed in ${locale.languageCode}');
+      expect(find.byType(AppearanceEntryTile), findsOneWidget);
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+    }
+  });
+
+  testWidgets('AppearancePage ThemePacksSection and PalettePicker fit 360dp in ru/ja with zero Chinese leaks', (tester) async {
+    final prevLocale = AppLocale.current;
+    addTearDown(() => AppLocale.use(prevLocale));
+    for (final locale in [AppLocale.ru, AppLocale.ja]) {
+      AppLocale.use(locale);
+      usePhoneView(tester);
+      await tester.pumpWidget(
+        testApp(
+          const AppearancePage(showThemePacks: true),
+          overrides: [
+            settingsProvider.overrideWith(() => TestSettings()),
+          ],
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull, reason: 'AppearancePage overflowed in ${locale.languageCode}');
+      expect(find.byType(PalettePicker), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.byType(ThemePacksSection),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull, reason: 'AppearancePage scroll overflowed in ${locale.languageCode}');
+      expect(find.byType(ThemePacksSection), findsOneWidget);
+      expect(find.textContaining('宣纸的细颗粒'), findsNothing);
+      expect(find.textContaining('Mist Glass (Default)'), findsNothing);
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+    }
   });
 
   test('all 6 Android i18n_strings.xml locales brand active service and safe-mode alerts as DeepClub', () {
