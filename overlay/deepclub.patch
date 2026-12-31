@@ -4842,7 +4842,7 @@ index 855f4e36..e686c251 100644
    "workshopUpdateTo": "Update to {version}",
    "workshopInstalledWithdrawn": "The version you installed has been withdrawn. It still works; update if a newer version is listed, otherwise consider removing it.",
 diff --git a/app/lib/l10n/app_es.arb b/app/lib/l10n/app_es.arb
-index e654d972..4829f946 100644
+index e654d972..5db89bbc 100644
 --- a/app/lib/l10n/app_es.arb
 +++ b/app/lib/l10n/app_es.arb
 @@ -3412,6 +3412,128 @@
@@ -4983,6 +4983,33 @@ index e654d972..4829f946 100644
    "harmonyVoiceSystemUnavailable": "El reconocimiento de voz del sistema no está disponible",
    "harmonyNetworkRelayOnly": "Esta versión usa retransmisión (Relay), con cifrado de extremo a extremo en todo momento.",
    "harmonyNetworkFallbackRelayOnly": "Esta versión solo usa retransmisión (Relay)",
+@@ -4885,7 +5007,7 @@
+   "hubSettingsFullAccessBody": "La IA ya no te pedirá confirmación antes de ejecutar comandos o modificar archivos.",
+   "hubSettingsStorageTitle": "¿Permitir a la IA acceder a los archivos del teléfono?",
+   "hubSettingsStorageAllow": "Permitir acceso",
+-  "hubSettingsStorageDenied": "No se concedió el permiso de almacenamiento. Activa \"Acceso a todos los archivos\" para DSH Go en los ajustes del sistema e inténtalo de nuevo.",
++  "hubSettingsStorageDenied": "No se concedió el permiso de almacenamiento. Activa \"Acceso a todos los archivos\" para DeepClub en los ajustes del sistema e inténtalo de nuevo.",
+   "hubSettingsRestartRequired": "Se aplica al reiniciar el motor",
+   "hubSettingsRestartNow": "Reiniciar ahora",
+   "hubSettingsInterface": "Interfaz",
+@@ -4973,7 +5095,7 @@
+   "hubGroupAi": "IA",
+   "hubGroupCapabilities": "Capacidades",
+   "hubGroupGeneral": "General",
+-  "hubGroupHosts": "Hosts",
++  "hubGroupHosts": "Avanzado · Conectar un ordenador",
+   "hubGroupHelp": "Ayuda y acerca de",
+   "hubPersonalization": "Personalización",
+   "hubPersonalizationAboutYou": "Sobre ti",
+@@ -4992,7 +5114,7 @@
+   "hubTableTintFillHint": "Alterna filas tenues para leer mejor tablas largas",
+   "hubTableTintFollowHint": "Solo encabezado con tono; el cuerpo sigue el texto",
+   "hubTableTintNoneHint": "Solo líneas de cuadrícula, el más ligero",
+-  "hubAbout": "Acerca de DSH Go",
++  "hubAbout": "Acerca de DeepClub",
+   "hubAboutAuthor": "Autor original de DSH Go",
+   "hubAboutWebsite": "Sitio web personal",
+   "hubAboutBilibili": "Perfil en Bilibili",
 @@ -6349,7 +6471,7 @@
    "phoneSafeStartSettingsHint": "Omite plugins para diagnosticar problemas de inicio",
    "phoneSafeAutoSettings": "Modo seguro automático",
@@ -5107,7 +5134,7 @@ index e654d972..4829f946 100644
    "voiceScribeSavedReadFailed": "Guardado. Actualiza para ver los últimos ajustes.",
    "voiceScribeSaveUnconfirmed": "No se pudo confirmar el guardado. Actualiza o inténtalo de nuevo.",
 diff --git a/app/lib/l10n/app_ja.arb b/app/lib/l10n/app_ja.arb
-index 0c22e2de..a809f720 100644
+index 0c22e2de..852f155e 100644
 --- a/app/lib/l10n/app_ja.arb
 +++ b/app/lib/l10n/app_ja.arb
 @@ -3412,6 +3412,128 @@
@@ -5248,6 +5275,33 @@ index 0c22e2de..a809f720 100644
    "harmonyVoiceSystemUnavailable": "システムの音声認識は利用できません",
    "harmonyNetworkRelayOnly": "このバージョンはリレー経由で通信し、全経路をエンドツーエンド暗号化します。",
    "harmonyNetworkFallbackRelayOnly": "このバージョンはリレー経由のみ使用します",
+@@ -4885,7 +5007,7 @@
+   "hubSettingsFullAccessBody": "コマンド実行やファイル変更の前に確認を求めなくなります。",
+   "hubSettingsStorageTitle": "AI にスマホのファイルへのアクセスを許可しますか？",
+   "hubSettingsStorageAllow": "読み書きを許可",
+-  "hubSettingsStorageDenied": "ストレージ権限がありません。システム設定で DSH Go の「すべてのファイルへのアクセス」を許可してからお試しください",
++  "hubSettingsStorageDenied": "ストレージ権限がありません。システム設定で DeepClub の「すべてのファイルへのアクセス」を許可してからお試しください",
+   "hubSettingsRestartRequired": "エンジンの再起動後に反映されます",
+   "hubSettingsRestartNow": "今すぐ再起動",
+   "hubSettingsInterface": "インターフェース",
+@@ -4973,7 +5095,7 @@
+   "hubGroupAi": "AI",
+   "hubGroupCapabilities": "機能",
+   "hubGroupGeneral": "一般",
+-  "hubGroupHosts": "ホスト",
++  "hubGroupHosts": "詳細 · パソコンに接続",
+   "hubGroupHelp": "ヘルプと情報",
+   "hubPersonalization": "パーソナライズ",
+   "hubPersonalizationAboutYou": "あなたについて",
+@@ -4992,7 +5114,7 @@
+   "hubTableTintFillHint": "行ごとに淡く色分けし、長い表を見やすくします",
+   "hubTableTintFollowHint": "ヘッダーのみ淡く着色し、本文は通常表示に合わせます",
+   "hubTableTintNoneHint": "罫線のみの最もシンプルな表示",
+-  "hubAbout": "DSH Go について",
++  "hubAbout": "DeepClub について",
+   "hubAboutAuthor": "DSH Go 原作者",
+   "hubAboutWebsite": "個人サイト",
+   "hubAboutBilibili": "Bilibili プロフィール",
 @@ -6349,7 +6471,7 @@
    "phoneSafeStartSettingsHint": "プラグインを読み込まずに起動問題を切り分け",
    "phoneSafeAutoSettings": "自動でセーフモードに入る",
@@ -5372,7 +5426,7 @@ index 0c22e2de..a809f720 100644
    "voiceScribeSavedReadFailed": "保存しました。最新の状態を見るには更新してください。",
    "voiceScribeSaveUnconfirmed": "保存を確認できませんでした。更新または再試行してください。",
 diff --git a/app/lib/l10n/app_ko.arb b/app/lib/l10n/app_ko.arb
-index 87d872dc..3f768a5b 100644
+index 87d872dc..cca4a901 100644
 --- a/app/lib/l10n/app_ko.arb
 +++ b/app/lib/l10n/app_ko.arb
 @@ -3412,6 +3412,128 @@
@@ -5513,6 +5567,33 @@ index 87d872dc..3f768a5b 100644
    "harmonyVoiceSystemUnavailable": "시스템 음성 인식을 사용할 수 없어요",
    "harmonyNetworkRelayOnly": "현재 버전은 Relay 중계를 사용하며 전 구간 종단간 암호화돼요.",
    "harmonyNetworkFallbackRelayOnly": "현재 버전은 Relay 중계만 사용해요",
+@@ -4885,7 +5007,7 @@
+   "hubSettingsFullAccessBody": "AI가 명령어를 실행하거나 파일을 수정하기 전에 더 이상 확인을 묻지 않아요.",
+   "hubSettingsStorageTitle": "AI가 휴대폰 파일에 접근하도록 허용할까요?",
+   "hubSettingsStorageAllow": "접근 허용",
+-  "hubSettingsStorageDenied": "저장공간 권한을 받지 못했어요. 시스템 설정에서 DSH Go에 '모든 파일 접근 권한'을 허용한 뒤 다시 시도해 주세요",
++  "hubSettingsStorageDenied": "저장공간 권한을 받지 못했어요. 시스템 설정에서 DeepClub에 '모든 파일 접근 권한'을 허용한 뒤 다시 시도해 주세요",
+   "hubSettingsRestartRequired": "엔진을 재시작하면 적용돼요",
+   "hubSettingsRestartNow": "지금 재시작",
+   "hubSettingsInterface": "인터페이스",
+@@ -4973,7 +5095,7 @@
+   "hubGroupAi": "AI",
+   "hubGroupCapabilities": "기능",
+   "hubGroupGeneral": "일반",
+-  "hubGroupHosts": "호스트",
++  "hubGroupHosts": "고급 · 컴퓨터 연결",
+   "hubGroupHelp": "도움말 및 정보",
+   "hubPersonalization": "개인화",
+   "hubPersonalizationAboutYou": "나에 대해",
+@@ -4992,7 +5114,7 @@
+   "hubTableTintFillHint": "행마다 연하게 구분되어 긴 표를 읽기 편해요",
+   "hubTableTintFollowHint": "머리글만 연하게 채우고 본문은 답변 배경을 따라가요",
+   "hubTableTintNoneHint": "격자선만 남겨 가장 가볍게 표시해요",
+-  "hubAbout": "DSH Go 정보",
++  "hubAbout": "DeepClub 정보",
+   "hubAboutAuthor": "DSH Go 원작자",
+   "hubAboutWebsite": "개인 웹사이트",
+   "hubAboutBilibili": "Bilibili 프로필",
 @@ -6349,7 +6471,7 @@
    "phoneSafeStartSettingsHint": "플러그인을 로드하지 않고 시작 문제 점검",
    "phoneSafeAutoSettings": "자동 안전 모드",
@@ -5637,7 +5718,7 @@ index 87d872dc..3f768a5b 100644
    "voiceScribeSavedReadFailed": "저장했어요. 새로고침하면 최신 설정을 볼 수 있어요.",
    "voiceScribeSaveUnconfirmed": "저장 여부를 확인하지 못했어요. 새로고침하거나 다시 시도해 주세요.",
 diff --git a/app/lib/l10n/app_ru.arb b/app/lib/l10n/app_ru.arb
-index 05cc0a26..5ffd7bc3 100644
+index 05cc0a26..eeb55dc9 100644
 --- a/app/lib/l10n/app_ru.arb
 +++ b/app/lib/l10n/app_ru.arb
 @@ -3412,6 +3412,128 @@
@@ -5778,6 +5859,33 @@ index 05cc0a26..5ffd7bc3 100644
    "harmonyVoiceSystemUnavailable": "Системное распознавание речи недоступно",
    "harmonyNetworkRelayOnly": "Эта версия работает через ретранслятор Relay со сквозным шифрованием.",
    "harmonyNetworkFallbackRelayOnly": "Эта версия использует только ретранслятор Relay",
+@@ -4885,7 +5007,7 @@
+   "hubSettingsFullAccessBody": "ИИ перестанет спрашивать подтверждение перед запуском команд и изменением файлов.",
+   "hubSettingsStorageTitle": "Разрешить ИИ доступ к файлам телефона?",
+   "hubSettingsStorageAllow": "Разрешить доступ",
+-  "hubSettingsStorageDenied": "Доступ к хранилищу не выдан. Включите для DSH Go «Доступ ко всем файлам» в системных настройках и повторите попытку.",
++  "hubSettingsStorageDenied": "Доступ к хранилищу не выдан. Включите для DeepClub «Доступ ко всем файлам» в системных настройках и повторите попытку.",
+   "hubSettingsRestartRequired": "Вступит в силу после перезапуска движка",
+   "hubSettingsRestartNow": "Перезапустить сейчас",
+   "hubSettingsInterface": "Интерфейс",
+@@ -4973,7 +5095,7 @@
+   "hubGroupAi": "ИИ",
+   "hubGroupCapabilities": "Возможности",
+   "hubGroupGeneral": "Общие",
+-  "hubGroupHosts": "Хосты",
++  "hubGroupHosts": "Дополнительно · Подключить компьютер",
+   "hubGroupHelp": "Справка и о приложении",
+   "hubPersonalization": "Персонализация",
+   "hubPersonalizationAboutYou": "О вас",
+@@ -4992,7 +5114,7 @@
+   "hubTableTintFillHint": "Чередующиеся строки — удобнее читать длинные таблицы",
+   "hubTableTintFollowHint": "Лёгкая заливка заголовка, строки в тон тексту",
+   "hubTableTintNoneHint": "Только линии сетки — самый лёгкий вид",
+-  "hubAbout": "О DSH Go",
++  "hubAbout": "О DeepClub",
+   "hubAboutAuthor": "Автор DSH Go",
+   "hubAboutWebsite": "Личный сайт",
+   "hubAboutBilibili": "Профиль Bilibili",
 @@ -6349,7 +6471,7 @@
    "phoneSafeStartSettingsHint": "Без плагинов, для диагностики проблем запуска",
    "phoneSafeAutoSettings": "Автоматический безопасный режим",
@@ -10580,7 +10688,7 @@ index 8eba446b..43f2e1ef 100644
  
    @override
 diff --git a/app/lib/l10n/gen/app_localizations_es.dart b/app/lib/l10n/gen/app_localizations_es.dart
-index b0ba33ba..12cb691c 100644
+index b0ba33ba..61a8da18 100644
 --- a/app/lib/l10n/gen/app_localizations_es.dart
 +++ b/app/lib/l10n/gen/app_localizations_es.dart
 @@ -11870,6 +11870,409 @@ class L10nEs extends L10n {
@@ -11002,6 +11110,33 @@ index b0ba33ba..12cb691c 100644
  
    @override
    String get harmonyVoiceSystemUnavailable => 'El reconocimiento de voz del sistema no está disponible';
+@@ -16988,7 +17391,7 @@ class L10nEs extends L10n {
+ 
+   @override
+   String get hubSettingsStorageDenied =>
+-      'No se concedió el permiso de almacenamiento. Activa \"Acceso a todos los archivos\" para DSH Go en los ajustes del sistema e inténtalo de nuevo.';
++      'No se concedió el permiso de almacenamiento. Activa \"Acceso a todos los archivos\" para DeepClub en los ajustes del sistema e inténtalo de nuevo.';
+ 
+   @override
+   String get hubSettingsRestartRequired => 'Se aplica al reiniciar el motor';
+@@ -17324,7 +17727,7 @@ class L10nEs extends L10n {
+   String get hubGroupGeneral => 'General';
+ 
+   @override
+-  String get hubGroupHosts => 'Hosts';
++  String get hubGroupHosts => 'Avanzado · Conectar un ordenador';
+ 
+   @override
+   String get hubGroupHelp => 'Ayuda y acerca de';
+@@ -17381,7 +17784,7 @@ class L10nEs extends L10n {
+   String get hubTableTintNoneHint => 'Solo líneas de cuadrícula, el más ligero';
+ 
+   @override
+-  String get hubAbout => 'Acerca de DSH Go';
++  String get hubAbout => 'Acerca de DeepClub';
+ 
+   @override
+   String get hubAboutAuthor => 'Autor original de DSH Go';
 @@ -21840,7 +22243,7 @@ class L10nEs extends L10n {
    String get phoneSafeAutoSettingsHint => 'Se activa automáticamente tras fallos de inicio repetidos';
  
@@ -11156,7 +11291,7 @@ index b0ba33ba..12cb691c 100644
    String get voiceScribeReadFailed => 'No se pudo leer la configuración de voz. Inténtalo de nuevo.';
  
 diff --git a/app/lib/l10n/gen/app_localizations_ja.dart b/app/lib/l10n/gen/app_localizations_ja.dart
-index 807b0918..a109cec7 100644
+index 807b0918..e00fac6f 100644
 --- a/app/lib/l10n/gen/app_localizations_ja.dart
 +++ b/app/lib/l10n/gen/app_localizations_ja.dart
 @@ -11210,6 +11210,407 @@ class L10nJa extends L10n {
@@ -11576,6 +11711,33 @@ index 807b0918..a109cec7 100644
  
    @override
    String get harmonyVoiceSystemUnavailable => 'システムの音声認識は利用できません';
+@@ -16089,7 +16490,7 @@ class L10nJa extends L10n {
+   String get hubSettingsStorageAllow => '読み書きを許可';
+ 
+   @override
+-  String get hubSettingsStorageDenied => 'ストレージ権限がありません。システム設定で DSH Go の「すべてのファイルへのアクセス」を許可してからお試しください';
++  String get hubSettingsStorageDenied => 'ストレージ権限がありません。システム設定で DeepClub の「すべてのファイルへのアクセス」を許可してからお試しください';
+ 
+   @override
+   String get hubSettingsRestartRequired => 'エンジンの再起動後に反映されます';
+@@ -16393,7 +16794,7 @@ class L10nJa extends L10n {
+   String get hubGroupGeneral => '一般';
+ 
+   @override
+-  String get hubGroupHosts => 'ホスト';
++  String get hubGroupHosts => '詳細 · パソコンに接続';
+ 
+   @override
+   String get hubGroupHelp => 'ヘルプと情報';
+@@ -16450,7 +16851,7 @@ class L10nJa extends L10n {
+   String get hubTableTintNoneHint => '罫線のみの最もシンプルな表示';
+ 
+   @override
+-  String get hubAbout => 'DSH Go について';
++  String get hubAbout => 'DeepClub について';
+ 
+   @override
+   String get hubAboutAuthor => 'DSH Go 原作者';
 @@ -20714,7 +21115,7 @@ class L10nJa extends L10n {
    String get phoneSafeAutoSettingsHint => '起動失敗が続いたときに自動で有効化';
  
@@ -11723,7 +11885,7 @@ index 807b0918..a109cec7 100644
    String get voiceScribeReadFailed => '音声設定を読み込めませんでした。もう一度お試しください。';
  
 diff --git a/app/lib/l10n/gen/app_localizations_ko.dart b/app/lib/l10n/gen/app_localizations_ko.dart
-index 19deef99..b8c176e6 100644
+index 19deef99..4999e41d 100644
 --- a/app/lib/l10n/gen/app_localizations_ko.dart
 +++ b/app/lib/l10n/gen/app_localizations_ko.dart
 @@ -11236,6 +11236,407 @@ class L10nKo extends L10n {
@@ -12143,6 +12305,33 @@ index 19deef99..b8c176e6 100644
  
    @override
    String get harmonyVoiceSystemUnavailable => '시스템 음성 인식을 사용할 수 없어요';
+@@ -16117,7 +16518,7 @@ class L10nKo extends L10n {
+   String get hubSettingsStorageAllow => '접근 허용';
+ 
+   @override
+-  String get hubSettingsStorageDenied => '저장공간 권한을 받지 못했어요. 시스템 설정에서 DSH Go에 \'모든 파일 접근 권한\'을 허용한 뒤 다시 시도해 주세요';
++  String get hubSettingsStorageDenied => '저장공간 권한을 받지 못했어요. 시스템 설정에서 DeepClub에 \'모든 파일 접근 권한\'을 허용한 뒤 다시 시도해 주세요';
+ 
+   @override
+   String get hubSettingsRestartRequired => '엔진을 재시작하면 적용돼요';
+@@ -16421,7 +16822,7 @@ class L10nKo extends L10n {
+   String get hubGroupGeneral => '일반';
+ 
+   @override
+-  String get hubGroupHosts => '호스트';
++  String get hubGroupHosts => '고급 · 컴퓨터 연결';
+ 
+   @override
+   String get hubGroupHelp => '도움말 및 정보';
+@@ -16478,7 +16879,7 @@ class L10nKo extends L10n {
+   String get hubTableTintNoneHint => '격자선만 남겨 가장 가볍게 표시해요';
+ 
+   @override
+-  String get hubAbout => 'DSH Go 정보';
++  String get hubAbout => 'DeepClub 정보';
+ 
+   @override
+   String get hubAboutAuthor => 'DSH Go 원작자';
 @@ -20749,7 +21150,7 @@ class L10nKo extends L10n {
    String get phoneSafeAutoSettingsHint => '시작이 연속 실패하면 자동으로 전환';
  
@@ -12290,7 +12479,7 @@ index 19deef99..b8c176e6 100644
    String get voiceScribeReadFailed => '음성 설정을 불러오지 못했어요. 다시 시도해 주세요.';
  
 diff --git a/app/lib/l10n/gen/app_localizations_ru.dart b/app/lib/l10n/gen/app_localizations_ru.dart
-index 46f1d2ce..6c15d78f 100644
+index 46f1d2ce..5558ce90 100644
 --- a/app/lib/l10n/gen/app_localizations_ru.dart
 +++ b/app/lib/l10n/gen/app_localizations_ru.dart
 @@ -12212,6 +12212,409 @@ class L10nRu extends L10n {
@@ -12712,6 +12901,33 @@ index 46f1d2ce..6c15d78f 100644
  
    @override
    String get harmonyVoiceSystemUnavailable => 'Системное распознавание речи недоступно';
+@@ -17487,7 +17890,7 @@ class L10nRu extends L10n {
+ 
+   @override
+   String get hubSettingsStorageDenied =>
+-      'Доступ к хранилищу не выдан. Включите для DSH Go «Доступ ко всем файлам» в системных настройках и повторите попытку.';
++      'Доступ к хранилищу не выдан. Включите для DeepClub «Доступ ко всем файлам» в системных настройках и повторите попытку.';
+ 
+   @override
+   String get hubSettingsRestartRequired => 'Вступит в силу после перезапуска движка';
+@@ -17855,7 +18258,7 @@ class L10nRu extends L10n {
+   String get hubGroupGeneral => 'Общие';
+ 
+   @override
+-  String get hubGroupHosts => 'Хосты';
++  String get hubGroupHosts => 'Дополнительно · Подключить компьютер';
+ 
+   @override
+   String get hubGroupHelp => 'Справка и о приложении';
+@@ -17912,7 +18315,7 @@ class L10nRu extends L10n {
+   String get hubTableTintNoneHint => 'Только линии сетки — самый лёгкий вид';
+ 
+   @override
+-  String get hubAbout => 'О DSH Go';
++  String get hubAbout => 'О DeepClub';
+ 
+   @override
+   String get hubAboutAuthor => 'Автор DSH Go';
 @@ -22393,7 +22796,7 @@ class L10nRu extends L10n {
    String get phoneSafeAutoSettingsHint => 'Включать после повторных сбоев запуска';
  
@@ -14798,6 +15014,130 @@ index 6d58ae43..f9eb437b 100644
    "whaleIslandCardUnnumbered": "Whale Island · unnumbered",
    "whaleIslandCardPalette": "Card colours",
    "whaleIslandCardVerseCreamStudio": "Afternoon light on the canvas.\nNothing is in a hurry.",
+diff --git a/app/lib/l10n/parts/hub_es.arb b/app/lib/l10n/parts/hub_es.arb
+index ae0794b5..68915ed2 100644
+--- a/app/lib/l10n/parts/hub_es.arb
++++ b/app/lib/l10n/parts/hub_es.arb
+@@ -41,7 +41,7 @@
+   "hubSettingsFullAccessBody": "La IA ya no te pedirá confirmación antes de ejecutar comandos o modificar archivos.",
+   "hubSettingsStorageTitle": "¿Permitir a la IA acceder a los archivos del teléfono?",
+   "hubSettingsStorageAllow": "Permitir acceso",
+-  "hubSettingsStorageDenied": "No se concedió el permiso de almacenamiento. Activa \"Acceso a todos los archivos\" para DSH Go en los ajustes del sistema e inténtalo de nuevo.",
++  "hubSettingsStorageDenied": "No se concedió el permiso de almacenamiento. Activa \"Acceso a todos los archivos\" para DeepClub en los ajustes del sistema e inténtalo de nuevo.",
+   "hubSettingsRestartRequired": "Se aplica al reiniciar el motor",
+   "hubSettingsRestartNow": "Reiniciar ahora",
+   "hubSettingsInterface": "Interfaz",
+@@ -129,7 +129,7 @@
+   "hubGroupAi": "IA",
+   "hubGroupCapabilities": "Capacidades",
+   "hubGroupGeneral": "General",
+-  "hubGroupHosts": "Hosts",
++  "hubGroupHosts": "Avanzado · Conectar un ordenador",
+   "hubGroupHelp": "Ayuda y acerca de",
+   "hubPersonalization": "Personalización",
+   "hubPersonalizationAboutYou": "Sobre ti",
+@@ -148,7 +148,7 @@
+   "hubTableTintFillHint": "Alterna filas tenues para leer mejor tablas largas",
+   "hubTableTintFollowHint": "Solo encabezado con tono; el cuerpo sigue el texto",
+   "hubTableTintNoneHint": "Solo líneas de cuadrícula, el más ligero",
+-  "hubAbout": "Acerca de DSH Go",
++  "hubAbout": "Acerca de DeepClub",
+   "hubAboutAuthor": "Autor original de DSH Go",
+   "hubAboutWebsite": "Sitio web personal",
+   "hubAboutBilibili": "Perfil en Bilibili",
+diff --git a/app/lib/l10n/parts/hub_ja.arb b/app/lib/l10n/parts/hub_ja.arb
+index 55bee0e8..4ec45691 100644
+--- a/app/lib/l10n/parts/hub_ja.arb
++++ b/app/lib/l10n/parts/hub_ja.arb
+@@ -41,7 +41,7 @@
+   "hubSettingsFullAccessBody": "コマンド実行やファイル変更の前に確認を求めなくなります。",
+   "hubSettingsStorageTitle": "AI にスマホのファイルへのアクセスを許可しますか？",
+   "hubSettingsStorageAllow": "読み書きを許可",
+-  "hubSettingsStorageDenied": "ストレージ権限がありません。システム設定で DSH Go の「すべてのファイルへのアクセス」を許可してからお試しください",
++  "hubSettingsStorageDenied": "ストレージ権限がありません。システム設定で DeepClub の「すべてのファイルへのアクセス」を許可してからお試しください",
+   "hubSettingsRestartRequired": "エンジンの再起動後に反映されます",
+   "hubSettingsRestartNow": "今すぐ再起動",
+   "hubSettingsInterface": "インターフェース",
+@@ -129,7 +129,7 @@
+   "hubGroupAi": "AI",
+   "hubGroupCapabilities": "機能",
+   "hubGroupGeneral": "一般",
+-  "hubGroupHosts": "ホスト",
++  "hubGroupHosts": "詳細 · パソコンに接続",
+   "hubGroupHelp": "ヘルプと情報",
+   "hubPersonalization": "パーソナライズ",
+   "hubPersonalizationAboutYou": "あなたについて",
+@@ -148,7 +148,7 @@
+   "hubTableTintFillHint": "行ごとに淡く色分けし、長い表を見やすくします",
+   "hubTableTintFollowHint": "ヘッダーのみ淡く着色し、本文は通常表示に合わせます",
+   "hubTableTintNoneHint": "罫線のみの最もシンプルな表示",
+-  "hubAbout": "DSH Go について",
++  "hubAbout": "DeepClub について",
+   "hubAboutAuthor": "DSH Go 原作者",
+   "hubAboutWebsite": "個人サイト",
+   "hubAboutBilibili": "Bilibili プロフィール",
+diff --git a/app/lib/l10n/parts/hub_ko.arb b/app/lib/l10n/parts/hub_ko.arb
+index c9efdfb2..bbb1cce4 100644
+--- a/app/lib/l10n/parts/hub_ko.arb
++++ b/app/lib/l10n/parts/hub_ko.arb
+@@ -41,7 +41,7 @@
+   "hubSettingsFullAccessBody": "AI가 명령어를 실행하거나 파일을 수정하기 전에 더 이상 확인을 묻지 않아요.",
+   "hubSettingsStorageTitle": "AI가 휴대폰 파일에 접근하도록 허용할까요?",
+   "hubSettingsStorageAllow": "접근 허용",
+-  "hubSettingsStorageDenied": "저장공간 권한을 받지 못했어요. 시스템 설정에서 DSH Go에 '모든 파일 접근 권한'을 허용한 뒤 다시 시도해 주세요",
++  "hubSettingsStorageDenied": "저장공간 권한을 받지 못했어요. 시스템 설정에서 DeepClub에 '모든 파일 접근 권한'을 허용한 뒤 다시 시도해 주세요",
+   "hubSettingsRestartRequired": "엔진을 재시작하면 적용돼요",
+   "hubSettingsRestartNow": "지금 재시작",
+   "hubSettingsInterface": "인터페이스",
+@@ -129,7 +129,7 @@
+   "hubGroupAi": "AI",
+   "hubGroupCapabilities": "기능",
+   "hubGroupGeneral": "일반",
+-  "hubGroupHosts": "호스트",
++  "hubGroupHosts": "고급 · 컴퓨터 연결",
+   "hubGroupHelp": "도움말 및 정보",
+   "hubPersonalization": "개인화",
+   "hubPersonalizationAboutYou": "나에 대해",
+@@ -148,7 +148,7 @@
+   "hubTableTintFillHint": "행마다 연하게 구분되어 긴 표를 읽기 편해요",
+   "hubTableTintFollowHint": "머리글만 연하게 채우고 본문은 답변 배경을 따라가요",
+   "hubTableTintNoneHint": "격자선만 남겨 가장 가볍게 표시해요",
+-  "hubAbout": "DSH Go 정보",
++  "hubAbout": "DeepClub 정보",
+   "hubAboutAuthor": "DSH Go 원작자",
+   "hubAboutWebsite": "개인 웹사이트",
+   "hubAboutBilibili": "Bilibili 프로필",
+diff --git a/app/lib/l10n/parts/hub_ru.arb b/app/lib/l10n/parts/hub_ru.arb
+index 1ad8b178..225baaba 100644
+--- a/app/lib/l10n/parts/hub_ru.arb
++++ b/app/lib/l10n/parts/hub_ru.arb
+@@ -41,7 +41,7 @@
+   "hubSettingsFullAccessBody": "ИИ перестанет спрашивать подтверждение перед запуском команд и изменением файлов.",
+   "hubSettingsStorageTitle": "Разрешить ИИ доступ к файлам телефона?",
+   "hubSettingsStorageAllow": "Разрешить доступ",
+-  "hubSettingsStorageDenied": "Доступ к хранилищу не выдан. Включите для DSH Go «Доступ ко всем файлам» в системных настройках и повторите попытку.",
++  "hubSettingsStorageDenied": "Доступ к хранилищу не выдан. Включите для DeepClub «Доступ ко всем файлам» в системных настройках и повторите попытку.",
+   "hubSettingsRestartRequired": "Вступит в силу после перезапуска движка",
+   "hubSettingsRestartNow": "Перезапустить сейчас",
+   "hubSettingsInterface": "Интерфейс",
+@@ -129,7 +129,7 @@
+   "hubGroupAi": "ИИ",
+   "hubGroupCapabilities": "Возможности",
+   "hubGroupGeneral": "Общие",
+-  "hubGroupHosts": "Хосты",
++  "hubGroupHosts": "Дополнительно · Подключить компьютер",
+   "hubGroupHelp": "Справка и о приложении",
+   "hubPersonalization": "Персонализация",
+   "hubPersonalizationAboutYou": "О вас",
+@@ -148,7 +148,7 @@
+   "hubTableTintFillHint": "Чередующиеся строки — удобнее читать длинные таблицы",
+   "hubTableTintFollowHint": "Лёгкая заливка заголовка, строки в тон тексту",
+   "hubTableTintNoneHint": "Только линии сетки — самый лёгкий вид",
+-  "hubAbout": "О DSH Go",
++  "hubAbout": "О DeepClub",
+   "hubAboutAuthor": "Автор DSH Go",
+   "hubAboutWebsite": "Личный сайт",
+   "hubAboutBilibili": "Профиль Bilibili",
 diff --git a/app/lib/l10n/parts/hub_zh.arb b/app/lib/l10n/parts/hub_zh.arb
 index 40f70557..2a53ebc0 100644
 --- a/app/lib/l10n/parts/hub_zh.arb
@@ -17983,7 +18323,7 @@ index 8b44f8d9..3ae7ac33 100644
 +  Future<Uint8List> download(String url) async => throw const HostedShareException(HostedShareError.unavailable);
  }
 diff --git a/app/lib/speech/deepseek_speech.dart b/app/lib/speech/deepseek_speech.dart
-index 260dec4e..1e82f8ff 100644
+index 260dec4e..11ae578e 100644
 --- a/app/lib/speech/deepseek_speech.dart
 +++ b/app/lib/speech/deepseek_speech.dart
 @@ -9,7 +9,6 @@
@@ -18005,7 +18345,17 @@ index 260dec4e..1e82f8ff 100644
  part 'ohos_deepseek_speech.dart';
  
  /// PCM from DeepSeek's TTS: 24 kHz, 16-bit little-endian, mono.
-@@ -328,51 +323,8 @@ class BridgeDeepSeekSpeech implements DeepSeekSpeech {
+@@ -64,6 +59,9 @@ enum DeepSeekSpeechFailure {
+ 
+   /// A key would have gone over the network unencrypted (an http address).
+   insecure,
++
++  /// The configured service URL is not a valid http/https address.
++  invalidUrl,
+ }
+ 
+ class DeepSeekSpeechError implements Exception {
+@@ -328,51 +326,8 @@ class BridgeDeepSeekSpeech implements DeepSeekSpeech {
    }
  }
  
@@ -18059,7 +18409,7 @@ index 260dec4e..1e82f8ff 100644
  
  /// Who pays for speech now, or null when nobody can: the signed-in account
  /// (through the engine), else the API key in 设置, else the host's own key.
-@@ -454,36 +406,13 @@ class AccountThenKeySpeech implements DeepSeekSpeech {
+@@ -454,36 +409,17 @@ class AccountThenKeySpeech implements DeepSeekSpeech {
  
  final deepSeekSpeechHttpProvider = Provider<http.Client Function()>((ref) => http.Client.new);
  
@@ -18087,17 +18437,20 @@ index 260dec4e..1e82f8ff 100644
 -});
 +// Disabled in DeepClub adaptation: never send speech traffic to api.deepseek.com
 +// or rely on upstream DeepSeek platform accounts.
-+final deepSeekSpeechProvider = Provider<DeepSeekSpeechResolver>((ref) => ({DshHttpAbort? abort}) async => null);
++final deepSeekSpeechProvider = Provider<DeepSeekSpeechResolver>(
++  (ref) =>
++      ({DshHttpAbort? abort}) async => null,
++);
  
 -/// Why [deepSeekSpeechProvider] has nothing to offer: signed in, the account
 -/// cannot pay for speech here; else there is no account and no key.
 +/// Why [deepSeekSpeechProvider] has nothing to offer in DeepClub.
  final deepSeekSpeechGapProvider = Provider<DeepSeekSpeechFailure Function()>(
--  (ref) =>
+   (ref) =>
 -      () => ref.read(accountProvider).signedIn
 -      ? DeepSeekSpeechFailure.accountUnusable
 -      : DeepSeekSpeechFailure.noCredential,
-+  (ref) => () => DeepSeekSpeechFailure.noCredential,
++      () => DeepSeekSpeechFailure.noCredential,
  );
  
  /// Adds a WAV header to DeepSeek's PCM, for players and tools that want a file.
@@ -18146,7 +18499,7 @@ index 63b134d0..ccc940db 100644
    CloudAsrSettings copyWith({String? base, String? key, String? model}) =>
        CloudAsrSettings(base: base ?? this.base, key: key ?? this.key, model: model ?? this.model);
 diff --git a/app/lib/speech/voice_cloud.dart b/app/lib/speech/voice_cloud.dart
-index 007b2f05..622fc2bb 100644
+index 007b2f05..a9f4b8b0 100644
 --- a/app/lib/speech/voice_cloud.dart
 +++ b/app/lib/speech/voice_cloud.dart
 @@ -12,9 +12,9 @@ import 'package:flutter/foundation.dart';
@@ -18174,7 +18527,7 @@ index 007b2f05..622fc2bb 100644
    final host = uri.host.toLowerCase();
    return host == 'localhost' || host == '127.0.0.1' || host == '::1' || host == '[::1]';
  }
-@@ -130,11 +129,8 @@ final voiceCloudProvider = Provider<VoiceCloudResolver>((ref) {
+@@ -130,13 +129,16 @@ final voiceCloudProvider = Provider<VoiceCloudResolver>((ref) {
    return (mode) async {
      switch (mode) {
        case VoiceMode.deepseek || VoiceMode.auto:
@@ -18187,8 +18540,16 @@ index 007b2f05..622fc2bb 100644
 +        return DeepClubVoiceCloud(ref.read(deepClubAccountProvider.notifier).service);
        case VoiceMode.cloud:
          final settings = await ref.read(cloudAsrProvider.notifier).ready();
++        if (settings.base.trim().isNotEmpty && !cloudBaseValid(settings.base)) {
++          throw const DeepSeekSpeechError(DeepSeekSpeechFailure.invalidUrl);
++        }
++        if (settings.base.trim().isNotEmpty && settings.key.trim().isNotEmpty && !cloudBaseSafe(settings.base)) {
++          throw const DeepSeekSpeechError(DeepSeekSpeechFailure.insecure);
++        }
          return settings.configured ? OpenAiVoiceCloud(settings, ref.read(deepSeekSpeechHttpProvider)) : null;
-@@ -150,11 +146,8 @@ final voiceCloudProvider = Provider<VoiceCloudResolver>((ref) {
+       case VoiceMode.system || VoiceMode.engine:
+         return null;
+@@ -150,11 +152,8 @@ final voiceCloudProvider = Provider<VoiceCloudResolver>((ref) {
  final voiceCloudLikelyProvider = Provider<bool Function()>(
    (ref) =>
        () => switch (ref.read(voiceSettingsProvider)) {
@@ -18202,6 +18563,28 @@ index 007b2f05..622fc2bb 100644
          VoiceMode.system || VoiceMode.engine => false,
        },
  );
+@@ -205,10 +204,18 @@ final callRecognizerProvider = Provider<Future<VoiceCloud?> Function()>((ref) {
+       return null;
+     }
+ 
++    Future<VoiceCloud?> safeCloud(VoiceMode m) async {
++      try {
++        return await cloud(m);
++      } catch (_) {
++        return null;
++      }
++    }
++
+     return switch (mode) {
+-      VoiceMode.engine => await engine() ?? await cloud(VoiceMode.deepseek),
+-      VoiceMode.cloud => await cloud(VoiceMode.cloud) ?? await cloud(VoiceMode.deepseek) ?? await engine(),
+-      VoiceMode.auto || VoiceMode.deepseek || VoiceMode.system => await cloud(VoiceMode.deepseek) ?? await engine(),
++      VoiceMode.engine => await engine() ?? await safeCloud(VoiceMode.deepseek),
++      VoiceMode.cloud => await safeCloud(VoiceMode.cloud) ?? await safeCloud(VoiceMode.deepseek) ?? await engine(),
++      VoiceMode.auto || VoiceMode.deepseek || VoiceMode.system => await safeCloud(VoiceMode.deepseek) ?? await engine(),
+     };
+   };
+ });
 diff --git a/app/lib/state/app_info.dart b/app/lib/state/app_info.dart
 index be2cf425..84f87856 100644
 --- a/app/lib/state/app_info.dart
@@ -20584,28 +20967,40 @@ index d6022950..f22f238a 100644
  /// its own build scope so [ChatScreen.build] does not subscribe to [MediaQuery.of].
  class _ZeroInsetPluginOverlay extends StatelessWidget {
 diff --git a/app/lib/ui/chat/composer.dart b/app/lib/ui/chat/composer.dart
-index 3cd43988..ede24cbc 100644
+index 3cd43988..532b1df1 100644
 --- a/app/lib/ui/chat/composer.dart
 +++ b/app/lib/ui/chat/composer.dart
-@@ -229,6 +229,17 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
+@@ -229,6 +229,29 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
    // Keep the editor and its input connection when the footer changes the layout.
    final _fieldKey = GlobalKey();
    late final _draftEmpty = ValueNotifier(widget.controller.text.trim().isEmpty);
 +  bool _voiceWasActive = false;
 +  bool _dismissNoticeOnVoiceDone = false;
++  ScaffoldFeatureController<SnackBar, SnackBarClosedReason>? _voiceSnack;
++
++  void _closeVoiceSnack() {
++    final snack = _voiceSnack;
++    _voiceSnack = null;
++    if (snack == null) return;
++    try {
++      snack.close();
++    } catch (_) {
++      // ScaffoldMessenger already disposed with the ancestor route.
++    }
++  }
 +
 +  void _voiceChanged() {
 +    final active = widget.voice?.active ?? false;
 +    if (_voiceWasActive && !active && _dismissNoticeOnVoiceDone) {
 +      _dismissNoticeOnVoiceDone = false;
-+      if (mounted) ScaffoldMessenger.maybeOf(context)?.hideCurrentSnackBar();
++      _closeVoiceSnack();
 +    }
 +    _voiceWasActive = active;
 +  }
  
    void _draftChanged() {
      _draftEmpty.value = widget.controller.text.trimLeft().isEmpty;
-@@ -402,8 +413,8 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
+@@ -402,8 +425,8 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
      if (isDesktop && onDesktopPaste != null && !dictating && isDesktopPasteKeyEvent(event)) {
        if (!_pasting) {
          _pasting = true;
@@ -20616,7 +21011,7 @@ index 3cd43988..ede24cbc 100644
          unawaited(
            performDesktopPaste(
              editable: editable,
-@@ -455,6 +466,8 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
+@@ -455,6 +478,8 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
      super.initState();
      widget.controller.addListener(_draftChanged);
      widget.voice?.onMessage = _voiceMessage;
@@ -20625,7 +21020,7 @@ index 3cd43988..ede24cbc 100644
      widget.focusNode?.addListener(_focusChanged);
    }
  
-@@ -498,7 +511,11 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
+@@ -498,7 +523,11 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
        if (oldWidget.voice?.onMessage == _voiceMessage) {
          oldWidget.voice?.onMessage = null;
        }
@@ -20637,17 +21032,35 @@ index 3cd43988..ede24cbc 100644
      }
    }
  
-@@ -513,25 +530,54 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
+@@ -513,29 +542,68 @@ class _ComposerState extends State<Composer> with SingleTickerProviderStateMixin
      if (widget.voice?.onMessage == _voiceMessage) {
        widget.voice?.onMessage = null;
      }
 +    widget.voice?.removeListener(_voiceChanged);
++    _closeVoiceSnack();
      super.dispose();
    }
  
    void _voiceMessage(VoiceMessage message) {
      if (!mounted) return;
      final voice = widget.voice;
+-    ScaffoldMessenger.maybeOf(context)
+-      ?..hideCurrentSnackBar()
+-      ..showSnackBar(
+-        SnackBar(
+-          content: Text(message.text),
+-          persist: false,
+-          action: message.openSettings && voice != null
+-              ? SnackBarAction(label: appL10n.chatGoToSettings, onPressed: () => voice.bridge.openSettings())
+-              : message.change
+-              ? SnackBarAction(
+-                  label: appL10n.nearbyChange,
+-                  onPressed: () =>
+-                      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const VoiceSettingsPage())),
+-                )
+-              : null,
+-        ),
+-      );
 +    _dismissNoticeOnVoiceDone = voice?.active ?? false;
 +    final box = context.findRenderObject() as RenderBox?;
 +    final scaffold = Scaffold.maybeOf(context);
@@ -20665,37 +21078,46 @@ index 3cd43988..ede24cbc 100644
 +    }
 +    final maxMargin = math.max(88.0, media.size.height * 0.45);
 +    final bottomMargin = math.min(composerTopFromBottom + 12.0, maxMargin);
-     ScaffoldMessenger.maybeOf(context)
--      ?..hideCurrentSnackBar()
-+      ?..removeCurrentSnackBar()
-       ..showSnackBar(
-         SnackBar(
-+          behavior: SnackBarBehavior.floating,
-+          hitTestBehavior: HitTestBehavior.deferToChild,
-+          margin: EdgeInsets.fromLTRB(16, 0, 16, bottomMargin),
-           content: Text(message.text),
-           persist: false,
-           action: message.openSettings && voice != null
--              ? SnackBarAction(label: appL10n.chatGoToSettings, onPressed: () => voice.bridge.openSettings())
-+              ? SnackBarAction(
-+                  label: appL10n.chatGoToSettings,
-+                  onPressed: () {
-+                    if (voice.active) unawaited(voice.cancel());
-+                    unawaited(voice.bridge.openSettings());
-+                  },
-+                )
-               : message.change
-               ? SnackBarAction(
-                   label: appL10n.nearbyChange,
--                  onPressed: () =>
--                      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const VoiceSettingsPage())),
-+                  onPressed: () {
-+                    if (voice != null && voice.active) unawaited(voice.cancel());
-+                    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const VoiceSettingsPage()));
-+                  },
-                 )
-               : null,
-         ),
++    final messenger = ScaffoldMessenger.maybeOf(context);
++    if (messenger == null) return;
++    messenger.removeCurrentSnackBar();
++    final controller = messenger.showSnackBar(
++      SnackBar(
++        behavior: SnackBarBehavior.floating,
++        hitTestBehavior: HitTestBehavior.deferToChild,
++        margin: EdgeInsets.fromLTRB(16, 0, 16, bottomMargin),
++        content: Text(message.text),
++        persist: false,
++        action: message.openSettings && voice != null
++            ? SnackBarAction(
++                label: appL10n.chatGoToSettings,
++                onPressed: () {
++                  if (!mounted) return;
++                  if (voice.active) unawaited(voice.cancel());
++                  unawaited(voice.bridge.openSettings());
++                },
++              )
++            : message.change
++            ? SnackBarAction(
++                label: appL10n.nearbyChange,
++                onPressed: () {
++                  if (!mounted) return;
++                  if (voice != null && voice.active) unawaited(voice.cancel());
++                  Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const VoiceSettingsPage()));
++                },
++              )
++            : null,
++      ),
++    );
++    _voiceSnack = controller;
++    unawaited(
++      controller.closed.whenComplete(() {
++        if (identical(_voiceSnack, controller)) _voiceSnack = null;
++      }),
++    );
+   }
+ 
+   void _startVoice({bool hold = false}) {
 diff --git a/app/lib/ui/chat/media/generate_sheet.dart b/app/lib/ui/chat/media/generate_sheet.dart
 index 943046dc..dd46cabc 100644
 --- a/app/lib/ui/chat/media/generate_sheet.dart
@@ -20935,10 +21357,18 @@ index 9a1cd948..31a22623 100644
      }
    });
 diff --git a/app/lib/ui/chat/voice/voice_controller.dart b/app/lib/ui/chat/voice/voice_controller.dart
-index b4eaaf0e..7de10a2e 100644
+index b4eaaf0e..04c62da8 100644
 --- a/app/lib/ui/chat/voice/voice_controller.dart
 +++ b/app/lib/ui/chat/voice/voice_controller.dart
-@@ -83,6 +83,7 @@ class VoiceInputController extends ChangeNotifier with WidgetsBindingObserver {
+@@ -18,6 +18,7 @@ import 'package:shared_preferences/shared_preferences.dart';
+ import '../../../feel/feel.dart';
+ import '../../../voice/live_words.dart';
+ import '../../../l10n/l10n.dart';
++import '../../../speech/deepseek_speech.dart' show DeepSeekSpeechError, DeepSeekSpeechFailure;
+ import '../../../speech/voice_cloud.dart';
+ import '../../../state/voice_settings.dart';
+ import '../../speech/speech_ui.dart';
+@@ -83,6 +84,7 @@ class VoiceInputController extends ChangeNotifier with WidgetsBindingObserver {
      Future<VoiceMode> Function()? mode,
      bool Function()? modelReady,
      bool Function()? harmony,
@@ -20946,7 +21376,7 @@ index b4eaaf0e..7de10a2e 100644
      this._cloud,
      this._cloudLikely,
      this._signedIn,
-@@ -94,6 +95,7 @@ class VoiceInputController extends ChangeNotifier with WidgetsBindingObserver {
+@@ -94,6 +96,7 @@ class VoiceInputController extends ChangeNotifier with WidgetsBindingObserver {
         _inputOwner = inputOwner ?? client,
         _modelReady = modelReady ?? _noModel,
         _harmony = harmony ?? _noModel,
@@ -20954,7 +21384,7 @@ index b4eaaf0e..7de10a2e 100644
         _observing = observeLifecycle {
      if (_observing) {
        final binding = WidgetsBinding.instance;
-@@ -113,6 +115,7 @@ class VoiceInputController extends ChangeNotifier with WidgetsBindingObserver {
+@@ -113,6 +116,7 @@ class VoiceInputController extends ChangeNotifier with WidgetsBindingObserver {
  
    static Future<VoiceMode> _automatic() async => VoiceMode.auto;
    static bool _noModel() => false;
@@ -20962,7 +21392,7 @@ index b4eaaf0e..7de10a2e 100644
  
    /// Optional strict offline provider for the pet foreground fallback.
    final String? requiredProviderId;
-@@ -135,6 +138,7 @@ class VoiceInputController extends ChangeNotifier with WidgetsBindingObserver {
+@@ -135,6 +139,7 @@ class VoiceInputController extends ChangeNotifier with WidgetsBindingObserver {
    /// HarmonyOS: the recogniser is the system's own, so there is none to choose,
    /// and its engine has no model to download.
    final bool Function() _harmony;
@@ -20970,17 +21400,60 @@ index b4eaaf0e..7de10a2e 100644
  
    /// The cloud recognizer for a mode, if any (DeepSeek's, or the person's own).
    final VoiceCloudResolver? _cloud;
-@@ -524,7 +528,8 @@ class VoiceInputController extends ChangeNotifier with WidgetsBindingObserver {
+@@ -357,6 +362,14 @@ class VoiceInputController extends ChangeNotifier with WidgetsBindingObserver {
+       VoiceCloud? cloud;
+       try {
+         cloud = await _cloud(_runMode);
++      } on DeepSeekSpeechError catch (error) {
++        if (!_current(operation)) return;
++        if (cloudMode) {
++          _finish();
++          _say(VoiceMessage(speechErrorText(appL10n, error, listening: true), change: true));
++          return;
++        }
++        cloud = null;
+       } catch (_) {
+         cloud = null;
+       }
+@@ -491,7 +504,7 @@ class VoiceInputController extends ChangeNotifier with WidgetsBindingObserver {
+     unawaited(_startLive(operation));
+     Feel.moment(Haptic.micOn, Cue.micOn);
+     _setPhase(VoicePhase.listening);
+-    if (_runMode == VoiceMode.auto) unawaited(_cloudNoticeOnce());
++    if (_runMode == VoiceMode.auto) unawaited(_cloudNoticeOnce(operation));
+   }
+ 
+   Future<void> _startLive(int operation) async {
+@@ -518,13 +531,14 @@ class VoiceInputController extends ChangeNotifier with WidgetsBindingObserver {
+ 
+   /// Automatic mode sends the recording to DeepSeek without the person having
+   /// chosen it: said once, with 「更换」 to choose another way.
+-  Future<void> _cloudNoticeOnce() async {
++  Future<void> _cloudNoticeOnce(int operation) async {
+     try {
+       final prefs = await SharedPreferences.getInstance();
        if (prefs.getBool(cloudNoticeKey) == true) return;
-       // Marked as said only once someone is there to hear it.
-       if (_disposed || onMessage == null) return;
+-      // Marked as said only once someone is there to hear it.
+-      if (_disposed || onMessage == null) return;
 -      _say(VoiceMessage(appL10n.speechCloudNotice, change: true));
++      // Marked as said only while this same recording is still actively listening.
++      if (!_current(operation) || _phase != VoicePhase.listening || onMessage == null) return;
 +      final notice = _localModelSupported() ? appL10n.speechCloudNotice : appL10n.speechCloudNoticeRemote;
 +      _say(VoiceMessage(notice, change: true));
        await prefs.setBool(cloudNoticeKey, true);
      } catch (_) {
        // No preferences: said this time, and again next time.
-@@ -744,7 +749,9 @@ class VoiceInputController extends ChangeNotifier with WidgetsBindingObserver {
+@@ -562,7 +576,8 @@ class VoiceInputController extends ChangeNotifier with WidgetsBindingObserver {
+     } catch (error) {
+       if (!_current(operation)) return;
+       _finish();
+-      _say(VoiceMessage(speechErrorText(appL10n, error, listening: true), change: true));
++      final isSignIn = error is DeepSeekSpeechError && error.failure == DeepSeekSpeechFailure.signIn;
++      _say(VoiceMessage(speechErrorText(appL10n, error, listening: true), change: !isSignIn));
+     }
+   }
+ 
+@@ -744,7 +759,9 @@ class VoiceInputController extends ChangeNotifier with WidgetsBindingObserver {
        if (_apply(heard, provisional: false)) onRecognized?.call();
      }
      _finish();
@@ -21702,6 +22175,19 @@ index 59516889..829d6df3 100644
 +    ),
 +  );
  }
+diff --git a/app/lib/ui/common/overview_card.dart b/app/lib/ui/common/overview_card.dart
+index 072b22a2..9a699d8a 100644
+--- a/app/lib/ui/common/overview_card.dart
++++ b/app/lib/ui/common/overview_card.dart
+@@ -265,7 +265,7 @@ class OverviewFooter extends StatelessWidget {
+             switchOutCurve: AppMotion.std,
+             layoutBuilder: (current, previous) =>
+                 Stack(alignment: Alignment.centerLeft, children: [...previous, ?current]),
+-            child: Text(text, key: ValueKey(text), maxLines: 1, overflow: TextOverflow.ellipsis),
++            child: Text(text, key: ValueKey(text), maxLines: 2, overflow: TextOverflow.ellipsis),
+           ),
+         ),
+       ],
 diff --git a/app/lib/ui/common/third_party_licenses.dart b/app/lib/ui/common/third_party_licenses.dart
 index b13424b7..05eda460 100644
 --- a/app/lib/ui/common/third_party_licenses.dart
@@ -25687,7 +26173,7 @@ index 4e1b7667..778e27bb 100644
        ..restore()
        // Half of it falls outside the clip: a 1 px line just inside the edge.
 diff --git a/app/lib/ui/settings/appearance/appearance_page.dart b/app/lib/ui/settings/appearance/appearance_page.dart
-index 59799aac..cee474d8 100644
+index 59799aac..a876b729 100644
 --- a/app/lib/ui/settings/appearance/appearance_page.dart
 +++ b/app/lib/ui/settings/appearance/appearance_page.dart
 @@ -27,7 +27,6 @@ import '../settings_widgets.dart';
@@ -25698,7 +26184,7 @@ index 59799aac..cee474d8 100644
  import 'theme_packs_section.dart';
  import 'tile_style_picker.dart';
  import 'wallpaper_section.dart';
-@@ -51,19 +50,64 @@ class AppearanceEntryTile extends ConsumerWidget {
+@@ -51,19 +50,70 @@ class AppearanceEntryTile extends ConsumerWidget {
        ThemeMode.dark => l10n.commonDark,
        ThemeMode.system => l10n.commonFollowSystem,
      };
@@ -25761,13 +26247,19 @@ index 59799aac..cee474d8 100644
 +          spot: spot,
 +          subtitleWidget: fitsInline
 +              ? null
-+              : Row(
-+                  mainAxisSize: MainAxisSize.min,
-+                  children: [
-+                    AccentDot(color: seed, size: 9),
-+                    const SizedBox(width: 6),
-+                    Flexible(child: Text(summary)),
-+                  ],
++              : Text.rich(
++                  TextSpan(
++                    children: [
++                      WidgetSpan(
++                        alignment: PlaceholderAlignment.middle,
++                        child: Padding(
++                          padding: const EdgeInsets.only(right: 6),
++                          child: AccentDot(color: seed, size: 9),
++                        ),
++                      ),
++                      TextSpan(text: summary),
++                    ],
++                  ),
 +                ),
 +          value: fitsInline ? summaryRow : null,
 +          onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AppearancePage())),
@@ -25776,7 +26268,7 @@ index 59799aac..cee474d8 100644
      );
    }
  }
-@@ -114,11 +158,6 @@ class AppearancePage extends ConsumerWidget {
+@@ -114,11 +164,6 @@ class AppearancePage extends ConsumerWidget {
              if (pictureShortcut) const IconShortcutTile(),
            ],
          ),
@@ -25788,7 +26280,7 @@ index 59799aac..cee474d8 100644
          SettingsSection(
            title: l10n.wallpaperTitle,
            footer: Text(WallpaperImport.videosHere ? l10n.wallpaperFooterMedia : l10n.wallpaperFooter),
-@@ -126,7 +165,7 @@ class AppearancePage extends ConsumerWidget {
+@@ -126,7 +171,7 @@ class AppearancePage extends ConsumerWidget {
          ),
          if (includeThemePacks)
            SettingsSection(
@@ -26914,7 +27406,7 @@ index b016c035..919a6172 100644
 +  Widget build(BuildContext context) => const DeepClubAccountOverview();
  }
 diff --git a/app/lib/ui/settings/settings_widgets.dart b/app/lib/ui/settings/settings_widgets.dart
-index 00bb3b3c..b337860b 100644
+index 00bb3b3c..12e917de 100644
 --- a/app/lib/ui/settings/settings_widgets.dart
 +++ b/app/lib/ui/settings/settings_widgets.dart
 @@ -117,6 +117,7 @@ class SettingsTile extends StatelessWidget {
@@ -26947,7 +27439,7 @@ index 00bb3b3c..b337860b 100644
            ),
            child: Padding(
              padding: EdgeInsets.fromLTRB(
-@@ -190,52 +197,90 @@ class SettingsTile extends StatelessWidget {
+@@ -190,52 +197,119 @@ class SettingsTile extends StatelessWidget {
                endsInGlyph ? SettingsMetrics.trailingPad : SettingsMetrics.inset,
                6,
              ),
@@ -26978,7 +27470,22 @@ index 00bb3b3c..b337860b 100644
 +                final titleStyle = settingsTitleStyle(context)
 +                    ?.copyWith(color: danger ? colors.danger : scheme.onSurface);
 +                final valueStyle = theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant);
++                final direction = Directionality.of(context);
++                final scaler = MediaQuery.textScalerOf(context);
++                double measureText(String text, TextStyle? style) {
++                  final painter = TextPainter(
++                    text: TextSpan(text: text, style: style),
++                    textDirection: direction,
++                    textScaler: scaler,
++                    maxLines: 1,
++                  )..layout();
++                  final width = painter.width;
++                  painter.dispose();
++                  return width;
++                }
++
 +                double? maxValueWidth;
++                var stackValueBelow = false;
 +                if (value != null && constraints.maxWidth.isFinite) {
 +                  final reserved =
 +                      ((leading != null || icon != null) ? SettingsMetrics.icon + SettingsMetrics.iconGap : 0.0) +
@@ -26986,16 +27493,22 @@ index 00bb3b3c..b337860b 100644
 +                      (trailing != null ? 56.0 : 0.0) +
 +                      12.0;
 +                  final avail = (constraints.maxWidth - reserved).clamp(0.0, double.infinity);
-+                  final painter = TextPainter(
-+                    text: TextSpan(text: title, style: titleStyle),
-+                    textDirection: Directionality.of(context),
-+                    textScaler: MediaQuery.textScalerOf(context),
-+                    maxLines: 1,
-+                  )..layout();
-+                  final titleNatural = painter.width;
-+                  painter.dispose();
-+                  final minTitle = titleNatural < avail * 0.55 ? titleNatural : avail * 0.55;
-+                  maxValueWidth = (avail - minTitle).clamp(0.0, avail);
++                  final titleNatural = measureText(title, titleStyle);
++                  if (subtitle == null && subtitleWidget == null) {
++                    if (value case final Text valueText) {
++                      final raw = valueText.data ?? valueText.textSpan?.toPlainText() ?? '';
++                      final valueNatural = raw.isEmpty ? 0.0 : measureText(raw, valueText.style ?? valueStyle);
++                      if (titleNatural + valueNatural + 4.0 > avail) {
++                        stackValueBelow = true;
++                      }
++                    } else if (titleNatural > avail * 0.65) {
++                      stackValueBelow = true;
++                    }
++                  }
++                  if (!stackValueBelow) {
++                    final minTitle = titleNatural < avail * 0.55 ? titleNatural : avail * 0.55;
++                    maxValueWidth = (avail - minTitle).clamp(0.0, avail);
++                  }
 +                }
 +                return Row(
 +                  children: [
@@ -27003,34 +27516,12 @@ index 00bb3b3c..b337860b 100644
 +                      SizedBox.square(
 +                        dimension: SettingsMetrics.icon,
 +                        child: Center(child: leading),
-                       ),
--                      if (subtitle case final sub?) ...[
--                        const SizedBox(height: 1),
--                        Text(sub, style: theme.textTheme.bodySmall?.copyWith(color: colors.textTertiary)),
--                      ],
++                      ),
 +                      const SizedBox(width: SettingsMetrics.iconGap),
 +                    ] else if (icon != null) ...[
 +                      tinted ? SettingsIcon(icon, tint: tint, danger: danger) : SettingsLineIcon(icon, danger: danger),
 +                      const SizedBox(width: SettingsMetrics.iconGap),
-                     ],
--                  ),
--                ),
--                if (value case final value?) ...[
--                  const SizedBox(width: 12),
--                  DefaultTextStyle.merge(
--                    style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
--                    child: value,
--                  ),
--                ],
--                if (trailing case final trailing?) ...[
--                  const SizedBox(width: 8),
--                  SwitchTheme(
--                    data: SwitchTheme.of(context).copyWith(materialTapTargetSize: MaterialTapTargetSize.shrinkWrap),
--                    child: trailing,
--                  ),
--                ],
--                if (showChevron) ...[const SizedBox(width: 4), const OverviewChevron()],
--              ],
++                    ],
 +                    Expanded(
 +                      child: Column(
 +                        crossAxisAlignment: CrossAxisAlignment.start,
@@ -27053,28 +27544,57 @@ index 00bb3b3c..b337860b 100644
 +                              child: subWidget,
 +                            ),
 +                          ],
++                          if (stackValueBelow && value != null) ...[
++                            const SizedBox(height: 2),
++                            DefaultTextStyle.merge(
++                              style: theme.textTheme.bodySmall?.copyWith(color: colors.textTertiary),
++                              child: value!,
++                            ),
++                          ],
 +                        ],
-+                      ),
+                       ),
+-                      if (subtitle case final sub?) ...[
+-                        const SizedBox(height: 1),
+-                        Text(sub, style: theme.textTheme.bodySmall?.copyWith(color: colors.textTertiary)),
 +                    ),
-+                    if (value case final value?) ...[
-+                      const SizedBox(width: 12),
-+                      ConstrainedBox(
-+                        constraints: BoxConstraints(maxWidth: maxValueWidth ?? double.infinity),
-+                        child: DefaultTextStyle.merge(
-+                          maxLines: 1,
-+                          overflow: TextOverflow.ellipsis,
-+                          style: valueStyle,
-+                          child: value,
++                    if (!stackValueBelow)
++                      if (value case final value?) ...[
++                        const SizedBox(width: 12),
++                        ConstrainedBox(
++                          constraints: BoxConstraints(maxWidth: maxValueWidth ?? double.infinity),
++                          child: DefaultTextStyle.merge(
++                            maxLines: 1,
++                            overflow: TextOverflow.ellipsis,
++                            style: valueStyle,
++                            child: value,
++                          ),
 +                        ),
-+                      ),
-+                    ],
+                       ],
 +                    if (trailing case final trailing?) ...[
 +                      const SizedBox(width: 8),
 +                      SwitchTheme(
 +                        data: SwitchTheme.of(context).copyWith(materialTapTargetSize: MaterialTapTargetSize.shrinkWrap),
 +                        child: trailing,
 +                      ),
-+                    ],
+                     ],
+-                  ),
+-                ),
+-                if (value case final value?) ...[
+-                  const SizedBox(width: 12),
+-                  DefaultTextStyle.merge(
+-                    style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+-                    child: value,
+-                  ),
+-                ],
+-                if (trailing case final trailing?) ...[
+-                  const SizedBox(width: 8),
+-                  SwitchTheme(
+-                    data: SwitchTheme.of(context).copyWith(materialTapTargetSize: MaterialTapTargetSize.shrinkWrap),
+-                    child: trailing,
+-                  ),
+-                ],
+-                if (showChevron) ...[const SizedBox(width: 4), const OverviewChevron()],
+-              ],
 +                    if (showChevron) ...[const SizedBox(width: 4), const OverviewChevron()],
 +                  ],
 +                );
@@ -28649,6 +29169,18 @@ index bff1e3cb..d994c2e8 100644
    final VoidCallback onFeatures;
    final VoidCallback onSettings;
  
+diff --git a/app/lib/ui/speech/speech_ui.dart b/app/lib/ui/speech/speech_ui.dart
+index afa11c30..35b97a40 100644
+--- a/app/lib/ui/speech/speech_ui.dart
++++ b/app/lib/ui/speech/speech_ui.dart
+@@ -31,6 +31,7 @@ String speechErrorText(L10n l10n, Object error, {bool listening = false}) => swi
+     DeepSeekSpeechFailure.network => l10n.speechNetwork,
+     DeepSeekSpeechFailure.protocol => listening ? l10n.speechListenFailed : l10n.speechReadFailed,
+     DeepSeekSpeechFailure.insecure => l10n.speechInsecure,
++    DeepSeekSpeechFailure.invalidUrl => l10n.voiceCloudInvalidUrl,
+   },
+   _ => listening ? l10n.speechListenFailed : l10n.speechReadFailed,
+ };
 diff --git a/app/lib/ui/web/dsh_web_launcher.dart b/app/lib/ui/web/dsh_web_launcher.dart
 index 389f91c0..61d9e5d1 100644
 --- a/app/lib/ui/web/dsh_web_launcher.dart

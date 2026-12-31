@@ -617,6 +617,7 @@ void main() {
         (AppLocale.ru, 1.0),
         (AppLocale.ko, 1.0),
         (AppLocale.zhCN, 2.0),
+        (AppLocale.en, 2.0),
       ]) {
         final fixture = DeepClubUiFixture(DeepClubUiScene.account);
         addTearDown(fixture.close);
@@ -627,6 +628,9 @@ void main() {
         await tester.pumpWidget(fixture.app(home: const SettingsScreen(), locale: locale, textScale: scale));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull, reason: 'Overflow for ${locale.languageCode} @${scale}x');
+        final l10n = lookupL10n(locale);
+        expect(l10n.hubAbout, contains('DeepClub'));
+        expect(l10n.hubAbout, isNot(contains('DSH Go')));
         if (locale != AppLocale.en && locale != AppLocale.zhCN) {
           expect(find.text('This phone · Engine ready'), findsNothing, reason: 'Untranslated status in $locale');
         }
@@ -730,6 +734,102 @@ void main() {
       await tester.pumpAndSettle();
       expect(voice.active, isFalse);
       expect(find.byType(VoiceSettingsPage), findsOneWidget);
+    });
+
+    test('cloud mode blocks insecure HTTP+key and invalid URL before recording; 401 omits change; fast stop never overwrites not-heard', () async {
+      // 1. Pre-recording interception for insecure HTTP + key and invalid URL
+      for (final (failure, expectedText) in [
+        (DeepSeekSpeechFailure.insecure, appL10n.speechInsecure),
+        (DeepSeekSpeechFailure.invalidUrl, appL10n.voiceCloudInvalidUrl),
+      ]) {
+        final bridge = _FakeVoiceBridge(
+          caps: const VoiceCapabilities(recognizer: false, recorder: true),
+          recordedWav: _fakeWav(),
+        );
+        addTearDown(bridge.close);
+        final input = TextEditingController();
+        addTearDown(input.dispose);
+        final messages = <VoiceMessage>[];
+        final controller = VoiceInputController(
+          input: input,
+          bridge: bridge,
+          client: () => null,
+          mode: () async => VoiceMode.cloud,
+          cloud: (_) async => throw DeepSeekSpeechError(failure),
+          cloudLikely: () => true,
+          observeLifecycle: false,
+        )..onMessage = messages.add;
+        addTearDown(controller.dispose);
+
+        await controller.start();
+        expect(bridge.startedRecorder, isFalse, reason: '${failure.name} must block before recording');
+        expect(controller.active, isFalse);
+        expect(messages, hasLength(1));
+        expect(messages.single.text, expectedText);
+        expect(messages.single.change, isTrue);
+      }
+
+      // 2. 401 signIn error omits the misleading "Change" button
+      final rig = ServiceRig();
+      addTearDown(rig.close);
+      rig.handler = (req) async {
+        if (req.url.path == '/api/client/speech/transcribe') {
+          return http.Response(jsonEncode({'success': false, 'code': 'invalid_session'}), 401);
+        }
+        return null;
+      };
+      await rig.login();
+      final bridge401 = _FakeVoiceBridge(
+        caps: const VoiceCapabilities(recognizer: false, recorder: true),
+        recordedWav: _fakeWav(),
+      );
+      addTearDown(bridge401.close);
+      final input401 = TextEditingController();
+      addTearDown(input401.dispose);
+      final msgs401 = <VoiceMessage>[];
+      final ctrl401 = VoiceInputController(
+        input: input401,
+        bridge: bridge401,
+        client: () => null,
+        mode: () async => VoiceMode.deepseek,
+        cloud: (_) async => DeepClubVoiceCloud(rig.service),
+        cloudLikely: () => true,
+        signedIn: () => true,
+        observeLifecycle: false,
+      )..onMessage = msgs401.add;
+      addTearDown(ctrl401.dispose);
+      await ctrl401.start();
+      await ctrl401.stop();
+      expect(msgs401, hasLength(1));
+      expect(msgs401.single.text, appL10n.speechSignIn);
+      expect(msgs401.single.change, isFalse);
+
+      // 3. Fast stop on first recording must not let async _cloudNoticeOnce overwrite chatVoiceNotHeard
+      SharedPreferences.setMockInitialValues({});
+      final bridgeFast = _FakeVoiceBridge(
+        caps: const VoiceCapabilities(recognizer: false, recorder: true),
+        recordedWav: _fakeWav(pcmBytes: 640), // too short
+      );
+      addTearDown(bridgeFast.close);
+      final inputFast = TextEditingController();
+      addTearDown(inputFast.dispose);
+      final msgsFast = <VoiceMessage>[];
+      final ctrlFast = VoiceInputController(
+        input: inputFast,
+        bridge: bridgeFast,
+        client: () => null,
+        mode: () async => VoiceMode.auto,
+        cloud: (_) async => DeepClubVoiceCloud(rig.service),
+        cloudLikely: () => true,
+        signedIn: () => true,
+        observeLifecycle: false,
+      )..onMessage = msgsFast.add;
+      addTearDown(ctrlFast.dispose);
+      await ctrlFast.start();
+      await ctrlFast.stop();
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      expect(msgsFast, hasLength(1));
+      expect(msgsFast.single.text, appL10n.chatVoiceNotHeard);
     });
   });
 }
