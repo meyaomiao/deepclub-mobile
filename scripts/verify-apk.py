@@ -50,6 +50,8 @@ def main():
     args = parser.parse_args()
     expected_version = (args.version or (ROOT / "VERSION").read_text()).strip()
     assert re.fullmatch(r"\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?", expected_version), f"Invalid expected version: {expected_version!r}"
+    lock = json.loads((ROOT / "upstream.lock.json").read_text())
+    tawc = lock["runtimeSource"]["tawcroot"]
     apk = args.apk.resolve()
     badging = subprocess.check_output([str(args.build_tools / "aapt2"), "dump", "badging", str(apk)], text=True)
     package = re.search(r"^package: name='([^']+)' versionCode='(\d+)' versionName='([^']+)'", badging, re.M)
@@ -78,6 +80,10 @@ def main():
         assert "assets/flutter_assets/assets/licenses/deepclub-agpl-3.0.txt" in names
         assert "assets/flutter_assets/assets/engine/deepclub/prepare-profile.mjs" in names
         assert "assets/flutter_assets/assets/engine/deepclub/clear-credentials.mjs" in names
+        assert tawc["path"] in names, f"Missing {tawc['path']} in APK (tawcroot fast launch would fall back to PRoot)"
+        tawc_bytes = archive.read(tawc["path"])
+        tawc_sha256 = hashlib.sha256(tawc_bytes).hexdigest()
+        assert len(tawc_bytes) == tawc["bytes"] and tawc_sha256 == tawc["sha256"], "tawcroot library checksum mismatch in APK"
         definitions = []
         mapping_ids = set()
         for name in names:
@@ -114,6 +120,7 @@ def main():
         "r8_mapping_id": mapping_id[1] if mapping_id else None,
         "runtime_version": runtime["runtimeVersion"],
         "runtime_archive_sha256": runtime["rootfsSha256"], "preset_patches": runtime["deepclub"]["presetPatches"],
+        "tawcroot_sha256": tawc_sha256,
     }
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)

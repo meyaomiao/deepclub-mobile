@@ -42,6 +42,7 @@ profile 注册中的 `name` 还必须使用上述 `file:///` URL：DSH Loader �
 
 ## 工具与审批
 
+- `deepclub_list_media_models`：本地只读、零收费查询当前设备已授权的生图、改图、视频与嵌入模型及完整规格参数；替代在工具描述中内联全量规格 JSON，避免拖累普通对话上下文体积并保持提示词缓存稳定。
 - `deepclub_generate_image`：`tools.image_generation` 授权、`image` 模型及 `/v1/images/generations` 端点三者交集。
 - `deepclub_edit_image`：对应 `image_editing` 与 `/v1/images/edits`，multipart 上传用户指定参考文件。
 - `deepclub_generate_video`：对应 `video`；按规格的 `media.video_protocol` 选择 `/v1/videos` multipart 或 `/v1/video/generations` JSON。先占用真实 DSH 后台 job，再执行一次提交、GET 轮询和结果下载。

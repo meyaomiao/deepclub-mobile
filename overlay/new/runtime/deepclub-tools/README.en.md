@@ -36,6 +36,7 @@ Catalog and credential events immediately retire old registrations and task acce
 
 ## Tools and approval
 
+- `deepclub_list_media_models`: local read-only, zero-cost lookup of currently authorized image, edit, video and embedding models with their full specification tables; avoids inlining tens of kilobytes of media specs into every chat turn and keeps tool schemas cache-stable.
 - `deepclub_generate_image`: the intersection of `tools.image_generation`, authorized image models and `/v1/images/generations`.
 - `deepclub_edit_image`: `image_editing` and `/v1/images/edits`, with multipart reference uploads.
 - `deepclub_generate_video`: `video`, selecting `/v1/videos` multipart or `/v1/video/generations` JSON from `media.video_protocol`. It acquires a real session-owned DSH job before the single submission, then polls with GET and downloads the result.

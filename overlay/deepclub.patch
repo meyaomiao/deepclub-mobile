@@ -1,5 +1,5 @@
 diff --git a/app/android/app/build.gradle.kts b/app/android/app/build.gradle.kts
-index 777a0be..d812ef7 100644
+index 777a0bea..d812ef74 100644
 --- a/app/android/app/build.gradle.kts
 +++ b/app/android/app/build.gradle.kts
 @@ -119,13 +119,7 @@ android {
@@ -52,7 +52,7 @@ index 777a0be..d812ef7 100644
  
  if (variantSuffix.isNotEmpty()) {
 diff --git a/app/android/app/proguard-rules.pro b/app/android/app/proguard-rules.pro
-index dab156d..c9cb74d 100644
+index dab156df..c9cb74d1 100644
 --- a/app/android/app/proguard-rules.pro
 +++ b/app/android/app/proguard-rules.pro
 @@ -1,37 +1,7 @@
@@ -97,7 +97,7 @@ index dab156d..c9cb74d 100644
 --keep class org.webrtc.** { *; }
 --dontwarn org.webrtc.**
 diff --git a/app/android/app/src/main/AndroidManifest.xml b/app/android/app/src/main/AndroidManifest.xml
-index 129bd86..01eb800 100644
+index 129bd86d..01eb8002 100644
 --- a/app/android/app/src/main/AndroidManifest.xml
 +++ b/app/android/app/src/main/AndroidManifest.xml
 @@ -1,13 +1,8 @@
@@ -646,7 +646,7 @@ index 129bd86..01eb800 100644
      </queries>
  </manifest>
 diff --git a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/DshFlutterEngine.kt b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/DshFlutterEngine.kt
-index 48633b6..ab8d6e0 100644
+index 48633b65..ab8d6e03 100644
 --- a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/DshFlutterEngine.kt
 +++ b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/DshFlutterEngine.kt
 @@ -8,7 +8,7 @@ import io.flutter.plugin.common.MethodChannel
@@ -692,7 +692,7 @@ index 48633b6..ab8d6e0 100644
              MethodChannel(
                  engine.dartExecutor.binaryMessenger, "io.github.ccch1mneyyy.dsh_app/remote_background",
 diff --git a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/MainActivity.kt b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/MainActivity.kt
-index 40faa49..9c6145c 100644
+index 40faa49c..9c6145ce 100644
 --- a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/MainActivity.kt
 +++ b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/MainActivity.kt
 @@ -24,13 +24,9 @@ import io.flutter.embedding.android.FlutterActivity
@@ -795,7 +795,7 @@ index 40faa49..9c6145c 100644
                      try {
                          io.github.ccch1mneyyy.dsh_app.mlkit.MlKitRuntime.initialize(applicationContext)
 diff --git a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/diagnostics/DiagnosticsPlugin.kt b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/diagnostics/DiagnosticsPlugin.kt
-index 5384258..bea834d 100644
+index 53842587..bea834df 100644
 --- a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/diagnostics/DiagnosticsPlugin.kt
 +++ b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/diagnostics/DiagnosticsPlugin.kt
 @@ -101,6 +101,9 @@ class DiagnosticsPlugin : FlutterPlugin, io.flutter.embedding.engine.plugins.act
@@ -809,7 +809,7 @@ index 5384258..bea834d 100644
              "brand" to Build.BRAND,
              "model" to Build.MODEL,
 diff --git a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/diagnostics/SystemImePrompt.kt b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/diagnostics/SystemImePrompt.kt
-index 128321b..093c0d0 100644
+index 128321ba..093c0d0c 100644
 --- a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/diagnostics/SystemImePrompt.kt
 +++ b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/diagnostics/SystemImePrompt.kt
 @@ -1,117 +1,14 @@
@@ -937,7 +937,7 @@ index 128321b..093c0d0 100644
 -    override fun onActivitySaveInstanceState(activity: Activity, state: Bundle) {}
  }
 diff --git a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/files/FilesPlugin.kt b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/files/FilesPlugin.kt
-index 9500775..7115ed8 100644
+index 95007753..7115ed83 100644
 --- a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/files/FilesPlugin.kt
 +++ b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/files/FilesPlugin.kt
 @@ -340,7 +340,7 @@ class FilesPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandle
@@ -950,7 +950,7 @@ index 9500775..7115ed8 100644
          private const val LEGACY_SUBDIR = "DSH"
          private const val STORAGE_REQUEST = 0x5d6
 diff --git a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/i18n/AppStrings.kt b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/i18n/AppStrings.kt
-index a1e5ed1..fa6b121 100644
+index a1e5ed1d..fa6b1211 100644
 --- a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/i18n/AppStrings.kt
 +++ b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/i18n/AppStrings.kt
 @@ -19,7 +19,7 @@ import java.util.Locale
@@ -963,7 +963,7 @@ index a1e5ed1..fa6b121 100644
      private const val PREFS = "FlutterSharedPreferences"
      private const val KEY = "flutter.app_language"
 diff --git a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/icons/PictureShortcutPlugin.kt b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/icons/PictureShortcutPlugin.kt
-index 89de4c5..055cec0 100644
+index 89de4c56..055cec03 100644
 --- a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/icons/PictureShortcutPlugin.kt
 +++ b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/icons/PictureShortcutPlugin.kt
 @@ -126,7 +126,7 @@ internal object PictureShortcuts {
@@ -976,7 +976,7 @@ index 89de4c5..055cec0 100644
          else clean.substring(0, clean.offsetByCodePoints(0, MAX_LABEL))
      }
 diff --git a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/launch/LaunchThemes.kt b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/launch/LaunchThemes.kt
-index b0042ea..d501e34 100644
+index b0042eae..d501e341 100644
 --- a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/launch/LaunchThemes.kt
 +++ b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/launch/LaunchThemes.kt
 @@ -88,8 +88,8 @@ internal object LaunchThemes {
@@ -991,7 +991,7 @@ index b0042ea..d501e34 100644
  
  /**
 diff --git a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/links/LinksPlugin.kt b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/links/LinksPlugin.kt
-index e7243bc..52bb8de 100644
+index e7243bc0..52bb8de0 100644
 --- a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/links/LinksPlugin.kt
 +++ b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/links/LinksPlugin.kt
 @@ -170,7 +170,7 @@ class LinksPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandle
@@ -1004,7 +1004,7 @@ index e7243bc..52bb8de 100644
          private const val MAX_FILE_BYTES = 4L * 1024 * 1024
  
 diff --git a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/media/MediaPlugin.kt b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/media/MediaPlugin.kt
-index 3d9b1dd..fab46c0 100644
+index 3d9b1ddc..fab46c02 100644
 --- a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/media/MediaPlugin.kt
 +++ b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/media/MediaPlugin.kt
 @@ -400,7 +400,7 @@ class MediaPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCallHandle
@@ -1017,7 +1017,7 @@ index 3d9b1dd..fab46c0 100644
          private const val READ_REQUEST = 0x5d8
  
 diff --git a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/notify/ChatNotifier.kt b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/notify/ChatNotifier.kt
-index a1bf8db..e871a61 100644
+index a1bf8db1..e871a618 100644
 --- a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/notify/ChatNotifier.kt
 +++ b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/notify/ChatNotifier.kt
 @@ -19,7 +19,6 @@ import android.os.Looper
@@ -1108,7 +1108,7 @@ index a1bf8db..e871a61 100644
              .setOnlyAlertOnce(true)
              .setAutoCancel(true)
 diff --git a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/notify/LiveActivity.kt b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/notify/LiveActivity.kt
-index d7cb5df..2c6205e 100644
+index d7cb5df2..2c6205e6 100644
 --- a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/notify/LiveActivity.kt
 +++ b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/notify/LiveActivity.kt
 @@ -24,11 +24,6 @@ import android.util.Log
@@ -1249,7 +1249,7 @@ index d7cb5df..2c6205e 100644
 +    private fun portraitOf(ctx: Context, pack: String, mood: String): Bitmap? = null
  }
 diff --git a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/notify/LiveContent.kt b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/notify/LiveContent.kt
-index 4f76117..771b1b7 100644
+index 4f761172..771b1b79 100644
 --- a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/notify/LiveContent.kt
 +++ b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/notify/LiveContent.kt
 @@ -1,7 +1,7 @@
@@ -1275,7 +1275,7 @@ index 4f76117..771b1b7 100644
          }
  
 diff --git a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/notify/TimerAlarm.kt b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/notify/TimerAlarm.kt
-index dd931d5..6ce0e9b 100644
+index dd931d5c..6ce0e9b5 100644
 --- a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/notify/TimerAlarm.kt
 +++ b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/notify/TimerAlarm.kt
 @@ -14,7 +14,6 @@ import io.flutter.plugin.common.MethodCall
@@ -1303,7 +1303,7 @@ index dd931d5..6ce0e9b 100644
                  .setCategory(Notification.CATEGORY_ALARM)
                  .setVisibility(Notification.VISIBILITY_PRIVATE)
 diff --git a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/notify/XiaomiFocus.kt b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/notify/XiaomiFocus.kt
-index da78d97..2edf520 100644
+index da78d973..2edf5200 100644
 --- a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/notify/XiaomiFocus.kt
 +++ b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/notify/XiaomiFocus.kt
 @@ -10,8 +10,9 @@ import android.os.Bundle
@@ -1344,7 +1344,7 @@ index da78d97..2edf520 100644
          c: LiveContent,
          word: String,
 diff --git a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/DshProcess.kt b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/DshProcess.kt
-index c0b5247..2b72e96 100644
+index c0b52479..2b72e965 100644
 --- a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/DshProcess.kt
 +++ b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/DshProcess.kt
 @@ -2,18 +2,14 @@ package io.github.ccch1mneyyy.dsh_app.runtime
@@ -1433,7 +1433,7 @@ index c0b5247..2b72e96 100644
      private fun processSnapshot(known: Set<Int> = emptySet()): RuntimeProcessSnapshot =
          RuntimeProcessOwnership.scan(processReader, AndroidProcess.myUid(), AndroidProcess.myPid(), known)
 diff --git a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/DshService.kt b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/DshService.kt
-index 9b55cf8..ceb2c25 100644
+index 9b55cf8e..ceb2c256 100644
 --- a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/DshService.kt
 +++ b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/DshService.kt
 @@ -20,8 +20,6 @@ import android.os.Looper
@@ -1545,7 +1545,7 @@ index 9b55cf8..ceb2c25 100644
          }
      }
 diff --git a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/GuestSetup.kt b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/GuestSetup.kt
-index d543242..36a0068 100644
+index d543242f..36a00685 100644
 --- a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/GuestSetup.kt
 +++ b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/GuestSetup.kt
 @@ -10,7 +10,6 @@ import android.net.ConnectivityManager
@@ -1624,7 +1624,7 @@ index d543242..36a0068 100644
                  "{PATH}",
                  if (directEngine) "${rootfs.canonicalPath}/root/.dsh/dsh-app/diagnostics.md"
 diff --git a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/RuntimeController.kt b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/RuntimeController.kt
-index d0499f9..d8b0a19 100644
+index d0499f95..d8b0a19a 100644
 --- a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/RuntimeController.kt
 +++ b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/RuntimeController.kt
 @@ -12,16 +12,8 @@ import android.os.Build
@@ -2007,7 +2007,7 @@ index d0499f9..d8b0a19 100644
              token = null
              healthyAt = null
 diff --git a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/RuntimePlugin.kt b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/RuntimePlugin.kt
-index 39c4aca..672377f 100644
+index 39c4aca3..672377fa 100644
 --- a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/RuntimePlugin.kt
 +++ b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/RuntimePlugin.kt
 @@ -9,13 +9,9 @@ import io.github.ccch1mneyyy.dsh_app.files.saf.RootMaintenanceActiveException
@@ -2105,7 +2105,7 @@ index 39c4aca..672377f 100644
                  val controller = ensureController()
                  val markdown = call.argument<String>("markdown")
 diff --git a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/share/ShareNames.kt b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/share/ShareNames.kt
-index ab259a5..3804f7b 100644
+index ab259a5b..3804f7b2 100644
 --- a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/share/ShareNames.kt
 +++ b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/share/ShareNames.kt
 @@ -16,8 +16,8 @@ internal object ShareNames {
@@ -2120,7 +2120,7 @@ index ab259a5..3804f7b 100644
      private val unsafe = Regex("[\\u0000-\\u001f\\\\:*?\"<>|]")
  
 diff --git a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/shortcuts/EntryActivity.kt b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/shortcuts/EntryActivity.kt
-index 1987f62..d9e65ef 100644
+index 1987f62b..d9e65efe 100644
 --- a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/shortcuts/EntryActivity.kt
 +++ b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/shortcuts/EntryActivity.kt
 @@ -5,11 +5,6 @@ import android.content.Context
@@ -2196,7 +2196,7 @@ index 1987f62..d9e65ef 100644
          fun openApp(context: Context): Intent = Intent(context, EntryActivity::class.java).setAction(ACTION_OPEN_APP)
  
 diff --git a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/shortcuts/ShortcutsPlugin.kt b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/shortcuts/ShortcutsPlugin.kt
-index 920c314..19b2022 100644
+index 920c3148..19b2022a 100644
 --- a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/shortcuts/ShortcutsPlugin.kt
 +++ b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/shortcuts/ShortcutsPlugin.kt
 @@ -15,7 +15,6 @@ import io.flutter.plugin.common.MethodCall
@@ -2225,7 +2225,7 @@ index 920c314..19b2022 100644
              val taskId = intent.getStringExtra(EXTRA_TASK)
              val revision = intent.getLongExtra(EXTRA_TASK_REV, 0)
 diff --git a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/theme/DynamicColorPlugin.kt b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/theme/DynamicColorPlugin.kt
-index d4fa42f..9eb0ba4 100644
+index d4fa42f9..9eb0ba42 100644
 --- a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/theme/DynamicColorPlugin.kt
 +++ b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/theme/DynamicColorPlugin.kt
 @@ -61,7 +61,7 @@ object ThemeAccent {
@@ -2238,7 +2238,7 @@ index d4fa42f..9eb0ba4 100644
      fun notificationColor(context: Context): Int = runCatching {
          val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 diff --git a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/update/UpdatePlugin.kt b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/update/UpdatePlugin.kt
-index f57f450..dd668dc 100644
+index f57f450e..dd668dc3 100644
 --- a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/update/UpdatePlugin.kt
 +++ b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/update/UpdatePlugin.kt
 @@ -1,226 +1,29 @@
@@ -2484,7 +2484,7 @@ index f57f450..dd668dc 100644
      }
  }
 diff --git a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/voice/VoiceDiagnostics.kt b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/voice/VoiceDiagnostics.kt
-index 5b98c9a..b341386 100644
+index 5b98c9a0..b3413868 100644
 --- a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/voice/VoiceDiagnostics.kt
 +++ b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/voice/VoiceDiagnostics.kt
 @@ -8,8 +8,6 @@ import android.provider.Settings
@@ -2529,7 +2529,7 @@ index 5b98c9a..b341386 100644
              onDeviceAvailable = if (Build.VERSION.SDK_INT >= 31) {
 diff --git a/app/android/app/src/main/res/layout/companion_widget.xml b/app/android/app/src/main/res/layout/companion_widget.xml
 deleted file mode 100644
-index f306ce6..0000000
+index f306ce6f..00000000
 --- a/app/android/app/src/main/res/layout/companion_widget.xml
 +++ /dev/null
 @@ -1,78 +0,0 @@
@@ -2613,7 +2613,7 @@ index f306ce6..0000000
 -</LinearLayout>
 diff --git a/app/android/app/src/main/res/values-es/companion_assistant_strings.xml b/app/android/app/src/main/res/values-es/companion_assistant_strings.xml
 deleted file mode 100644
-index 1dcbebc..0000000
+index 1dcbebca..00000000
 --- a/app/android/app/src/main/res/values-es/companion_assistant_strings.xml
 +++ /dev/null
 @@ -1,10 +0,0 @@
@@ -2628,7 +2628,7 @@ index 1dcbebc..0000000
 -    <string name="companion_is_here">Tu compañera está aquí</string>
 -</resources>
 diff --git a/app/android/app/src/main/res/values-es/i18n_strings.xml b/app/android/app/src/main/res/values-es/i18n_strings.xml
-index e8b13b6..2340199 100644
+index e8b13b65..2340199d 100644
 --- a/app/android/app/src/main/res/values-es/i18n_strings.xml
 +++ b/app/android/app/src/main/res/values-es/i18n_strings.xml
 @@ -1,7 +1,7 @@
@@ -2642,7 +2642,7 @@ index e8b13b6..2340199 100644
      <string name="self_update_wait_title">¿Finalizar la espera de instalación?</string>
      <string name="self_update_wait_confirm">La solicitud anterior podría seguir ejecutándose en el instalador del sistema. Borrar este registro local no la cancela. Verifica primero que no haya ninguna instalación en curso. Borrar este registro no instala ni reintenta nada.</string>
 diff --git a/app/android/app/src/main/res/values-es/phone_a11y_strings.xml b/app/android/app/src/main/res/values-es/phone_a11y_strings.xml
-index db53490..3cce002 100644
+index db53490f..3cce002e 100644
 --- a/app/android/app/src/main/res/values-es/phone_a11y_strings.xml
 +++ b/app/android/app/src/main/res/values-es/phone_a11y_strings.xml
 @@ -13,7 +13,7 @@
@@ -2664,7 +2664,7 @@ index db53490..3cce002 100644
      <string name="overlay_preview_waiting">Esperando la pantalla en segundo plano…</string>
      <string name="overlay_preview_protected">Pantalla protegida. Vista previa oculta.</string>
 diff --git a/app/android/app/src/main/res/values-es/phone_background_setup_strings.xml b/app/android/app/src/main/res/values-es/phone_background_setup_strings.xml
-index 21fa8f4..0cb0d1c 100644
+index 21fa8f4d..0cb0d1cc 100644
 --- a/app/android/app/src/main/res/values-es/phone_background_setup_strings.xml
 +++ b/app/android/app/src/main/res/values-es/phone_background_setup_strings.xml
 @@ -1,9 +1,9 @@
@@ -2680,7 +2680,7 @@ index 21fa8f4..0cb0d1c 100644
      <string name="background_setup_bind_failed">No se pudo conectar al servicio en segundo plano de Shizuku. Vuelve a conectar.</string>
  </resources>
 diff --git a/app/android/app/src/main/res/values-es/phone_prompt_strings.xml b/app/android/app/src/main/res/values-es/phone_prompt_strings.xml
-index 76eb891..5ef7139 100644
+index 76eb8911..5ef71395 100644
 --- a/app/android/app/src/main/res/values-es/phone_prompt_strings.xml
 +++ b/app/android/app/src/main/res/values-es/phone_prompt_strings.xml
 @@ -1,10 +1,10 @@
@@ -2708,7 +2708,7 @@ index 76eb891..5ef7139 100644
      <string name="phone_skill_draft_title">DSH aprendió un nuevo procedimiento: %1$s</string>
      <string name="phone_skill_draft_open">Toca para revisar el borrador en este chat.</string>
 diff --git a/app/android/app/src/main/res/values-es/root_strings.xml b/app/android/app/src/main/res/values-es/root_strings.xml
-index 6476db1..495f887 100644
+index 6476db16..495f8876 100644
 --- a/app/android/app/src/main/res/values-es/root_strings.xml
 +++ b/app/android/app/src/main/res/values-es/root_strings.xml
 @@ -1,6 +1,6 @@
@@ -2736,7 +2736,7 @@ index 6476db1..495f887 100644
  </resources>
 diff --git a/app/android/app/src/main/res/values-ja/companion_assistant_strings.xml b/app/android/app/src/main/res/values-ja/companion_assistant_strings.xml
 deleted file mode 100644
-index 3183fbe..0000000
+index 3183fbe7..00000000
 --- a/app/android/app/src/main/res/values-ja/companion_assistant_strings.xml
 +++ /dev/null
 @@ -1,10 +0,0 @@
@@ -2751,7 +2751,7 @@ index 3183fbe..0000000
 -    <string name="companion_is_here">ここにいるよ</string>
 -</resources>
 diff --git a/app/android/app/src/main/res/values-ja/i18n_strings.xml b/app/android/app/src/main/res/values-ja/i18n_strings.xml
-index 0aaa2c6..43884a9 100644
+index 0aaa2c6c..43884a94 100644
 --- a/app/android/app/src/main/res/values-ja/i18n_strings.xml
 +++ b/app/android/app/src/main/res/values-ja/i18n_strings.xml
 @@ -1,7 +1,7 @@
@@ -2765,7 +2765,7 @@ index 0aaa2c6..43884a9 100644
      <string name="self_update_wait_title">インストールの待機を終了しますか？</string>
      <string name="self_update_wait_confirm">以前のリクエストがシステムインストーラーで実行中の可能性があります。このローカル記録を消去してもインストールはキャンセルされません。進行中のインストールがないことを確認してください。記録の消去によってインストールや再試行は行われません。</string>
 diff --git a/app/android/app/src/main/res/values-ja/phone_a11y_strings.xml b/app/android/app/src/main/res/values-ja/phone_a11y_strings.xml
-index bc44d67..dfffaa0 100644
+index bc44d67e..dfffaa0d 100644
 --- a/app/android/app/src/main/res/values-ja/phone_a11y_strings.xml
 +++ b/app/android/app/src/main/res/values-ja/phone_a11y_strings.xml
 @@ -13,7 +13,7 @@
@@ -2787,7 +2787,7 @@ index bc44d67..dfffaa0 100644
      <string name="overlay_preview_waiting">バックグラウンド画面を待機中…</string>
      <string name="overlay_preview_protected">保護された画面のためプレビューを非表示にしました</string>
 diff --git a/app/android/app/src/main/res/values-ja/phone_background_setup_strings.xml b/app/android/app/src/main/res/values-ja/phone_background_setup_strings.xml
-index f336fe7..6c65ac2 100644
+index f336fe76..6c65ac26 100644
 --- a/app/android/app/src/main/res/values-ja/phone_background_setup_strings.xml
 +++ b/app/android/app/src/main/res/values-ja/phone_background_setup_strings.xml
 @@ -1,9 +1,9 @@
@@ -2803,7 +2803,7 @@ index f336fe7..6c65ac2 100644
      <string name="background_setup_bind_failed">Shizuku バックグラウンドサービスに接続できませんでした。再接続してください。</string>
  </resources>
 diff --git a/app/android/app/src/main/res/values-ja/phone_prompt_strings.xml b/app/android/app/src/main/res/values-ja/phone_prompt_strings.xml
-index 05f41d1..f13fe31 100644
+index 05f41d1e..f13fe311 100644
 --- a/app/android/app/src/main/res/values-ja/phone_prompt_strings.xml
 +++ b/app/android/app/src/main/res/values-ja/phone_prompt_strings.xml
 @@ -1,10 +1,10 @@
@@ -2831,7 +2831,7 @@ index 05f41d1..f13fe31 100644
      <string name="phone_skill_draft_title">DSH が新しい手順を覚えました：%1$s</string>
      <string name="phone_skill_draft_open">タップしてこのチャットで下書きを確認。</string>
 diff --git a/app/android/app/src/main/res/values-ja/root_strings.xml b/app/android/app/src/main/res/values-ja/root_strings.xml
-index b5fcbcf..c13abd3 100644
+index b5fcbcfc..c13abd30 100644
 --- a/app/android/app/src/main/res/values-ja/root_strings.xml
 +++ b/app/android/app/src/main/res/values-ja/root_strings.xml
 @@ -1,6 +1,6 @@
@@ -2859,7 +2859,7 @@ index b5fcbcf..c13abd3 100644
  </resources>
 diff --git a/app/android/app/src/main/res/values-ko/companion_assistant_strings.xml b/app/android/app/src/main/res/values-ko/companion_assistant_strings.xml
 deleted file mode 100644
-index 6602c6f..0000000
+index 6602c6fa..00000000
 --- a/app/android/app/src/main/res/values-ko/companion_assistant_strings.xml
 +++ /dev/null
 @@ -1,10 +0,0 @@
@@ -2874,7 +2874,7 @@ index 6602c6f..0000000
 -    <string name="companion_is_here">컴패니언이 여기 있어요</string>
 -</resources>
 diff --git a/app/android/app/src/main/res/values-ko/i18n_strings.xml b/app/android/app/src/main/res/values-ko/i18n_strings.xml
-index 9395428..ab2f83c 100644
+index 93954283..ab2f83cb 100644
 --- a/app/android/app/src/main/res/values-ko/i18n_strings.xml
 +++ b/app/android/app/src/main/res/values-ko/i18n_strings.xml
 @@ -1,7 +1,7 @@
@@ -2888,7 +2888,7 @@ index 9395428..ab2f83c 100644
      <string name="self_update_wait_title">설치 대기를 종료할까요?</string>
      <string name="self_update_wait_confirm">이전 요청이 시스템 설치 관리자에서 아직 실행 중일 수 있습니다. 이 로컬 기록을 지워도 설치가 취소되지는 않습니다. 진행 중인 설치가 없는지 먼저 확인하세요. 기록을 지워도 설치나 재시도는 실행되지 않습니다.</string>
 diff --git a/app/android/app/src/main/res/values-ko/phone_a11y_strings.xml b/app/android/app/src/main/res/values-ko/phone_a11y_strings.xml
-index 3809903..fe6ce90 100644
+index 38099036..fe6ce90f 100644
 --- a/app/android/app/src/main/res/values-ko/phone_a11y_strings.xml
 +++ b/app/android/app/src/main/res/values-ko/phone_a11y_strings.xml
 @@ -13,7 +13,7 @@
@@ -2910,7 +2910,7 @@ index 3809903..fe6ce90 100644
      <string name="overlay_preview_waiting">백그라운드 화면 대기 중…</string>
      <string name="overlay_preview_protected">보호된 화면입니다. 미리보기가 숨겨졌습니다.</string>
 diff --git a/app/android/app/src/main/res/values-ko/phone_background_setup_strings.xml b/app/android/app/src/main/res/values-ko/phone_background_setup_strings.xml
-index 9f0a619..fa42549 100644
+index 9f0a619f..fa425496 100644
 --- a/app/android/app/src/main/res/values-ko/phone_background_setup_strings.xml
 +++ b/app/android/app/src/main/res/values-ko/phone_background_setup_strings.xml
 @@ -1,9 +1,9 @@
@@ -2926,7 +2926,7 @@ index 9f0a619..fa42549 100644
      <string name="background_setup_bind_failed">Shizuku 백그라운드 서비스에 연결할 수 없습니다. 다시 연결하세요.</string>
  </resources>
 diff --git a/app/android/app/src/main/res/values-ko/phone_prompt_strings.xml b/app/android/app/src/main/res/values-ko/phone_prompt_strings.xml
-index cd80074..c99918c 100644
+index cd800744..c99918c4 100644
 --- a/app/android/app/src/main/res/values-ko/phone_prompt_strings.xml
 +++ b/app/android/app/src/main/res/values-ko/phone_prompt_strings.xml
 @@ -1,10 +1,10 @@
@@ -2954,7 +2954,7 @@ index cd80074..c99918c 100644
      <string name="phone_skill_draft_title">DSH가 새 절차를 익혔습니다: %1$s</string>
      <string name="phone_skill_draft_open">탭하여 이 대화에서 초안을 확인하세요.</string>
 diff --git a/app/android/app/src/main/res/values-ko/root_strings.xml b/app/android/app/src/main/res/values-ko/root_strings.xml
-index 2e4f295..8f5c4df 100644
+index 2e4f2950..8f5c4dff 100644
 --- a/app/android/app/src/main/res/values-ko/root_strings.xml
 +++ b/app/android/app/src/main/res/values-ko/root_strings.xml
 @@ -1,6 +1,6 @@
@@ -2981,7 +2981,7 @@ index 2e4f295..8f5c4df 100644
      <string name="root_session_notify_stop">지금 잠그기</string>
  </resources>
 diff --git a/app/android/app/src/main/res/values-night-v31/styles.xml b/app/android/app/src/main/res/values-night-v31/styles.xml
-index 828b1c5..5f37acc 100644
+index 828b1c55..5f37acc7 100644
 --- a/app/android/app/src/main/res/values-night-v31/styles.xml
 +++ b/app/android/app/src/main/res/values-night-v31/styles.xml
 @@ -18,7 +18,7 @@
@@ -2994,7 +2994,7 @@ index 828b1c5..5f37acc 100644
      <style name="NormalTheme" parent="@android:style/Theme.Black.NoTitleBar">
          <item name="android:windowDrawsSystemBarBackgrounds">true</item>
 diff --git a/app/android/app/src/main/res/values-night/colors.xml b/app/android/app/src/main/res/values-night/colors.xml
-index 33787b2..5b22bbc 100644
+index 33787b29..5b22bbc0 100644
 --- a/app/android/app/src/main/res/values-night/colors.xml
 +++ b/app/android/app/src/main/res/values-night/colors.xml
 @@ -1,6 +1,6 @@
@@ -3009,7 +3009,7 @@ index 33787b2..5b22bbc 100644
  </resources>
 diff --git a/app/android/app/src/main/res/values-ru/companion_assistant_strings.xml b/app/android/app/src/main/res/values-ru/companion_assistant_strings.xml
 deleted file mode 100644
-index 07e3fe1..0000000
+index 07e3fe1e..00000000
 --- a/app/android/app/src/main/res/values-ru/companion_assistant_strings.xml
 +++ /dev/null
 @@ -1,10 +0,0 @@
@@ -3024,7 +3024,7 @@ index 07e3fe1..0000000
 -    <string name="companion_is_here">Компаньон рядом</string>
 -</resources>
 diff --git a/app/android/app/src/main/res/values-ru/i18n_strings.xml b/app/android/app/src/main/res/values-ru/i18n_strings.xml
-index 7e02bcf..8908a4b 100644
+index 7e02bcf4..8908a4b9 100644
 --- a/app/android/app/src/main/res/values-ru/i18n_strings.xml
 +++ b/app/android/app/src/main/res/values-ru/i18n_strings.xml
 @@ -1,7 +1,7 @@
@@ -3038,7 +3038,7 @@ index 7e02bcf..8908a4b 100644
      <string name="self_update_wait_title">Завершить ожидание установки?</string>
      <string name="self_update_wait_confirm">Предыдущий запрос всё ещё может выполняться в системном установщике. Очистка этой локальной записи не отменит его. Сначала убедитесь, что установка не идёт. Очистка записи ничего не устанавливает и не повторяет.</string>
 diff --git a/app/android/app/src/main/res/values-ru/phone_a11y_strings.xml b/app/android/app/src/main/res/values-ru/phone_a11y_strings.xml
-index 392d036..1dbbf27 100644
+index 392d0366..1dbbf275 100644
 --- a/app/android/app/src/main/res/values-ru/phone_a11y_strings.xml
 +++ b/app/android/app/src/main/res/values-ru/phone_a11y_strings.xml
 @@ -13,7 +13,7 @@
@@ -3060,7 +3060,7 @@ index 392d036..1dbbf27 100644
      <string name="overlay_preview_waiting">Ожидание фонового экрана…</string>
      <string name="overlay_preview_protected">Защищённый экран. Предпросмотр скрыт.</string>
 diff --git a/app/android/app/src/main/res/values-ru/phone_background_setup_strings.xml b/app/android/app/src/main/res/values-ru/phone_background_setup_strings.xml
-index 9565042..dc72fe2 100644
+index 95650425..dc72fe20 100644
 --- a/app/android/app/src/main/res/values-ru/phone_background_setup_strings.xml
 +++ b/app/android/app/src/main/res/values-ru/phone_background_setup_strings.xml
 @@ -1,9 +1,9 @@
@@ -3076,7 +3076,7 @@ index 9565042..dc72fe2 100644
      <string name="background_setup_bind_failed">Не удалось подключиться к фоновой службе Shizuku. Переподключитесь.</string>
  </resources>
 diff --git a/app/android/app/src/main/res/values-ru/phone_prompt_strings.xml b/app/android/app/src/main/res/values-ru/phone_prompt_strings.xml
-index cf8dae5..048ac70 100644
+index cf8dae56..048ac70e 100644
 --- a/app/android/app/src/main/res/values-ru/phone_prompt_strings.xml
 +++ b/app/android/app/src/main/res/values-ru/phone_prompt_strings.xml
 @@ -1,10 +1,10 @@
@@ -3104,7 +3104,7 @@ index cf8dae5..048ac70 100644
      <string name="phone_skill_draft_title">DSH освоил новый сценарий: %1$s</string>
      <string name="phone_skill_draft_open">Нажмите, чтобы просмотреть черновик в этом чате.</string>
 diff --git a/app/android/app/src/main/res/values-ru/root_strings.xml b/app/android/app/src/main/res/values-ru/root_strings.xml
-index 4c62265..64c3305 100644
+index 4c622653..64c3305d 100644
 --- a/app/android/app/src/main/res/values-ru/root_strings.xml
 +++ b/app/android/app/src/main/res/values-ru/root_strings.xml
 @@ -1,6 +1,6 @@
@@ -3131,7 +3131,7 @@ index 4c62265..64c3305 100644
      <string name="root_session_notify_stop">Заблокировать</string>
  </resources>
 diff --git a/app/android/app/src/main/res/values-v31/styles.xml b/app/android/app/src/main/res/values-v31/styles.xml
-index c8e75e1..270137e 100644
+index c8e75e1d..270137ed 100644
 --- a/app/android/app/src/main/res/values-v31/styles.xml
 +++ b/app/android/app/src/main/res/values-v31/styles.xml
 @@ -18,7 +18,7 @@
@@ -3145,7 +3145,7 @@ index c8e75e1..270137e 100644
          <item name="android:windowDrawsSystemBarBackgrounds">true</item>
 diff --git a/app/android/app/src/main/res/values-zh/companion_assistant_strings.xml b/app/android/app/src/main/res/values-zh/companion_assistant_strings.xml
 deleted file mode 100644
-index 64bbc5d..0000000
+index 64bbc5d2..00000000
 --- a/app/android/app/src/main/res/values-zh/companion_assistant_strings.xml
 +++ /dev/null
 @@ -1,9 +0,0 @@
@@ -3159,7 +3159,7 @@ index 64bbc5d..0000000
 -    <string name="companion_is_here">她在呢</string>
 -</resources>
 diff --git a/app/android/app/src/main/res/values-zh/i18n_strings.xml b/app/android/app/src/main/res/values-zh/i18n_strings.xml
-index 025ebab..349262e 100644
+index 025ebab4..349262ed 100644
 --- a/app/android/app/src/main/res/values-zh/i18n_strings.xml
 +++ b/app/android/app/src/main/res/values-zh/i18n_strings.xml
 @@ -1,8 +1,8 @@
@@ -3194,7 +3194,7 @@ index 025ebab..349262e 100644
      <string name="pet_screenshot_timeout">截图超时了，请重试。</string>
      <string name="pet_screenshot_failed">没能截取当前页面，请稍后重试。</string>
 diff --git a/app/android/app/src/main/res/values-zh/phone_a11y_strings.xml b/app/android/app/src/main/res/values-zh/phone_a11y_strings.xml
-index 2f0615b..8de4f37 100644
+index 2f0615b9..8de4f373 100644
 --- a/app/android/app/src/main/res/values-zh/phone_a11y_strings.xml
 +++ b/app/android/app/src/main/res/values-zh/phone_a11y_strings.xml
 @@ -16,7 +16,7 @@
@@ -3216,7 +3216,7 @@ index 2f0615b..8de4f37 100644
      <string name="overlay_preview_waiting">等待后台屏画面…</string>
      <string name="overlay_preview_protected">受保护的画面，已隐藏预览</string>
 diff --git a/app/android/app/src/main/res/values-zh/phone_background_setup_strings.xml b/app/android/app/src/main/res/values-zh/phone_background_setup_strings.xml
-index a549c2b..2749670 100644
+index a549c2bd..27496708 100644
 --- a/app/android/app/src/main/res/values-zh/phone_background_setup_strings.xml
 +++ b/app/android/app/src/main/res/values-zh/phone_background_setup_strings.xml
 @@ -1,9 +1,9 @@
@@ -3232,7 +3232,7 @@ index a549c2b..2749670 100644
      <string name="background_setup_bind_failed">无法连接 Shizuku 的后台服务，请重连。</string>
  </resources>
 diff --git a/app/android/app/src/main/res/values-zh/phone_prompt_strings.xml b/app/android/app/src/main/res/values-zh/phone_prompt_strings.xml
-index 1f4b09e..0433aff 100644
+index 1f4b09ea..0433affd 100644
 --- a/app/android/app/src/main/res/values-zh/phone_prompt_strings.xml
 +++ b/app/android/app/src/main/res/values-zh/phone_prompt_strings.xml
 @@ -1,10 +1,10 @@
@@ -3260,7 +3260,7 @@ index 1f4b09e..0433aff 100644
      <string name="phone_skill_draft_title">DSH 学会了一个新做法：%1$s</string>
      <string name="phone_skill_draft_open">点开此对话查看草稿。</string>
 diff --git a/app/android/app/src/main/res/values-zh/root_strings.xml b/app/android/app/src/main/res/values-zh/root_strings.xml
-index 2cb0207..62b28ca 100644
+index 2cb0207f..62b28caa 100644
 --- a/app/android/app/src/main/res/values-zh/root_strings.xml
 +++ b/app/android/app/src/main/res/values-zh/root_strings.xml
 @@ -1,6 +1,6 @@
@@ -3287,7 +3287,7 @@ index 2cb0207..62b28ca 100644
      <string name="root_session_notify_stop">立即锁定</string>
  </resources>
 diff --git a/app/android/app/src/main/res/values/colors.xml b/app/android/app/src/main/res/values/colors.xml
-index f8eb65a..eaa112c 100644
+index f8eb65a2..eaa112c3 100644
 --- a/app/android/app/src/main/res/values/colors.xml
 +++ b/app/android/app/src/main/res/values/colors.xml
 @@ -2,12 +2,12 @@
@@ -3308,7 +3308,7 @@ index f8eb65a..eaa112c 100644
  </resources>
 diff --git a/app/android/app/src/main/res/values/companion_assistant_strings.xml b/app/android/app/src/main/res/values/companion_assistant_strings.xml
 deleted file mode 100644
-index f142734..0000000
+index f142734c..00000000
 --- a/app/android/app/src/main/res/values/companion_assistant_strings.xml
 +++ /dev/null
 @@ -1,9 +0,0 @@
@@ -3322,7 +3322,7 @@ index f142734..0000000
 -    <string name="companion_is_here">Companion is here</string>
 -</resources>
 diff --git a/app/android/app/src/main/res/values/i18n_strings.xml b/app/android/app/src/main/res/values/i18n_strings.xml
-index 00958f0..4d9758a 100644
+index 00958f09..4d9758ae 100644
 --- a/app/android/app/src/main/res/values/i18n_strings.xml
 +++ b/app/android/app/src/main/res/values/i18n_strings.xml
 @@ -2,8 +2,8 @@
@@ -3357,7 +3357,7 @@ index 00958f0..4d9758a 100644
      <string name="pet_screenshot_timeout">The screenshot timed out. Try again.</string>
      <string name="pet_screenshot_failed">Couldn’t capture this screen. Try again.</string>
 diff --git a/app/android/app/src/main/res/values/phone_a11y_strings.xml b/app/android/app/src/main/res/values/phone_a11y_strings.xml
-index a98c2e4..73b6992 100644
+index a98c2e4a..73b6992a 100644
 --- a/app/android/app/src/main/res/values/phone_a11y_strings.xml
 +++ b/app/android/app/src/main/res/values/phone_a11y_strings.xml
 @@ -16,7 +16,7 @@
@@ -3379,7 +3379,7 @@ index a98c2e4..73b6992 100644
      <!-- The ball's screen-reader action that stops the task. -->
      <item type="id" name="overlay_action_stop" />
 diff --git a/app/android/app/src/main/res/values/phone_background_setup_strings.xml b/app/android/app/src/main/res/values/phone_background_setup_strings.xml
-index 6c2de2e..be08d09 100644
+index 6c2de2eb..be08d09c 100644
 --- a/app/android/app/src/main/res/values/phone_background_setup_strings.xml
 +++ b/app/android/app/src/main/res/values/phone_background_setup_strings.xml
 @@ -1,9 +1,9 @@
@@ -3395,7 +3395,7 @@ index 6c2de2e..be08d09 100644
      <string name="background_setup_bind_failed">Could not connect to the Shizuku background service. Reconnect.</string>
  </resources>
 diff --git a/app/android/app/src/main/res/values/phone_prompt_strings.xml b/app/android/app/src/main/res/values/phone_prompt_strings.xml
-index 93444ad..093775e 100644
+index 93444adf..093775ea 100644
 --- a/app/android/app/src/main/res/values/phone_prompt_strings.xml
 +++ b/app/android/app/src/main/res/values/phone_prompt_strings.xml
 @@ -1,10 +1,10 @@
@@ -3423,7 +3423,7 @@ index 93444ad..093775e 100644
      <string name="phone_skill_draft_title">DSH learned a new procedure: %1$s</string>
      <string name="phone_skill_draft_open">Tap to review the draft in this chat.</string>
 diff --git a/app/android/app/src/main/res/values/root_strings.xml b/app/android/app/src/main/res/values/root_strings.xml
-index 4614d02..fd661cd 100644
+index 4614d022..fd661cde 100644
 --- a/app/android/app/src/main/res/values/root_strings.xml
 +++ b/app/android/app/src/main/res/values/root_strings.xml
 @@ -1,6 +1,6 @@
@@ -3451,7 +3451,7 @@ index 4614d02..fd661cd 100644
  </resources>
 diff --git a/app/android/app/src/main/res/xml/companion_assistant.xml b/app/android/app/src/main/res/xml/companion_assistant.xml
 deleted file mode 100644
-index b40846a..0000000
+index b40846aa..00000000
 --- a/app/android/app/src/main/res/xml/companion_assistant.xml
 +++ /dev/null
 @@ -1,6 +0,0 @@
@@ -3463,7 +3463,7 @@ index b40846a..0000000
 -    android:supportsLaunchVoiceAssistFromKeyguard="true" />
 diff --git a/app/android/app/src/main/res/xml/companion_assistant_recognition.xml b/app/android/app/src/main/res/xml/companion_assistant_recognition.xml
 deleted file mode 100644
-index df24ab9..0000000
+index df24ab93..00000000
 --- a/app/android/app/src/main/res/xml/companion_assistant_recognition.xml
 +++ /dev/null
 @@ -1,3 +0,0 @@
@@ -3472,7 +3472,7 @@ index df24ab9..0000000
 -    android:selectableAsDefault="false" />
 diff --git a/app/android/app/src/main/res/xml/companion_widget_info.xml b/app/android/app/src/main/res/xml/companion_widget_info.xml
 deleted file mode 100644
-index 9eda2a4..0000000
+index 9eda2a4b..00000000
 --- a/app/android/app/src/main/res/xml/companion_widget_info.xml
 +++ /dev/null
 @@ -1,16 +0,0 @@
@@ -3493,7 +3493,7 @@ index 9eda2a4..0000000
 -    android:updatePeriodMillis="1800000"
 -    android:widgetCategory="home_screen" />
 diff --git a/app/android/app/src/main/res/xml/shortcuts.xml b/app/android/app/src/main/res/xml/shortcuts.xml
-index 3167b8b..33cc9ab 100644
+index 3167b8b9..33cc9ab4 100644
 --- a/app/android/app/src/main/res/xml/shortcuts.xml
 +++ b/app/android/app/src/main/res/xml/shortcuts.xml
 @@ -14,7 +14,7 @@
@@ -3514,7 +3514,7 @@ index 3167b8b..33cc9ab 100644
      </shortcut>
  </shortcuts>
 diff --git a/app/android/app/src/test/kotlin/io/github/ccch1mneyyy/dsh_app/icons/LauncherManifestTest.kt b/app/android/app/src/test/kotlin/io/github/ccch1mneyyy/dsh_app/icons/LauncherManifestTest.kt
-index d70a387..4a22f15 100644
+index d70a3874..4a22f157 100644
 --- a/app/android/app/src/test/kotlin/io/github/ccch1mneyyy/dsh_app/icons/LauncherManifestTest.kt
 +++ b/app/android/app/src/test/kotlin/io/github/ccch1mneyyy/dsh_app/icons/LauncherManifestTest.kt
 @@ -56,17 +56,17 @@ class LauncherManifestTest {
@@ -3546,7 +3546,7 @@ index d70a387..4a22f15 100644
          for (element in app.children("activity") + app.children("activity-alias")) {
              assertEquals(element.getAttribute("android:name"), "", element.getAttribute("android:label"))
 diff --git a/app/android/app/src/test/kotlin/io/github/ccch1mneyyy/dsh_app/icons/PictureShortcutsTest.kt b/app/android/app/src/test/kotlin/io/github/ccch1mneyyy/dsh_app/icons/PictureShortcutsTest.kt
-index ec0589f..c1fa298 100644
+index ec0589f0..c1fa298d 100644
 --- a/app/android/app/src/test/kotlin/io/github/ccch1mneyyy/dsh_app/icons/PictureShortcutsTest.kt
 +++ b/app/android/app/src/test/kotlin/io/github/ccch1mneyyy/dsh_app/icons/PictureShortcutsTest.kt
 @@ -7,8 +7,8 @@ import org.junit.Test
@@ -3561,7 +3561,7 @@ index ec0589f..c1fa298 100644
  
      @Test fun namesAreOneLineAndCutByCharacter() {
 diff --git a/app/android/app/src/test/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/GuestSetupTest.kt b/app/android/app/src/test/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/GuestSetupTest.kt
-index 771424b..a5db6f9 100644
+index 771424bd..a5db6f9e 100644
 --- a/app/android/app/src/test/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/GuestSetupTest.kt
 +++ b/app/android/app/src/test/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/GuestSetupTest.kt
 @@ -6,6 +6,44 @@ import org.junit.Assert.*
@@ -3610,7 +3610,7 @@ index 771424b..a5db6f9 100644
          if (safe) "var/lib/dsh-app/safe-mode/home/dsh-app/diagnostics.md"
          else "root/.dsh/dsh-app/diagnostics.md",
 diff --git a/app/android/app/src/test/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/ProcessLaunchGuardTest.kt b/app/android/app/src/test/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/ProcessLaunchGuardTest.kt
-index ba5a694..433478e 100644
+index ba5a6948..433478e1 100644
 --- a/app/android/app/src/test/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/ProcessLaunchGuardTest.kt
 +++ b/app/android/app/src/test/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/ProcessLaunchGuardTest.kt
 @@ -114,6 +114,8 @@ class ProcessLaunchGuardTest {
@@ -3623,7 +3623,7 @@ index ba5a694..433478e 100644
          // Java ProcessBuilder child, which closes inherited fds like DshProcess's launches.
          "app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/phone/background/RootProcess.kt",
 diff --git a/app/lib/app.dart b/app/lib/app.dart
-index 565d4d1..d75466e 100644
+index 565d4d1c..d75466e2 100644
 --- a/app/lib/app.dart
 +++ b/app/lib/app.dart
 @@ -1,46 +1,30 @@
@@ -3765,7 +3765,7 @@ index 565d4d1..d75466e 100644
    }
  }
 diff --git a/app/lib/forum/discourse_client.dart b/app/lib/forum/discourse_client.dart
-index d030f03..fd2e872 100644
+index d030f03a..fd2e8729 100644
 --- a/app/lib/forum/discourse_client.dart
 +++ b/app/lib/forum/discourse_client.dart
 @@ -153,6 +153,9 @@ class DiscourseClient implements ForumApi {
@@ -3795,7 +3795,7 @@ index d030f03..fd2e872 100644
        ..headers.addAll(_headers)
        ..fields['type'] = 'composer'
 diff --git a/app/lib/l10n/app_en.arb b/app/lib/l10n/app_en.arb
-index 855f4e3..67c9e4e 100644
+index 855f4e36..67c9e4ef 100644
 --- a/app/lib/l10n/app_en.arb
 +++ b/app/lib/l10n/app_en.arb
 @@ -3,8 +3,8 @@
@@ -4743,7 +4743,7 @@ index 855f4e3..67c9e4e 100644
    "workshopUpdateTo": "Update to {version}",
    "workshopInstalledWithdrawn": "The version you installed has been withdrawn. It still works; update if a newer version is listed, otherwise consider removing it.",
 diff --git a/app/lib/l10n/app_es.arb b/app/lib/l10n/app_es.arb
-index e654d97..45bf88c 100644
+index e654d972..45bf88cc 100644
 --- a/app/lib/l10n/app_es.arb
 +++ b/app/lib/l10n/app_es.arb
 @@ -3412,6 +3412,128 @@
@@ -4893,7 +4893,7 @@ index e654d97..45bf88c 100644
    "usageStatsSection": "Mejorar DSH Go",
    "usageStatsFooter": "Solo registra recuentos de funciones, consumo de tokens e información de dispositivo/versión; sin chats, tarjetas, archivos ni cuentas. No controla las estadísticas de Google ML Kit SDK.",
 diff --git a/app/lib/l10n/app_ja.arb b/app/lib/l10n/app_ja.arb
-index 0c22e2d..40cbc77 100644
+index 0c22e2de..40cbc77b 100644
 --- a/app/lib/l10n/app_ja.arb
 +++ b/app/lib/l10n/app_ja.arb
 @@ -3412,6 +3412,128 @@
@@ -5043,7 +5043,7 @@ index 0c22e2d..40cbc77 100644
    "usageStatsSection": "DSH Goの改善に協力",
    "usageStatsFooter": "DSH Goの機能利用回数、トークン使用量、端末・バージョン情報のみを集計します。チャット内容、キャラクターカード、ファイル、アカウント情報は含まれません。Google ML Kit SDKの計測には影響しません。",
 diff --git a/app/lib/l10n/app_ko.arb b/app/lib/l10n/app_ko.arb
-index 87d872d..ad856cb 100644
+index 87d872dc..ad856cb1 100644
 --- a/app/lib/l10n/app_ko.arb
 +++ b/app/lib/l10n/app_ko.arb
 @@ -3412,6 +3412,128 @@
@@ -5193,7 +5193,7 @@ index 87d872d..ad856cb 100644
    "usageStatsSection": "DSH Go 개선",
    "usageStatsFooter": "기능 사용 횟수, 토큰 사용량, 기기/버전 정보만 집계하며 대화, 캐릭터 카드, 파일, 계정은 포함되지 않아요. Google ML Kit SDK 통계에는 영향을 주지 않아요.",
 diff --git a/app/lib/l10n/app_ru.arb b/app/lib/l10n/app_ru.arb
-index 05cc0a2..5fc12ea 100644
+index 05cc0a26..5fc12ea7 100644
 --- a/app/lib/l10n/app_ru.arb
 +++ b/app/lib/l10n/app_ru.arb
 @@ -3412,6 +3412,128 @@
@@ -5343,7 +5343,7 @@ index 05cc0a2..5fc12ea 100644
    "usageStatsSection": "Улучшение DSH Go",
    "usageStatsFooter": "Учитываются только счётчики функций, расход токенов и данные устройства/версии — без чатов, карточек, файлов и аккаунтов. Не влияет на сбор данных Google ML Kit SDK.",
 diff --git a/app/lib/l10n/app_zh.arb b/app/lib/l10n/app_zh.arb
-index 4e1f7f6..1234ca5 100644
+index 4e1f7f6a..1234ca59 100644
 --- a/app/lib/l10n/app_zh.arb
 +++ b/app/lib/l10n/app_zh.arb
 @@ -3,8 +3,8 @@
@@ -6360,7 +6360,7 @@ index 4e1f7f6..1234ca5 100644
      "placeholders": {
        "version": {
 diff --git a/app/lib/l10n/gen/app_localizations.dart b/app/lib/l10n/gen/app_localizations.dart
-index 903ba11..1ffa098 100644
+index 903ba11a..1ffa098d 100644
 --- a/app/lib/l10n/gen/app_localizations.dart
 +++ b/app/lib/l10n/gen/app_localizations.dart
 @@ -124,13 +124,13 @@ abstract class L10n {
@@ -8218,7 +8218,7 @@ index 903ba11..1ffa098 100644
  
    /// No description provided for @workshopInstalledVersion.
 diff --git a/app/lib/l10n/gen/app_localizations_en.dart b/app/lib/l10n/gen/app_localizations_en.dart
-index 8eba446..d45f5e6 100644
+index 8eba446b..d45f5e69 100644
 --- a/app/lib/l10n/gen/app_localizations_en.dart
 +++ b/app/lib/l10n/gen/app_localizations_en.dart
 @@ -21,10 +21,10 @@ class L10nEn extends L10n {
@@ -9657,7 +9657,7 @@ index 8eba446..d45f5e6 100644
  
    @override
 diff --git a/app/lib/l10n/gen/app_localizations_es.dart b/app/lib/l10n/gen/app_localizations_es.dart
-index b0ba33b..b3f905c 100644
+index b0ba33ba..b3f905c0 100644
 --- a/app/lib/l10n/gen/app_localizations_es.dart
 +++ b/app/lib/l10n/gen/app_localizations_es.dart
 @@ -11870,6 +11870,409 @@ class L10nEs extends L10n {
@@ -10096,7 +10096,7 @@ index b0ba33b..b3f905c 100644
    String get usageStatsTitle => 'Enviar estadísticas anónimas de uso';
  
 diff --git a/app/lib/l10n/gen/app_localizations_ja.dart b/app/lib/l10n/gen/app_localizations_ja.dart
-index 807b091..437e812 100644
+index 807b0918..437e8121 100644
 --- a/app/lib/l10n/gen/app_localizations_ja.dart
 +++ b/app/lib/l10n/gen/app_localizations_ja.dart
 @@ -11210,6 +11210,407 @@ class L10nJa extends L10n {
@@ -10533,7 +10533,7 @@ index 807b091..437e812 100644
    String get usageStatsTitle => '匿名の利用統計を送信';
  
 diff --git a/app/lib/l10n/gen/app_localizations_ko.dart b/app/lib/l10n/gen/app_localizations_ko.dart
-index 19deef9..f5ee692 100644
+index 19deef99..f5ee6921 100644
 --- a/app/lib/l10n/gen/app_localizations_ko.dart
 +++ b/app/lib/l10n/gen/app_localizations_ko.dart
 @@ -11236,6 +11236,407 @@ class L10nKo extends L10n {
@@ -10970,7 +10970,7 @@ index 19deef9..f5ee692 100644
    String get usageStatsTitle => '익명 사용 통계 보내기';
  
 diff --git a/app/lib/l10n/gen/app_localizations_ru.dart b/app/lib/l10n/gen/app_localizations_ru.dart
-index 46f1d2c..c4d9f0b 100644
+index 46f1d2ce..c4d9f0b7 100644
 --- a/app/lib/l10n/gen/app_localizations_ru.dart
 +++ b/app/lib/l10n/gen/app_localizations_ru.dart
 @@ -12212,6 +12212,409 @@ class L10nRu extends L10n {
@@ -11409,7 +11409,7 @@ index 46f1d2c..c4d9f0b 100644
    String get usageStatsTitle => 'Отправлять анонимную статистику';
  
 diff --git a/app/lib/l10n/gen/app_localizations_zh.dart b/app/lib/l10n/gen/app_localizations_zh.dart
-index c5c032d..785a7e0 100644
+index c5c032d6..785a7e09 100644
 --- a/app/lib/l10n/gen/app_localizations_zh.dart
 +++ b/app/lib/l10n/gen/app_localizations_zh.dart
 @@ -19,10 +19,10 @@ class L10nZh extends L10n {
@@ -12768,7 +12768,7 @@ index c5c032d..785a7e0 100644
  
    @override
 diff --git a/app/lib/l10n/parts/a11y_restore_en.arb b/app/lib/l10n/parts/a11y_restore_en.arb
-index bfb35a0..0451a53 100644
+index bfb35a0d..0451a537 100644
 --- a/app/lib/l10n/parts/a11y_restore_en.arb
 +++ b/app/lib/l10n/parts/a11y_restore_en.arb
 @@ -2,8 +2,8 @@
@@ -12783,7 +12783,7 @@ index bfb35a0..0451a53 100644
    "a11yRestoreGrantShizuku": "Grant with Shizuku",
    "a11yRestoreGrantShizukuPermission": "Authorize Shizuku, then grant",
 diff --git a/app/lib/l10n/parts/a11y_restore_zh.arb b/app/lib/l10n/parts/a11y_restore_zh.arb
-index bae45e7..230b2bd 100644
+index bae45e7b..230b2bdb 100644
 --- a/app/lib/l10n/parts/a11y_restore_zh.arb
 +++ b/app/lib/l10n/parts/a11y_restore_zh.arb
 @@ -2,8 +2,8 @@
@@ -12798,7 +12798,7 @@ index bae45e7..230b2bd 100644
    "a11yRestoreGrantShizuku": "通过 Shizuku 授予",
    "a11yRestoreGrantShizukuPermission": "先授权 Shizuku，再授予权限",
 diff --git a/app/lib/l10n/parts/access_en.arb b/app/lib/l10n/parts/access_en.arb
-index 5a1c87d..dacc2ac 100644
+index 5a1c87d2..dacc2ac7 100644
 --- a/app/lib/l10n/parts/access_en.arb
 +++ b/app/lib/l10n/parts/access_en.arb
 @@ -1,6 +1,6 @@
@@ -12828,7 +12828,7 @@ index 5a1c87d..dacc2ac 100644
    "@accessVivoPopupPath": {
      "placeholders": {
 diff --git a/app/lib/l10n/parts/access_zh.arb b/app/lib/l10n/parts/access_zh.arb
-index 2571999..51f2a15 100644
+index 25719993..51f2a159 100644
 --- a/app/lib/l10n/parts/access_zh.arb
 +++ b/app/lib/l10n/parts/access_zh.arb
 @@ -1,6 +1,6 @@
@@ -12849,7 +12849,7 @@ index 2571999..51f2a15 100644
    "@accessVivoPopupPath": {
      "placeholders": {
 diff --git a/app/lib/l10n/parts/bots_en.arb b/app/lib/l10n/parts/bots_en.arb
-index 1dd3306..5f319b2 100644
+index 1dd33063..5f319b22 100644
 --- a/app/lib/l10n/parts/bots_en.arb
 +++ b/app/lib/l10n/parts/bots_en.arb
 @@ -267,7 +267,7 @@
@@ -12862,7 +12862,7 @@ index 1dd3306..5f319b2 100644
    "botsPluginCatalogFailed": "Couldn’t open the plugin catalog",
    "botsTapRetry": "Tap to retry",
 diff --git a/app/lib/l10n/parts/bots_zh.arb b/app/lib/l10n/parts/bots_zh.arb
-index 9891cc4..1068179 100644
+index 9891cc4a..1068179e 100644
 --- a/app/lib/l10n/parts/bots_zh.arb
 +++ b/app/lib/l10n/parts/bots_zh.arb
 @@ -622,7 +622,7 @@
@@ -12875,7 +12875,7 @@ index 9891cc4..1068179 100644
    "botsPluginCatalogFailed": "插件目录没打开",
    "botsTapRetry": "点一下重试",
 diff --git a/app/lib/l10n/parts/chat_en.arb b/app/lib/l10n/parts/chat_en.arb
-index c39c79f..1c262f4 100644
+index c39c79f8..1c262f4a 100644
 --- a/app/lib/l10n/parts/chat_en.arb
 +++ b/app/lib/l10n/parts/chat_en.arb
 @@ -91,7 +91,7 @@
@@ -12897,7 +12897,7 @@ index c39c79f..1c262f4 100644
    "chatSavedToPath": "Saved to {path}",
    "chatDeliveredFiles": "{count, plural, =1{Delivered 1 file} other{Delivered {count} files}}",
 diff --git a/app/lib/l10n/parts/chat_zh.arb b/app/lib/l10n/parts/chat_zh.arb
-index 1535f2f..3ba9a4f 100644
+index 1535f2f1..3ba9a4fe 100644
 --- a/app/lib/l10n/parts/chat_zh.arb
 +++ b/app/lib/l10n/parts/chat_zh.arb
 @@ -129,7 +129,7 @@
@@ -12919,7 +12919,7 @@ index 1535f2f..3ba9a4f 100644
    "@chatSavedToDownloadsPath": {
      "placeholders": {
 diff --git a/app/lib/l10n/parts/companion_en.arb b/app/lib/l10n/parts/companion_en.arb
-index 7624f9e..a07634b 100644
+index 7624f9e6..a07634b0 100644
 --- a/app/lib/l10n/parts/companion_en.arb
 +++ b/app/lib/l10n/parts/companion_en.arb
 @@ -52,7 +52,7 @@
@@ -12959,7 +12959,7 @@ index 7624f9e..a07634b 100644
    "companionNoticesApps": "Apps she looks at",
    "companionNoticesAppsEmpty": "Once this is on, apps that send you notifications show up here",
 diff --git a/app/lib/l10n/parts/companion_zh.arb b/app/lib/l10n/parts/companion_zh.arb
-index 53fe8b0..51b4ea1 100644
+index 53fe8b0b..51b4ea15 100644
 --- a/app/lib/l10n/parts/companion_zh.arb
 +++ b/app/lib/l10n/parts/companion_zh.arb
 @@ -31,7 +31,7 @@
@@ -12999,7 +12999,7 @@ index 53fe8b0..51b4ea1 100644
    "companionNoticesApps": "她看哪些 App",
    "companionNoticesAppsEmpty": "开启后收到过通知的 App 会出现在这里",
 diff --git a/app/lib/l10n/parts/engine_en.arb b/app/lib/l10n/parts/engine_en.arb
-index ffd6ad3..2f9c89e 100644
+index ffd6ad37..2f9c89e0 100644
 --- a/app/lib/l10n/parts/engine_en.arb
 +++ b/app/lib/l10n/parts/engine_en.arb
 @@ -44,7 +44,7 @@
@@ -13012,7 +13012,7 @@ index ffd6ad3..2f9c89e 100644
    "engineAccountSavingSignIn": "Saving sign-in details",
    "engineAccountAwaitingResult": "Still waiting for sign-in",
 diff --git a/app/lib/l10n/parts/engine_zh.arb b/app/lib/l10n/parts/engine_zh.arb
-index 2c827e2..df99bc2 100644
+index 2c827e28..df99bc21 100644
 --- a/app/lib/l10n/parts/engine_zh.arb
 +++ b/app/lib/l10n/parts/engine_zh.arb
 @@ -44,7 +44,7 @@
@@ -13025,7 +13025,7 @@ index 2c827e2..df99bc2 100644
    "engineAccountSavingSignIn": "正在保存登录信息",
    "engineAccountAwaitingResult": "还没收到登录结果",
 diff --git a/app/lib/l10n/parts/features_en.arb b/app/lib/l10n/parts/features_en.arb
-index 9d23dbf..bb18c28 100644
+index 9d23dbf5..bb18c28a 100644
 --- a/app/lib/l10n/parts/features_en.arb
 +++ b/app/lib/l10n/parts/features_en.arb
 @@ -335,7 +335,7 @@
@@ -13038,7 +13038,7 @@ index 9d23dbf..bb18c28 100644
    "featuresSkillUseHere": "Use in chat",
    "featuresSkillUseNew": "New chat",
 diff --git a/app/lib/l10n/parts/features_zh.arb b/app/lib/l10n/parts/features_zh.arb
-index 6a21d5d..241bbe5 100644
+index 6a21d5d3..241bbe5f 100644
 --- a/app/lib/l10n/parts/features_zh.arb
 +++ b/app/lib/l10n/parts/features_zh.arb
 @@ -661,7 +661,7 @@
@@ -13051,7 +13051,7 @@ index 6a21d5d..241bbe5 100644
    "featuresSkillUseHere": "在对话里用",
    "featuresSkillUseNew": "新对话里用",
 diff --git a/app/lib/l10n/parts/hub_en.arb b/app/lib/l10n/parts/hub_en.arb
-index 6d58ae4..f9eb437 100644
+index 6d58ae43..f9eb437b 100644
 --- a/app/lib/l10n/parts/hub_en.arb
 +++ b/app/lib/l10n/parts/hub_en.arb
 @@ -41,7 +41,7 @@
@@ -13146,7 +13146,7 @@ index 6d58ae4..f9eb437 100644
    "whaleIslandCardPalette": "Card colours",
    "whaleIslandCardVerseCreamStudio": "Afternoon light on the canvas.\nNothing is in a hurry.",
 diff --git a/app/lib/l10n/parts/hub_zh.arb b/app/lib/l10n/parts/hub_zh.arb
-index 40f7055..2a53ebc 100644
+index 40f70557..2a53ebc0 100644
 --- a/app/lib/l10n/parts/hub_zh.arb
 +++ b/app/lib/l10n/parts/hub_zh.arb
 @@ -41,7 +41,7 @@
@@ -13214,7 +13214,7 @@ index 40f7055..2a53ebc 100644
      "placeholders": {
        "login": {
 diff --git a/app/lib/l10n/parts/launch_en.arb b/app/lib/l10n/parts/launch_en.arb
-index 1d7892a..42af41e 100644
+index 1d7892af..42af41e0 100644
 --- a/app/lib/l10n/parts/launch_en.arb
 +++ b/app/lib/l10n/parts/launch_en.arb
 @@ -31,10 +31,10 @@
@@ -13231,7 +13231,7 @@ index 1d7892a..42af41e 100644
    "iconShortcutUnsupported": "This home screen doesn’t take shortcuts",
    "iconShortcutFailed": "Couldn’t add it. Try again later.",
 diff --git a/app/lib/l10n/parts/launch_zh.arb b/app/lib/l10n/parts/launch_zh.arb
-index bf9eeef..34b4e74 100644
+index bf9eeef3..34b4e741 100644
 --- a/app/lib/l10n/parts/launch_zh.arb
 +++ b/app/lib/l10n/parts/launch_zh.arb
 @@ -38,10 +38,10 @@
@@ -13248,7 +13248,7 @@ index bf9eeef..34b4e74 100644
    "iconShortcutUnsupported": "这个桌面不支持添加快捷方式",
    "iconShortcutFailed": "没能添加，稍后再试",
 diff --git a/app/lib/l10n/parts/live_en.arb b/app/lib/l10n/parts/live_en.arb
-index f95abdc..f792ff2 100644
+index f95abdc5..f792ff26 100644
 --- a/app/lib/l10n/parts/live_en.arb
 +++ b/app/lib/l10n/parts/live_en.arb
 @@ -28,19 +28,19 @@
@@ -13289,7 +13289,7 @@ index f95abdc..f792ff2 100644
 +  "liveIosBlockedText": "Turn on Live Activities in Settings → DeepClub"
  }
 diff --git a/app/lib/l10n/parts/live_zh.arb b/app/lib/l10n/parts/live_zh.arb
-index ecb6740..e7464e3 100644
+index ecb6740d..e7464e31 100644
 --- a/app/lib/l10n/parts/live_zh.arb
 +++ b/app/lib/l10n/parts/live_zh.arb
 @@ -35,19 +35,19 @@
@@ -13330,7 +13330,7 @@ index ecb6740..e7464e3 100644
 +  "liveIosBlockedText": "在「设置」→「DeepClub」里打开「实时活动」"
  }
 diff --git a/app/lib/l10n/parts/market_en.arb b/app/lib/l10n/parts/market_en.arb
-index 445ac0d..e94651c 100644
+index 445ac0dc..e94651c7 100644
 --- a/app/lib/l10n/parts/market_en.arb
 +++ b/app/lib/l10n/parts/market_en.arb
 @@ -4,13 +4,13 @@
@@ -13372,7 +13372,7 @@ index 445ac0d..e94651c 100644
      "placeholders": {
        "version": {
 diff --git a/app/lib/l10n/parts/market_zh.arb b/app/lib/l10n/parts/market_zh.arb
-index 06644b4..318adb9 100644
+index 06644b4d..318adb9c 100644
 --- a/app/lib/l10n/parts/market_zh.arb
 +++ b/app/lib/l10n/parts/market_zh.arb
 @@ -4,13 +4,13 @@
@@ -13414,7 +13414,7 @@ index 06644b4..318adb9 100644
      "placeholders": {
        "version": {
 diff --git a/app/lib/l10n/parts/phone_background_en.arb b/app/lib/l10n/parts/phone_background_en.arb
-index baf27f4..3e86a7f 100644
+index baf27f4d..3e86a7f4 100644
 --- a/app/lib/l10n/parts/phone_background_en.arb
 +++ b/app/lib/l10n/parts/phone_background_en.arb
 @@ -4,13 +4,13 @@
@@ -13445,7 +13445,7 @@ index baf27f4..3e86a7f 100644
 +  "phonePrivilegedRootRiskBody": "Your root manager (Magisk, KernelSU or APatch) will ask you. If you allow it, DeepClub runs its own background service as root. It asks again on its own after a disconnect or restart only with “Keep root channel” on."
  }
 diff --git a/app/lib/l10n/parts/phone_background_zh.arb b/app/lib/l10n/parts/phone_background_zh.arb
-index 6405fcd..cbb9239 100644
+index 6405fcdf..cbb92396 100644
 --- a/app/lib/l10n/parts/phone_background_zh.arb
 +++ b/app/lib/l10n/parts/phone_background_zh.arb
 @@ -4,13 +4,13 @@
@@ -13476,7 +13476,7 @@ index 6405fcd..cbb9239 100644
 +  "phonePrivilegedRootRiskBody": "root 管理器（Magisk、KernelSU 或 APatch）会弹窗问你。允许后，DeepClub 以 root 运行自己的后台服务；只有打开「保持 root 通道」，断开或重启后才会自己再去申请。"
  }
 diff --git a/app/lib/l10n/parts/phone_en.arb b/app/lib/l10n/parts/phone_en.arb
-index d166e9a..267df20 100644
+index d166e9a1..267df208 100644
 --- a/app/lib/l10n/parts/phone_en.arb
 +++ b/app/lib/l10n/parts/phone_en.arb
 @@ -6,7 +6,7 @@
@@ -13588,7 +13588,7 @@ index d166e9a..267df20 100644
    "phoneSelfCheckReportHint": "Exported only when you save. Contains fixed results only—no screenshots, recognized text, logs, account data, or run IDs.",
    "phoneSelfCheckRunState": "{state, select, idle{Not started} running{Running partial check} cleaning{Cleaning up (cancel won’t undo sent input)} done{Check ended; see Technical details} cancelled{Cancelled; observed actions stay recorded} other{Status unavailable}}",
 diff --git a/app/lib/l10n/parts/phone_keep_en.arb b/app/lib/l10n/parts/phone_keep_en.arb
-index 87da7c3..6e12d83 100644
+index 87da7c30..6e12d83e 100644
 --- a/app/lib/l10n/parts/phone_keep_en.arb
 +++ b/app/lib/l10n/parts/phone_keep_en.arb
 @@ -1,9 +1,9 @@
@@ -13605,7 +13605,7 @@ index 87da7c3..6e12d83 100644
    "phoneKeepWaiting": "Waiting for the channel",
    "phoneKeepWaitingService": "Waiting for the service to run",
 diff --git a/app/lib/l10n/parts/phone_keep_zh.arb b/app/lib/l10n/parts/phone_keep_zh.arb
-index 0f54347..e343fc0 100644
+index 0f54347f..e343fc01 100644
 --- a/app/lib/l10n/parts/phone_keep_zh.arb
 +++ b/app/lib/l10n/parts/phone_keep_zh.arb
 @@ -8,9 +8,9 @@
@@ -13622,7 +13622,7 @@ index 0f54347..e343fc0 100644
    "phoneKeepWaiting": "等通道可用后再连",
    "phoneKeepWaitingService": "等所选服务运行后再连",
 diff --git a/app/lib/l10n/parts/phone_zh.arb b/app/lib/l10n/parts/phone_zh.arb
-index fb854e1..7fd1416 100644
+index fb854e1f..7fd14165 100644
 --- a/app/lib/l10n/parts/phone_zh.arb
 +++ b/app/lib/l10n/parts/phone_zh.arb
 @@ -6,7 +6,7 @@
@@ -13725,7 +13725,7 @@ index fb854e1..7fd1416 100644
    "phoneSelfCheckReportHint": "仅在点击保存时导出。报告只含固定结果，不含截图、识别文字、日志、账号数据或运行标识。",
    "phoneSelfCheckRunState": "{state, select, idle{尚未开始} running{部分自检进行中} cleaning{正在清理（取消不撤销已派发输入）} done{检查结束，结果见「技术详情」} cancelled{已取消，已观察到的操作记录保留} other{状态不可用}}",
 diff --git a/app/lib/l10n/parts/phoneauto_en.arb b/app/lib/l10n/parts/phoneauto_en.arb
-index 3de9b12..d9177db 100644
+index 3de9b121..d9177db6 100644
 --- a/app/lib/l10n/parts/phoneauto_en.arb
 +++ b/app/lib/l10n/parts/phoneauto_en.arb
 @@ -6,13 +6,13 @@
@@ -13783,7 +13783,7 @@ index 3de9b12..d9177db 100644
    "phoneUnlockDisclaimer5": "We advise against turning it on for a device that holds payment or banking details.",
    "phoneUnlockHold": "I understand the risks, turn on",
 diff --git a/app/lib/l10n/parts/phoneauto_zh.arb b/app/lib/l10n/parts/phoneauto_zh.arb
-index 93125a9..2a9b9e7 100644
+index 93125a9a..2a9b9e74 100644
 --- a/app/lib/l10n/parts/phoneauto_zh.arb
 +++ b/app/lib/l10n/parts/phoneauto_zh.arb
 @@ -6,13 +6,13 @@
@@ -13841,7 +13841,7 @@ index 93125a9..2a9b9e7 100644
    "phoneUnlockDisclaimer5": "不建议在存有支付或银行信息的设备上开启。",
    "phoneUnlockHold": "我了解风险，开启",
 diff --git a/app/lib/l10n/parts/plugins_en.arb b/app/lib/l10n/parts/plugins_en.arb
-index 73d0927..a5d66b9 100644
+index 73d0927e..a5d66b95 100644
 --- a/app/lib/l10n/parts/plugins_en.arb
 +++ b/app/lib/l10n/parts/plugins_en.arb
 @@ -78,7 +78,7 @@
@@ -13872,7 +13872,7 @@ index 73d0927..a5d66b9 100644
    "pluginsSavePermissionDenied": "Couldn’t save without storage permission",
    "pluginsQrCode": "QR code",
 diff --git a/app/lib/l10n/parts/plugins_zh.arb b/app/lib/l10n/parts/plugins_zh.arb
-index 104529e..ad754d5 100644
+index 104529e9..ad754d5e 100644
 --- a/app/lib/l10n/parts/plugins_zh.arb
 +++ b/app/lib/l10n/parts/plugins_zh.arb
 @@ -116,7 +116,7 @@
@@ -13903,7 +13903,7 @@ index 104529e..ad754d5 100644
    "pluginsSavePermissionDenied": "没有存储权限，没能保存",
    "pluginsQrCode": "二维码",
 diff --git a/app/lib/l10n/parts/plugslots_en.arb b/app/lib/l10n/parts/plugslots_en.arb
-index d4148e2..700e5f3 100644
+index d4148e2e..700e5f3c 100644
 --- a/app/lib/l10n/parts/plugslots_en.arb
 +++ b/app/lib/l10n/parts/plugslots_en.arb
 @@ -104,7 +104,7 @@
@@ -13916,7 +13916,7 @@ index d4148e2..700e5f3 100644
      "placeholders": {
        "version": {
 diff --git a/app/lib/l10n/parts/plugslots_zh.arb b/app/lib/l10n/parts/plugslots_zh.arb
-index f82128e..73d077d 100644
+index f82128ec..73d077dc 100644
 --- a/app/lib/l10n/parts/plugslots_zh.arb
 +++ b/app/lib/l10n/parts/plugslots_zh.arb
 @@ -104,7 +104,7 @@
@@ -13929,7 +13929,7 @@ index f82128e..73d077d 100644
      "placeholders": {
        "version": {
 diff --git a/app/lib/l10n/parts/remote_en.arb b/app/lib/l10n/parts/remote_en.arb
-index c28d22c..8416836 100644
+index c28d22c1..84168361 100644
 --- a/app/lib/l10n/parts/remote_en.arb
 +++ b/app/lib/l10n/parts/remote_en.arb
 @@ -40,7 +40,7 @@
@@ -13952,7 +13952,7 @@ index c28d22c..8416836 100644
    "remoteDirectoryParentCaption": "In “{name}”",
    "remoteDirectoryFolderName": "Folder name",
 diff --git a/app/lib/l10n/parts/remote_es.arb b/app/lib/l10n/parts/remote_es.arb
-index 8123934..280bbe0 100644
+index 8123934d..280bbe0b 100644
 --- a/app/lib/l10n/parts/remote_es.arb
 +++ b/app/lib/l10n/parts/remote_es.arb
 @@ -560,5 +560,6 @@
@@ -13964,7 +13964,7 @@ index 8123934..280bbe0 100644
 +  "remoteDirectoryHostAbsolutePath": "Introduce una ruta absoluta (p. ej., /home/work o C:\\Work)"
  }
 diff --git a/app/lib/l10n/parts/remote_ja.arb b/app/lib/l10n/parts/remote_ja.arb
-index 3b57959..33e5262 100644
+index 3b579592..33e52629 100644
 --- a/app/lib/l10n/parts/remote_ja.arb
 +++ b/app/lib/l10n/parts/remote_ja.arb
 @@ -560,5 +560,6 @@
@@ -13976,7 +13976,7 @@ index 3b57959..33e5262 100644
 +  "remoteDirectoryHostAbsolutePath": "絶対パスを入力してください（例: /home/work または C:\\Work）"
  }
 diff --git a/app/lib/l10n/parts/remote_ko.arb b/app/lib/l10n/parts/remote_ko.arb
-index 588177d..f6e39cc 100644
+index 588177d6..f6e39cc2 100644
 --- a/app/lib/l10n/parts/remote_ko.arb
 +++ b/app/lib/l10n/parts/remote_ko.arb
 @@ -560,5 +560,6 @@
@@ -13988,7 +13988,7 @@ index 588177d..f6e39cc 100644
 +  "remoteDirectoryHostAbsolutePath": "절대 경로를 입력하세요 (예: /home/work 또는 C:\\Work)"
  }
 diff --git a/app/lib/l10n/parts/remote_pairing_en.arb b/app/lib/l10n/parts/remote_pairing_en.arb
-index 3664eda..fafd31b 100644
+index 3664edaa..fafd31bc 100644
 --- a/app/lib/l10n/parts/remote_pairing_en.arb
 +++ b/app/lib/l10n/parts/remote_pairing_en.arb
 @@ -3,8 +3,8 @@
@@ -14016,7 +14016,7 @@ index 3664eda..fafd31b 100644
    "remotePairErrUnsupported": "This Remote server doesn’t support pairing by scanning yet",
    "remotePairErrExpired": "QR code expired or already used. Generate a new one on your computer.",
 diff --git a/app/lib/l10n/parts/remote_pairing_zh.arb b/app/lib/l10n/parts/remote_pairing_zh.arb
-index 425bf65..c45da78 100644
+index 425bf65c..c45da782 100644
 --- a/app/lib/l10n/parts/remote_pairing_zh.arb
 +++ b/app/lib/l10n/parts/remote_pairing_zh.arb
 @@ -3,8 +3,8 @@
@@ -14049,7 +14049,7 @@ index 425bf65..c45da78 100644
    "remotePairErrUnsupported": "这个 Remote 服务器还不支持扫码配对",
    "remotePairErrExpired": "二维码已过期或已使用，请在电脑重新生成",
 diff --git a/app/lib/l10n/parts/remote_ru.arb b/app/lib/l10n/parts/remote_ru.arb
-index 0a2f5ff..6b4e32b 100644
+index 0a2f5ffd..6b4e32b0 100644
 --- a/app/lib/l10n/parts/remote_ru.arb
 +++ b/app/lib/l10n/parts/remote_ru.arb
 @@ -560,5 +560,6 @@
@@ -14061,7 +14061,7 @@ index 0a2f5ff..6b4e32b 100644
 +  "remoteDirectoryHostAbsolutePath": "Введите абсолютный путь (например, /home/work или C:\\Work)"
  }
 diff --git a/app/lib/l10n/parts/remote_zh.arb b/app/lib/l10n/parts/remote_zh.arb
-index 3615660..c04b2d1 100644
+index 36156608..c04b2d17 100644
 --- a/app/lib/l10n/parts/remote_zh.arb
 +++ b/app/lib/l10n/parts/remote_zh.arb
 @@ -54,7 +54,7 @@
@@ -14084,7 +14084,7 @@ index 3615660..c04b2d1 100644
    "remoteDirectoryParentCaption": "在「{name}」里",
    "@remoteDirectoryParentCaption": {
 diff --git a/app/lib/l10n/parts/risk_en.arb b/app/lib/l10n/parts/risk_en.arb
-index 2a34eb0..8e5e8e4 100644
+index 2a34eb01..8e5e8e45 100644
 --- a/app/lib/l10n/parts/risk_en.arb
 +++ b/app/lib/l10n/parts/risk_en.arb
 @@ -11,15 +11,15 @@
@@ -14109,7 +14109,7 @@ index 2a34eb0..8e5e8e4 100644
    "askAiQuestionPhoneAlways": "What changes with “Always skip confirmation” in phone control, and how is it riskier than asking each time?",
    "askAiQuestionAppRules": "What is the app list in phone control for, and what are the risks of allowing banking and payment apps?",
 diff --git a/app/lib/l10n/parts/risk_zh.arb b/app/lib/l10n/parts/risk_zh.arb
-index 9ad337a..6c138ce 100644
+index 9ad337a0..6c138ce4 100644
 --- a/app/lib/l10n/parts/risk_zh.arb
 +++ b/app/lib/l10n/parts/risk_zh.arb
 @@ -32,12 +32,12 @@
@@ -14148,7 +14148,7 @@ index 9ad337a..6c138ce 100644
    "askAiQuestionPhoneAlways": "手机操控选「始终免确认」会怎样？和「每次都询问」比风险在哪？",
    "askAiQuestionAppRules": "手机操控的应用名单有什么用？放开银行、支付类 App 有什么风险？",
 diff --git a/app/lib/l10n/parts/search_zh.arb b/app/lib/l10n/parts/search_zh.arb
-index 2315c9e..94be271 100644
+index 2315c9ed..94be2718 100644
 --- a/app/lib/l10n/parts/search_zh.arb
 +++ b/app/lib/l10n/parts/search_zh.arb
 @@ -123,7 +123,7 @@
@@ -14161,7 +14161,7 @@ index 2315c9e..94be271 100644
    "searchKwWebCodingView": "代码视图,工作视图,网页版",
    "searchKwWebCollapse": "工作步骤,收起,折叠,网页版",
 diff --git a/app/lib/l10n/parts/shell_en.arb b/app/lib/l10n/parts/shell_en.arb
-index 3523bea..7ec68ad 100644
+index 3523bea2..7ec68ad9 100644
 --- a/app/lib/l10n/parts/shell_en.arb
 +++ b/app/lib/l10n/parts/shell_en.arb
 @@ -40,7 +40,7 @@
@@ -14201,7 +14201,7 @@ index 3523bea..7ec68ad 100644
    "shellSkillInstallFiles": "2. Write each file below at its given relative path, keeping the contents exactly as provided.",
    "shellSkillInstallConfirm": "4. Tell me when it’s installed.",
 diff --git a/app/lib/l10n/parts/shell_zh.arb b/app/lib/l10n/parts/shell_zh.arb
-index 6a8941c..e98df4f 100644
+index 6a8941c8..e98df4f3 100644
 --- a/app/lib/l10n/parts/shell_zh.arb
 +++ b/app/lib/l10n/parts/shell_zh.arb
 @@ -64,7 +64,7 @@
@@ -14241,7 +14241,7 @@ index 6a8941c..e98df4f 100644
      "placeholders": {
        "skill": {
 diff --git a/app/lib/l10n/parts/star_en.arb b/app/lib/l10n/parts/star_en.arb
-index 8f0705c..1d9f4b4 100644
+index 8f0705c2..1d9f4b4a 100644
 --- a/app/lib/l10n/parts/star_en.arb
 +++ b/app/lib/l10n/parts/star_en.arb
 @@ -1,5 +1,5 @@
@@ -14273,7 +14273,7 @@ index 8f0705c..1d9f4b4 100644
    "starMonthPlea": "Over 35,000 people have starred it already — yours is the one missing⁠~ Help make AI for everyone!"
  }
 diff --git a/app/lib/l10n/parts/star_zh.arb b/app/lib/l10n/parts/star_zh.arb
-index 8c5b840..08ceffe 100644
+index 8c5b8402..08ceffe4 100644
 --- a/app/lib/l10n/parts/star_zh.arb
 +++ b/app/lib/l10n/parts/star_zh.arb
 @@ -1,5 +1,5 @@
@@ -14299,7 +14299,7 @@ index 8c5b840..08ceffe 100644
    "starMonthPlea": "已经有 3.5 万多位朋友点亮了星星，就差你这一颗啦⁠~ 一起助力 AI 普惠的梦想！"
  }
 diff --git a/app/lib/l10n/parts/state_en.arb b/app/lib/l10n/parts/state_en.arb
-index d559aea..d813b33 100644
+index d559aea4..d813b33d 100644
 --- a/app/lib/l10n/parts/state_en.arb
 +++ b/app/lib/l10n/parts/state_en.arb
 @@ -1,5 +1,5 @@
@@ -14342,7 +14342,7 @@ index d559aea..d813b33 100644
 +  "statePasteFailed": "Could not read the clipboard. Try again or enter the text manually."
  }
 diff --git a/app/lib/l10n/parts/state_zh.arb b/app/lib/l10n/parts/state_zh.arb
-index e174101..d6523a4 100644
+index e1741010..d6523a4d 100644
 --- a/app/lib/l10n/parts/state_zh.arb
 +++ b/app/lib/l10n/parts/state_zh.arb
 @@ -1,5 +1,5 @@
@@ -14385,7 +14385,7 @@ index e174101..d6523a4 100644
 +  "statePasteFailed": "无法读取剪贴板，请重试或手动输入。"
  }
 diff --git a/app/lib/l10n/parts/tavern_en.arb b/app/lib/l10n/parts/tavern_en.arb
-index 593cae0..c2471b1 100644
+index 593cae0b..c2471b11 100644
 --- a/app/lib/l10n/parts/tavern_en.arb
 +++ b/app/lib/l10n/parts/tavern_en.arb
 @@ -674,7 +674,7 @@
@@ -14398,7 +14398,7 @@ index 593cae0..c2471b1 100644
    "tavernStorybookChapter": "Chapter {n}",
    "@tavernStorybookChapter": {
 diff --git a/app/lib/l10n/parts/tavern_zh.arb b/app/lib/l10n/parts/tavern_zh.arb
-index 1d79ec3..b17b59c 100644
+index 1d79ec34..b17b59c4 100644
 --- a/app/lib/l10n/parts/tavern_zh.arb
 +++ b/app/lib/l10n/parts/tavern_zh.arb
 @@ -674,7 +674,7 @@
@@ -14411,7 +14411,7 @@ index 1d79ec3..b17b59c 100644
    "tavernStorybookChapter": "第 {n} 章",
    "@tavernStorybookChapter": {
 diff --git a/app/lib/l10n/parts/update_en.arb b/app/lib/l10n/parts/update_en.arb
-index ed28d75..6cd90a3 100644
+index ed28d75b..6cd90a3c 100644
 --- a/app/lib/l10n/parts/update_en.arb
 +++ b/app/lib/l10n/parts/update_en.arb
 @@ -26,13 +26,13 @@
@@ -14474,7 +14474,7 @@ index ed28d75..6cd90a3 100644
 +  }
  }
 diff --git a/app/lib/l10n/parts/update_es.arb b/app/lib/l10n/parts/update_es.arb
-index 7e79623..949fb62 100644
+index 7e79623f..949fb629 100644
 --- a/app/lib/l10n/parts/update_es.arb
 +++ b/app/lib/l10n/parts/update_es.arb
 @@ -85,5 +85,7 @@
@@ -14487,7 +14487,7 @@ index 7e79623..949fb62 100644
 +  "updateBelowMinimumSupportedVersion": "Esta versión es inferior a la mínima compatible ({version}). Busca una actualización en DeepClub."
  }
 diff --git a/app/lib/l10n/parts/update_ja.arb b/app/lib/l10n/parts/update_ja.arb
-index c26bb98..f590d53 100644
+index c26bb983..f590d536 100644
 --- a/app/lib/l10n/parts/update_ja.arb
 +++ b/app/lib/l10n/parts/update_ja.arb
 @@ -85,5 +85,7 @@
@@ -14500,7 +14500,7 @@ index c26bb98..f590d53 100644
 +  "updateBelowMinimumSupportedVersion": "現在のバージョンは最小サポートバージョン（{version}）未満です。DeepClub で更新を確認してください。"
  }
 diff --git a/app/lib/l10n/parts/update_ko.arb b/app/lib/l10n/parts/update_ko.arb
-index 8d9127d..ba8bbd3 100644
+index 8d9127df..ba8bbd32 100644
 --- a/app/lib/l10n/parts/update_ko.arb
 +++ b/app/lib/l10n/parts/update_ko.arb
 @@ -85,5 +85,7 @@
@@ -14513,7 +14513,7 @@ index 8d9127d..ba8bbd3 100644
 +  "updateBelowMinimumSupportedVersion": "현재 버전이 최소 지원 버전({version})보다 낮습니다. DeepClub에서 업데이트를 확인하세요."
  }
 diff --git a/app/lib/l10n/parts/update_ru.arb b/app/lib/l10n/parts/update_ru.arb
-index 5aa3fc9..ce6e1eb 100644
+index 5aa3fc9c..ce6e1eb9 100644
 --- a/app/lib/l10n/parts/update_ru.arb
 +++ b/app/lib/l10n/parts/update_ru.arb
 @@ -85,5 +85,7 @@
@@ -14526,7 +14526,7 @@ index 5aa3fc9..ce6e1eb 100644
 +  "updateBelowMinimumSupportedVersion": "Эта версия ниже минимальной поддерживаемой ({version}). Проверьте обновления в DeepClub."
  }
 diff --git a/app/lib/l10n/parts/update_zh.arb b/app/lib/l10n/parts/update_zh.arb
-index e681d5b..219d101 100644
+index e681d5b3..219d1011 100644
 --- a/app/lib/l10n/parts/update_zh.arb
 +++ b/app/lib/l10n/parts/update_zh.arb
 @@ -54,13 +54,13 @@
@@ -14591,7 +14591,7 @@ index e681d5b..219d101 100644
 +  }
  }
 diff --git a/app/lib/l10n/parts/usage_en.arb b/app/lib/l10n/parts/usage_en.arb
-index 81d198d..445cd93 100644
+index 81d198d0..445cd93a 100644
 --- a/app/lib/l10n/parts/usage_en.arb
 +++ b/app/lib/l10n/parts/usage_en.arb
 @@ -1,11 +1,11 @@
@@ -14612,7 +14612,7 @@ index 81d198d..445cd93 100644
    "usageUpgradeOff": "Turn off",
    "usageStatsAndroidFooter": "Sends anonymous feature stats (no chats, files, or accounts). When off, Android collects daily active counts only."
 diff --git a/app/lib/l10n/parts/usage_zh.arb b/app/lib/l10n/parts/usage_zh.arb
-index 2ef4843..f1767e8 100644
+index 2ef48436..f1767e89 100644
 --- a/app/lib/l10n/parts/usage_zh.arb
 +++ b/app/lib/l10n/parts/usage_zh.arb
 @@ -1,11 +1,11 @@
@@ -14633,7 +14633,7 @@ index 2ef4843..f1767e8 100644
    "usageUpgradeOff": "关闭",
    "usageStatsAndroidFooter": "上报匿名功能统计（不含对话、文件和账号）。关闭后 Android 仅统计基础日活。"
 diff --git a/app/lib/l10n/parts/view_en.arb b/app/lib/l10n/parts/view_en.arb
-index 06f2996..8a40cfe 100644
+index 06f29967..8a40cfec 100644
 --- a/app/lib/l10n/parts/view_en.arb
 +++ b/app/lib/l10n/parts/view_en.arb
 @@ -38,7 +38,7 @@
@@ -14678,7 +14678,7 @@ index 06f2996..8a40cfe 100644
    "viewShareMarkdownHint": "Plain text, readable anywhere",
    "viewShareLinkHint": "End-to-end encrypted. The server can’t see your content.",
 diff --git a/app/lib/l10n/parts/view_zh.arb b/app/lib/l10n/parts/view_zh.arb
-index 7105d17..6eb8a48 100644
+index 7105d17c..6eb8a48a 100644
 --- a/app/lib/l10n/parts/view_zh.arb
 +++ b/app/lib/l10n/parts/view_zh.arb
 @@ -677,7 +677,7 @@
@@ -14718,7 +14718,7 @@ index 7105d17..6eb8a48 100644
    "viewShareMarkdownHint": "纯文本，随处可读",
    "viewShareLinkHint": "端到端加密，服务器看不到内容",
 diff --git a/app/lib/l10n/parts/workshop_en.arb b/app/lib/l10n/parts/workshop_en.arb
-index 0e535c4..46d21a2 100644
+index 0e535c4b..46d21a2b 100644
 --- a/app/lib/l10n/parts/workshop_en.arb
 +++ b/app/lib/l10n/parts/workshop_en.arb
 @@ -55,7 +55,7 @@
@@ -14731,7 +14731,7 @@ index 0e535c4..46d21a2 100644
      "placeholders": {
        "version": {
 diff --git a/app/lib/l10n/parts/workshop_zh.arb b/app/lib/l10n/parts/workshop_zh.arb
-index 0bfb777..7c58164 100644
+index 0bfb7778..7c58164b 100644
 --- a/app/lib/l10n/parts/workshop_zh.arb
 +++ b/app/lib/l10n/parts/workshop_zh.arb
 @@ -55,7 +55,7 @@
@@ -14744,7 +14744,7 @@ index 0bfb777..7c58164 100644
      "placeholders": {
        "version": {
 diff --git a/app/lib/links/link_router.dart b/app/lib/links/link_router.dart
-index b26a3c8..071cb70 100644
+index b26a3c88..071cb703 100644
 --- a/app/lib/links/link_router.dart
 +++ b/app/lib/links/link_router.dart
 @@ -13,7 +13,7 @@ import '../l10n/l10n.dart';
@@ -14828,7 +14828,7 @@ index b26a3c8..071cb70 100644
    };
  
 diff --git a/app/lib/links/share_intake.dart b/app/lib/links/share_intake.dart
-index 14d4627..ed68cdc 100644
+index 14d46279..ed68cdc4 100644
 --- a/app/lib/links/share_intake.dart
 +++ b/app/lib/links/share_intake.dart
 @@ -13,7 +13,7 @@ import 'package:flutter/foundation.dart';
@@ -14854,7 +14854,7 @@ index 14d4627..ed68cdc 100644
  
  enum ShareSkipReason { tooLarge, unreadable, tooMany }
 diff --git a/app/lib/main.dart b/app/lib/main.dart
-index 16e604a..b38a642 100644
+index 16e604aa..b38a642c 100644
 --- a/app/lib/main.dart
 +++ b/app/lib/main.dart
 @@ -14,17 +14,12 @@ import 'desktop/window.dart';
@@ -14924,7 +14924,7 @@ index 16e604a..b38a642 100644
 +  WidgetsBinding.instance.addPostFrameCallback((_) => runWarmup());
  }
 diff --git a/app/lib/share_code/conversation_html.dart b/app/lib/share_code/conversation_html.dart
-index 6ee8e14..f00e6f6 100644
+index 6ee8e146..f00e6f60 100644
 --- a/app/lib/share_code/conversation_html.dart
 +++ b/app/lib/share_code/conversation_html.dart
 @@ -22,7 +22,7 @@ String conversationHtml(String fileText, {required String title}) {
@@ -14937,7 +14937,7 @@ index 6ee8e14..f00e6f6 100644
  }
  
 diff --git a/app/lib/share_code/replay_viewer.g.dart b/app/lib/share_code/replay_viewer.g.dart
-index c2e8a13..948776b 100644
+index c2e8a138..948776b3 100644
 --- a/app/lib/share_code/replay_viewer.g.dart
 +++ b/app/lib/share_code/replay_viewer.g.dart
 @@ -11,7 +11,7 @@ const replayViewerPage = r'''<!doctype html>
@@ -15166,7 +15166,7 @@ index c2e8a13..948776b 100644
 -const replayViewerSourceHash = '0cd8e665d47c7b51a809a078b82ff2de0b91218e4f26584468e1a1955053e307';
 +const replayViewerSourceHash = 'bb59805118338b32900679d1bec3407a588a50a802b4e19a1ca17aa1c0ad7775';
 diff --git a/app/lib/share_code/share_codec.dart b/app/lib/share_code/share_codec.dart
-index df11845..05fbf6a 100644
+index df118458..05fbf6af 100644
 --- a/app/lib/share_code/share_codec.dart
 +++ b/app/lib/share_code/share_codec.dart
 @@ -152,11 +152,12 @@ class _LimitedSink implements Sink<List<int>> {
@@ -15187,7 +15187,7 @@ index df11845..05fbf6a 100644
  /// A `.dshgo` file (also the Gist file): readable header, the code inside.
  /// A conversation's file is written by `encodeConversationFile`.
 diff --git a/app/lib/share_code/share_link.dart b/app/lib/share_code/share_link.dart
-index 4831a93..94e4d41 100644
+index 4831a93d..94e4d418 100644
 --- a/app/lib/share_code/share_link.dart
 +++ b/app/lib/share_code/share_link.dart
 @@ -1,20 +1,16 @@
@@ -15265,7 +15265,7 @@ index 4831a93..94e4d41 100644
        final uri = Uri.tryParse(match.group(0)!);
        final link = uri == null ? null : parse(uri);
 diff --git a/app/lib/share_code/share_net.dart b/app/lib/share_code/share_net.dart
-index f06f013..fca3026 100644
+index f06f013d..fca3026b 100644
 --- a/app/lib/share_code/share_net.dart
 +++ b/app/lib/share_code/share_net.dart
 @@ -1,33 +1,22 @@
@@ -15460,7 +15460,7 @@ index f06f013..fca3026 100644
  
  final shareNetProvider = Provider<ShareNet>((ref) => HttpShareNet());
 diff --git a/app/lib/share_hosted/hosted_client.dart b/app/lib/share_hosted/hosted_client.dart
-index 8b44f8d..3ae7ac3 100644
+index 8b44f8d9..3ae7ac33 100644
 --- a/app/lib/share_hosted/hosted_client.dart
 +++ b/app/lib/share_hosted/hosted_client.dart
 @@ -1,18 +1,12 @@
@@ -15634,7 +15634,7 @@ index 8b44f8d..3ae7ac3 100644
 +  Future<Uint8List> download(String url) async => throw const HostedShareException(HostedShareError.unavailable);
  }
 diff --git a/app/lib/speech/deepseek_speech.dart b/app/lib/speech/deepseek_speech.dart
-index 260dec4..1e82f8f 100644
+index 260dec4e..1e82f8ff 100644
 --- a/app/lib/speech/deepseek_speech.dart
 +++ b/app/lib/speech/deepseek_speech.dart
 @@ -9,7 +9,6 @@
@@ -15753,7 +15753,7 @@ index 260dec4..1e82f8f 100644
  
  /// Adds a WAV header to DeepSeek's PCM, for players and tools that want a file.
 diff --git a/app/lib/speech/ohos_deepseek_speech.dart b/app/lib/speech/ohos_deepseek_speech.dart
-index 54b1d86..898e8ca 100644
+index 54b1d867..898e8ca7 100644
 --- a/app/lib/speech/ohos_deepseek_speech.dart
 +++ b/app/lib/speech/ohos_deepseek_speech.dart
 @@ -1,6 +1,8 @@
@@ -15767,7 +15767,7 @@ index 54b1d86..898e8ca 100644
    DeepSeekSpeechRoute? bridge,
    DshCarrier? carrier,
 diff --git a/app/lib/state/app_info.dart b/app/lib/state/app_info.dart
-index be2cf42..f88df73 100644
+index be2cf425..f88df73b 100644
 --- a/app/lib/state/app_info.dart
 +++ b/app/lib/state/app_info.dart
 @@ -4,12 +4,12 @@ import '../update/update_config.dart' show updateMirrorOrigin, updateRepo;
@@ -15810,7 +15810,7 @@ index be2cf42..f88df73 100644
    /// Required wording: the app is built on DSH but is not an official DeepSeek product.
    /// Shown on the About and licence pages.
 diff --git a/app/lib/state/artifacts.dart b/app/lib/state/artifacts.dart
-index 2add2a0..bda0a6c 100644
+index 2add2a0e..bda0a6c2 100644
 --- a/app/lib/state/artifacts.dart
 +++ b/app/lib/state/artifacts.dart
 @@ -168,7 +168,7 @@ bool isArtifactPath(String path) {
@@ -15857,8 +15857,52 @@ index 2add2a0..bda0a6c 100644
  
    /// Page sizes (PDF points) of a PDF on this phone.
    Future<List<({int width, int height})>> pdfInfo(String hostPath) async {
+diff --git a/app/lib/state/attachments.dart b/app/lib/state/attachments.dart
+index 64ef3cdc..55e6c306 100644
+--- a/app/lib/state/attachments.dart
++++ b/app/lib/state/attachments.dart
+@@ -200,17 +200,19 @@ abstract class AttachmentPicker {
+ class DeviceAttachmentPicker implements AttachmentPicker {
+   const DeviceAttachmentPicker();
+ 
+-  // Phone photos are 12–50 MP; the model gains nothing past ~2.5k on the long
+-  // side and the upload shrinks tenfold. Re-encoding also turns HEIC into JPEG.
+-  static const _maxSide = 2560.0;
+-  static const _quality = 88;
++  // Phone photos are 12–50 MP; align the picker cap with the mobile agent
++  // request pixel budget (1536×1536) so photos and screenshots stay compact
++  // before base64 encoding while preserving text legibility. Re-encoding also
++  // turns HEIC into JPEG.
++  static const maxImageSide = 1536.0;
++  static const imageQuality = 80;
+ 
+   @override
+   Future<List<DraftAttachment>> pickImages({required int limit}) async {
+     final picked = await ImagePicker().pickMultiImage(
+-      maxWidth: _maxSide,
+-      maxHeight: _maxSide,
+-      imageQuality: _quality,
++      maxWidth: maxImageSide,
++      maxHeight: maxImageSide,
++      imageQuality: imageQuality,
+       limit: limit,
+       // No location/EXIF access needed: skips the media-location permission.
+       requestFullMetadata: false,
+@@ -222,9 +224,9 @@ class DeviceAttachmentPicker implements AttachmentPicker {
+   Future<DraftAttachment?> takePhoto() async {
+     final x = await ImagePicker().pickImage(
+       source: ImageSource.camera,
+-      maxWidth: _maxSide,
+-      maxHeight: _maxSide,
+-      imageQuality: _quality,
++      maxWidth: maxImageSide,
++      maxHeight: maxImageSide,
++      imageQuality: imageQuality,
+       requestFullMetadata: false,
+     );
+     if (x == null) return null;
 diff --git a/app/lib/state/community_state.dart b/app/lib/state/community_state.dart
-index 4870051..91aa781 100644
+index 4870051d..91aa781a 100644
 --- a/app/lib/state/community_state.dart
 +++ b/app/lib/state/community_state.dart
 @@ -1,11 +1,7 @@
@@ -15989,7 +16033,7 @@ index 4870051..91aa781 100644
  
  final communityProvider = AsyncNotifierProvider<CommunityController, CommunityState>(CommunityController.new);
 diff --git a/app/lib/state/connection_state.dart b/app/lib/state/connection_state.dart
-index 1ce5b53..ce55930 100644
+index 1ce5b53c..ce559300 100644
 --- a/app/lib/state/connection_state.dart
 +++ b/app/lib/state/connection_state.dart
 @@ -11,6 +11,9 @@ import '../remote/computer/computer_link.dart';
@@ -16034,7 +16078,7 @@ index 1ce5b53..ce55930 100644
        return ref.watch(remoteConnectionProvider(host));
      case HostKind.computer:
 diff --git a/app/lib/state/hosts_state.dart b/app/lib/state/hosts_state.dart
-index 94acf5d..24ba90c 100644
+index 94acf5d8..24ba90cb 100644
 --- a/app/lib/state/hosts_state.dart
 +++ b/app/lib/state/hosts_state.dart
 @@ -6,7 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16085,7 +16129,7 @@ index 94acf5d..24ba90c 100644
    HostKind.relay => appL10n.stateHostRemoteLabel(_short(name ?? appL10n.commonRemoteHost)),
    HostKind.computer => _short(name ?? appL10n.commonRemoteHost),
 diff --git a/app/lib/state/notify_state.dart b/app/lib/state/notify_state.dart
-index 77b2061..9f74bfc 100644
+index 77b2061d..9f74bfce 100644
 --- a/app/lib/state/notify_state.dart
 +++ b/app/lib/state/notify_state.dart
 @@ -553,6 +553,7 @@ class ChatAlertsController extends Notifier<ChatAlert?> {
@@ -16097,7 +16141,7 @@ index 77b2061..9f74bfc 100644
        HostKind.computer => HostRef.computer(id),
      };
 diff --git a/app/lib/state/plugins/plugin_market.dart b/app/lib/state/plugins/plugin_market.dart
-index 89414a8..2b88b50 100644
+index 89414a8a..2b88b504 100644
 --- a/app/lib/state/plugins/plugin_market.dart
 +++ b/app/lib/state/plugins/plugin_market.dart
 @@ -127,49 +127,7 @@ typedef MarketFileFetcher = Future<MarketFile> Function(Uri url, {String? etag})
@@ -16152,7 +16196,7 @@ index 89414a8..2b88b50 100644
  
  final marketIndexFetcherProvider = Provider<MarketIndexFetcher>((ref) => fetchMarketIndex);
 diff --git a/app/lib/state/plugins_state.dart b/app/lib/state/plugins_state.dart
-index 6b01bb7..6d052be 100644
+index 6b01bb7b..6d052be6 100644
 --- a/app/lib/state/plugins_state.dart
 +++ b/app/lib/state/plugins_state.dart
 @@ -1,6 +1,6 @@
@@ -16164,7 +16208,7 @@ index 6b01bb7..6d052be 100644
  import 'dart:math';
  
 diff --git a/app/lib/state/quick_panel_state.dart b/app/lib/state/quick_panel_state.dart
-index b166ee5..e74e3ae 100644
+index b166ee58..e74e3ae5 100644
 --- a/app/lib/state/quick_panel_state.dart
 +++ b/app/lib/state/quick_panel_state.dart
 @@ -11,7 +11,16 @@ class QuickPanelPrefs {
@@ -16210,7 +16254,7 @@ index b166ee5..e74e3ae 100644
        // Kept for this run only.
      }
 diff --git a/app/lib/state/read_list_identity.dart b/app/lib/state/read_list_identity.dart
-index 4883497..8cd33a7 100644
+index 4883497d..8cd33a7a 100644
 --- a/app/lib/state/read_list_identity.dart
 +++ b/app/lib/state/read_list_identity.dart
 @@ -13,6 +13,8 @@ import '../runtime/runtime_state.dart';
@@ -16235,7 +16279,7 @@ index 4883497..8cd33a7 100644
        final account = ref.watch(relayAccountProvider);
        if (account.isLoading || account.hasError) return null;
 diff --git a/app/lib/state/terminal_state.dart b/app/lib/state/terminal_state.dart
-index 4f5cbf7..8eeec28 100644
+index 4f5cbf78..8eeec28e 100644
 --- a/app/lib/state/terminal_state.dart
 +++ b/app/lib/state/terminal_state.dart
 @@ -337,6 +337,11 @@ class TerminalWorkspace extends Notifier<TerminalWorkspaceState> {
@@ -16286,7 +16330,7 @@ index 4f5cbf7..8eeec28 100644
          _update(
            id,
 diff --git a/app/lib/state/turn_failure_text.dart b/app/lib/state/turn_failure_text.dart
-index f3bff88..0e9ceb8 100644
+index f3bff889..0e9ceb8a 100644
 --- a/app/lib/state/turn_failure_text.dart
 +++ b/app/lib/state/turn_failure_text.dart
 @@ -13,6 +13,7 @@ final _forbidden = RegExp(r'\b403\b|permission[_ ](denied|error)', caseSensitive
@@ -16306,7 +16350,7 @@ index f3bff88..0e9ceb8 100644
    _ => appL10n.chatErrTurn,
  };
 diff --git a/app/lib/state/workshop_dependencies.dart b/app/lib/state/workshop_dependencies.dart
-index d2c8653..66c6615 100644
+index d2c86539..66c6615b 100644
 --- a/app/lib/state/workshop_dependencies.dart
 +++ b/app/lib/state/workshop_dependencies.dart
 @@ -21,7 +21,7 @@ import 'appearance_state.dart';
@@ -16319,7 +16363,7 @@ index d2c8653..66c6615 100644
    final parsed = Uri.tryParse(configured);
    if (parsed == null) workshopInvalid('workshop_untrusted_origin');
 diff --git a/app/lib/themes/accent.dart b/app/lib/themes/accent.dart
-index 44a7ba4..fe6f8e3 100644
+index 44a7ba47..fe6f8e36 100644
 --- a/app/lib/themes/accent.dart
 +++ b/app/lib/themes/accent.dart
 @@ -123,26 +123,28 @@ class AppAccent {
@@ -16369,7 +16413,7 @@ index 44a7ba4..fe6f8e3 100644
  
    /// 黛青:墨蓝偏青(238°),比雾蓝沉一档(L 0.47),彩度收到 0.085。
 diff --git a/app/lib/themes/palette.dart b/app/lib/themes/palette.dart
-index 2e11a65..6f6bad7 100644
+index 2e11a656..6f6bad73 100644
 --- a/app/lib/themes/palette.dart
 +++ b/app/lib/themes/palette.dart
 @@ -34,13 +34,13 @@ import 'surfaces.dart';
@@ -16421,7 +16465,7 @@ index 2e11a65..6f6bad7 100644
    static const paperFaint = Color(0xFF9A9EA9);
    static const paperGhost = Color(0xFF656971);
 diff --git a/app/lib/ui/agents/header_agents.dart b/app/lib/ui/agents/header_agents.dart
-index 235664a..7c7b0b6 100644
+index 235664a0..7c7b0b68 100644
 --- a/app/lib/ui/agents/header_agents.dart
 +++ b/app/lib/ui/agents/header_agents.dart
 @@ -72,13 +72,18 @@ class HeaderTitleText extends ConsumerWidget {
@@ -16459,7 +16503,7 @@ index 235664a..7c7b0b6 100644
      );
    }
 diff --git a/app/lib/ui/chat/chat_header.dart b/app/lib/ui/chat/chat_header.dart
-index 4ff8b03..530e83c 100644
+index 4ff8b03c..530e83cf 100644
 --- a/app/lib/ui/chat/chat_header.dart
 +++ b/app/lib/ui/chat/chat_header.dart
 @@ -63,6 +63,7 @@ class ChatHeader extends ConsumerStatefulWidget {
@@ -16490,7 +16534,7 @@ index 4ff8b03..530e83c 100644
                    // 语音通话, then 新对话: it mirrors the menu key and is gone on
                    // the new-chat screen. On a wide window the key that unfolds
 diff --git a/app/lib/ui/chat/chat_screen.dart b/app/lib/ui/chat/chat_screen.dart
-index d602295..f22f238 100644
+index d6022950..f22f238a 100644
 --- a/app/lib/ui/chat/chat_screen.dart
 +++ b/app/lib/ui/chat/chat_screen.dart
 @@ -16,40 +16,33 @@ import '../agents/header_agents.dart' show HeaderBack;
@@ -18104,7 +18148,7 @@ index d602295..f22f238 100644
  /// its own build scope so [ChatScreen.build] does not subscribe to [MediaQuery.of].
  class _ZeroInsetPluginOverlay extends StatelessWidget {
 diff --git a/app/lib/ui/chat/media/generate_sheet.dart b/app/lib/ui/chat/media/generate_sheet.dart
-index 943046d..dd46cab 100644
+index 943046dc..dd46cabc 100644
 --- a/app/lib/ui/chat/media/generate_sheet.dart
 +++ b/app/lib/ui/chat/media/generate_sheet.dart
 @@ -20,7 +20,7 @@ import '../../common/list_page_row.dart';
@@ -18129,7 +18173,7 @@ index 943046d..dd46cab 100644
              ),
            ],
 diff --git a/app/lib/ui/chat/media/media_card.dart b/app/lib/ui/chat/media/media_card.dart
-index 6f21ebc..333e63d 100644
+index 6f21ebc6..333e63da 100644
 --- a/app/lib/ui/chat/media/media_card.dart
 +++ b/app/lib/ui/chat/media/media_card.dart
 @@ -36,7 +36,7 @@ import '../../common/app_sheet.dart';
@@ -18156,7 +18200,7 @@ index 6f21ebc..333e63d 100644
        default:
          return null;
 diff --git a/app/lib/ui/chat/model_sheet.dart b/app/lib/ui/chat/model_sheet.dart
-index ee7d9fd..25b8098 100644
+index ee7d9fde..25b80986 100644
 --- a/app/lib/ui/chat/model_sheet.dart
 +++ b/app/lib/ui/chat/model_sheet.dart
 @@ -12,9 +12,9 @@ import 'package:flutter/material.dart';
@@ -18288,7 +18332,7 @@ index ee7d9fd..25b8098 100644
      );
    }
 diff --git a/app/lib/ui/chat/voice/chat_voice.dart b/app/lib/ui/chat/voice/chat_voice.dart
-index 9a1cd94..bb4453c 100644
+index 9a1cd948..bb4453cc 100644
 --- a/app/lib/ui/chat/voice/chat_voice.dart
 +++ b/app/lib/ui/chat/voice/chat_voice.dart
 @@ -7,7 +7,6 @@ import 'package:flutter/widgets.dart';
@@ -18309,7 +18353,7 @@ index 9a1cd94..bb4453c 100644
        final pcm = ref.read(streamingPcmCaptureProvider);
        final asr = ref.read(streamingAsrProvider);
 diff --git a/app/lib/ui/chat/widgets/assistant_message.dart b/app/lib/ui/chat/widgets/assistant_message.dart
-index 74d3698..75b93e0 100644
+index 74d36985..75b93e06 100644
 --- a/app/lib/ui/chat/widgets/assistant_message.dart
 +++ b/app/lib/ui/chat/widgets/assistant_message.dart
 @@ -8,13 +8,10 @@ import 'package:dsh_client/dsh_client.dart';
@@ -18377,7 +18421,7 @@ index 74d3698..75b93e0 100644
          widget.onSecondLook?.call();
        case MessageAction.regenerate:
 diff --git a/app/lib/ui/chat/widgets/message_selection.dart b/app/lib/ui/chat/widgets/message_selection.dart
-index 3d37ef9..bf94120 100644
+index 3d37ef98..bf94120c 100644
 --- a/app/lib/ui/chat/widgets/message_selection.dart
 +++ b/app/lib/ui/chat/widgets/message_selection.dart
 @@ -15,7 +15,6 @@ import '../../../desktop/platform.dart';
@@ -18405,7 +18449,7 @@ index 3d37ef9..bf94120 100644
        if (some) ...?widget.extraActions?.call(selected, region.clearSelection),
        ?item(ContextMenuButtonType.selectAll),
 diff --git a/app/lib/ui/chat/widgets/notice_row.dart b/app/lib/ui/chat/widgets/notice_row.dart
-index 4e81075..578b9f9 100644
+index 4e81075a..578b9f98 100644
 --- a/app/lib/ui/chat/widgets/notice_row.dart
 +++ b/app/lib/ui/chat/widgets/notice_row.dart
 @@ -4,12 +4,9 @@ import 'package:flutter/services.dart';
@@ -18469,7 +18513,7 @@ index 4e81075..578b9f9 100644
      } else {
        action = widget.action;
 diff --git a/app/lib/ui/chat/widgets/plus_panel.dart b/app/lib/ui/chat/widgets/plus_panel.dart
-index ebf870e..88099c4 100644
+index ebf870ec..88099c4d 100644
 --- a/app/lib/ui/chat/widgets/plus_panel.dart
 +++ b/app/lib/ui/chat/widgets/plus_panel.dart
 @@ -1,6 +1,6 @@
@@ -18641,7 +18685,7 @@ index ebf870e..88099c4 100644
 -  }
 -}
 diff --git a/app/lib/ui/chat/widgets/whale_tail.dart b/app/lib/ui/chat/widgets/whale_tail.dart
-index 5951688..829d6df 100644
+index 59516889..829d6df3 100644
 --- a/app/lib/ui/chat/widgets/whale_tail.dart
 +++ b/app/lib/ui/chat/widgets/whale_tail.dart
 @@ -1,347 +1,64 @@
@@ -19020,7 +19064,7 @@ index 5951688..829d6df 100644
 +  );
  }
 diff --git a/app/lib/ui/common/third_party_licenses.dart b/app/lib/ui/common/third_party_licenses.dart
-index b13424b..05eda46 100644
+index b13424b7..05eda460 100644
 --- a/app/lib/ui/common/third_party_licenses.dart
 +++ b/app/lib/ui/common/third_party_licenses.dart
 @@ -17,6 +17,13 @@ void registerThirdPartyLicenses({String? os}) {
@@ -19048,7 +19092,7 @@ index b13424b..05eda46 100644
  (https://github.com/CikeSeven/phase), used under the MIT License
  with the author's permission.
 diff --git a/app/lib/ui/engine/engine_screen.dart b/app/lib/ui/engine/engine_screen.dart
-index 02f8034..7de88c7 100644
+index 02f80345..7de88c7a 100644
 --- a/app/lib/ui/engine/engine_screen.dart
 +++ b/app/lib/ui/engine/engine_screen.dart
 @@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -19095,7 +19139,7 @@ index 02f8034..7de88c7 100644
                    const SafeModeSettingsTiles(showAutoSwitch: false, icon: false),
                  if (!missing)
 diff --git a/app/lib/ui/features/all_features_page.dart b/app/lib/ui/features/all_features_page.dart
-index 5788a09..c08166e 100644
+index 5788a096..c08166ec 100644
 --- a/app/lib/ui/features/all_features_page.dart
 +++ b/app/lib/ui/features/all_features_page.dart
 @@ -11,7 +11,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -19128,7 +19172,7 @@ index 5788a09..c08166e 100644
            ? null
            : IconButton(
 diff --git a/app/lib/ui/features/feature_catalog.dart b/app/lib/ui/features/feature_catalog.dart
-index 20451b5..2ac1e3b 100644
+index 20451b5c..2ac1e3b9 100644
 --- a/app/lib/ui/features/feature_catalog.dart
 +++ b/app/lib/ui/features/feature_catalog.dart
 @@ -8,6 +8,7 @@ import 'package:dsh_client/dsh_client.dart' show DshGoPanel, PluginBundle;
@@ -19400,7 +19444,7 @@ index 20451b5..2ac1e3b 100644
                (l10n) => l10n.catalogPlugins,
                [...section.items, ...panels],
 diff --git a/app/lib/ui/features/permission_page.dart b/app/lib/ui/features/permission_page.dart
-index 0d05fb7..d282362 100644
+index 0d05fb78..d2823623 100644
 --- a/app/lib/ui/features/permission_page.dart
 +++ b/app/lib/ui/features/permission_page.dart
 @@ -2,7 +2,7 @@
@@ -19470,7 +19514,7 @@ index 0d05fb7..d282362 100644
      );
    }
 diff --git a/app/lib/ui/features/skill_use.dart b/app/lib/ui/features/skill_use.dart
-index b0defb6..2f08a12 100644
+index b0defb6d..2f08a122 100644
 --- a/app/lib/ui/features/skill_use.dart
 +++ b/app/lib/ui/features/skill_use.dart
 @@ -15,7 +15,6 @@ import '../../state/agents_state.dart' show hostSessionsProvider;
@@ -19511,7 +19555,7 @@ index b0defb6..2f08a12 100644
  }
  
 diff --git a/app/lib/ui/launch/whale_painter.dart b/app/lib/ui/launch/whale_painter.dart
-index 2979188..f8eb83b 100644
+index 2979188a..f8eb83bb 100644
 --- a/app/lib/ui/launch/whale_painter.dart
 +++ b/app/lib/ui/launch/whale_painter.dart
 @@ -1,79 +1,25 @@
@@ -20700,7 +20744,7 @@ index 2979188..f8eb83b 100644
 +  static const dark = WhaleColours(isDark: true);
  }
 diff --git a/app/lib/ui/onboarding/local_install.dart b/app/lib/ui/onboarding/local_install.dart
-index 37621f2..fab3eaf 100644
+index 37621f29..fab3eaf7 100644
 --- a/app/lib/ui/onboarding/local_install.dart
 +++ b/app/lib/ui/onboarding/local_install.dart
 @@ -9,6 +9,10 @@ import 'package:flutter/material.dart';
@@ -20802,7 +20846,7 @@ index 37621f2..fab3eaf 100644
      final back = GlassIconButton(
        icon: AppIcons.back,
 diff --git a/app/lib/ui/onboarding/onboarding_scaffold.dart b/app/lib/ui/onboarding/onboarding_scaffold.dart
-index c28669b..547a5f6 100644
+index c28669bd..547a5f65 100644
 --- a/app/lib/ui/onboarding/onboarding_scaffold.dart
 +++ b/app/lib/ui/onboarding/onboarding_scaffold.dart
 @@ -55,7 +55,15 @@ class OnboardingProgress extends InheritedWidget {
@@ -20863,7 +20907,7 @@ index c28669b..547a5f6 100644
                                ),
                              ),
 diff --git a/app/lib/ui/plugins/islands/island_gate.dart b/app/lib/ui/plugins/islands/island_gate.dart
-index 8123082..81d3f10 100644
+index 81230822..81d3f104 100644
 --- a/app/lib/ui/plugins/islands/island_gate.dart
 +++ b/app/lib/ui/plugins/islands/island_gate.dart
 @@ -42,7 +42,7 @@ bool islandHostAllowed(
@@ -20885,7 +20929,7 @@ index 8123082..81d3f10 100644
    }
  });
 diff --git a/app/lib/ui/remote/host_status.dart b/app/lib/ui/remote/host_status.dart
-index 35ccd09..ed0ca83 100644
+index 35ccd09c..ed0ca830 100644
 --- a/app/lib/ui/remote/host_status.dart
 +++ b/app/lib/ui/remote/host_status.dart
 @@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
@@ -20940,7 +20984,7 @@ index 35ccd09..ed0ca83 100644
 +  HostKind.relay || HostKind.computer || HostKind.gateway => 1,
  };
 diff --git a/app/lib/ui/remote/host_switcher.dart b/app/lib/ui/remote/host_switcher.dart
-index 9b33dd2..d081510 100644
+index 9b33dd2d..d0815102 100644
 --- a/app/lib/ui/remote/host_switcher.dart
 +++ b/app/lib/ui/remote/host_switcher.dart
 @@ -3,25 +3,21 @@ import 'dart:async';
@@ -21146,7 +21190,7 @@ index 9b33dd2..d081510 100644
        key: ValueKey('host-row-${host.kind.name}-${host.id}'),
        selected: active,
 diff --git a/app/lib/ui/remote/network_details_sheet.dart b/app/lib/ui/remote/network_details_sheet.dart
-index 3b063f6..70b6f69 100644
+index 3b063f67..70b6f694 100644
 --- a/app/lib/ui/remote/network_details_sheet.dart
 +++ b/app/lib/ui/remote/network_details_sheet.dart
 @@ -7,6 +7,7 @@ import '../../state/android_features.dart';
@@ -21207,7 +21251,7 @@ index 3b063f6..70b6f69 100644
                    label: l10n.remoteNetworkCurrentPath,
                    value: connected && widget.host.kind == HostKind.ssh
 diff --git a/app/lib/ui/remote/pairing_page.dart b/app/lib/ui/remote/pairing_page.dart
-index 32edff2..88b8296 100644
+index 32edff2b..88b82967 100644
 --- a/app/lib/ui/remote/pairing_page.dart
 +++ b/app/lib/ui/remote/pairing_page.dart
 @@ -25,6 +25,8 @@ import '../../state/remote_pairing_state.dart';
@@ -21263,7 +21307,7 @@ index 32edff2..88b8296 100644
            ),
          ),
 diff --git a/app/lib/ui/remote/remote_screen.dart b/app/lib/ui/remote/remote_screen.dart
-index 1e81b5b..7664c23 100644
+index 1e81b5b3..7664c232 100644
 --- a/app/lib/ui/remote/remote_screen.dart
 +++ b/app/lib/ui/remote/remote_screen.dart
 @@ -1,93 +1,29 @@
@@ -22552,7 +22596,7 @@ index 1e81b5b..7664c23 100644
 -  }
 -}
 diff --git a/app/lib/ui/replay/conversation_out.dart b/app/lib/ui/replay/conversation_out.dart
-index 1535d56..ed01132 100644
+index 1535d56c..ed011325 100644
 --- a/app/lib/ui/replay/conversation_out.dart
 +++ b/app/lib/ui/replay/conversation_out.dart
 @@ -16,7 +16,6 @@ import '../../share_code/conversation_html.dart';
@@ -22573,7 +22617,7 @@ index 1535d56..ed01132 100644
  /// The bytes a link maker uploads.
  Uint8List conversationFileBytes(String fileText) => Uint8List.fromList(utf8.encode(fileText));
 diff --git a/app/lib/ui/settings/about_page.dart b/app/lib/ui/settings/about_page.dart
-index 46529e6..07be0fb 100644
+index 46529e6f..07be0fbe 100644
 --- a/app/lib/ui/settings/about_page.dart
 +++ b/app/lib/ui/settings/about_page.dart
 @@ -1,61 +1,122 @@
@@ -22942,7 +22986,7 @@ index 46529e6..07be0fb 100644
 -  }
  }
 diff --git a/app/lib/ui/settings/appearance/app_icon_picker.dart b/app/lib/ui/settings/appearance/app_icon_picker.dart
-index 4e1b766..778e27b 100644
+index 4e1b7667..778e27bb 100644
 --- a/app/lib/ui/settings/appearance/app_icon_picker.dart
 +++ b/app/lib/ui/settings/appearance/app_icon_picker.dart
 @@ -200,7 +200,7 @@ class _RingPainter extends CustomPainter {
@@ -23004,7 +23048,7 @@ index 4e1b766..778e27b 100644
        ..restore()
        // Half of it falls outside the clip: a 1 px line just inside the edge.
 diff --git a/app/lib/ui/settings/appearance/appearance_page.dart b/app/lib/ui/settings/appearance/appearance_page.dart
-index 59799aa..e7b5ce7 100644
+index 59799aac..e7b5ce76 100644
 --- a/app/lib/ui/settings/appearance/appearance_page.dart
 +++ b/app/lib/ui/settings/appearance/appearance_page.dart
 @@ -27,7 +27,6 @@ import '../settings_widgets.dart';
@@ -23037,7 +23081,7 @@ index 59799aa..e7b5ce7 100644
            ),
        ],
 diff --git a/app/lib/ui/settings/diagnostics_page.dart b/app/lib/ui/settings/diagnostics_page.dart
-index 49aacce..a5d4a17 100644
+index 49aacce3..a5d4a17d 100644
 --- a/app/lib/ui/settings/diagnostics_page.dart
 +++ b/app/lib/ui/settings/diagnostics_page.dart
 @@ -27,7 +27,6 @@ import '../engine/diagnostics_export_card.dart';
@@ -23067,7 +23111,7 @@ index 49aacce..a5d4a17 100644
              icon: AppIcons.clearAll,
              title: l10n.systemImeClear,
 diff --git a/app/lib/ui/settings/index/settings_pages.dart b/app/lib/ui/settings/index/settings_pages.dart
-index 55077e0..010fd43 100644
+index 55077e06..010fd437 100644
 --- a/app/lib/ui/settings/index/settings_pages.dart
 +++ b/app/lib/ui/settings/index/settings_pages.dart
 @@ -1,118 +1,57 @@
@@ -23202,7 +23246,7 @@ index 55077e0..010fd43 100644
  Future<void> openSpot(BuildContext context, SettingSpot spot, {String? sessionId}) =>
      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => spotPage(spot, sessionId: sessionId)));
 diff --git a/app/lib/ui/settings/index/spots.dart b/app/lib/ui/settings/index/spots.dart
-index cdfd0a3..663c645 100644
+index cdfd0a3e..663c645e 100644
 --- a/app/lib/ui/settings/index/spots.dart
 +++ b/app/lib/ui/settings/index/spots.dart
 @@ -266,6 +266,28 @@ class SettingSpot {
@@ -23244,7 +23288,7 @@ index cdfd0a3..663c645 100644
      freq: Freq.medium,
      links: const ['account'],
 diff --git a/app/lib/ui/settings/privacy_page.dart b/app/lib/ui/settings/privacy_page.dart
-index 0924cd3..5f9df3b 100644
+index 0924cd3c..5f9df3bb 100644
 --- a/app/lib/ui/settings/privacy_page.dart
 +++ b/app/lib/ui/settings/privacy_page.dart
 @@ -1,82 +1,24 @@
@@ -23342,7 +23386,7 @@ index 0924cd3..5f9df3b 100644
 +  );
  }
 diff --git a/app/lib/ui/settings/quick_panel_items_sheet.dart b/app/lib/ui/settings/quick_panel_items_sheet.dart
-index ae97d9b..e16cdcc 100644
+index ae97d9b4..e16cdcca 100644
 --- a/app/lib/ui/settings/quick_panel_items_sheet.dart
 +++ b/app/lib/ui/settings/quick_panel_items_sheet.dart
 @@ -32,7 +32,7 @@ class _QuickPanelItemsSheetState extends ConsumerState<QuickPanelItemsSheet> {
@@ -23355,7 +23399,7 @@ index ae97d9b..e16cdcc 100644
    ];
    late final Set<DrawerDestination> _ticked = {...ref.read(quickPanelProvider).items};
 diff --git a/app/lib/ui/settings/search/settings_search.dart b/app/lib/ui/settings/search/settings_search.dart
-index 26488c4..fbc40b4 100644
+index 26488c42..fbc40b4f 100644
 --- a/app/lib/ui/settings/search/settings_search.dart
 +++ b/app/lib/ui/settings/search/settings_search.dart
 @@ -155,40 +155,6 @@ List<SearchHit> searchSettings(
@@ -23412,7 +23456,7 @@ index 26488c4..fbc40b4 100644
          spot: spot,
          langs: [
 diff --git a/app/lib/ui/settings/settings_screen.dart b/app/lib/ui/settings/settings_screen.dart
-index b016c03..e7f169a 100644
+index b016c035..e7f169a1 100644
 --- a/app/lib/ui/settings/settings_screen.dart
 +++ b/app/lib/ui/settings/settings_screen.dart
 @@ -1,85 +1,24 @@
@@ -24090,7 +24134,7 @@ index b016c03..e7f169a 100644
 +  Widget build(BuildContext context) => const DeepClubAccountOverview();
  }
 diff --git a/app/lib/ui/settings/system_access_page.dart b/app/lib/ui/settings/system_access_page.dart
-index 5215403..f059d57 100644
+index 52154033..f059d570 100644
 --- a/app/lib/ui/settings/system_access_page.dart
 +++ b/app/lib/ui/settings/system_access_page.dart
 @@ -71,7 +71,7 @@ class _SystemAccessPageState extends ConsumerState<SystemAccessPage> {
@@ -24103,7 +24147,7 @@ index 5215403..f059d57 100644
                    for (final item in accessItemsFor(feature, readings.vendor))
                      if (accessStateOf(item, readings, visited) case final state?)
 diff --git a/app/lib/ui/settings/voice_settings_page.dart b/app/lib/ui/settings/voice_settings_page.dart
-index 28978c9..31fa049 100644
+index 28978c91..31fa0494 100644
 --- a/app/lib/ui/settings/voice_settings_page.dart
 +++ b/app/lib/ui/settings/voice_settings_page.dart
 @@ -6,7 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -24228,7 +24272,7 @@ index 28978c9..31fa049 100644
      );
    }
 diff --git a/app/lib/ui/share/share_panel.dart b/app/lib/ui/share/share_panel.dart
-index 8d555b8..704f70e 100644
+index 8d555b8d..704f70e9 100644
 --- a/app/lib/ui/share/share_panel.dart
 +++ b/app/lib/ui/share/share_panel.dart
 @@ -345,7 +345,7 @@ class SharePanelModel extends ChangeNotifier {
@@ -24250,7 +24294,7 @@ index 8d555b8..704f70e 100644
      final built = ShareBuild(share, export.file(share), assets: {for (final a in export.assets) a.id: a});
      // Changed while building: the newer request answers.
 diff --git a/app/lib/ui/share/share_panel_pages.dart b/app/lib/ui/share/share_panel_pages.dart
-index 6155ffb..a3b9023 100644
+index 6155ffba..a3b90230 100644
 --- a/app/lib/ui/share/share_panel_pages.dart
 +++ b/app/lib/ui/share/share_panel_pages.dart
 @@ -111,13 +111,6 @@ class SharePanelHome extends StatelessWidget {
@@ -24281,7 +24325,7 @@ index 6155ffb..a3b9023 100644
        ),
      );
 diff --git a/app/lib/ui/share_code/plugin_share_sheet.dart b/app/lib/ui/share_code/plugin_share_sheet.dart
-index 2c7fc90..d387549 100644
+index 2c7fc900..d387549c 100644
 --- a/app/lib/ui/share_code/plugin_share_sheet.dart
 +++ b/app/lib/ui/share_code/plugin_share_sheet.dart
 @@ -142,13 +142,9 @@ class _PluginShareSheetState extends ConsumerState<PluginShareSheet> {
@@ -24300,7 +24344,7 @@ index 2c7fc90..d387549 100644
                  null => null,
                },
 diff --git a/app/lib/ui/share_code/share_code_host.dart b/app/lib/ui/share_code/share_code_host.dart
-index 98ad18f..621595e 100644
+index 98ad18f9..621595e0 100644
 --- a/app/lib/ui/share_code/share_code_host.dart
 +++ b/app/lib/ui/share_code/share_code_host.dart
 @@ -32,8 +32,8 @@ String shareOpenError(Object error) => switch (error) {
@@ -24336,7 +24380,7 @@ index 98ad18f..621595e 100644
        _off.add(router.registerLinkHandler(route, _link));
      }
 diff --git a/app/lib/ui/share_code/share_code_panel.dart b/app/lib/ui/share_code/share_code_panel.dart
-index 1067177..d68eb33 100644
+index 1067177c..d68eb33a 100644
 --- a/app/lib/ui/share_code/share_code_panel.dart
 +++ b/app/lib/ui/share_code/share_code_panel.dart
 @@ -1,8 +1,7 @@
@@ -24588,7 +24632,7 @@ index 1067177..d68eb33 100644
  class ShareQrPage extends StatelessWidget {
    const ShareQrPage({super.key, required this.link, required this.title});
 diff --git a/app/lib/ui/share_code/share_out.dart b/app/lib/ui/share_code/share_out.dart
-index a3fe8ec..25e9a89 100644
+index a3fe8eca..25e9a890 100644
 --- a/app/lib/ui/share_code/share_out.dart
 +++ b/app/lib/ui/share_code/share_out.dart
 @@ -1,5 +1,5 @@
@@ -24625,7 +24669,7 @@ index a3fe8ec..25e9a89 100644
      final dir = await Directory('${(await _cacheRoot()).path}/share_code').create(recursive: true);
      // A dismissed sheet may reopen while the native worker still reads its source.
 diff --git a/app/lib/ui/share_hosted/hosted_link_maker.dart b/app/lib/ui/share_hosted/hosted_link_maker.dart
-index 642eb21..7d5d5fb 100644
+index 642eb21c..7d5d5fb0 100644
 --- a/app/lib/ui/share_hosted/hosted_link_maker.dart
 +++ b/app/lib/ui/share_hosted/hosted_link_maker.dart
 @@ -60,5 +60,4 @@ class HostedConversationLinkMaker implements ConversationLinkMaker {
@@ -24636,7 +24680,7 @@ index 642eb21..7d5d5fb 100644
 -    HostedConversationLinkMaker(ref.watch(hostedLinksProvider.notifier));
 +ConversationLinkMaker? hostedConversationLinkMaker(Ref ref) => null;
 diff --git a/app/lib/ui/share_hosted/hosted_links_tile.dart b/app/lib/ui/share_hosted/hosted_links_tile.dart
-index b42fbe4..3803839 100644
+index b42fbe4a..38038399 100644
 --- a/app/lib/ui/share_hosted/hosted_links_tile.dart
 +++ b/app/lib/ui/share_hosted/hosted_links_tile.dart
 @@ -1,32 +1,12 @@
@@ -24676,7 +24720,7 @@ index b42fbe4..3803839 100644
 +  Widget build(BuildContext context) => const SizedBox.shrink();
  }
 diff --git a/app/lib/ui/share_hosted/manage_links_button.dart b/app/lib/ui/share_hosted/manage_links_button.dart
-index b82e5a4..a4ba26a 100644
+index b82e5a43..a4ba26a3 100644
 --- a/app/lib/ui/share_hosted/manage_links_button.dart
 +++ b/app/lib/ui/share_hosted/manage_links_button.dart
 @@ -1,32 +1,9 @@
@@ -24715,7 +24759,7 @@ index b82e5a4..a4ba26a 100644
 +  Widget build(BuildContext context) => const SizedBox.shrink();
  }
 diff --git a/app/lib/ui/shell/adaptive/adaptive_rail.dart b/app/lib/ui/shell/adaptive/adaptive_rail.dart
-index 105774e..6b34ff0 100644
+index 105774ef..6b34ff06 100644
 --- a/app/lib/ui/shell/adaptive/adaptive_rail.dart
 +++ b/app/lib/ui/shell/adaptive/adaptive_rail.dart
 @@ -17,8 +17,8 @@ import '../page_frame.dart' show GlassIconButton;
@@ -24744,7 +24788,7 @@ index 105774e..6b34ff0 100644
                      key: const ValueKey('rail-settings'),
                      icon: AppIcons.settings,
 diff --git a/app/lib/ui/shell/brand_mark.dart b/app/lib/ui/shell/brand_mark.dart
-index 14753b0..861cb0d 100644
+index 14753b02..861cb0df 100644
 --- a/app/lib/ui/shell/brand_mark.dart
 +++ b/app/lib/ui/shell/brand_mark.dart
 @@ -5,18 +5,8 @@ import '../../state/app_info.dart';
@@ -24818,7 +24862,7 @@ index 14753b0..861cb0d 100644
    bool shouldRepaint(_BrandPainter old) => old.style != style || old.color != color;
  }
 diff --git a/app/lib/ui/shell/home_shell.dart b/app/lib/ui/shell/home_shell.dart
-index 33368fc..67baf8c 100644
+index 33368fc9..67baf8c1 100644
 --- a/app/lib/ui/shell/home_shell.dart
 +++ b/app/lib/ui/shell/home_shell.dart
 @@ -14,45 +14,26 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -25277,7 +25321,7 @@ index 33368fc..67baf8c 100644
                ),
              ),
 diff --git a/app/lib/ui/shell/sessions_drawer.dart b/app/lib/ui/shell/sessions_drawer.dart
-index bff1e3c..d994c2e 100644
+index bff1e3cb..d994c2e8 100644
 --- a/app/lib/ui/shell/sessions_drawer.dart
 +++ b/app/lib/ui/shell/sessions_drawer.dart
 @@ -10,7 +10,6 @@ import 'package:flutter/rendering.dart';
@@ -25390,7 +25434,7 @@ index bff1e3c..d994c2e 100644
    final VoidCallback onSettings;
  
 diff --git a/app/lib/ui/web/dsh_web_launcher.dart b/app/lib/ui/web/dsh_web_launcher.dart
-index 389f91c..61d9e5d 100644
+index 389f91c0..61d9e5d1 100644
 --- a/app/lib/ui/web/dsh_web_launcher.dart
 +++ b/app/lib/ui/web/dsh_web_launcher.dart
 @@ -60,6 +60,7 @@ final dshWebAccessProvider = Provider.autoDispose<DshWebAccess>((ref) {
@@ -25402,7 +25446,7 @@ index 389f91c..61d9e5d 100644
        return NoDshWeb(appL10n.webConnectHostFirst(ref.watch(hostNameProvider(host)) ?? appL10n.commonRemoteHost));
      case HostKind.relay:
 diff --git a/app/lib/ui/workspace/directory_picker.dart b/app/lib/ui/workspace/directory_picker.dart
-index 3be1f12..bf50514 100644
+index 3be1f128..bf50514b 100644
 --- a/app/lib/ui/workspace/directory_picker.dart
 +++ b/app/lib/ui/workspace/directory_picker.dart
 @@ -273,13 +273,10 @@ class _DirectoryPickerRoute<T> extends MaterialPageRoute<T> {
@@ -25496,7 +25540,7 @@ index 3be1f12..bf50514 100644
                    level == null ? confirmLabel : l10n.remoteDirectoryConfirmFolder(confirmLabel, title),
                    maxLines: 1,
 diff --git a/app/lib/ui/workspace/workspace_format.dart b/app/lib/ui/workspace/workspace_format.dart
-index 61fb9e4..8d4f72e 100644
+index 61fb9e44..8d4f72e7 100644
 --- a/app/lib/ui/workspace/workspace_format.dart
 +++ b/app/lib/ui/workspace/workspace_format.dart
 @@ -30,6 +30,15 @@ String displayPath(String path, {required bool local, String? home}) {
@@ -25516,7 +25560,7 @@ index 61fb9e4..8d4f72e 100644
  String? parentFolder(String path) {
    final trimmed = path.length > 1 && path.endsWith('/') ? path.substring(0, path.length - 1) : path;
 diff --git a/app/lib/update/checker.dart b/app/lib/update/checker.dart
-index 64607d3..90dd727 100644
+index 64607d37..90dd7279 100644
 --- a/app/lib/update/checker.dart
 +++ b/app/lib/update/checker.dart
 @@ -4,6 +4,7 @@ import 'dart:io';
@@ -25541,7 +25585,7 @@ index 64607d3..90dd727 100644
          EndpointKind.githubApi => parseGithubRelease(json),
          EndpointKind.manifest => parseUpdateManifest(json, base: endpoint.url),
 diff --git a/app/lib/update/update_config.dart b/app/lib/update/update_config.dart
-index bae404a..02f1c4f 100644
+index bae404a5..02f1c4fd 100644
 --- a/app/lib/update/update_config.dart
 +++ b/app/lib/update/update_config.dart
 @@ -19,14 +19,14 @@
@@ -25615,7 +25659,7 @@ index bae404a..02f1c4f 100644
  
  /// [defaultUpdateSources] from the defines' values: [mirror] is the origin of
 diff --git a/app/lib/usage/usage_net.dart b/app/lib/usage/usage_net.dart
-index e05f5f2..15560be 100644
+index e05f5f21..15560beb 100644
 --- a/app/lib/usage/usage_net.dart
 +++ b/app/lib/usage/usage_net.dart
 @@ -2,11 +2,6 @@
@@ -25680,7 +25724,7 @@ index e05f5f2..15560be 100644
  }
  
 diff --git a/app/lib/usage/usage_stats.dart b/app/lib/usage/usage_stats.dart
-index b54e9f5..ee62718 100644
+index b54e9f5e..ee627189 100644
 --- a/app/lib/usage/usage_stats.dart
 +++ b/app/lib/usage/usage_stats.dart
 @@ -32,7 +32,7 @@ export 'usage_ledger.dart' show UsageCount;
@@ -25710,7 +25754,7 @@ index b54e9f5..ee62718 100644
      if (!ref.mounted) return;
      final local = !enabled && _v4Platform && UsageBuild.active ? ref.read(localConnectionProvider).value?.client : null;
 diff --git a/app/pubspec.yaml b/app/pubspec.yaml
-index 06b735c..5797aa6 100644
+index 06b735ca..5797aa66 100644
 --- a/app/pubspec.yaml
 +++ b/app/pubspec.yaml
 @@ -1,5 +1,5 @@
@@ -25788,7 +25832,7 @@ index 06b735c..5797aa6 100644
    # To add assets to your application, add an assets section, like this:
    # assets:
 diff --git a/app/test/agents/agent_gallery_dump_test.dart b/app/test/agents/agent_gallery_dump_test.dart
-index b7ee7b1..d3a92d4 100644
+index b7ee7b1c..d3a92d41 100644
 --- a/app/test/agents/agent_gallery_dump_test.dart
 +++ b/app/test/agents/agent_gallery_dump_test.dart
 @@ -45,7 +45,6 @@ import 'package:dsh_app/ui/chat/chat_screen.dart';
@@ -25808,7 +25852,7 @@ index b7ee7b1..d3a92d4 100644
        runClock = () => DateTime(2026, 10, 23, 14, 31, 25);
        Directory(_outDir!).createSync(recursive: true);
 diff --git a/app/test/chat/activity_strip_golden_test.dart b/app/test/chat/activity_strip_golden_test.dart
-index 81a06ab..6d9608a 100644
+index 81a06ab9..6d9608a2 100644
 --- a/app/test/chat/activity_strip_golden_test.dart
 +++ b/app/test/chat/activity_strip_golden_test.dart
 @@ -1,6 +1,6 @@
@@ -25986,8 +26030,24 @@ index 81a06ab..6d9608a 100644
      });
  
      testWidgets('the slot: speed level and compaction from the pulse', (tester) async {
+diff --git a/app/test/chat/attachments_test.dart b/app/test/chat/attachments_test.dart
+index 1a6d1ecb..b553a1a8 100644
+--- a/app/test/chat/attachments_test.dart
++++ b/app/test/chat/attachments_test.dart
+@@ -58,6 +58,11 @@ void main() {
+       );
+       expect(attachmentProblem(textFile('ok.txt')), isNull);
+     });
++
++    test('device image picker bounds match mobile request image budget', () {
++      expect(DeviceAttachmentPicker.maxImageSide, 1536.0);
++      expect(DeviceAttachmentPicker.imageQuality, 80);
++    });
+   });
+ 
+   group('composer', () {
 diff --git a/app/test/chat/chat_features_test.dart b/app/test/chat/chat_features_test.dart
-index 4d4e84c..00d036f 100644
+index 4d4e84c9..00d036f2 100644
 --- a/app/test/chat/chat_features_test.dart
 +++ b/app/test/chat/chat_features_test.dart
 @@ -23,7 +23,6 @@ import 'package:dsh_app/ui/chat/widgets/command_row.dart';
@@ -26007,7 +26067,7 @@ index 4d4e84c..00d036f 100644
    });
  
 diff --git a/app/test/chat/chat_golden_test.dart b/app/test/chat/chat_golden_test.dart
-index b88e947..0707476 100644
+index b88e947a..07074764 100644
 --- a/app/test/chat/chat_golden_test.dart
 +++ b/app/test/chat/chat_golden_test.dart
 @@ -8,7 +8,6 @@
@@ -26027,7 +26087,7 @@ index b88e947..0707476 100644
      // The activity pill's copy follows the date (holidays, weekends).
      runClock = () => DateTime(2026, 10, 23, 15, 20);
 diff --git a/app/test/chat/chat_shell_test.dart b/app/test/chat/chat_shell_test.dart
-index 5b73664..7fc3811 100644
+index 5b73664d..7fc38113 100644
 --- a/app/test/chat/chat_shell_test.dart
 +++ b/app/test/chat/chat_shell_test.dart
 @@ -14,7 +14,6 @@ import 'package:dsh_app/ui/chat/empty_actions.dart';
@@ -26047,7 +26107,7 @@ index 5b73664..7fc3811 100644
    });
  
 diff --git a/app/test/chat/composer_mention_picker_test.dart b/app/test/chat/composer_mention_picker_test.dart
-index 5e022da..6ed1331 100644
+index 5e022da8..6ed13317 100644
 --- a/app/test/chat/composer_mention_picker_test.dart
 +++ b/app/test/chat/composer_mention_picker_test.dart
 @@ -13,7 +13,6 @@ import 'package:dsh_app/ui/chat/mention/mention_chip.dart';
@@ -26071,7 +26131,7 @@ index 5e022da..6ed1331 100644
    testWidgets('a bare @: files, then subagents, then conversations', (tester) async {
      final setup = _Setup();
 diff --git a/app/test/chat/dock/dock_chat_screen_test.dart b/app/test/chat/dock/dock_chat_screen_test.dart
-index 61281be..3f95e7c 100644
+index 61281be4..3f95e7c6 100644
 --- a/app/test/chat/dock/dock_chat_screen_test.dart
 +++ b/app/test/chat/dock/dock_chat_screen_test.dart
 @@ -12,7 +12,6 @@ import 'package:dsh_app/ui/chat/dock/dock_stack.dart';
@@ -26095,7 +26155,7 @@ index 61281be..3f95e7c 100644
    testWidgets('in the composer column: above the strip, same side edges', (tester) async {
      SharedPreferences.setMockInitialValues({DockFoldController.key: false});
 diff --git a/app/test/chat/dock/dock_geometry_test.dart b/app/test/chat/dock/dock_geometry_test.dart
-index e01f093..674e45d 100644
+index e01f093f..674e45da 100644
 --- a/app/test/chat/dock/dock_geometry_test.dart
 +++ b/app/test/chat/dock/dock_geometry_test.dart
 @@ -11,7 +11,6 @@ import 'package:dsh_app/ui/chat/dock/dock_pill.dart';
@@ -26119,7 +26179,7 @@ index e01f093..674e45d 100644
    tearDown(() => runClock = DateTime.now);
  
 diff --git a/app/test/chat/dock/dock_golden_test.dart b/app/test/chat/dock/dock_golden_test.dart
-index 9e74c24..a6ec8da 100644
+index 9e74c241..a6ec8da1 100644
 --- a/app/test/chat/dock/dock_golden_test.dart
 +++ b/app/test/chat/dock/dock_golden_test.dart
 @@ -14,7 +14,6 @@ import 'package:dsh_app/ui/chat/dock/goal_bar.dart';
@@ -26143,7 +26203,7 @@ index 9e74c24..a6ec8da 100644
    tearDown(() => runClock = DateTime.now);
  
 diff --git a/app/test/chat/dock/dock_test.dart b/app/test/chat/dock/dock_test.dart
-index 294e32b..43e4f66 100644
+index 294e32b0..43e4f66e 100644
 --- a/app/test/chat/dock/dock_test.dart
 +++ b/app/test/chat/dock/dock_test.dart
 @@ -9,7 +9,6 @@ import 'package:dsh_app/ui/chat/dock/goal_bar.dart';
@@ -26167,7 +26227,7 @@ index 294e32b..43e4f66 100644
    group('todo bar', () {
      testWidgets('the count, what is being done, a thin progress line', (tester) async {
 diff --git a/app/test/chat/empty_actions_test.dart b/app/test/chat/empty_actions_test.dart
-index 9f8b410..aac0b85 100644
+index 9f8b4107..aac0b85d 100644
 --- a/app/test/chat/empty_actions_test.dart
 +++ b/app/test/chat/empty_actions_test.dart
 @@ -11,7 +11,6 @@ import 'package:dsh_app/ui/chat/chat_screen.dart';
@@ -26187,7 +26247,7 @@ index 9f8b410..aac0b85 100644
      tipStart = (_) => 0;
    });
 diff --git a/app/test/chat/ios_status_bar_top_test.dart b/app/test/chat/ios_status_bar_top_test.dart
-index b4d78ea..f9025cf 100644
+index b4d78ea6..f9025cff 100644
 --- a/app/test/chat/ios_status_bar_top_test.dart
 +++ b/app/test/chat/ios_status_bar_top_test.dart
 @@ -2,7 +2,6 @@
@@ -26207,7 +26267,7 @@ index b4d78ea..f9025cf 100644
  
    Future<void> open(WidgetTester tester) async {
 diff --git a/app/test/chat/model_sheet_test.dart b/app/test/chat/model_sheet_test.dart
-index 81cb5fd..cbe61e8 100644
+index 81cb5fda..cbe61e8d 100644
 --- a/app/test/chat/model_sheet_test.dart
 +++ b/app/test/chat/model_sheet_test.dart
 @@ -9,7 +9,6 @@ import 'package:dsh_app/state/settings_state.dart';
@@ -26227,7 +26287,7 @@ index 81cb5fd..cbe61e8 100644
    });
  
 diff --git a/app/test/chat/run_info_golden_test.dart b/app/test/chat/run_info_golden_test.dart
-index 0cfe244..021b75d 100644
+index 0cfe244e..021b75d2 100644
 --- a/app/test/chat/run_info_golden_test.dart
 +++ b/app/test/chat/run_info_golden_test.dart
 @@ -15,7 +15,6 @@ import 'package:dsh_app/ui/chat/turn_summary.dart';
@@ -26247,7 +26307,7 @@ index 0cfe244..021b75d 100644
    });
  
 diff --git a/app/test/icons/app_icons_test.dart b/app/test/icons/app_icons_test.dart
-index 93bc345..dff0e08 100644
+index 93bc3455..dff0e083 100644
 --- a/app/test/icons/app_icons_test.dart
 +++ b/app/test/icons/app_icons_test.dart
 @@ -124,7 +124,10 @@ void main() {
@@ -26263,7 +26323,7 @@ index 93bc345..dff0e08 100644
    }
  }
 diff --git a/app/test/landscape/capture/landscape_capture_test.dart b/app/test/landscape/capture/landscape_capture_test.dart
-index 2504985..c666183 100644
+index 25049852..c6661835 100644
 --- a/app/test/landscape/capture/landscape_capture_test.dart
 +++ b/app/test/landscape/capture/landscape_capture_test.dart
 @@ -19,7 +19,6 @@ import 'package:dsh_app/state/settings_state.dart';
@@ -26287,7 +26347,7 @@ index 2504985..c666183 100644
      SharedPreferences.setMockInitialValues({});
      freezeClocks();
 diff --git a/app/test/landscape/landscape_geometry_test.dart b/app/test/landscape/landscape_geometry_test.dart
-index 0c57ea0..53de256 100644
+index 0c57ea01..53de256a 100644
 --- a/app/test/landscape/landscape_geometry_test.dart
 +++ b/app/test/landscape/landscape_geometry_test.dart
 @@ -18,7 +18,6 @@ import 'package:dsh_app/ui/chat/composer.dart';
@@ -26311,7 +26371,7 @@ index 0c57ea0..53de256 100644
      SharedPreferences.setMockInitialValues({});
      freezeClocks();
 diff --git a/app/test/landscape/landscape_golden_test.dart b/app/test/landscape/landscape_golden_test.dart
-index fae5257..8e65339 100644
+index fae52571..8e65339a 100644
 --- a/app/test/landscape/landscape_golden_test.dart
 +++ b/app/test/landscape/landscape_golden_test.dart
 @@ -11,7 +11,6 @@ import 'package:dsh_app/state/session_search.dart';
@@ -26335,7 +26395,7 @@ index fae5257..8e65339 100644
      SharedPreferences.setMockInitialValues({});
      ShareCardStyle.lastTemplate = null;
 diff --git a/app/test/onboarding/local_chat_golden_test.dart b/app/test/onboarding/local_chat_golden_test.dart
-index c3d2fbd..e54fc76 100644
+index c3d2fbdf..e54fc761 100644
 --- a/app/test/onboarding/local_chat_golden_test.dart
 +++ b/app/test/onboarding/local_chat_golden_test.dart
 @@ -7,7 +7,6 @@ import 'package:dsh_app/runtime/runtime_bridge.dart';
@@ -26355,7 +26415,7 @@ index c3d2fbd..e54fc76 100644
    });
  
 diff --git a/app/test/plugins/view/plugin_card_fold_test.dart b/app/test/plugins/view/plugin_card_fold_test.dart
-index a5c2735..e861a1e 100644
+index a5c2735d..e861a1ec 100644
 --- a/app/test/plugins/view/plugin_card_fold_test.dart
 +++ b/app/test/plugins/view/plugin_card_fold_test.dart
 @@ -11,7 +11,6 @@ import 'package:dsh_app/ui/chat/empty_state.dart' show chatClock;
@@ -26375,7 +26435,7 @@ index a5c2735..e861a1e 100644
      runClock = () => DateTime(2026, 10, 23, 15, 20);
    });
 diff --git a/app/test/settings/index/index_sync_test.dart b/app/test/settings/index/index_sync_test.dart
-index 1929e04..3b3d160 100644
+index 1929e044..3b3d160b 100644
 --- a/app/test/settings/index/index_sync_test.dart
 +++ b/app/test/settings/index/index_sync_test.dart
 @@ -303,6 +303,7 @@ void main() {
@@ -26387,7 +26447,7 @@ index 1929e04..3b3d160 100644
    });
  
 diff --git a/app/test/settings/theme_studio_test.dart b/app/test/settings/theme_studio_test.dart
-index 73e1b77..e7e5f5f 100644
+index 73e1b775..e7e5f5ff 100644
 --- a/app/test/settings/theme_studio_test.dart
 +++ b/app/test/settings/theme_studio_test.dart
 @@ -6,7 +6,6 @@ import 'dart:typed_data';
@@ -26407,7 +26467,7 @@ index 73e1b77..e7e5f5f 100644
    testWidgets('closing asks first once the draft has changed, and not before', (tester) async {
      await _openStudio(tester);
 diff --git a/app/test/shell/brand_mark_test.dart b/app/test/shell/brand_mark_test.dart
-index 792fbc1..20f63bd 100644
+index 792fbc18..20f63bd1 100644
 --- a/app/test/shell/brand_mark_test.dart
 +++ b/app/test/shell/brand_mark_test.dart
 @@ -10,11 +10,15 @@
@@ -26579,7 +26639,7 @@ index 792fbc1..20f63bd 100644
                      ),
                    ),
 diff --git a/app/test/state/host_label_l10n_test.dart b/app/test/state/host_label_l10n_test.dart
-index addc34b..52f942f 100644
+index addc34b9..52f942f6 100644
 --- a/app/test/state/host_label_l10n_test.dart
 +++ b/app/test/state/host_label_l10n_test.dart
 @@ -8,7 +8,6 @@ import 'package:dsh_app/state/connection_state.dart';
@@ -26599,7 +26659,7 @@ index addc34b..52f942f 100644
  
    test('本机 connected in Chinese reads "This phone" after switching to English', () async {
 diff --git a/app/test/support/bundle.dart b/app/test/support/bundle.dart
-index 5ad6e6e..e832510 100644
+index 5ad6e6e8..e8325104 100644
 --- a/app/test/support/bundle.dart
 +++ b/app/test/support/bundle.dart
 @@ -6,7 +6,6 @@
@@ -26619,7 +26679,7 @@ index 5ad6e6e..e832510 100644
        // No preferences until the file sets its own, as in a new process.
        SharedPreferences.resetStatic();
 diff --git a/app/test/system_entry/share_landed_golden_test.dart b/app/test/system_entry/share_landed_golden_test.dart
-index 3cafd1e..cabb7b6 100644
+index 3cafd1e6..cabb7b6f 100644
 --- a/app/test/system_entry/share_landed_golden_test.dart
 +++ b/app/test/system_entry/share_landed_golden_test.dart
 @@ -10,7 +10,6 @@ import 'package:dsh_app/state/attachments.dart';
@@ -26639,7 +26699,7 @@ index 3cafd1e..cabb7b6 100644
    });
    setUp(() => SharedPreferences.setMockInitialValues({}));
 diff --git a/app/test/terminal/support.dart b/app/test/terminal/support.dart
-index 07d9523..a3e548c 100644
+index 07d95236..a3e548c3 100644
 --- a/app/test/terminal/support.dart
 +++ b/app/test/terminal/support.dart
 @@ -119,6 +119,9 @@ class FakeTerminalBackend implements TerminalBackend {
@@ -26661,7 +26721,7 @@ index 07d9523..a3e548c 100644
      final info = host[id];
      if (info == null) {
 diff --git a/app/test/terminal/terminal_state_test.dart b/app/test/terminal/terminal_state_test.dart
-index e37497a..20f5d43 100644
+index e37497ab..20f5d43b 100644
 --- a/app/test/terminal/terminal_state_test.dart
 +++ b/app/test/terminal/terminal_state_test.dart
 @@ -97,6 +97,27 @@ void main() {
@@ -26693,7 +26753,7 @@ index e37497a..20f5d43 100644
      final workspace = await open(FakeTerminalBackend());
      workspace.resize(read().selected!.id, 47, 31);
 diff --git a/app/test/theme/palette_preview_test.dart b/app/test/theme/palette_preview_test.dart
-index 64bc905..84cd2c2 100644
+index 64bc9051..84cd2c2d 100644
 --- a/app/test/theme/palette_preview_test.dart
 +++ b/app/test/theme/palette_preview_test.dart
 @@ -20,7 +20,6 @@ import 'package:dsh_app/ui/chat/chat_screen.dart';
@@ -26713,7 +26773,7 @@ index 64bc905..84cd2c2 100644
      runClock = () => DateTime(2026, 10, 23, 15, 20);
      usePhoneSurface(tester);
 diff --git a/app/test/themes/theme_gallery_dump_test.dart b/app/test/themes/theme_gallery_dump_test.dart
-index 8bfe280..fcf124d 100644
+index 8bfe2805..fcf124d1 100644
 --- a/app/test/themes/theme_gallery_dump_test.dart
 +++ b/app/test/themes/theme_gallery_dump_test.dart
 @@ -24,7 +24,6 @@ import 'package:dsh_app/state/chat_state.dart';
@@ -26733,7 +26793,7 @@ index 8bfe280..fcf124d 100644
        runClock = () => DateTime(2026, 10, 23, 15, 20);
        Directory(_outDir!).createSync(recursive: true);
 diff --git a/app/test/themes/theme_seams_wiring_test.dart b/app/test/themes/theme_seams_wiring_test.dart
-index 5d6eb35..1fb226c 100644
+index 5d6eb358..1fb226c3 100644
 --- a/app/test/themes/theme_seams_wiring_test.dart
 +++ b/app/test/themes/theme_seams_wiring_test.dart
 @@ -135,7 +135,6 @@ T _decorationOf<T extends Decoration>(WidgetTester tester, Finder within) => tes
@@ -26745,7 +26805,7 @@ index 5d6eb35..1fb226c 100644
    });
  
 diff --git a/app/test/ui_config/hide_items_test.dart b/app/test/ui_config/hide_items_test.dart
-index 58674cb..3fd652e 100644
+index 58674cb7..3fd652e9 100644
 --- a/app/test/ui_config/hide_items_test.dart
 +++ b/app/test/ui_config/hide_items_test.dart
 @@ -57,7 +57,6 @@ Override _hideOverride(List<UiHideItem> items) => uiOverridesProvider.overrideWi
@@ -26757,7 +26817,7 @@ index 58674cb..3fd652e 100644
  
    setUp(() {
 diff --git a/app/test/wallpaper/wallpaper_screens_test.dart b/app/test/wallpaper/wallpaper_screens_test.dart
-index eb78dff..2b164f7 100644
+index eb78dffb..2b164f7d 100644
 --- a/app/test/wallpaper/wallpaper_screens_test.dart
 +++ b/app/test/wallpaper/wallpaper_screens_test.dart
 @@ -12,7 +12,6 @@ import 'package:dsh_app/state/wallpaper_state.dart';
@@ -26779,7 +26839,7 @@ index eb78dff..2b164f7 100644
      runClock = () => DateTime(2026, 10, 23, 15, 20);
    });
 diff --git a/app/test/workspace/workspace_flows_test.dart b/app/test/workspace/workspace_flows_test.dart
-index fbd7f43..15e13ba 100644
+index fbd7f434..15e13baf 100644
 --- a/app/test/workspace/workspace_flows_test.dart
 +++ b/app/test/workspace/workspace_flows_test.dart
 @@ -316,6 +316,53 @@ void main() {
@@ -26880,7 +26940,7 @@ index fbd7f43..15e13ba 100644
  
      HostConnection thisComputerConnection(FakeWorkspaceHost host) => HostConnection(
 diff --git a/app/test/workspace/workspaces_state_test.dart b/app/test/workspace/workspaces_state_test.dart
-index 116ed14..870b3da 100644
+index 116ed141..870b3dae 100644
 --- a/app/test/workspace/workspaces_state_test.dart
 +++ b/app/test/workspace/workspaces_state_test.dart
 @@ -307,6 +307,18 @@ void main() {
@@ -26903,7 +26963,7 @@ index 116ed14..870b3da 100644
        expect(workspaceTitle(_w('1', 'dsh-app')), 'dsh-app');
        expect(workspaceTitle(_w('1', 'default-workspace')), '默认工作区');
 diff --git a/app/tool/make_brand_mark.py b/app/tool/make_brand_mark.py
-index 1962f4e..e750aa9 100644
+index 1962f4e8..e750aa9a 100644
 --- a/app/tool/make_brand_mark.py
 +++ b/app/tool/make_brand_mark.py
 @@ -1,231 +1,132 @@
@@ -27254,7 +27314,7 @@ index 1962f4e..e750aa9 100644
  
  if __name__ == '__main__':
 diff --git a/app/tool/make_replay_viewer.py b/app/tool/make_replay_viewer.py
-index e685327..cc4e915 100644
+index e6853279..cc4e915f 100644
 --- a/app/tool/make_replay_viewer.py
 +++ b/app/tool/make_replay_viewer.py
 @@ -9,9 +9,8 @@ Outputs:
@@ -27296,7 +27356,7 @@ index e685327..cc4e915 100644
  
  
 diff --git a/packages/dsh_client/lib/src/carrier.dart b/packages/dsh_client/lib/src/carrier.dart
-index ba2c52a..0bbfc16 100644
+index ba2c52ab..0bbfc160 100644
 --- a/packages/dsh_client/lib/src/carrier.dart
 +++ b/packages/dsh_client/lib/src/carrier.dart
 @@ -59,6 +59,13 @@ abstract class DshCarrier {
@@ -27314,7 +27374,7 @@ index ba2c52a..0bbfc16 100644
    /// failures throw ([DshHttpException], [DshTransportException],
    /// [DshProtocolException], [DshCarrierRefusedException]).
 diff --git a/packages/dsh_client/lib/src/terminal_api.dart b/packages/dsh_client/lib/src/terminal_api.dart
-index abac37b..6593b74 100644
+index abac37b2..6593b745 100644
 --- a/packages/dsh_client/lib/src/terminal_api.dart
 +++ b/packages/dsh_client/lib/src/terminal_api.dart
 @@ -347,6 +347,7 @@ class TerminalAttachment {
@@ -27375,7 +27435,7 @@ index abac37b..6593b74 100644
    }
  }
 diff --git a/packages/dsh_client/test/terminal_api_test.dart b/packages/dsh_client/test/terminal_api_test.dart
-index 117685c..c4b7f01 100644
+index 117685cc..c4b7f019 100644
 --- a/packages/dsh_client/test/terminal_api_test.dart
 +++ b/packages/dsh_client/test/terminal_api_test.dart
 @@ -56,12 +56,13 @@ Map<String, Object?> snapshotJson({
@@ -27416,7 +27476,7 @@ index 117685c..c4b7f01 100644
        final pipe = Pipe();
        await pipe.host(snapshotJson(info: infoJson(state: 'exited', exitCode: 1)));
 diff --git a/site/share/viewer.js b/site/share/viewer.js
-index 5aa379b..f1b6d20 100644
+index 5aa379ba..f1b6d203 100644
 --- a/site/share/viewer.js
 +++ b/site/share/viewer.js
 @@ -1,13 +1,11 @@

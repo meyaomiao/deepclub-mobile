@@ -164,7 +164,7 @@ test('catalog grants, endpoints and complete specifications constrain every requ
 
 test('image POST uses scoped credential and writes through real DSH fs reservation', async t => {
   const h = await harness(t);
-  assert.deepEqual([...h.tools.keys()].sort(), ['deepclub_edit_image', 'deepclub_embed', 'deepclub_generate_image', 'deepclub_generate_video', 'deepclub_get_result']);
+  assert.deepEqual([...h.tools.keys()].sort(), ['deepclub_edit_image', 'deepclub_embed', 'deepclub_generate_image', 'deepclub_generate_video', 'deepclub_get_result', 'deepclub_list_media_models']);
   const value = await h.invoke('deepclub_generate_image', imageArgs());
   assert.equal(h.requests.length, 1);
   assert.equal(h.requests[0].method, 'POST');
@@ -410,4 +410,83 @@ test('result access revalidates catalog and key even without an update event', a
   await assert.rejects(h.invoke('deepclub_get_result', { job_id: value.job_id }), isCode('credential'));
   await h.setKey(KEY, false); await h.setCatalog({ models: [], tools: {} }, false);
   await assert.rejects(h.invoke('deepclub_get_result', { job_id: value.job_id }), isCode('authorization'));
+});
+
+test('media tool schemas stay compact and cache-stable; specs load on demand via deepclub_list_media_models', async t => {
+  const h = await harness(t);
+  const big = catalog();
+  big.tools.image_generation.model_ids = [];
+  big.tools.image_editing.model_ids = [];
+  big.tools.video.model_ids = [];
+  big.models = [];
+  for (let i = 0; i < 20; i++) {
+    const id = `fixture-img-${i}`;
+    big.tools.image_generation.model_ids.push(id);
+    big.tools.image_editing.model_ids.push(id);
+    big.models.push({
+      id, category: 'image', endpoints: ['/v1/images/generations', '/v1/images/edits'], price,
+      specifications: ['1K', '2K', '4K'].map(res => ({
+        key: `${res.toLowerCase()}-std`,
+        parameters: { quality: 'high' },
+        media: { resolution: res, max_images: 4, ratios: ['1:1', '3:4', '4:3', '9:16', '16:9'].map(ratio => ({ ratio, size: '1024x1024' })) },
+      })),
+    });
+  }
+  for (let i = 0; i < 15; i++) {
+    const id = `fixture-vid-${i}`;
+    big.tools.video.model_ids.push(id);
+    big.models.push({
+      id, category: 'video', endpoints: ['/v1/videos'], price,
+      specifications: [4, 8, 12].map(sec => ({
+        key: `${sec}s`, parameters: { seconds: String(sec) },
+        media: { video_protocol: 'openai', duration_seconds: sec, ratios: [{ ratio: '16:9', size: '1280x720' }] },
+      })),
+    });
+  }
+  big.models.push({ id: 'fixture-embedding', category: 'embedding', endpoints: ['/v1/embeddings'], price });
+  await h.setCatalog(big);
+  const schemaSnapshot = () => JSON.stringify([...h.tools.values()].map(tool => ({
+    name: tool.name, description: tool.description, parameters: tool.parameters,
+  })));
+  const beforeSchema = schemaSnapshot();
+  assert.ok(Buffer.byteLength(JSON.stringify(big.models), 'utf8') > 20000);
+  assert.ok(Buffer.byteLength(beforeSchema, 'utf8') < 8192, `expected compact media tool schemas, got ${Buffer.byteLength(beforeSchema, 'utf8')} bytes`);
+  assert.ok(!beforeSchema.includes('fixture-img-0'), 'tool descriptions/schemas must not inline catalog model inventories');
+
+  // Mutating media specs or adding another media model keeps registered tool schemas byte-identical (no prompt-cache bust).
+  const mutated = structuredClone(big);
+  mutated.models[0].specifications[0].key = '1k-pro';
+  mutated.tools.image_generation.model_ids.push('fixture-img-extra');
+  mutated.models.push({
+    id: 'fixture-img-extra', category: 'image', endpoints: ['/v1/images/generations'], price,
+    specifications: [{ key: 'default', parameters: { size: '1024x1024' }, media: { resolution: '1K', max_images: 1 } }],
+  });
+  await h.setCatalog(mutated);
+  assert.equal(schemaSnapshot(), beforeSchema);
+
+  // On-demand read-only lookup returns exact authorized specs with zero HTTP calls or approvals.
+  const all = await h.invoke('deepclub_list_media_models', {});
+  assert.equal(h.requests.length, 0);
+  assert.equal(h.approvals.length, 0);
+  assert.ok(!JSON.stringify(all).includes(KEY));
+  assert.equal(all.tools.deepclub_generate_image.length, 21);
+  assert.equal(all.tools.deepclub_generate_video.length, 15);
+  const single = await h.invoke('deepclub_list_media_models', { tool: 'deepclub_generate_image', model: 'fixture-img-0' });
+  assert.deepEqual(Object.keys(single.tools), ['deepclub_generate_image']);
+  assert.equal(single.tools.deepclub_generate_image[0].specifications[0].key, '1k-pro');
+  const miss = await h.invoke('deepclub_list_media_models', { tool: 'deepclub_generate_image', model: 'non-existent' });
+  assert.deepEqual(miss.tools, {});
+  assert.match(miss.text, /没有匹配/);
+
+  // Validation and fail-closed authorization boundaries.
+  await assert.rejects(h.invoke('deepclub_list_media_models', { tool: 'unknown_tool' }), { name: 'ToolArgsError' });
+  await assert.rejects(h.invoke('deepclub_list_media_models', { extra: 1 }), { name: 'ToolArgsError' });
+  await assert.rejects(h.invoke('deepclub_list_media_models', { model: '   ' }), isCode('request'));
+  await assert.rejects(h.invoke('deepclub_list_media_models', {}, h.execution(undefined, { ...h.agent, session: {} })), isCode('permission'));
+  const listTool = h.tools.get('deepclub_list_media_models');
+  await h.setKey('', false);
+  await assert.rejects(listTool.execute({}, h.execution()), isCode('credential'));
+  await h.setKey(KEY, false);
+  await h.setCatalog({ models: [], tools: {} }, false);
+  await assert.rejects(listTool.execute({}, h.execution()), isCode('authorization'));
 });

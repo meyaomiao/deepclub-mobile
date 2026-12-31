@@ -49,6 +49,13 @@ def main():
         actual = hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
         if actual != digest:
             raise SystemExit(f"Source changed after review: {relative}")
+    tawc = lock["runtimeSource"]["tawcroot"]
+    tawc_lib = checkout / "runtime/out-tawcroot/jniLibs" / lock["runtimeSource"]["abi"] / "libtawcroot.so"
+    if not tawc_lib.is_file() or tawc_lib.stat().st_size != tawc["bytes"]:
+        raise SystemExit("Missing or mismatched runtime/out-tawcroot libtawcroot.so; run scripts/prepare-runtime.py first.")
+    with tawc_lib.open("rb") as stream:
+        if hashlib.file_digest(stream, "sha256").hexdigest() != tawc["sha256"]:
+            raise SystemExit("runtime/out-tawcroot libtawcroot.so SHA-256 does not match upstream.lock.json; re-run scripts/prepare-runtime.py.")
     android = checkout / "app/android"
     if not args.debug and not (android / "key.properties").is_file():
         raise SystemExit("Configure your own private Android signing key; release builds must not fall back to a debug key.")
