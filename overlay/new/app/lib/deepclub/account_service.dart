@@ -24,7 +24,8 @@ class DeepClubSession {
     apiKey: data['api_key'] as String?,
     revision: data['revision'] as String?,
     initialChoiceDone: data['initial_choice_done'] == true,
-    remoteOnly: data['client_type'] == 'android_remote' || data['remote_only'] == true,
+    remoteOnly:
+        data['client_type'] == 'android_remote' || data['client_type'] == 'ios_remote' || data['remote_only'] == true,
     binding: data['binding'] as String? ?? '',
   );
   final String token;
@@ -170,12 +171,16 @@ class DeepClubAccountService {
     required this.localEngine,
     required this.clearStoppedEngine,
     required this.appVersion,
+    this.platform = 'android',
   });
   final DeepClubApi api;
   final DeepClubStore store;
   final DeepClubEngine? Function() localEngine;
   final Future<void> Function() clearStoppedEngine;
   final String appVersion;
+  final String platform;
+  bool get _isIOS => platform == 'ios';
+  String get _remoteClientType => _isIOS ? 'ios_remote' : 'android_remote';
   final _changes = StreamController<DeepClubAccountState>.broadcast();
   Stream<DeepClubAccountState> get changes => _changes.stream;
   Future<void> _tail = Future.value();
@@ -310,15 +315,15 @@ class DeepClubAccountService {
     }
     return {
       'device_id': id,
-      'device_name': 'DeepClub Android',
-      'platform': 'android',
+      'device_name': _isIOS ? 'DeepClub iOS' : 'DeepClub Android',
+      'platform': platform,
       'app_version': appVersion,
-      'client_type': _remoteOnly ? 'android_remote' : 'agent',
+      'client_type': _remoteOnly ? _remoteClientType : 'agent',
     };
   }
 
   Future<Uri> beginBrowserLogin() => _run(() async {
-    final pending = PendingAuthorization.create(remoteOnly: _remoteOnly);
+    final pending = PendingAuthorization.create(remoteOnly: _remoteOnly, platform: platform);
     await store.write('pkce', pending.encode());
     _pending2fa = null;
     _awaiting = true;
@@ -360,7 +365,7 @@ class DeepClubAccountService {
       body: {
         'grant_type': 'authorization_code',
         'client_id': pending.clientId,
-        'client_type': pending.remoteOnly ? 'android_remote' : 'agent',
+        'client_type': pending.clientType,
         'redirect_uri': deepClubRedirect,
         'code': code,
         'code_verifier': pending.verifier,
@@ -426,7 +431,7 @@ class DeepClubAccountService {
     if (await store.read('cleanup') != null) await _clearLocal();
     await store.delete('cleanup');
     final type = data['client_type'];
-    if ((type != null && type != (_remoteOnly ? 'android_remote' : 'agent')) ||
+    if ((type != null && type != (_remoteOnly ? _remoteClientType : 'agent')) ||
         (_remoteOnly && data['api_key'] != null)) {
       throw const DeepClubFailure('invalid_client_type');
     }
@@ -608,6 +613,7 @@ class DeepClubAccountService {
     final session = _session;
     if (session == null || !session.remoteOnly) throw const DeepClubFailure('login_required');
     final pending = PendingAuthorization.create(
+      platform: platform,
       upgradeBinding: session.binding,
       deviceId: (await _device())['device_id'],
     );

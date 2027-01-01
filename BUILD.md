@@ -63,6 +63,25 @@ standard/ptc/cordis 中的内置搜索配置按精确 SHA 和唯一块替换，�
 python3 tooling/check_runtime_bundle.py arm64
 ```
 
+## 准备 iOS 运行时与打包（TestFlight / App Store）
+
+在 macOS + Xcode 环境下，从准备树先拉取上游 iOS NodeMobile 运行时，再运行深云运行时重打包脚本注入 `runtime/deepclub-tools` 与同口径的搜索预设 / 402-403 额度补丁：
+
+```sh
+bash .work/dsh-go/tooling/ios/prepare-engine.sh
+python3 scripts/prepare-ios-engine.py --checkout .work/dsh-go
+```
+
+随后在 `.work/dsh-go/app` 构建 Release 并使用自己的 Apple Developer 团队签名归档与上传（`Runner` Bundle ID 为 `net.deepclub.remote`，`ShareExtension` 为 `net.deepclub.remote.ShareExtension`，默认不包含可选 iSH 内核 `DSH_IOS_INCLUDE_GUEST=0`）：
+
+```sh
+flutter build ios --release --no-codesign --build-name 1.1.0 --build-number 6 --dart-define=DSH_APP_VERSION=1.1.0+6
+xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Release \
+  -sdk iphoneos -destination 'generic/platform=iOS' \
+  -archivePath /tmp/DeepClub-1.1.0-6.xcarchive \
+  DEVELOPMENT_TEAM=<YOUR_TEAM_ID> CODE_SIGN_STYLE=Automatic -allowProvisioningUpdates archive
+```
+
 ## 签名与 APK
 
 在仓库外保存自己的签名材料，并在准备树的 `app/android/key.properties` 配置 `storeFile`、`storePassword`、`keyAlias`、`keyPassword`。该文件已被忽略，权限应仅限所有者；不将其加入源码导出或 CI。

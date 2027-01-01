@@ -10,6 +10,7 @@ import '../../launch/launch_state.dart';
 import '../../l10n/l10n.dart';
 import '../../runtime/runtime_bridge.dart';
 import '../../runtime/runtime_state.dart';
+import '../../state/android_features.dart' show operatingSystemProvider;
 import '../../state/hosts_state.dart';
 import '../../state/gateway_state.dart';
 import '../remote/gateway_pairing_page.dart';
@@ -101,12 +102,13 @@ class _DeepClubGateState extends ConsumerState<DeepClubGate> with WidgetsBinding
 
   Future<void> _startLocal() {
     final settings = ref.read(settingsProvider);
+    final isIOS = ref.read(operatingSystemProvider) == 'ios';
     final origin = deepClubServiceOrigin;
     return ref
         .read(runtimeBridgeProvider)
         .start(
           env: origin == deepClubOrigin ? const {} : {'DEEPCLUB_TEST_ORIGIN': origin},
-          phoneStorage: settings.phoneStorage,
+          phoneStorage: isIOS ? false : settings.phoneStorage,
           visualReplies: settings.visualReplies,
         );
   }
