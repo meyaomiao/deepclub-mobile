@@ -8,9 +8,48 @@ import { check, fail, ToolError } from './errors.js';
 
 export const LIMITS = Object.freeze({ reference: 20 * 1024 * 1024, json: 32 * 1024 * 1024, image: 20 * 1024 * 1024, video: 128 * 1024 * 1024 });
 const privateIPs = new BlockList();
-for (const [ip, prefix] of [['0.0.0.0', 8], ['10.0.0.0', 8], ['100.64.0.0', 10], ['127.0.0.0', 8], ['169.254.0.0', 16], ['172.16.0.0', 12], ['192.0.0.0', 24], ['192.168.0.0', 16], ['198.18.0.0', 15], ['224.0.0.0', 4], ['240.0.0.0', 4]]) privateIPs.addSubnet(ip, prefix, 'ipv4');
-for (const [ip, prefix] of [['::', 96], ['::ffff:0:0', 96], ['fc00::', 7], ['fe80::', 10], ['ff00::', 8]]) privateIPs.addSubnet(ip, prefix, 'ipv6');
-function isPublic(address) { const type = isIP(address); return type !== 0 && !privateIPs.check(address, type === 6 ? 'ipv6' : 'ipv4'); }
+for (const [ip, prefix] of [['0.0.0.0', 8], ['10.0.0.0', 8], ['100.64.0.0', 10], ['127.0.0.0', 8], ['169.254.0.0', 16], ['172.16.0.0', 12], ['192.0.0.0', 24], ['192.168.0.0', 16], ['224.0.0.0', 4], ['240.0.0.0', 4]]) privateIPs.addSubnet(ip, prefix, 'ipv4');
+// Never block ::ffff:0:0/96: Node's BlockList maps IPv4 checks into ::ffff:0:0/96,
+// which would block every public IPv4 address. The IPv4 subnets above already block
+// their IPv4-mapped IPv6 forms (e.g. ::ffff:127.0.0.1, ::ffff:10.0.0.1).
+for (const [ip, prefix] of [['::', 96], ['fc00::', 7], ['fe80::', 10], ['ff00::', 8]]) privateIPs.addSubnet(ip, prefix, 'ipv6');
+// RFC 2544 (198.18.0.0/15) is used by mobile TUN VPN proxies (Clash/Mihomo/Shadowrocket/Surge)
+// in Fake-IP mode. Keep it blocked for raw IP literal URLs in safeURL(), while permitting it
+// during HTTPS hostname resolution where TLS validates the server certificate.
+const benchmarkIPs = new BlockList();
+benchmarkIPs.addSubnet('198.18.0.0', 15, 'ipv4');
+const ulaIPs = new BlockList();
+ulaIPs.addSubnet('fc00::', 7, 'ipv6');
+
+export function isPublic(address, { allowFakeIp = false } = {}) {
+  const type = isIP(address);
+  if (type === 0) return false;
+  const family = type === 6 ? 'ipv6' : 'ipv4';
+  if (privateIPs.check(address, family)) return false;
+  if (!allowFakeIp && benchmarkIPs.check(address, family)) return false;
+  return true;
+}
+export function filterPublicAddresses(host, addresses) {
+  if (!Array.isArray(addresses) || !addresses.length) return null;
+  const allowFakeIp = !isIP(host);
+  const hasFakeIpV4 = allowFakeIp && addresses.some(
+    row => isIP(row?.address) === 4 && benchmarkIPs.check(row.address, 'ipv4'),
+  );
+  const kept = [];
+  for (const row of addresses) {
+    const type = isIP(row?.address);
+    if (type === 0) return null;
+    if (isPublic(row.address, { allowFakeIp })) {
+      kept.push(row);
+      continue;
+    }
+    // Dual-stack TUN Fake-IP proxies often synthesize a ULA IPv6 alongside 198.18.x.x.
+    // Drop synthetic ULA IPv6 so traffic stays on the 198.18.x.x TUN route only.
+    if (hasFakeIpV4 && type === 6 && ulaIPs.check(row.address, 'ipv6')) continue;
+    return null;
+  }
+  return kept.length ? kept : null;
+}
 export function safeURL(value, testBase) {
   let url;
   try { url = new URL(value); } catch { fail('unsafe_url'); }
@@ -21,13 +60,16 @@ export function safeURL(value, testBase) {
     || host.endsWith('.local') || (!isIP(host) && !host.includes('.')) || (isIP(host) && !isPublic(host))) fail('unsafe_url');
   return url;
 }
-function publicLookup(host, options, callback) {
-  lookup(host, { ...options, all: true }, (error, addresses) => {
+export function publicLookup(host, options, callback) {
+  if (typeof options === 'function') { callback = options; options = {}; }
+  const normalized = typeof options === 'number' ? { family: options } : (options ?? {});
+  lookup(host, { ...normalized, all: true }, (error, addresses) => {
     if (error) return callback(error);
-    if (!addresses.length || addresses.some(row => !isPublic(row.address))) return callback(new ToolError('unsafe_url'));
+    const safe = filterPublicAddresses(host, addresses);
+    if (!safe) return callback(new ToolError('unsafe_url'));
     // Resolve once, then connect to the checked address; avoid a separate DNS lookup by fetch.
-    if (options.all) callback(null, addresses);
-    else callback(null, addresses[0].address, addresses[0].family);
+    if (normalized.all) callback(null, safe);
+    else callback(null, safe[0].address, safe[0].family);
   });
 }
 export async function requestBytes(urlValue, { key, body, signal, maxBytes = LIMITS.json, testBase } = {}) {
@@ -117,11 +159,21 @@ export function createClient(request, context) {
       const images = [];
       for (const item of response.data) {
         let data;
-        if (typeof item?.b64_json === 'string') {
-          if (!/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(item.b64_json)) fail('response');
-          data = Buffer.from(item.b64_json, 'base64');
-        } else if (typeof item?.url === 'string') data = await download(item.url, LIMITS.image);
-        else fail('response');
+        const rawB64 = typeof item?.b64_json === 'string' ? item.b64_json.trim().replace(/[\r\n]+/g, '') : '';
+        if (rawB64) {
+          if (!/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(rawB64)) fail('response');
+          data = Buffer.from(rawB64, 'base64');
+        } else if (typeof item?.url === 'string' && item.url.trim()) {
+          const urlStr = item.url.trim();
+          const dataUri = /^data:image\/(?:png|jpeg|jpg|webp|gif);base64,([\s\S]+)$/i.exec(urlStr);
+          if (dataUri) {
+            const inlineB64 = dataUri[1].trim().replace(/[\r\n]+/g, '');
+            if (!inlineB64 || !/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(inlineB64)) fail('response');
+            data = Buffer.from(inlineB64, 'base64');
+          } else {
+            data = await download(urlStr, LIMITS.image);
+          }
+        } else fail('response');
         if (!data.length || data.length > LIMITS.image) fail('response');
         images.push({ bytes: data, mime: imageMime(data) });
       }
