@@ -115,12 +115,21 @@ function modelLabelOf(model) {
   return raw.replace(/\s*·\s*/g, ' - ').trim() || model.id;
 }
 
+function canonicalVideoResolution(value) {
+  const lower = optText(value)?.toLowerCase();
+  if (!lower) return undefined;
+  if (lower === '4k') return '2160p';
+  if (lower === '2k') return '1440p';
+  return lower;
+}
+
 function specMatchesResolution(spec, wanted) {
   const target = wanted.toLowerCase();
   const res = optText(spec.media?.resolution)?.toLowerCase();
   const key = optText(spec.key)?.toLowerCase();
   const paramQuality = optText(spec.parameters?.quality)?.toLowerCase();
-  return res === target || key === target || paramQuality === target;
+  return res === target || key === target || paramQuality === target
+    || (res !== undefined && canonicalVideoResolution(res) === canonicalVideoResolution(wanted));
 }
 
 function specMatchesDuration(spec, seconds) {
@@ -305,15 +314,24 @@ export function selectRequest(catalog, toolName, args, loopbackBaseURL, context 
         if (ratios.length > 0) fail('request');
       } else {
         if (ratio.ratio !== 'auto') {
-          body[ratioKey] = ratioKey === 'size' ? ratio.size : ratio.ratio;
+          if (ratioKey === 'size' && optText(ratio.size)) {
+            body.size = ratio.size;
+          } else {
+            body.aspect_ratio = ratio.ratio;
+          }
           resolvedAspect = ratio.ratio;
         } else {
           delete body[ratioKey];
         }
       }
     } else if (ratios.length && !ratios.some(r => r.ratio === 'auto')) {
-      body[ratioKey] = ratioKey === 'size' ? ratios[0].size : ratios[0].ratio;
-      resolvedAspect = ratios[0].ratio;
+      const first = ratios[0];
+      if (ratioKey === 'size' && optText(first.size)) {
+        body.size = first.size;
+      } else {
+        body.aspect_ratio = first.ratio;
+      }
+      resolvedAspect = first.ratio;
     }
 
     if (argSize !== undefined) {
@@ -324,7 +342,7 @@ export function selectRequest(catalog, toolName, args, loopbackBaseURL, context 
         const matchedRatio = ratios.find(r => r.size === argSize);
         if (!matchedRatio && !custom) fail('request');
         body.size = argSize;
-        if (matchedRatio && matchedRatio.ratio !== 'auto') resolvedAspect = matchedRatio.ratio;
+        resolvedAspect = matchedRatio && matchedRatio.ratio !== 'auto' ? matchedRatio.ratio : undefined;
       } else if (String(body.size) !== argSize) {
         fail('request');
       }
@@ -360,7 +378,11 @@ export function selectRequest(catalog, toolName, args, loopbackBaseURL, context 
     }
 
     if (argResolution !== undefined) {
-      if (!resolvedResolution || resolvedResolution.toLowerCase() !== argResolution.toLowerCase()) fail('request');
+      const matched = resolvedResolution && (
+        resolvedResolution.toLowerCase() === argResolution.toLowerCase()
+        || (def.category === 'video' && canonicalVideoResolution(resolvedResolution) === canonicalVideoResolution(argResolution))
+      );
+      if (!matched) fail('request');
     }
 
     if (argSeconds !== undefined) {

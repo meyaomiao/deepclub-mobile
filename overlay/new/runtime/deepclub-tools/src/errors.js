@@ -24,7 +24,7 @@ const messages = {
 const MEDIA_CARD_ERROR_CODES = Object.freeze({
   credential: 'auth',
   authorization: 'auth',
-  quota: 'quota',
+  quota: 'balance',
   network: 'network',
   timeout: 'timeout',
   http: 'unavailable',

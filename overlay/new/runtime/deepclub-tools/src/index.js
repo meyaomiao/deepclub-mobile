@@ -104,6 +104,20 @@ function priceLine(request) {
   return '参考费用：按实际用量计费（实际收费以深云账单为准）。';
 }
 
+function priceLineEn(request) {
+  const summary = request.priceSummary;
+  if (summary?.exact !== undefined) {
+    return `Estimated cost: About ${formatMoneyCny(summary.exact, summary.currency)} (final billing follows DeepClub ledger).`;
+  }
+  if (summary?.min !== undefined && summary?.max !== undefined) {
+    return `Estimated cost: About ${formatMoneyCny(summary.min, summary.currency)}–${formatMoneyCny(summary.max, summary.currency)} (final billing follows DeepClub ledger).`;
+  }
+  if (summary?.min !== undefined) {
+    return `Estimated cost: From ${formatMoneyCny(summary.min, summary.currency)} (final billing follows DeepClub ledger).`;
+  }
+  return 'Estimated cost: Billed by usage (final billing follows DeepClub ledger).';
+}
+
 function approvalPrompts(toolName) {
   if (toolName === 'deepclub_generate_video') {
     return {
@@ -151,17 +165,51 @@ function approvalReason(request, resolvedRefs = []) {
     request.category === 'video' && request.resolution ? request.resolution : null,
   ].filter(Boolean);
   const promptPreview = request.body?.prompt
-    ? (request.body.prompt.length > 240 ? request.body.prompt.slice(0, 240) + '…' : request.body.prompt)
+    ? (request.body.prompt.length > 160 ? request.body.prompt.slice(0, 160) + '…' : request.body.prompt)
     : undefined;
   return [
-    '本次操作会向深云提交付费请求并可能产生服务费用。',
     `模型：${request.modelLabel ?? request.model}${request.modelLabel && request.modelLabel !== request.model ? ` (${request.model})` : ''}${specParts.length ? ` · ${specParts.join(' · ')}` : ''}`,
+    priceLine(request),
     promptPreview ? `内容描述：${promptPreview}` : '',
     resolvedRefs.length
       ? `参考图（${resolvedRefs.length} 张）：${resolvedRefs.map(r => r.label).join('、')}`
       : '',
-    priceLine(request),
-    '停止等待、超时或失败不代表上游取消或退款。',
+    '本次操作会向深云提交付费请求并可能产生服务费用；停止等待、超时或失败不代表上游取消或退款。',
+  ].filter(Boolean).join('\n');
+}
+
+function approvalReasonEn(request, resolvedRefs = []) {
+  const specKey = request.specification;
+  const specLower = specKey?.toLowerCase();
+  const resLower = request.resolution?.toLowerCase();
+  const qualLower = request.quality?.toLowerCase();
+  const secTag = request.seconds !== undefined ? `${request.seconds}s` : undefined;
+  const specRedundant = Boolean(
+    specLower && (
+      specLower === resLower
+      || specLower === qualLower
+      || (resLower && secTag && specLower === `${resLower}-${secTag}`)
+    ),
+  );
+  const specParts = [
+    specKey && !specRedundant ? `Spec ${specKey}` : null,
+    request.aspect ? `Aspect ${request.aspect}` : null,
+    request.category === 'image' ? `${request.body.n ?? 1} image${(request.body.n ?? 1) === 1 ? '' : 's'}` : null,
+    request.category === 'image' && request.quality ? `Quality ${request.quality}` : null,
+    request.seconds ? `${request.seconds}s` : null,
+    request.category === 'video' && request.resolution ? request.resolution : null,
+  ].filter(Boolean);
+  const promptPreview = request.body?.prompt
+    ? (request.body.prompt.length > 160 ? request.body.prompt.slice(0, 160) + '…' : request.body.prompt)
+    : undefined;
+  return [
+    `Model: ${request.modelLabel ?? request.model}${request.modelLabel && request.modelLabel !== request.model ? ` (${request.model})` : ''}${specParts.length ? ` · ${specParts.join(' · ')}` : ''}`,
+    priceLineEn(request),
+    promptPreview ? `Prompt: ${promptPreview}` : '',
+    resolvedRefs.length
+      ? `References (${resolvedRefs.length}): ${resolvedRefs.map(r => r.labelEn ?? r.label).join(', ')}`
+      : '',
+    'This submits a paid request to DeepClub; stopping, timeout, or failure does not imply upstream cancellation or refund.',
   ].filter(Boolean).join('\n');
 }
 
@@ -170,7 +218,7 @@ function approvalReason(request, resolvedRefs = []) {
  * approval card (works even when approval.policy === 'never' / danger-full-access),
  * falling back to ctx.approval.request when userQuestions is unavailable.
  */
-async function requestMediaApproval(ctx, { agent, toolName, callId, reason, signal }) {
+async function requestMediaApproval(ctx, { agent, toolName, callId, reason, reasonEn, signal }) {
   check(signal);
   const questions = typeof ctx.get === 'function' ? ctx.get('userQuestions') : ctx.userQuestions;
   if (questions && typeof questions.ask === 'function') {
@@ -193,7 +241,7 @@ async function requestMediaApproval(ctx, { agent, toolName, callId, reason, sign
             reject,
             display: {
               question: prompt,
-              detail: { zh: reason, en: reason },
+              detail: { zh: reason, en: reasonEn ?? reason },
               approve: { zh: approve, en: 'Allow once' },
             },
           },
@@ -303,6 +351,7 @@ export function installDeepclubTools(ctx, config, options = {}) {
         toolName,
         callId: exec.callId,
         reason: approvalReason(request, references),
+        reasonEn: approvalReasonEn(request, references),
         signal: exec.signal,
       });
     } catch (error) {

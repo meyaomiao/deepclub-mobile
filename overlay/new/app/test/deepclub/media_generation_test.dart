@@ -1,18 +1,27 @@
+import 'dart:async';
+
 import 'package:dsh_app/deepclub/account_state.dart';
 import 'package:dsh_app/deepclub/agent_config.dart';
 import 'package:dsh_app/deepclub/media_catalog.dart';
 import 'package:dsh_app/l10n/l10n.dart';
 import 'package:dsh_app/media/media_format.dart';
+import 'package:dsh_app/notify/live_activity.dart';
+import 'package:dsh_app/pets/pet_mood.dart';
+import 'package:dsh_app/pets/pet_signals.dart';
+import 'package:dsh_app/pets/pet_state.dart';
 import 'package:dsh_app/state/chat_state.dart';
 import 'package:dsh_app/state/hosts_state.dart';
 import 'package:dsh_app/state/media_generation.dart';
+import 'package:dsh_app/state/session_attention_state.dart';
 import 'package:dsh_app/ui/chat/chat_screen.dart';
 import 'package:dsh_app/ui/chat/media/generate_mode.dart';
 import 'package:dsh_app/ui/chat/media/generate_sheet.dart';
 import 'package:dsh_app/ui/chat/media/media_card.dart';
 import 'package:dsh_app/ui/chat/media/media_viewer.dart';
 import 'package:dsh_app/ui/chat/tool_view.dart';
+import 'package:dsh_app/ui/chat/widgets/question_card.dart';
 import 'package:dsh_app/ui/common/tool_glyph.dart';
+import 'package:dsh_app/ui/shell/drawer/session_tile.dart';
 import 'package:dsh_app/ui/theme/app_icons.dart';
 import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
@@ -733,6 +742,95 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    test('GenerateParams.fromMeta preserves 4K/2160p video resolution on regenerate and displays 4K consistently', () {
+      final rawCatalog = <String, Object?>{
+        'tools': {
+          'video': {'enabled': true, 'model_ids': ['Seedance-2.0-count']},
+        },
+        'models': [
+          {
+            'id': 'Seedance-2.0-count',
+            'name': 'Seedance-2.0-count',
+            'category': 'video',
+            'endpoints': ['/v1/videos'],
+            'specifications': [
+              {
+                'key': '720p-5s',
+                'media': {
+                  'resolution': '720p',
+                  'duration_seconds': 5,
+                  'ratios': [
+                    {'ratio': '16:9', 'size': '1280x720'},
+                  ],
+                },
+              },
+              {
+                'key': '4k-5s',
+                'media': {
+                  'resolution': '4k',
+                  'duration_seconds': 5,
+                  'ratios': [
+                    {'ratio': '16:9', 'size': '3840x2160'},
+                  ],
+                },
+              },
+            ],
+          },
+        ],
+      };
+      final deepClub = DeepClubMediaCatalog.fromRawCatalog(rawCatalog);
+      final catalog = deepClub.toMediaCatalog();
+      final meta4k = MediaMeta.fromJson({
+        'v': 1,
+        'rid': 'm_4k',
+        'kind': 'video',
+        'status': 'done',
+        'prompt': 'Sunset drone shot',
+        'request': {
+          'provider': 'deepclub',
+          'model': 'Seedance-2.0-count',
+          'label': 'Seedance-2.0-count',
+          'aspect': '16:9',
+          'seconds': 5,
+          'resolution': '4k',
+        },
+        'items': [
+          {'path': '/w/deepclub-9f8e7d6c-5b4a-4321-8fe1-0123456789ab.mp4', 'mime': 'video/mp4', 'duration': 5.0},
+        ],
+      })!;
+
+      final restored = GenerateParams.fromMeta(meta4k, catalog).fitToDeepClub(deepClub);
+      expect(restored.resolution, '2160p');
+      expect(restored.seconds, 5);
+      expect(restored.tryMessage('Sunset drone shot').text, contains('2160p'));
+      expect(generateSummary(restored), '视频 · 5 秒 · 4K');
+      expect(mediaMetaTail(meta4k), contains('4K'));
+    });
+
+    test('localizedQuestionText resolves intent display prompt by active locale without Chinese leaks in EN', () {
+      const intent = <String, Object?>{
+        'kind': 'approval',
+        'display': {
+          'question': {
+            'zh': '确认提交本次图片编辑（可能产生服务费用）？',
+            'en': 'Allow this image edit request (may incur charges)?',
+          },
+        },
+      };
+      expect(
+        localizedQuestionText(intent, '确认提交本次图片编辑（可能产生服务费用）？', locale: AppLocale.en),
+        'Allow this image edit request (may incur charges)?',
+      );
+      expect(
+        localizedQuestionText(intent, '确认提交本次图片编辑（可能产生服务费用）？', locale: AppLocale.ja),
+        'Allow this image edit request (may incur charges)?',
+      );
+      expect(
+        localizedQuestionText(intent, '确认提交本次图片编辑（可能产生服务费用）？', locale: AppLocale.zhCN),
+        '确认提交本次图片编辑（可能产生服务费用）？',
+      );
+    });
+
     testWidgets('Paired remote host never leaks DeepClub account CTA on model picker or MediaCard', (tester) async {
       usePhoneView(tester);
       const remoteService = MediaService(id: 'ark', label: 'Ark Remote', provider: 'ark');
@@ -793,6 +891,224 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Seedream Remote'), findsOneWidget);
       expect(find.text(appL10n.deepClubAccount), findsNothing);
+    });
+
+    testWidgets('Paid approval card aligns icon, header, strip, and clean composer with native ApprovalCard', (
+      tester,
+    ) async {
+      usePhoneView(tester);
+      final dc = DeepClubMediaCatalog.fromRawCatalog(realisticDeepClubMediaConfig());
+      final request = UserQuestionRequest(
+        eventId: 'ev-paid-align',
+        sessionId: 's1',
+        waitCallId: 'call-paid-align',
+        questions: const [
+          UserQuestion(
+            id: 'deepclub-media-approval',
+            header: '费用确认',
+            question: '确认提交本次图片生成（可能产生服务费用）？',
+            detail:
+                '模型：GPT Image 2 (gpt-image-2) · 比例 3:2 · 1 张\n'
+                '参考费用：约 ¥0.16（实际收费以深云账单为准）。\n'
+                '内容描述：海边灯塔日落橘猫\n'
+                '本次操作会向深云提交付费请求；停止等待、超时或失败不代表上游取消或退款。',
+            options: [QuestionOption('允许本次生成', null), QuestionOption('拒绝', null)],
+            intent: {
+              'kind': 'approval',
+              'approve': '允许本次生成',
+              'reject': '拒绝',
+              'display': {
+                'question': {'zh': '确认提交本次图片生成（可能产生服务费用）？', 'en': 'Allow this image generation request?'},
+                'detail': {
+                  'zh':
+                      '模型：GPT Image 2 (gpt-image-2) · 比例 3:2 · 1 张\n'
+                      '参考费用：约 ¥0.16（实际收费以深云账单为准）。\n'
+                      '内容描述：海边灯塔日落橘猫\n'
+                      '本次操作会向深云提交付费请求；停止等待、超时或失败不代表上游取消或退款。',
+                  'en':
+                      'Model: GPT Image 2 (gpt-image-2) · Aspect 3:2 · 1 image\n'
+                      'Estimated cost: About ¥0.16 (final billing follows DeepClub ledger).\n'
+                      'Prompt: Orange cat by lighthouse at sunset\n'
+                      'This submits a paid request to DeepClub; stopping, timeout, or failure does not imply upstream cancellation or refund.',
+                },
+                'approve': {'zh': '允许本次生成', 'en': 'Allow once'},
+              },
+            },
+          ),
+        ],
+        raw: const {},
+      );
+      final harness = ChatHarness(
+        session: 's1',
+        states: {
+          's1': ChatState(title: '生图确认', loading: false, running: true, questions: [request]),
+        },
+      );
+      await tester.pumpWidget(
+        testApp(
+          const ChatScreen(),
+          overrides: [
+            ...harness.overrides,
+            deepClubMediaCatalogProvider.overrideWithValue(dc),
+            mediaCatalogProvider.overrideWithValue(dc.toMediaCatalog()),
+            mediaPluginProvider.overrideWithValue(MediaPluginState.ready),
+          ],
+        ),
+      );
+      await pumpFrames(tester);
+
+      // Uses native ApprovalCard shield icon (not warning triangle).
+      expect(find.descendant(of: find.byType(QuestionCard), matching: find.byIcon(AppIcons.approval)), findsOneWidget);
+      expect(find.byIcon(AppIcons.permissionRisky), findsNothing);
+      // Waiting status aligns to approval wording ("等你确认"), never question wording or "发送新消息".
+      expect(find.text(appL10n.commonWaitingApproval), findsAtLeastNWidgets(2));
+      expect(find.text(appL10n.commonWaitingAnswer), findsNothing);
+      expect(find.text(appL10n.chatMessageMode), findsNothing);
+      // All key lines and 1-tap buttons render cleanly without exceptions.
+      expect(find.textContaining('不代表上游取消或退款'), findsOneWidget);
+      expect(find.text('允许本次生成'), findsOneWidget);
+      expect(find.text('拒绝'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('GenerateSheet scrollable choice tracks align flush with SegmentedPill rails', (tester) async {
+      usePhoneView(tester);
+      final base = Map<String, Object?>.from(realisticDeepClubMediaConfig());
+      final models = List<Object?>.from(base['models']! as List);
+      final first = Map<String, Object?>.from(models[0]! as Map);
+      first['specifications'] = [
+        for (final s in first['specifications']! as List)
+          {
+            ...Map<String, Object?>.from(s as Map),
+            'media': {
+              ...Map<String, Object?>.from((s)['media']! as Map),
+              'ratios': [
+                for (final r in ['1:1', '3:4', '4:3', '16:9', '9:16', '3:2', '2:3', '4:5', '5:4', '21:9'])
+                  {'ratio': r, 'size': '1536x1536'},
+              ],
+            },
+          },
+      ];
+      models[0] = first;
+      base['models'] = models;
+      final dc = DeepClubMediaCatalog.fromRawCatalog(base);
+      final catalog = dc.toMediaCatalog();
+      final params = const GenerateParams(kind: GenerateKind.image, aspect: '3:2', count: 2, quality: '2K')
+          .startOn(catalog)
+          .fitToDeepClub(dc);
+
+      final sheetController = GenerateSheetController(params, (_) {});
+      addTearDown(sheetController.dispose);
+      await tester.pumpWidget(
+        testApp(
+          Scaffold(body: GenerateSheet(controller: sheetController)),
+          overrides: [
+            deepClubMediaCatalogProvider.overrideWithValue(dc),
+            mediaCatalogProvider.overrideWithValue(catalog),
+          ],
+        ),
+      );
+      await pumpFrames(tester);
+
+      final kindRect = tester.getRect(find.ancestor(of: find.text('图像'), matching: find.byType(Container)).first);
+      final ratioTrack = find
+          .ancestor(
+            of: find.text('3:2'),
+            matching: find.byWidgetPredicate(
+              (w) =>
+                  w is Container &&
+                  w.decoration is ShapeDecoration &&
+                  (w.decoration! as ShapeDecoration).shape is StadiumBorder &&
+                  w.clipBehavior == Clip.antiAlias,
+            ),
+          )
+          .first;
+      final ratioRect = tester.getRect(ratioTrack);
+      // Scrollable choice bar track matches SegmentedPill's exact horizontal rail (within 0.5dp).
+      expect((ratioRect.left - kindRect.left).abs(), lessThanOrEqualTo(0.5));
+      expect((ratioRect.right - kindRect.right).abs(), lessThanOrEqualTo(0.5));
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('sessions drawer badge shows 待确认 (PendingKind.approval) for paid media confirmation', (tester) async {
+      usePhoneView(tester);
+      final events = StreamController<HostEvent>.broadcast();
+      addTearDown(events.close);
+      final paidEvent = UserQuestionRequestedEvent(
+        UserQuestionRequest.fromWaterfall('e-paid-drawer', 's1', {
+          'questions': [
+            {
+              'id': 'confirm',
+              'question': '确认提交本次图片生成？',
+              'options': const [
+                {'label': '允许本次生成'},
+                {'label': '拒绝'},
+              ],
+              'intent': {'kind': 'approval'},
+            },
+          ],
+        }),
+      );
+      final pending = <HostEvent>[paidEvent];
+      await tester.pumpWidget(
+        testApp(
+          Consumer(
+            builder: (context, ref, _) {
+              final map = ref.watch(pendingInteractionsProvider);
+              return Scaffold(
+                body: SessionTile(
+                  title: '对话生图确认',
+                  running: true,
+                  current: true,
+                  pending: map['s1'],
+                  onTap: () {},
+                  onLongPress: null,
+                ),
+              );
+            },
+          ),
+          overrides: [
+            pendingSourceProvider.overrideWithValue((events: events.stream, pending: () => pending)),
+            pendingSettleProvider.overrideWithValue(Duration.zero),
+          ],
+        ),
+      );
+      await pumpFrames(tester);
+
+      expect(find.text(appL10n.stateCordisPending), findsOneWidget);
+      expect(find.text(appL10n.stateQuestionPending), findsNothing);
+      expect(tester.takeException(), isNull);
+
+      // Focused chat + Live Activity also stays on approval chip ("待确认") without enabling inline approval RPC.
+      final focus = petFocusOf(
+        HostRef.local,
+        's1',
+        ChatState(title: '对话生图确认', loading: false, running: true, questions: [paidEvent.request]),
+        null,
+      );
+      expect(focus.waitingQuestion, isFalse);
+      expect(focus.waitingApprovable, isFalse);
+      final live = liveActivityOf(
+        pet: const PetState(
+          state: PetStateName.notification,
+          target: PetTarget(HostRef.local, 's1'),
+          foreground: false,
+          packId: 'deepy',
+        ),
+        runs: const [],
+        pending: [
+          PetPending(
+            host: HostRef.local,
+            sessionId: 's1',
+            key: paidEvent.request.eventId,
+            question: focus.waitingQuestion,
+            approvable: focus.waitingApprovable,
+          ),
+        ],
+        titles: {const PetTarget(HostRef.local, 's1'): '对话生图确认'},
+      )!;
+      expect(live.chip, appL10n.liveChipApproval);
+      expect(live.requestId, isNull);
     });
   });
 }
