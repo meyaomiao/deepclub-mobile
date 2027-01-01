@@ -14,7 +14,26 @@ import { ArraySessionData, SessionDataService } from '@deepseek-ai/dsh-session-d
 import { Session } from '@deepseek-ai/dsh-session-store';
 import { Config, inject, name, installDeepclubTools } from '../src/index.js';
 import { selectRequest, baseURL } from '../src/config.js';
-import { safeURL } from '../src/client.js';
+import { safeURL, isPublic, filterPublicAddresses } from '../src/client.js';
+
+function assertLosslessJson(value, path = '$') {
+  if (value === null || typeof value === 'string' || typeof value === 'boolean') return;
+  if (typeof value === 'number') {
+    assert.ok(Number.isFinite(value), `${path} must be a finite number`);
+    return;
+  }
+  if (Array.isArray(value)) {
+    value.forEach((item, index) => assertLosslessJson(item, `${path}[${index}]`));
+    return;
+  }
+  assert.equal(typeof value, 'object', `${path} must be lossless JSON (got ${typeof value})`);
+  const proto = Object.getPrototypeOf(value);
+  assert.ok(proto === Object.prototype || proto === null, `${path} must be a plain object`);
+  for (const key of Object.keys(value)) {
+    assert.notEqual(value[key], undefined, `${path}.${key} must not be undefined (DSH snapshotJsonValue rejects undefined own properties)`);
+    assertLosslessJson(value[key], `${path}.${key}`);
+  }
+}
 
 const KEY = 'synthetic-key-only-not-a-secret';
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=', 'base64');
@@ -617,6 +636,7 @@ test('Option A userQuestions approval succeeds even when approval.policy rejects
   await h.invoke('deepclub_generate_image', { prompt: 'ocean sunset' });
   assert.equal(asked.length, 1);
   assert.equal(asked[0].questions[0].intent.kind, 'approval');
+  assert.deepEqual(Object.keys(asked[0].questions[0].intent.display).sort(), ['approve', 'detail', 'question']);
   assert.equal(h.approvals.length, 0);
   assert.equal(h.requests.length, 1);
 
@@ -842,4 +862,130 @@ test('media-inspect parses PNG/GIF/WebP/JPEG dimensions and MP4 video track meta
   ]);
   assert.deepEqual(inspectMp4Metadata(mp4), { width: 1280, height: 720, duration: 5, codec: 'h264' });
   assert.deepEqual(inspectMp4Metadata(MP4), {});
+});
+
+test('isPublic and filterPublicAddresses allow public IPv4 and TUN Fake-IP hostnames while blocking SSRF targets', () => {
+  // Public IPv4 and IPv4-mapped public IPv6 must NOT be blocked by ::ffff:0:0/96.
+  for (const ip of ['154.37.152.125', '8.8.8.8', '1.1.1.1', '::ffff:154.37.152.125', '2606:4700:4700::1111']) {
+    assert.equal(isPublic(ip), true, `expected public IP ${ip} to be allowed`);
+  }
+  // Private, loopback, link-local, metadata, CGNAT, multicast, ULA, and IPv4-mapped private IPs stay blocked.
+  for (const ip of [
+    '0.0.0.0', '10.0.0.1', '100.64.0.1', '127.0.0.1', '169.254.169.254', '172.16.0.1',
+    '192.0.0.1', '192.168.1.1', '224.0.0.1', '240.0.0.1', '198.18.0.1',
+    '::', '::1', '::127.0.0.1', '::ffff:127.0.0.1', '::ffff:10.0.0.1', '::ffff:169.254.169.254',
+    'fc00::1', 'fd12:3456::1', 'fe80::1', 'ff02::1',
+  ]) {
+    assert.equal(isPublic(ip), false, `expected private/reserved IP ${ip} to be blocked`);
+  }
+  // Raw Fake-IP URLs remain blocked by safeURL, while HTTPS hostname DNS answers in 198.18.0.0/15 pass.
+  assert.throws(() => safeURL('https://198.18.0.1/v1/images/generations'), isCode('unsafe_url'));
+  assert.equal(filterPublicAddresses('198.18.0.1', [{ address: '198.18.0.1', family: 4 }]), null);
+  assert.deepEqual(
+    filterPublicAddresses('deepclub.net', [{ address: '154.37.152.125', family: 4 }]),
+    [{ address: '154.37.152.125', family: 4 }],
+  );
+  assert.deepEqual(
+    filterPublicAddresses('deepclub.net', [{ address: '198.18.0.15', family: 4 }]),
+    [{ address: '198.18.0.15', family: 4 }],
+  );
+  // Dual-stack TUN Fake-IP drops synthetic ULA IPv6 and keeps only the 198.18.x.x TUN route.
+  assert.deepEqual(
+    filterPublicAddresses('deepclub.net', [
+      { address: '198.18.0.15', family: 4 },
+      { address: 'fdfe:dcba:9876::15', family: 6 },
+    ]),
+    [{ address: '198.18.0.15', family: 4 }],
+  );
+  // Mixed DNS rebinding answers containing loopback, metadata, RFC1918, or standalone ULA stay blocked.
+  for (const bad of [
+    [{ address: '154.37.152.125', family: 4 }, { address: '127.0.0.1', family: 4 }],
+    [{ address: '198.18.0.15', family: 4 }, { address: '127.0.0.1', family: 4 }],
+    [{ address: '154.37.152.125', family: 4 }, { address: 'fc00::1', family: 6 }],
+    [{ address: '::ffff:169.254.169.254', family: 6 }],
+    [],
+  ]) {
+    assert.equal(filterPublicAddresses('deepclub.net', bad), null);
+  }
+});
+
+test('all tool outputs are strict lossless JSON even when live models omit optional fields', async t => {
+  const h = await harness(t);
+  const liveShaped = catalog();
+  liveShaped.models = [
+    {
+      id: 'gpt-image-2.6',
+      name: 'gpt-image-2.6',
+      category: 'image',
+      endpoints: ['/v1/images/generations', '/v1/images/edits'],
+      price: { currency: 'CNY', unit: 'usd_per_call', quantity: 'image', min: { per_call: 0.16 }, max: { per_call: 0.25 } },
+      media: { resolution: '1K', max_images: 1, ratios: [{ ratio: '1:1', size: '1024x1024' }] },
+      // Notice top-level `parameters` is omitted (matching Go omitempty on production /api/client/agent-config).
+      specifications: [
+        { key: '1K', media: { resolution: '1K', max_images: 1, ratios: [{ ratio: '1:1', size: '1024x1024' }] } },
+        { key: '2K', media: { resolution: '2K', max_images: 1, ratios: [{ ratio: '1:1', size: '2048x2048' }] } },
+      ],
+    },
+    {
+      id: 'seedream-5.0-pro',
+      category: 'image',
+      endpoints: ['/v1/images/generations'],
+      // Notice name, parameters, and specifications are all omitted.
+      media: { resolution: '2K', max_images: 1, ratios: [{ ratio: '1:1', size: '2048x2048' }] },
+      price: { currency: 'CNY', unit: 'usd_per_call', quantity: 'image', min: { per_call: 0.2 }, max: { per_call: 0.2 } },
+    },
+  ];
+  liveShaped.tools = {
+    image_generation: { enabled: true, model_ids: ['gpt-image-2.6', 'seedream-5.0-pro'] },
+    image_editing: { enabled: true, model_ids: ['gpt-image-2.6'] },
+    video: { enabled: false },
+    embedding: { enabled: false },
+  };
+  await h.setCatalog(liveShaped);
+
+  const listed = await h.invoke('deepclub_list_media_models', {});
+  assertLosslessJson(listed);
+  assert.equal(Object.hasOwn(listed.tools.deepclub_generate_image[0], 'parameters'), false);
+  assert.equal(Object.hasOwn(listed.tools.deepclub_generate_image[1], 'specifications'), false);
+
+  const images = await h.invoke('deepclub_list_media_images', {});
+  assertLosslessJson(images);
+
+  // Generic chat default quality ('standard'/'auto'/'default') on a resolution-only model resolves to default spec without emitting upstream quality.
+  const stdRes = await h.invoke('deepclub_generate_image', { model: 'gpt-image-2.6', prompt: 'sunrise over river', quality: 'standard' });
+  assertLosslessJson(stdRes);
+  const stdBody = JSON.parse(h.requests[0].body);
+  assert.equal(stdBody.resolution, '1K');
+  assert.equal(Object.hasOwn(stdBody, 'quality'), false);
+  assert.equal(stdRes.meta.request.quality, '1K');
+
+  // Upgraded/unknown quality ('high', '8K') still fails closed; explicit HEADER-V1 invalid quality also fails closed.
+  await assert.rejects(h.invoke('deepclub_generate_image', { model: 'gpt-image-2.6', prompt: 'cat', quality: 'high' }), isCode('request'));
+  await assert.rejects(h.invoke('deepclub_generate_image', { model: 'gpt-image-2.6', prompt: 'cat', quality: '8K' }), isCode('request'));
+  h.user('〔生成图像 · 质量=standard · gpt-image-2.6〈deepclub/gpt-image-2.6〉〕\n画一只猫');
+  await assert.rejects(h.invoke('deepclub_generate_image', { prompt: '画一只猫' }), isCode('request'));
+});
+
+test('image client accepts line-wrapped b64_json, empty-b64 url fallback, and inline data URI responses', async t => {
+  const h = await harness(t);
+  const b64 = PNG.toString('base64');
+  const wrapped = b64.slice(0, 32) + '\r\n' + b64.slice(32) + '\n';
+  let mode = 'wrapped';
+  h.onRequest((row, _req, res) => {
+    if (row.path === '/v1/images/generations') {
+      if (mode === 'wrapped') res.end(JSON.stringify({ data: [{ b64_json: wrapped }] }));
+      else if (mode === 'empty-b64') res.end(JSON.stringify({ data: [{ b64_json: '', url: h.base + '/fallback.png' }] }));
+      else if (mode === 'data-uri') res.end(JSON.stringify({ data: [{ url: `data:image/png;base64,${wrapped}` }] }));
+      return true;
+    }
+    if (row.path === '/fallback.png') { res.end(PNG); return true; }
+    return false;
+  });
+
+  for (const next of ['wrapped', 'empty-b64', 'data-uri']) {
+    mode = next;
+    const out = await h.invoke('deepclub_generate_image', imageArgs());
+    assertLosslessJson(out);
+    assert.deepEqual(await readFile(out.files[0].path), PNG);
+  }
 });

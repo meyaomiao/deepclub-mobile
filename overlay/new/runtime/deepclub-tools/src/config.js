@@ -202,6 +202,7 @@ function chooseSpec(model, def, { specification, resolution, quality, seconds, s
 
 const commonArgs = ['model', 'specification', 'user_intent'];
 const mediaArgs = ['prompt', 'size', 'quality', 'resolution', 'ratio', 'seconds', 'n'];
+const GENERIC_DEFAULT_QUALITIES = new Set(['auto', 'default', 'standard']);
 
 /** Fixed parameters come from the selected published specification, never a model-name heuristic. */
 export function selectRequest(catalog, toolName, args, loopbackBaseURL, context = {}) {
@@ -331,11 +332,24 @@ export function selectRequest(catalog, toolName, args, loopbackBaseURL, context 
 
     if (argQuality !== undefined) {
       const matchedSpecRes = resolvedResolution && resolvedResolution.toLowerCase() === argQuality.toLowerCase();
+      const modelPinsQuality = Boolean(
+        optText(model.parameters?.quality)
+        || (Array.isArray(model.specifications) && model.specifications.some(s => optText(s.parameters?.quality))),
+      );
       if (matchedSpecRes) {
         resolvedQuality = resolvedResolution;
       } else if (body.quality !== undefined) {
         if (String(body.quality).toLowerCase() !== argQuality.toLowerCase()) fail('request');
         resolvedQuality = String(body.quality);
+      } else if (
+        def.category === 'image'
+        && header?.quality === undefined
+        && !modelPinsQuality
+        && GENERIC_DEFAULT_QUALITIES.has(argQuality.toLowerCase())
+      ) {
+        // Common chat models occasionally supply generic "standard"/"auto"/"default" quality
+        // on resolution-only image models. Keep the default spec and omit upstream quality.
+        if (resolvedResolution) resolvedQuality = resolvedResolution;
       } else {
         fail('request');
       }

@@ -195,7 +195,6 @@ async function requestMediaApproval(ctx, { agent, toolName, callId, reason, sign
               question: prompt,
               detail: { zh: reason, en: reason },
               approve: { zh: approve, en: 'Allow once' },
-              reject: { zh: reject, en: 'Deny' },
             },
           },
         }],
@@ -329,7 +328,7 @@ export function installDeepclubTools(ctx, config, options = {}) {
       } : {
         prompt: { type: 'string', required: true, description: '生成或编辑描述（不要包含〔生成...〕参数头）。' },
         size: { type: 'string', description: '可选，规格允许的像素尺寸。' },
-        quality: { type: 'string', description: '可选，画质或清晰度（如 1K/2K/4K）。' },
+        quality: { type: 'string', description: '可选，仅在模型规格支持时传清晰度或画质（如 1K/2K/4K）；未指定时请省略。' },
         resolution: { type: 'string', description: '可选，分辨率（如 1K/2K/4K 或 720p/1080p）。' },
         ratio: { type: 'string', description: '可选，画面比例（如 1:1、3:4、16:9）。' },
         n: { type: 'integer', description: '可选，图片张数（默认 1，视频只能 1）。' },
@@ -475,7 +474,14 @@ export function installDeepclubTools(ctx, config, options = {}) {
           for (const toolName of requestedTools) {
             const models = modelsFor(current, toolName)
               .filter(m => !modelFilter || m.id === modelFilter)
-              .map(m => ({ model: m.id, name: m.name, price: m.price, parameters: m.parameters, media: m.media, specifications: m.specifications }));
+              .map(m => ({
+                model: m.id,
+                ...(m.name !== undefined ? { name: m.name } : {}),
+                ...(m.price !== undefined ? { price: m.price } : {}),
+                ...(m.parameters !== undefined ? { parameters: m.parameters } : {}),
+                ...(m.media !== undefined ? { media: m.media } : {}),
+                ...(m.specifications !== undefined ? { specifications: m.specifications } : {}),
+              }));
             if (models.length) listed[toolName] = models;
           }
           const text = Object.keys(listed).length ? JSON.stringify(listed) : '当前没有匹配的已授权深云媒体模型。';

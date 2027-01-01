@@ -131,7 +131,10 @@ export async function createWorkspace(ctx, exec, validate) {
     const intent = await ctx.waterfall('fs/write-intent', target, exec, () => undefined);
     if (intent && intent.kind !== 'createIfAbsent') fail('permission');
     await guard();
-    const outcome = await ctx.fs.writeText(target, '', { kind: 'createIfAbsent' }, signal, policy);
+    const writeText = (t, content, expected) => (ctx.fs.constructor?.name === 'LocalFileSystem'
+      ? ctx.fs.writeText(t, content, expected, signal)
+      : ctx.fs.writeText(t, content, expected, signal, policy));
+    const outcome = await writeText(target, '', { kind: 'createIfAbsent' });
     const identity = await lstat(path);
     try {
       if (!identity.isFile() || identity.isSymbolicLink() || identity.size !== 0
@@ -241,7 +244,11 @@ export async function createWorkspace(ctx, exec, validate) {
       if (intent && intent.kind !== 'createIfAbsent') fail('permission');
       check(signal); await guard();
       const content = JSON.stringify(value);
-      await ctx.fs.writeText(target, content, { kind: 'createIfAbsent' }, signal, policy);
+      if (ctx.fs.constructor?.name === 'LocalFileSystem') {
+        await ctx.fs.writeText(target, content, { kind: 'createIfAbsent' }, signal);
+      } else {
+        await ctx.fs.writeText(target, content, { kind: 'createIfAbsent' }, signal, policy);
+      }
       return { path, mime: 'application/json', bytes: Buffer.byteLength(content) };
     },
   };
