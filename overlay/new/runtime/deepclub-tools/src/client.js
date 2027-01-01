@@ -145,7 +145,7 @@ export function createClient(request, context) {
   function payload(references) {
     if (request.endpoint === '/v1/images/edits' || request.endpoint === '/v1/videos') {
       const form = new FormData();
-      for (const [key, value] of Object.entries(request.body)) form.set(key, String(value));
+      for (const [key, value] of Object.entries(request.body)) if (value !== undefined) form.set(key, String(value));
       references.forEach((ref, i) => form.append(request.endpoint === '/v1/videos' ? 'input_reference'
         : references.length === 1 ? 'image' : 'image[]', new Blob([ref.bytes], { type: ref.mime }), `input-${i + 1}.${ref.mime === 'image/jpeg' ? 'jpg' : ref.mime.slice(6)}`));
       return form;

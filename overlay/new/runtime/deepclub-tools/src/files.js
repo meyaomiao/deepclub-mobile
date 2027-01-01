@@ -174,7 +174,8 @@ export async function createWorkspace(ctx, exec, validate) {
           let mime;
           try { mime = imageMime(bytes); } catch { fail('reference'); }
           const label = typeof ref.name === 'string' && ref.name.trim() ? ref.name.trim() : `相册图片 (${path.slice(0, 15)}…)`;
-          images.push({ kind: 'attachment', bytes, mime, path, label });
+          const labelEn = typeof ref.name === 'string' && ref.name.trim() ? ref.name.trim() : `Gallery image (${path.slice(0, 15)}…)`;
+          images.push({ kind: 'attachment', bytes, mime, path, label, labelEn });
           continue;
         }
         // Workspace path: must be either a DeepClub-generated image in THIS session
@@ -198,6 +199,7 @@ export async function createWorkspace(ctx, exec, validate) {
           mime,
           path,
           label: isGenerated ? `本会话生成图 ${basename(path)}` : path,
+          labelEn: isGenerated ? `Session image ${basename(path)}` : path,
           target,
           version: before.version,
         });

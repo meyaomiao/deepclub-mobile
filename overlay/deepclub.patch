@@ -29426,6 +29426,43 @@ index c5c032d6..921e8906 100644
    }
  
    @override
+diff --git a/app/lib/l10n/l10n.dart b/app/lib/l10n/l10n.dart
+index 2c6e096d..a0208ae6 100644
+--- a/app/lib/l10n/l10n.dart
++++ b/app/lib/l10n/l10n.dart
+@@ -120,3 +120,32 @@ extension L10nFormat on L10n {
+   /// 「3月5日」/「Mar 5」.
+   String monthDay(DateTime d) => commonMonthDay('${d.month}', d.day);
+ }
++
++/// Picks localized copy from a server-supplied `intent['display']` field map
++/// (`{zh, en, ...}`) according to [locale] (defaults to [AppLocale.current]).
++String? localizedIntentText(Object? field, {Locale? locale, String? fallback}) {
++  if (field is String && field.trim().isNotEmpty) return field.trim();
++  if (field is Map) {
++    final code = (locale ?? AppLocale.current).languageCode.toLowerCase();
++    final direct = field[code];
++    if (direct is String && direct.trim().isNotEmpty) return direct.trim();
++    final preferred = code == 'zh' ? field['zh'] : field['en'];
++    if (preferred is String && preferred.trim().isNotEmpty) return preferred.trim();
++    final secondary = code == 'zh' ? field['en'] : field['zh'];
++    if (secondary is String && secondary.trim().isNotEmpty) return secondary.trim();
++  }
++  return fallback;
++}
++
++/// Whether a question's intent marks it as an explicit approval gate
++/// (e.g. paid media generation confirmation) rather than a free-form question.
++bool isApprovalIntent(Map<String, Object?>? intent) => intent?['kind'] == 'approval';
++
++/// Resolves a user question prompt using `intent['display']['question']` when
++/// present so non-Chinese locales never leak raw Chinese prompts in activity
++/// strips, notifications, or floating bubbles.
++String localizedQuestionText(Map<String, Object?>? intent, String fallback, {Locale? locale}) {
++  final display = intent?['display'];
++  final field = display is Map ? display['question'] : null;
++  return localizedIntentText(field, locale: locale, fallback: fallback) ?? fallback;
++}
 diff --git a/app/lib/l10n/parts/a11y_restore_en.arb b/app/lib/l10n/parts/a11y_restore_en.arb
 index bfb35a0d..0451a537 100644
 --- a/app/lib/l10n/parts/a11y_restore_en.arb
@@ -38122,7 +38159,7 @@ index 16e604aa..b38a642c 100644
 +  WidgetsBinding.instance.addPostFrameCallback((_) => runWarmup());
  }
 diff --git a/app/lib/media/media_format.dart b/app/lib/media/media_format.dart
-index 291f8782..2a15c75c 100644
+index 291f8782..c289afe8 100644
 --- a/app/lib/media/media_format.dart
 +++ b/app/lib/media/media_format.dart
 @@ -6,12 +6,23 @@ import 'package:dsh_client/dsh_client.dart';
@@ -38153,6 +38190,134 @@ index 291f8782..2a15c75c 100644
    return meta.request.ratio ?? (meta.kind == MediaKind.video ? 16 / 9 : 1);
  }
  
+@@ -39,6 +50,16 @@ String formatMoney(double amount, String currency) {
+ String? mediaCostText(MediaCost? cost) =>
+     cost == null ? null : appL10n.mediaCostEstimate(formatMoney(cost.estimate, cost.currency));
+ 
++/// Human-friendly video resolution label (`2160p`/`4k` → `4K`, `1440p`/`2k` → `2K`).
++String? displayVideoResolution(String? raw) {
++  if (raw == null) return null;
++  return switch (raw.trim().toLowerCase()) {
++    '2160p' || '4k' => '4K',
++    '1440p' || '2k' => '2K',
++    _ => raw,
++  };
++}
++
+ /// What follows the model on the metadata line: the aspect (or the video's
+ /// resolution), and the cost when it is known. Before a result, and after a
+ /// failure, what was asked for: 「2 张」, 「5 秒 · 720p」 (§5.3).
+@@ -46,11 +67,12 @@ List<String> mediaMetaTail(MediaMeta meta) {
+   final request = meta.request;
+   final made = meta.items.length;
+   final asked = request.n;
++  final resolution = displayVideoResolution(request.resolution);
+   if (meta.status != MediaStatus.done) {
+     return [
+       if (meta.kind == MediaKind.video) ...[
+         if (request.seconds case final s? when s > 0) appL10n.mediaSeconds(s.round()),
+-        ?request.resolution,
++        ?resolution,
+       ] else if (asked != null && asked > 0)
+         appL10n.mediaCount(asked)
+       else
+@@ -60,7 +82,7 @@ List<String> mediaMetaTail(MediaMeta meta) {
+   return [
+     if (meta.kind == MediaKind.video) ...[
+       if (request.seconds case final s? when s > 0 && meta.items.isEmpty) appL10n.mediaSeconds(s.round()),
+-      ?request.resolution,
++      ?resolution,
+     ] else
+       ?request.aspect,
+     if (meta.status == MediaStatus.done && asked != null && made < asked) appL10n.mediaPartial(made, asked),
+@@ -93,7 +115,7 @@ String mediaParamsLine({required bool video, String? aspect, int? count, int? se
+   video ? appL10n.mediaKindVideo : appL10n.mediaKindImage,
+   if (video) ...[
+     if (seconds != null) appL10n.mediaSeconds(seconds),
+-    ?resolution,
++    ?displayVideoResolution(resolution),
+   ] else ...[
+     ?aspect,
+     if (count != null) appL10n.mediaCount(count),
+diff --git a/app/lib/notify/chat_alerts.dart b/app/lib/notify/chat_alerts.dart
+index c8dc1200..61795a3c 100644
+--- a/app/lib/notify/chat_alerts.dart
++++ b/app/lib/notify/chat_alerts.dart
+@@ -293,8 +293,14 @@ String approvalText(ApprovalRequest request) {
+ }
+ 
+ String questionText(UserQuestionRequest request) {
+-  final first = request.questions.isEmpty ? null : snippet(request.questions.first.question, max: 90);
++  final firstQuestion = request.questions.firstOrNull;
++  final first = firstQuestion == null
++      ? null
++      : snippet(localizedQuestionText(firstQuestion.intent, firstQuestion.question), max: 90);
+   if (first == null) return appL10n.stateAlertQuestion;
++  if (request.questions.length == 1 && isApprovalIntent(firstQuestion?.intent)) {
++    return appL10n.stateAlertApprovalAction(first);
++  }
+   return request.questions.length > 1
+       ? appL10n.stateAlertQuestions(first, request.questions.length)
+       : appL10n.stateAlertQuestionText(first);
+@@ -851,7 +857,8 @@ class HostAlertTracker {
+       List<String>? choices;
+       if (question != null) {
+         _questions[eventId] = question;
+-        final first = question.questions.firstOrNull?.question;
++        final firstQuestion = question.questions.firstOrNull;
++        final first = firstQuestion == null ? null : localizedQuestionText(firstQuestion.intent, firstQuestion.question);
+         petText = snippet(first, max: petApprovalMax);
+         // Choices only under a question that shows whole.
+         if (petText != null && petText == snippet(first, max: 1 << 20)) choices = petChoices(question);
+diff --git a/app/lib/pets/pet_signals.dart b/app/lib/pets/pet_signals.dart
+index c1b83148..c2e19102 100644
+--- a/app/lib/pets/pet_signals.dart
++++ b/app/lib/pets/pet_signals.dart
+@@ -13,6 +13,7 @@ import 'package:flutter/services.dart';
+ import 'package:flutter_riverpod/flutter_riverpod.dart';
+ 
+ import '../feel/feel.dart';
++import '../l10n/l10n.dart';
+ import '../notify/chat_alerts.dart';
+ import '../performance/performance_state.dart';
+ import '../state/bots_state.dart' show dsBotSessionFilterProvider;
+@@ -541,6 +542,9 @@ const _inlineApprovableTools = {'bash', 'pwsh', 'write', 'edit', 'str_replace_ed
+ bool _isPlanReview(UserQuestionRequest request) =>
+     request.questions.any((q) => q.intent?['kind'] == 'plan-review');
+ 
++bool _isApprovalQuestion(UserQuestionRequest request) =>
++    request.questions.length == 1 && isApprovalIntent(request.questions.single.intent);
++
+ /// Pending approvals and questions on one host, with real host `eventId`s and
+ /// subagent-to-root lineage resolution.
+ class _HostPending {
+@@ -611,7 +615,8 @@ class _HostPending {
+           eventId = request.eventId;
+           sessionId = request.sessionId;
+           final plan = _isPlanReview(request);
+-          question = !plan;
++          final approval = _isApprovalQuestion(request);
++          question = !plan && !approval;
+           approvable = false;
+           detail = plan ? null : questionText(request);
+         default:
+@@ -739,6 +744,7 @@ PetFocus petFocusOf(HostRef host, String sessionId, ChatState s, RunActivity? ac
+   final approval = s.openApproval;
+   final question = approval == null ? s.questions.firstOrNull : null;
+   final isPlan = question != null && _isPlanReview(question);
++  final isApproval = question != null && _isApprovalQuestion(question);
+   return PetFocus(
+     host: host,
+     sessionId: sessionId,
+@@ -746,7 +752,7 @@ PetFocus petFocusOf(HostRef host, String sessionId, ChatState s, RunActivity? ac
+     activity: petActivityOf(activity?.kind),
+     compacting: compacting,
+     waitingKey: approval?.eventId ?? question?.eventId,
+-    waitingQuestion: question != null && !isPlan,
++    waitingQuestion: question != null && !isPlan && !isApproval,
+     waitingApprovable: approval != null && approval.callId != null && _inlineApprovableTools.contains(approval.toolName),
+   );
+ }
 diff --git a/app/lib/share_code/conversation_export.dart b/app/lib/share_code/conversation_export.dart
 index a3bcd77e..10c19296 100644
 --- a/app/lib/share_code/conversation_export.dart
@@ -39881,7 +40046,7 @@ index 8254ab1c..013b73b1 100644
  
  /// [namespaces] (null: not read yet) as what can generate, given which
 diff --git a/app/lib/state/media_generation.dart b/app/lib/state/media_generation.dart
-index 2d669a6d..366956ae 100644
+index 2d669a6d..b54838b0 100644
 --- a/app/lib/state/media_generation.dart
 +++ b/app/lib/state/media_generation.dart
 @@ -14,6 +14,7 @@ import 'package:dsh_client/dsh_client.dart';
@@ -39932,7 +40097,20 @@ index 2d669a6d..366956ae 100644
    final settings = ref.watch(engineSettingsProvider);
    final value = settings.value;
    if (value == null) return settings.isLoading ? MediaCatalog.loading : MediaCatalog.missing;
-@@ -215,6 +221,44 @@ class GenerateParams {
+@@ -204,6 +210,7 @@ class GenerateParams {
+       return allowed.reduce((a, b) => (a - value).abs() <= (b - value).abs() ? a : b);
+     }
+ 
++    final normalizedResolution = normalizeVideoResolution(resolution) ?? resolution;
+     return GenerateParams(
+       kind: kind,
+       model: entry.ref,
+@@ -211,10 +218,49 @@ class GenerateParams {
+       count: isVideo ? 1 : count.clamp(1, m.maxN),
+       quality: !isVideo && quality != null && m.qualities.contains(quality) ? quality : null,
+       seconds: isVideo ? nearest(seconds, m.durations) : null,
+-      resolution: isVideo ? pick(resolution, m.resolutions, '720p') : null,
++      resolution: isVideo ? pick(normalizedResolution, m.resolutions, '720p') : null,
      );
    }
  
@@ -39966,7 +40144,8 @@ index 2d669a6d..366956ae 100644
 +      return copyWith(aspect: nextAspect, count: count.clamp(1, m.maxN), quality: nextQuality);
 +    }
 +
-+    final nextRes = pickStr(resolution, m.resolutions, m.defaultResolution ?? '720p');
++    final normalizedResolution = normalizeVideoResolution(resolution) ?? resolution;
++    final nextRes = pickStr(normalizedResolution, m.resolutions, m.defaultResolution ?? '720p');
 +    final allowedDurations = deepClub.durationsFor(m.id, resolution: nextRes);
 +    final nextSec = nearestInt(seconds, allowedDurations, m.defaultDuration);
 +    final allowedRatios = deepClub.ratiosFor(m.id, resolution: nextRes, seconds: nextSec);
@@ -39977,6 +40156,15 @@ index 2d669a6d..366956ae 100644
    /// Where a fresh mode starts on [catalog]: these values, the model dropped
    /// when it isn't one of this host's choices (it was another host's or
    /// conversation's), then fitted.
+@@ -247,7 +293,7 @@ class GenerateParams {
+       count: video ? 1 : (request.n ?? (meta.items.isEmpty ? 1 : meta.items.length)),
+       quality: video ? null : request.quality,
+       seconds: video ? request.seconds?.round() : null,
+-      resolution: video ? request.resolution : null,
++      resolution: video ? (normalizeVideoResolution(request.resolution) ?? request.resolution) : null,
+     ).fitTo(catalog);
+   }
+ 
 diff --git a/app/lib/state/notify_state.dart b/app/lib/state/notify_state.dart
 index 77b2061d..9f74bfce 100644
 --- a/app/lib/state/notify_state.dart
@@ -40127,6 +40315,23 @@ index 4883497d..8cd33a7a 100644
      case HostKind.relay:
        final account = ref.watch(relayAccountProvider);
        if (account.isLoading || account.hasError) return null;
+diff --git a/app/lib/state/session_attention_state.dart b/app/lib/state/session_attention_state.dart
+index 5cfea6cb..2d3cb64b 100644
+--- a/app/lib/state/session_attention_state.dart
++++ b/app/lib/state/session_attention_state.dart
+@@ -114,7 +114,11 @@ class PendingInteractionsController extends Notifier<Map<String, PendingKind>> {
+         UserQuestionRequestedEvent(:final request) => (
+           request.eventId,
+           request.sessionId,
+-          request.questions.any((q) => q.intent?['kind'] == 'plan-review') ? PendingKind.plan : PendingKind.question,
++          request.questions.length == 1 && isApprovalIntent(request.questions.single.intent)
++              ? PendingKind.approval
++              : request.questions.any((q) => q.intent?['kind'] == 'plan-review')
++              ? PendingKind.plan
++              : PendingKind.question,
+         ),
+         _ => null,
+       };
 diff --git a/app/lib/state/terminal_state.dart b/app/lib/state/terminal_state.dart
 index 4f5cbf78..8eeec28e 100644
 --- a/app/lib/state/terminal_state.dart
@@ -40424,7 +40629,7 @@ index 48ef36ea..19d3cad3 100644
  ];
  
 diff --git a/app/lib/ui/chat/agent_chat_screen.dart b/app/lib/ui/chat/agent_chat_screen.dart
-index 98c736b6..210f29cb 100644
+index 98c736b6..d21f16bd 100644
 --- a/app/lib/ui/chat/agent_chat_screen.dart
 +++ b/app/lib/ui/chat/agent_chat_screen.dart
 @@ -409,7 +409,12 @@ class _AgentChatScreenState extends ConsumerState<AgentChatScreen> with WidgetsB
@@ -40441,6 +40646,58 @@ index 98c736b6..210f29cb 100644
        view.approvals.isEmpty ? request : null,
      _ => null,
    };
+@@ -1042,7 +1047,12 @@ class _AgentChatScreenState extends ConsumerState<AgentChatScreen> with WidgetsB
+         : approval != null || question != null
+         ? HeaderStatus(
+             StatusTone.warn,
+-            approval != null ? l10n.commonWaitingApproval : l10n.commonWaitingAnswer,
++            approval != null ||
++                    (question != null &&
++                        question.questions.length == 1 &&
++                        isApprovalIntent(question.questions.single.intent))
++                ? l10n.commonWaitingApproval
++                : l10n.commonWaitingAnswer,
+             spoken: spoken,
+           )
+         : view.running
+@@ -1327,14 +1337,18 @@ class _AgentChatScreenState extends ConsumerState<AgentChatScreen> with WidgetsB
+                     // The tool row and the strip already say an approval waits:
+                     // the hint stays the plain one.
+                     waiting: approval != null || question != null,
+-                    modeLabel: question == null
++                    modeLabel: question == null ||
++                            (question.questions.length == 1 && isApprovalIntent(question.questions.single.intent))
+                         ? null
+                         : answerInComposer
+                         ? l10n.chatAnswerMode
+                         : view.queuesWhileRunning
+                         ? l10n.chatMessageMode
+                         : null,
+-                    waitHint: approval != null
++                    waitHint: approval != null ||
++                            (question != null &&
++                                question.questions.length == 1 &&
++                                isApprovalIntent(question.questions.single.intent))
+                         ? null
+                         : answerInComposer
+                         ? l10n.chatAnswerHint
+@@ -1769,10 +1783,13 @@ RunActivity? _activityOf(AgentChatView view) {
+   if (view.stopping) return make(ActivityKind.stopping, appL10n.commonStopping);
+   if (view.transcript.compacting != null) return make(ActivityKind.compaction, appL10n.activityCompacting);
+   if (view.questions.isNotEmpty) {
+-    final question = view.questions.first.questions.firstOrNull?.question ?? '';
++    final firstReq = view.questions.first;
++    final firstQuestion = firstReq.questions.firstOrNull;
++    final question = firstQuestion == null ? '' : localizedQuestionText(firstQuestion.intent, firstQuestion.question);
++    final isApproval = firstReq.questions.length == 1 && isApprovalIntent(firstQuestion?.intent);
+     return make(
+-      ActivityKind.question,
+-      appL10n.commonWaitingAnswer,
++      isApproval ? ActivityKind.approval : ActivityKind.question,
++      isApproval ? appL10n.commonWaitingApproval : appL10n.commonWaitingAnswer,
+       detail: question.trim().replaceAll(RegExp(r'\s+'), ' '),
+     );
+   }
 diff --git a/app/lib/ui/chat/artifact_preview.dart b/app/lib/ui/chat/artifact_preview.dart
 index ac57e31b..3ffbfd69 100644
 --- a/app/lib/ui/chat/artifact_preview.dart
@@ -40618,7 +40875,7 @@ index 4ff8b03c..402d823b 100644
        trailingMax = room - share;
      }
 diff --git a/app/lib/ui/chat/chat_screen.dart b/app/lib/ui/chat/chat_screen.dart
-index d6022950..173266e0 100644
+index d6022950..e564cc5c 100644
 --- a/app/lib/ui/chat/chat_screen.dart
 +++ b/app/lib/ui/chat/chat_screen.dart
 @@ -16,29 +16,25 @@ import '../agents/header_agents.dart' show HeaderBack;
@@ -41213,7 +41470,19 @@ index d6022950..173266e0 100644
          }
        });
        // Something waits on the person in the conversation they are looking at (a call's too):
-@@ -2150,18 +2005,17 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -2083,7 +1938,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+             connection: chat?.connection,
+             running: chat?.running ?? false,
+             stopping: chat?.stopping ?? false,
+-            waiting: approval != null
++            waiting: approval != null ||
++                    (question != null &&
++                        question.questions.length == 1 &&
++                        isApprovalIntent(question.questions.single.intent))
+                 ? l10n.commonWaitingApproval
+                 : question != null
+                 ? l10n.commonWaitingAnswer
+@@ -2150,18 +2008,17 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
            ),
          ),
      ];
@@ -41237,7 +41506,7 @@ index d6022950..173266e0 100644
          ref.watch(
            mediaCatalogProvider.select(
              (c) => c.of(GenerateKind.video).any((e) => e.model.firstFrame || e.model.maxRefs > 0),
-@@ -2172,8 +2026,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -2172,8 +2029,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
          : ref.watch(mediaCatalogProvider.select((c) => c.resolve(generate.model, generate.kind)?.model));
      // 引用追问: the passage waiting above this conversation's composer.
      final quote = ref.watch(composerQuoteProvider.select((quotes) => quotes[_draftKey]));
@@ -41247,7 +41516,7 @@ index d6022950..173266e0 100644
      final answerInComposer =
          (chat?.singleQuestion ?? false) && approval == null && _drafts.isEmpty && quote == null && generate == null;
      final modelDefaultWarning = sessionId != null && chat?.error == null && (chat?.defaultModelSaveFailed ?? false);
-@@ -2211,495 +2064,430 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -2211,495 +2067,434 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
          Scaffold(
            backgroundColor: Colors.transparent,
            resizeToAvoidBottomInset: true,
@@ -41906,12 +42175,16 @@ index d6022950..173266e0 100644
 +                      sessionReady: chat?.controlReady ?? true,
 +                      busy: _creating != null || _syncWait != null,
 +                      waiting: approval != null || question != null,
-+                      modeLabel: question == null
++                      modeLabel: question == null ||
++                              (question.questions.length == 1 && isApprovalIntent(question.questions.single.intent))
 +                          ? null
 +                          : answerInComposer
 +                          ? l10n.chatAnswerMode
 +                          : l10n.chatMessageMode,
-+                      waitHint: approval != null
++                      waitHint: approval != null ||
++                              (question != null &&
++                                  question.questions.length == 1 &&
++                                  isApprovalIntent(question.questions.single.intent))
 +                          ? null
 +                          : answerInComposer
 +                          ? l10n.chatAnswerHint
@@ -42130,7 +42403,7 @@ index d6022950..173266e0 100644
              ),
            ),
          ),
-@@ -2714,10 +2502,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -2714,10 +2509,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
      return UiTrace(scope: 'chat', child: droppable);
    }
  
@@ -42142,7 +42415,7 @@ index d6022950..173266e0 100644
    Widget? _composerPills(String? sessionId, {required bool autoApprove, GenerateParams? generate, bool risk = true}) {
      final capsule = generate == null
          ? null
-@@ -2726,11 +2511,13 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
+@@ -2726,11 +2518,13 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
      if (!risk) {
        // Beside the activity strip ([_stripRisk]).
      } else if (sessionId != null && autoApprove) {
@@ -42158,7 +42431,7 @@ index d6022950..173266e0 100644
          pill = PermissionPill(
            preset: risky,
            compact: capsule != null,
-@@ -2864,18 +2651,6 @@ class _ChatComposerHost implements NativeAttachmentComposerHost, NativeBackendCo
+@@ -2864,18 +2658,6 @@ class _ChatComposerHost implements NativeAttachmentComposerHost, NativeBackendCo
    BuildContext? get context => _state.mounted ? _state.context : null;
  }
  
@@ -42460,10 +42733,92 @@ index 086a3a03..d3712115 100644
      appL10n.viewTipWallpaper,
    ];
 diff --git a/app/lib/ui/chat/media/generate_mode.dart b/app/lib/ui/chat/media/generate_mode.dart
-index 61fc8ea4..758c4445 100644
+index 61fc8ea4..ff1b8933 100644
 --- a/app/lib/ui/chat/media/generate_mode.dart
 +++ b/app/lib/ui/chat/media/generate_mode.dart
-@@ -164,15 +164,28 @@ class FrameLabel extends StatelessWidget {
+@@ -12,6 +12,8 @@
+ //  ╰────────────────────────────────────╯
+ // ```
+ 
++import 'dart:math' as math;
++
+ import 'package:flutter/material.dart';
+ 
+ import '../../../l10n/l10n.dart';
+@@ -58,15 +60,18 @@ class GenerateCapsule extends StatelessWidget {
+     final fg = theme.colorScheme.onSurface;
+     final summary = generateSummary(params);
+     const inset = GenerateCapsuleMetrics.inset;
++    final labelStyle = AppType.tabular(theme.textTheme.labelMedium!.copyWith(color: fg));
++    final scaledTextHeight = MediaQuery.textScalerOf(context).scale(labelStyle.fontSize ?? 12.0) * 1.25;
++    final capsuleHeight = math.max(GenerateCapsuleMetrics.height, scaledTextHeight + 12.0);
+     return GlassSurface(
+       tier: GlassTier.chrome,
+-      borderRadius: BorderRadius.circular(GenerateCapsuleMetrics.height / 2),
++      borderRadius: BorderRadius.circular(capsuleHeight / 2),
+       child: Material(
+         type: MaterialType.transparency,
+         clipBehavior: Clip.antiAlias,
+         shape: const StadiumBorder(),
+         child: SizedBox(
+-          height: GenerateCapsuleMetrics.height,
++          height: capsuleHeight,
+           child: Row(
+             mainAxisSize: MainAxisSize.min,
+             children: [
+@@ -80,7 +85,7 @@ class GenerateCapsule extends StatelessWidget {
+                     child: Padding(
+                       padding: const EdgeInsets.only(left: inset),
+                       child: SizedBox(
+-                        height: GenerateCapsuleMetrics.height,
++                        height: capsuleHeight,
+                         child: Row(
+                           mainAxisSize: MainAxisSize.min,
+                           children: [
+@@ -96,7 +101,7 @@ class GenerateCapsule extends StatelessWidget {
+                                 maxLines: 1,
+                                 overflow: TextOverflow.ellipsis,
+                                 softWrap: false,
+-                                style: AppType.tabular(theme.textTheme.labelMedium!.copyWith(color: fg)),
++                                style: labelStyle,
+                               ),
+                             ),
+                             const SizedBox(width: 8),
+@@ -116,7 +121,7 @@ class GenerateCapsule extends StatelessWidget {
+                   child: Padding(
+                     padding: const EdgeInsets.only(right: inset),
+                     child: SizedBox(
+-                      height: GenerateCapsuleMetrics.height,
++                      height: capsuleHeight,
+                       child: Center(
+                         child: Container(
+                           key: const ValueKey('generate-exit'),
+@@ -151,28 +156,49 @@ class FrameLabel extends StatelessWidget {
+   @override
+   Widget build(BuildContext context) {
+     final style = Theme.of(context).textTheme.labelSmall!.copyWith(color: Colors.white, fontSize: 10.5, height: 1.2);
++    // Keep corner badges inside the 56×56 thumbnail without slicing glyphs at 1.5x–2.0x text scales.
++    final clampedScaler = MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.15);
+     return Opacity(
+       opacity: dimmed ? 0.45 : 1,
+       child: Container(
+-        height: 18,
+-        padding: const EdgeInsets.symmetric(horizontal: 5),
+-        alignment: Alignment.center,
++        constraints: const BoxConstraints(minHeight: 18, maxWidth: 44),
++        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+         decoration: ShapeDecoration(color: Colors.black.withValues(alpha: 0.6), shape: Squircle.border(8)),
+-        child: Text(text, maxLines: 1, style: style),
++        child: Center(
++          widthFactor: 1,
++          heightFactor: 1,
++          child: FittedBox(
++            fit: BoxFit.scaleDown,
++            child: Text(text, maxLines: 1, textScaler: clampedScaler, style: style),
++          ),
++        ),
+       ),
+     );
    }
  }
  
@@ -42503,7 +42858,7 @@ index 61fc8ea4..758c4445 100644
 +  return out;
  }
 diff --git a/app/lib/ui/chat/media/generate_sheet.dart b/app/lib/ui/chat/media/generate_sheet.dart
-index 943046dc..7bce8c1a 100644
+index 943046dc..353fb848 100644
 --- a/app/lib/ui/chat/media/generate_sheet.dart
 +++ b/app/lib/ui/chat/media/generate_sheet.dart
 @@ -1,26 +1,30 @@
@@ -42578,7 +42933,7 @@ index 943046dc..7bce8c1a 100644
    }
  }
  
-@@ -98,124 +106,395 @@ class GenerateSheet extends ConsumerWidget {
+@@ -98,124 +106,453 @@ class GenerateSheet extends ConsumerWidget {
    );
  
    Widget _page(BuildContext context, WidgetRef ref, GenerateParams params) {
@@ -42720,6 +43075,8 @@ index 943046dc..7bce8c1a 100644
 +    String deepClubQualityLabel(String q) =>
 +        RegExp(r'^\d+(?:\.\d+)?[kK]$').hasMatch(q) ? q.toUpperCase() : qualityWord(q);
 +
++    String videoResolutionLabel(String r) => displayVideoResolution(r) ?? r;
++
 +    return SingleChildScrollView(
 +      child: Column(
 +        mainAxisSize: MainAxisSize.min,
@@ -42779,8 +43136,7 @@ index 943046dc..7bce8c1a 100644
 +              [for (final r in ratios) (r, r)],
 +              params.aspect,
 +              (v) => set(params.copyWith(aspect: v)),
-             ),
--          ],
++            ),
 +          if (!params.isVideo && (model?.maxN ?? 1) > 1)
 +            choices(
 +              l10n.mediaParamCount,
@@ -42805,7 +43161,7 @@ index 943046dc..7bce8c1a 100644
 +          if (params.isVideo && resolutions.length > 1)
 +            choices(
 +              l10n.mediaParamQuality,
-+              [for (final r in resolutions) (r, r)],
++              [for (final r in resolutions) (r, videoResolutionLabel(r))],
 +              activeResolution ?? resolutions.first,
 +              (v) {
 +                if (deepClubModel != null) {
@@ -42823,7 +43179,8 @@ index 943046dc..7bce8c1a 100644
 +                  set(params.copyWith(resolution: v));
 +                }
 +              },
-+            ),
+             ),
+-          ],
 +          if (params.isVideo && durations.length > 1)
 +            choices(
 +              l10n.mediaParamDuration,
@@ -42912,6 +43269,13 @@ index 943046dc..7bce8c1a 100644
 -            [for (final s in durations) (s, l10n.mediaSeconds(s))],
 -            params.seconds ?? durations.first,
 -            (v) => set(params.copyWith(seconds: v)),
+-          ),
+-        if (params.isVideo && resolutions.length > 1)
+-          choices(
+-            l10n.mediaParamQuality,
+-            [for (final r in resolutions) (r, r)],
+-            params.resolution ?? resolutions.first,
+-            (v) => set(params.copyWith(resolution: v)),
 +      );
 +    });
 +  }
@@ -42945,49 +43309,94 @@ index 943046dc..7bce8c1a 100644
 +    final colors = theme.colorScheme;
 +    final dark = theme.brightness == Brightness.dark;
 +    final track = dark ? Colors.white.withValues(alpha: 0.07) : colors.onSurface.withValues(alpha: 0.06);
-+    final thumb = dark ? Colors.white.withValues(alpha: 0.22) : Colors.white;
++    // Match SegmentedPill's exact dark/light thumb surfaces so stacked rows look identical.
++    final thumb = dark ? Colors.white.withValues(alpha: 0.2) : Colors.white;
 +    final style = AppType.tabular(SegmentedPill.labelStyle(context));
++    final selectedStyle = style.copyWith(fontWeight: FontWeight.w600);
++    final scaler = MediaQuery.textScalerOf(context);
 +    final height = math.max(
 +      40.0,
-+      MediaQuery.textScalerOf(context).scale(style.fontSize!) * style.height! + 2 * SegmentedPill.inset + 14,
++      scaler.scale(style.fontSize!) * style.height! + 2 * SegmentedPill.inset + 14,
 +    );
-+    return HorizontalEdgeFade(
-+      child: SingleChildScrollView(
-+        controller: _scroll,
-+        scrollDirection: Axis.horizontal,
-+        padding: EdgeInsets.symmetric(horizontal: widget.inset),
-+        child: Container(
-+          height: height,
-+          padding: const EdgeInsets.all(SegmentedPill.inset),
-+          decoration: ShapeDecoration(color: track, shape: const StadiumBorder()),
-+          child: Row(
-+            mainAxisSize: MainAxisSize.min,
-+            children: [
-+              for (var i = 0; i < widget.options.length; i++)
-+                _ScrollableChoicePill(
-+                  key: _keys[i],
-+                  label: widget.options[i].$2,
-+                  selected: widget.options[i].$1 == widget.selected,
-+                  thumbColor: thumb,
-+                  dark: dark,
-+                  style: style,
-+                  onTap: () {
-+                    final value = widget.options[i].$1;
-+                    if (value != widget.selected) {
-+                      Feel.tick();
-+                      widget.onChanged(value);
-+                    }
-+                  },
-+                ),
-+            ],
-           ),
--        if (params.isVideo && resolutions.length > 1)
--          choices(
--            l10n.mediaParamQuality,
--            [for (final r in resolutions) (r, r)],
--            params.resolution ?? resolutions.first,
--            (v) => set(params.copyWith(resolution: v)),
-+        ),
++    var totalNaturalWidth = 0.0;
++    for (final (_, label) in widget.options) {
++      final painter = TextPainter(
++        text: TextSpan(text: label, style: selectedStyle),
++        textScaler: scaler,
++        maxLines: 1,
++        textDirection: TextDirection.ltr,
++      )..layout();
++      totalNaturalWidth += math.max(56.0, painter.width + 26.0);
++      painter.dispose();
++    }
++
++    return Padding(
++      padding: EdgeInsets.symmetric(horizontal: widget.inset),
++      child: LayoutBuilder(
++        builder: (context, constraints) {
++          final innerWidth = math.max(0.0, constraints.maxWidth - 2 * SegmentedPill.inset);
++          final fits = totalNaturalWidth <= innerWidth;
++          return Container(
++            height: height,
++            clipBehavior: Clip.antiAlias,
++            decoration: ShapeDecoration(color: track, shape: const StadiumBorder()),
++            child: fits
++                ? Padding(
++                    padding: const EdgeInsets.all(SegmentedPill.inset),
++                    child: Row(
++                      children: [
++                        for (var i = 0; i < widget.options.length; i++)
++                          Expanded(
++                            child: _ScrollableChoicePill(
++                              key: _keys[i],
++                              label: widget.options[i].$2,
++                              selected: widget.options[i].$1 == widget.selected,
++                              thumbColor: thumb,
++                              dark: dark,
++                              style: style,
++                              minWidth: 0,
++                              onTap: () {
++                                final value = widget.options[i].$1;
++                                if (value != widget.selected) {
++                                  Feel.tick();
++                                  widget.onChanged(value);
++                                }
++                              },
++                            ),
++                          ),
++                      ],
++                    ),
++                  )
++                : HorizontalEdgeFade(
++                    child: SingleChildScrollView(
++                      controller: _scroll,
++                      scrollDirection: Axis.horizontal,
++                      padding: const EdgeInsets.all(SegmentedPill.inset),
++                      child: Row(
++                        mainAxisSize: MainAxisSize.min,
++                        children: [
++                          for (var i = 0; i < widget.options.length; i++)
++                            _ScrollableChoicePill(
++                              key: _keys[i],
++                              label: widget.options[i].$2,
++                              selected: widget.options[i].$1 == widget.selected,
++                              thumbColor: thumb,
++                              dark: dark,
++                              style: style,
++                              onTap: () {
++                                final value = widget.options[i].$1;
++                                if (value != widget.selected) {
++                                  Feel.tick();
++                                  widget.onChanged(value);
++                                }
++                              },
++                            ),
++                        ],
++                      ),
++                    ),
++                  ),
++          );
++        },
 +      ),
 +    );
 +  }
@@ -43002,6 +43411,7 @@ index 943046dc..7bce8c1a 100644
 +    required this.dark,
 +    required this.style,
 +    required this.onTap,
++    this.minWidth = 56,
 +  });
 +
 +  final String label;
@@ -43010,6 +43420,7 @@ index 943046dc..7bce8c1a 100644
 +  final bool dark;
 +  final TextStyle style;
 +  final VoidCallback onTap;
++  final double minWidth;
 +
 +  @override
 +  Widget build(BuildContext context) {
@@ -43026,8 +43437,8 @@ index 943046dc..7bce8c1a 100644
 +        child: AnimatedContainer(
 +          duration: AppMotion.of(context, AppMotion.quick),
 +          curve: AppMotion.std,
-+          constraints: const BoxConstraints(minWidth: 56),
-+          padding: const EdgeInsets.symmetric(horizontal: 13),
++          constraints: BoxConstraints(minWidth: minWidth),
++          padding: EdgeInsets.symmetric(horizontal: minWidth > 0 ? 13 : 6),
 +          alignment: Alignment.center,
 +          decoration: selected
 +              ? ShapeDecoration(
@@ -43044,13 +43455,16 @@ index 943046dc..7bce8c1a 100644
 +                        ],
 +                )
 +              : null,
-+          child: Text(
-+            label,
-+            maxLines: 1,
-+            softWrap: false,
-+            style: style.copyWith(
-+              fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-+              color: selected ? colors.onSurface : colors.onSurfaceVariant,
++          child: FittedBox(
++            fit: BoxFit.scaleDown,
++            child: Text(
++              label,
++              maxLines: 1,
++              softWrap: false,
++              style: style.copyWith(
++                fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
++                color: selected ? colors.onSurface : colors.onSurfaceVariant,
++              ),
 +            ),
            ),
 -        const SizedBox(height: 12),
@@ -43070,16 +43484,17 @@ index 943046dc..7bce8c1a 100644
    '1k' => appL10n.mediaQualityStandard,
    '2k' => appL10n.mediaQualityHigh,
    '4k' => appL10n.mediaQuality4k,
-@@ -249,7 +528,7 @@ class _CostLine extends StatelessWidget {
+@@ -249,21 +586,41 @@ class _CostLine extends StatelessWidget {
  }
  
  /// 模型: grouped by service (one model on two services is a row under each),
 -/// each with its unit price; 管理 › at the end.
+-class _ModelPage extends ConsumerWidget {
 +/// each with its concrete CNY unit price; 深云账号 › at the end.
- class _ModelPage extends ConsumerWidget {
++class _ModelPage extends ConsumerStatefulWidget {
    const _ModelPage({required this.kind, required this.selected, required this.onPick});
  
-@@ -257,13 +536,14 @@ class _ModelPage extends ConsumerWidget {
+   final GenerateKind kind;
  
    /// [MediaEntry.key] of the mode's model.
    final String? selected;
@@ -43087,20 +43502,42 @@ index 943046dc..7bce8c1a 100644
 +  final void Function(MediaEntry entry, MediaCatalog catalog, DeepClubMediaCatalog deepClub) onPick;
  
    @override
-   Widget build(BuildContext context, WidgetRef ref) {
+-  Widget build(BuildContext context, WidgetRef ref) {
++  ConsumerState<_ModelPage> createState() => _ModelPageState();
++}
++
++class _ModelPageState extends ConsumerState<_ModelPage> {
++  final _selectedKey = GlobalKey();
++  bool _scrolled = false;
++
++  void _ensureSelectedVisible() {
++    if (_scrolled) return;
++    _scrolled = true;
++    WidgetsBinding.instance.addPostFrameCallback((_) {
++      final target = _selectedKey.currentContext;
++      if (target != null && target.mounted) {
++        unawaited(Scrollable.ensureVisible(target, alignment: 0.35, duration: Duration.zero));
++      }
++    });
++  }
++
++  @override
++  Widget build(BuildContext context) {
      final l10n = context.l10n;
      final theme = Theme.of(context);
-     final entries = ref.watch(mediaCatalogProvider).of(kind);
+-    final entries = ref.watch(mediaCatalogProvider).of(kind);
++    final entries = ref.watch(mediaCatalogProvider).of(widget.kind);
 +    final deepClubCatalog = ref.watch(deepClubMediaCatalogProvider);
      final namespaces = {for (final e in entries) e.namespace};
      final groups = <String, ({String title, List<MediaEntry> rows})>{};
      for (final e in entries) {
-@@ -276,8 +556,16 @@ class _ModelPage extends ConsumerWidget {
+@@ -276,8 +633,17 @@ class _ModelPage extends ConsumerWidget {
            .rows
            .add(e);
      }
 -    String? price(MediaModel m) {
 -      final p = m.price;
++    if (widget.selected != null) _ensureSelectedVisible();
 +    String? price(MediaEntry e) {
 +      if (e.service.id == deepClubMediaServiceId) {
 +        final dc = deepClubCatalog[e.model.id];
@@ -43108,13 +43545,13 @@ index 943046dc..7bce8c1a 100644
 +        if (range == null) return l10n.deepClubMediaDynamicBilling;
 +        final money = formatMoney(range.min, range.currency);
 +        if (!range.isExact) return l10n.deepClubMediaPriceFrom(money);
-+        return kind == GenerateKind.video ? l10n.deepClubMediaPricePerCall(money) : l10n.mediaPricePerImage(money);
++        return widget.kind == GenerateKind.video ? l10n.deepClubMediaPricePerCall(money) : l10n.mediaPricePerImage(money);
 +      }
 +      final p = e.model.price;
        if (p == null) return null;
        final money = formatMoney(p.amount, p.currency);
        return p.perSecond ? l10n.mediaPricePerSecond(money) : l10n.mediaPricePerImage(money);
-@@ -288,40 +576,53 @@ class _ModelPage extends ConsumerWidget {
+@@ -288,40 +654,54 @@ class _ModelPage extends ConsumerWidget {
        crossAxisAlignment: CrossAxisAlignment.stretch,
        children: [
          SheetTitleBar(l10n.mediaParamModel),
@@ -43149,17 +43586,18 @@ index 943046dc..7bce8c1a 100644
 +                    children: [
 +                      for (final e in rows)
 +                        Semantics(
-+                          selected: e.key == selected,
++                          key: e.key == widget.selected ? _selectedKey : null,
++                          selected: e.key == widget.selected,
 +                          inMutuallyExclusiveGroup: true,
 +                          child: ListPageRow(
 +                            title: e.model.label,
 +                            subtitle: price(e),
 +                            chevron: false,
-+                            trailing: e.key == selected
++                            trailing: e.key == widget.selected
 +                                ? Icon(AppIcons.selected, size: 22, color: theme.colorScheme.primary)
 +                                : const SizedBox.square(dimension: 22),
 +                            onTap: () {
-+                              onPick(e, ref.read(mediaCatalogProvider), ref.read(deepClubMediaCatalogProvider));
++                              widget.onPick(e, ref.read(mediaCatalogProvider), ref.read(deepClubMediaCatalogProvider));
 +                              SheetNavigator.of(context).pop();
 +                            },
 +                          ),
@@ -43200,7 +43638,7 @@ index 943046dc..7bce8c1a 100644
      );
    }
 diff --git a/app/lib/ui/chat/media/media_card.dart b/app/lib/ui/chat/media/media_card.dart
-index 6f21ebc6..26f409d5 100644
+index 6f21ebc6..a97f36d4 100644
 --- a/app/lib/ui/chat/media/media_card.dart
 +++ b/app/lib/ui/chat/media/media_card.dart
 @@ -31,12 +31,13 @@ import '../../../media/video.dart';
@@ -43218,7 +43656,7 @@ index 6f21ebc6..26f409d5 100644
  import '../../theme/app_icons.dart';
  import '../../theme/theme.dart';
  import '../artifact_preview.dart' show ArtifactPreviewPage;
-@@ -314,6 +315,13 @@ class _MediaCellState extends ConsumerState<MediaCell> {
+@@ -314,7 +315,17 @@ class _MediaCellState extends ConsumerState<MediaCell> {
      };
      final gone = _error != null && imageErrorText(_error!) == l10n.chatImageNotFound;
      Widget content;
@@ -43230,9 +43668,30 @@ index 6f21ebc6..26f409d5 100644
 +      ),
 +    );
      if (provider != null) {
++      Widget withVideoOverlay(Widget decoded) => item.isVideo
++          ? Stack(fit: StackFit.expand, children: [decoded, const Center(child: playCircle)])
++          : decoded;
        content = Image(
          key: ValueKey((_sessionId, _path, _attempt)),
-@@ -343,30 +351,32 @@ class _MediaCellState extends ConsumerState<MediaCell> {
+         image: _displayProvider = ResizeImage(
+@@ -327,7 +338,7 @@ class _MediaCellState extends ConsumerState<MediaCell> {
+         height: widget.size.height,
+         gaplessPlayback: true,
+         frameBuilder: (context, child, frame, sync) => sync
+-            ? child
++            ? withVideoOverlay(child)
+             : Stack(
+                 fit: StackFit.expand,
+                 children: [
+@@ -336,37 +347,38 @@ class _MediaCellState extends ConsumerState<MediaCell> {
+                     opacity: frame == null ? 0 : 1,
+                     duration: AppMotion.of(context, AppMotion.standard),
+                     curve: AppMotion.std,
+-                    child: child,
++                    child: withVideoOverlay(child),
+                   ),
+                 ],
+               ),
          errorBuilder: (_, error, _) => MediaImageFeedback(error: imageErrorText(error), onRetry: _retry),
        );
      } else if (item.isVideo) {
@@ -43274,11 +43733,27 @@ index 6f21ebc6..26f409d5 100644
 -              ),
 -            ),
 -          ),
-+          if (provider != null) const Center(child: playCircle),
            Positioned(left: 8, bottom: 8, child: MediaOverlayLabel(text: videoBadgeText(item))),
          ],
        );
-@@ -528,7 +538,7 @@ class _Missing extends StatelessWidget {
+@@ -490,12 +502,12 @@ class MediaOverlayLabel extends StatelessWidget {
+     final style = AppType.tabular(
+       Theme.of(context).textTheme.labelSmall!.copyWith(color: Colors.white, height: 1.2, fontSize: 11.5),
+     );
+-    // Hugs its text wherever it is put (no alignment: that would stretch it).
++    // Hugs its text wherever it is put and grows cleanly at large accessibility text scales.
+     return Container(
+-      height: height,
+-      padding: const EdgeInsets.symmetric(horizontal: 6),
++      constraints: const BoxConstraints(minHeight: height),
++      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+       decoration: ShapeDecoration(color: Colors.black.withValues(alpha: 0.6), shape: Squircle.border(8)),
+-      child: Center(widthFactor: 1, child: Text(text, maxLines: 1, style: style)),
++      child: Center(widthFactor: 1, heightFactor: 1, child: Text(text, maxLines: 1, style: style)),
+     );
+   }
+ }
+@@ -528,7 +540,7 @@ class _Missing extends StatelessWidget {
  }
  
  /// Running or failed: the target shape, a quiet ring or a warning, one line.
@@ -43287,7 +43762,7 @@ index 6f21ebc6..26f409d5 100644
    const _StateBox({required this.meta, required this.layout, this.progress});
  
    final MediaMeta meta;
-@@ -536,7 +546,7 @@ class _StateBox extends StatelessWidget {
+@@ -536,7 +548,7 @@ class _StateBox extends StatelessWidget {
    final String? progress;
  
    @override
@@ -43296,7 +43771,7 @@ index 6f21ebc6..26f409d5 100644
      final theme = Theme.of(context);
      final dsh = DshColors.of(context);
      final failed = meta.status == MediaStatus.failed;
-@@ -590,7 +600,7 @@ class _StateBox extends StatelessWidget {
+@@ -590,7 +602,7 @@ class _StateBox extends StatelessWidget {
                    const SizedBox(height: 8),
                  ],
                  label,
@@ -43305,7 +43780,7 @@ index 6f21ebc6..26f409d5 100644
                ],
              ),
            ),
-@@ -601,7 +611,7 @@ class _StateBox extends StatelessWidget {
+@@ -601,7 +613,7 @@ class _StateBox extends StatelessWidget {
  
    /// The way on from a failure (§5.3): 修改 for a refused description,
    /// 去设置 for a key or a limit. Elsewhere ↻ below the card is the way.
@@ -43314,7 +43789,7 @@ index 6f21ebc6..26f409d5 100644
      final l10n = context.l10n;
      final (String label, VoidCallback onPressed) action;
      switch (meta.error?.code) {
-@@ -609,11 +619,13 @@ class _StateBox extends StatelessWidget {
+@@ -609,11 +621,13 @@ class _StateBox extends StatelessWidget {
          final revise = MediaCardActions.maybeOf(context)?.revise;
          if (revise == null || (meta.prompt?.trim() ?? '').isEmpty) return null;
          action = (l10n.mediaRevise, () => revise(meta));
@@ -43332,11 +43807,161 @@ index 6f21ebc6..26f409d5 100644
          );
        default:
          return null;
+@@ -664,7 +678,7 @@ class MediaMetaLine extends StatelessWidget {
+             locale: Localizations.maybeLocaleOf(context),
+             maxWidth: constraints.maxWidth,
+           );
+-          return Text(line, maxLines: 1, softWrap: false, overflow: TextOverflow.clip, style: style);
++          return Text(line, maxLines: 2, softWrap: true, overflow: TextOverflow.ellipsis, style: style);
+         },
+       ),
+     );
 diff --git a/app/lib/ui/chat/media/media_viewer.dart b/app/lib/ui/chat/media/media_viewer.dart
-index ab1d44df..0fb5cbac 100644
+index ab1d44df..deb398a1 100644
 --- a/app/lib/ui/chat/media/media_viewer.dart
 +++ b/app/lib/ui/chat/media/media_viewer.dart
-@@ -647,6 +647,7 @@ class _MediaDetailsState extends State<MediaDetails> {
+@@ -185,6 +185,11 @@ class _MediaViewerPageState extends ConsumerState<MediaViewerPage> {
+                 initialPage: _index,
+                 itemCount: _items.length,
+                 tapWhenZoomed: true,
++                aspectRatioOf: (i) {
++                  final w = _items[i].width;
++                  final h = _items[i].height;
++                  return w != null && h != null && w > 0 && h > 0 ? w / h : null;
++                },
+                 onTap: () => setState(() => _chrome = !_chrome),
+                 onPageChanged: (i) => setState(() => _index = i),
+                 itemBuilder: (context, i) => _PicturePage(
+@@ -452,6 +457,8 @@ class _PicturePageState extends ConsumerState<_PicturePage> {
+     return Image(
+       key: ValueKey((_reader, _source, _attempt)),
+       image: provider,
++      width: double.infinity,
++      height: double.infinity,
+       fit: BoxFit.contain,
+       semanticLabel: widget.label,
+       gaplessPlayback: true,
+@@ -499,43 +506,72 @@ class _ActionCapsule extends StatelessWidget {
+   Widget build(BuildContext context) {
+     final theme = Theme.of(context);
+     final fg = theme.colorScheme.onSurface;
+-    return SizedBox(
+-      height: MediaViewerMetrics.capsuleHeight,
+-      width: double.infinity,
+-      child: GlassSurface(
+-        tier: GlassTier.chrome,
+-        borderRadius: BorderRadius.circular(MediaViewerMetrics.capsuleHeight / 2),
+-        grouped: false,
+-        child: Material(
+-          type: MaterialType.transparency,
+-          child: Row(
+-            children: [
+-              for (final (icon, label, onTap) in actions)
+-                Expanded(
+-                  child: Semantics(
+-                    button: true,
+-                    label: label,
+-                    excludeSemantics: true,
+-                    child: InkWell(
+-                      onTap: onTap,
+-                      customBorder: const StadiumBorder(),
+-                      child: Column(
+-                        mainAxisAlignment: MainAxisAlignment.center,
+-                        children: [
+-                          Icon(icon, size: 20, color: fg),
+-                          const SizedBox(height: 2),
+-                          Text(
+-                            label,
+-                            maxLines: 1,
+-                            overflow: TextOverflow.ellipsis,
+-                            style: theme.textTheme.labelSmall?.copyWith(color: fg),
++    final labelStyle = theme.textTheme.labelSmall?.copyWith(color: fg);
++    final labelFontSize = labelStyle?.fontSize ?? 11.0;
++    final textScaler = MediaQuery.textScalerOf(context);
++    final proportional = textScaler.scale(labelFontSize) > 15.0;
++    final direction = Directionality.of(context);
++    final locale = Localizations.maybeLocaleOf(context);
++    final mergedStyle = DefaultTextStyle.of(context).style.merge(labelStyle);
++    int flexFor(String label) {
++      if (!proportional) return 1;
++      final painter = TextPainter(
++        text: TextSpan(text: label, style: mergedStyle),
++        textDirection: direction,
++        textScaler: textScaler,
++        locale: locale,
++        maxLines: 1,
++      )..layout();
++      final weight = math.max(1, (painter.width + 12.0).ceil());
++      painter.dispose();
++      return weight;
++    }
++
++    return ConstrainedBox(
++      constraints: const BoxConstraints(minHeight: MediaViewerMetrics.capsuleHeight),
++      child: SizedBox(
++        width: double.infinity,
++        child: GlassSurface(
++          tier: GlassTier.chrome,
++          borderRadius: BorderRadius.circular(MediaViewerMetrics.capsuleHeight / 2),
++          grouped: false,
++          child: Material(
++            type: MaterialType.transparency,
++            child: Row(
++              children: [
++                for (final (icon, label, onTap) in actions)
++                  Expanded(
++                    flex: flexFor(label),
++                    child: Semantics(
++                      button: true,
++                      label: label,
++                      excludeSemantics: true,
++                      child: InkWell(
++                        onTap: onTap,
++                        customBorder: const StadiumBorder(),
++                        child: Padding(
++                          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
++                          child: Column(
++                            mainAxisAlignment: MainAxisAlignment.center,
++                            mainAxisSize: MainAxisSize.min,
++                            children: [
++                              Icon(icon, size: 20, color: fg),
++                              const SizedBox(height: 2),
++                              Text(
++                                label,
++                                maxLines: 2,
++                                textAlign: TextAlign.center,
++                                overflow: TextOverflow.ellipsis,
++                                style: labelStyle,
++                              ),
++                            ],
+                           ),
+-                        ],
++                        ),
+                       ),
+                     ),
+                   ),
+-                ),
+-            ],
++              ],
++            ),
+           ),
+         ),
+       ),
+@@ -638,6 +674,13 @@ class _MediaDetailsState extends State<MediaDetails> {
+         SheetGroup(
+           children: [
+             if (meta.request.modelName case final model?) ListPageRow(title: l10n.mediaDetailModel, value: model),
++            if (meta.items.length > 1)
++              ListPageRow(
++                title: l10n.mediaParamCount,
++                value: item != null
++                    ? '${l10n.mediaCount(meta.items.length)} · ${l10n.mediaPageOf((meta.items.indexOf(item).clamp(0, meta.items.length - 1)) + 1, meta.items.length)}'
++                    : l10n.mediaCount(meta.items.length),
++              ),
+             if (item?.width case final w?)
+               if (item?.height case final h?) ListPageRow(title: l10n.mediaDetailSize, value: '$w × $h'),
+             if (item?.duration case final d?) ListPageRow(title: l10n.mediaParamDuration, value: formatClip(d)),
+@@ -647,6 +690,7 @@ class _MediaDetailsState extends State<MediaDetails> {
                ListPageRow(
                  title: l10n.mediaDetailFile,
                  value: item.name,
@@ -43567,6 +44192,27 @@ index b99901ea..2d5fda3a 100644
      );
    }
  }
+diff --git a/app/lib/ui/chat/run_info.dart b/app/lib/ui/chat/run_info.dart
+index 49727450..c14edfc7 100644
+--- a/app/lib/ui/chat/run_info.dart
++++ b/app/lib/ui/chat/run_info.dart
+@@ -309,10 +309,13 @@ RunActivity? runActivityOf(ChatState s) {
+   }
+ 
+   if (s.questions.isNotEmpty) {
+-    final question = s.questions.first.questions.firstOrNull?.question ?? '';
++    final firstReq = s.questions.first;
++    final firstQuestion = firstReq.questions.firstOrNull;
++    final question = firstQuestion == null ? '' : localizedQuestionText(firstQuestion.intent, firstQuestion.question);
++    final isApproval = firstReq.questions.length == 1 && isApprovalIntent(firstQuestion?.intent);
+     return make(
+-      ActivityKind.question,
+-      appL10n.commonWaitingAnswer,
++      isApproval ? ActivityKind.approval : ActivityKind.question,
++      isApproval ? appL10n.commonWaitingApproval : appL10n.commonWaitingAnswer,
+       detail: question.trim().replaceAll(RegExp(r'\s+'), ' '),
+       since: openSince((sp) => sp.kind == TraceKind.question),
+     );
 diff --git a/app/lib/ui/chat/tool_view.dart b/app/lib/ui/chat/tool_view.dart
 index f160f434..12b557e7 100644
 --- a/app/lib/ui/chat/tool_view.dart
@@ -44144,11 +44790,114 @@ index 74d36985..75b93e06 100644
        case MessageAction.secondLook:
          widget.onSecondLook?.call();
        case MessageAction.regenerate:
+diff --git a/app/lib/ui/chat/widgets/attachments.dart b/app/lib/ui/chat/widgets/attachments.dart
+index 476c2b8e..139b65ea 100644
+--- a/app/lib/ui/chat/widgets/attachments.dart
++++ b/app/lib/ui/chat/widgets/attachments.dart
+@@ -1,3 +1,5 @@
++import 'dart:math' as math;
++
+ import 'package:dsh_client/dsh_client.dart';
+ import 'package:flutter/material.dart';
+ import 'package:flutter/services.dart';
+@@ -147,9 +149,11 @@ class ComposerTray extends StatelessWidget {
+   Widget build(BuildContext context) {
+     final l10n = context.l10n;
+     final images = items.where((a) => a.isImage).toList();
++    final hasFiles = items.any((a) => !a.isImage);
++    final trayHeight = hasFiles ? math.max(height, FileCard.heightFor(context) + _overhang) : height;
+     final gallery = _draftGallery(images);
+     return SizedBox(
+-      height: height,
++      height: trayHeight,
+       child: HorizontalEdgeFade(
+         child: ListView.separated(
+           scrollDirection: Axis.horizontal,
+@@ -167,17 +171,20 @@ class ComposerTray extends StatelessWidget {
+                   )
+                 : FileCard(name: a.name, bytes: a.size, height: 56, tinted: true);
+             final label = i < labels.length ? labels[i] : null;
+-            return _Removable(
+-              onRemove: () => onRemove(a),
+-              label: l10n.chatRemoveAttachment(a.name),
+-              child: label == null
+-                  ? tile
+-                  : Stack(
+-                      children: [
+-                        tile,
+-                        Positioned(left: 6, bottom: 6, child: label),
+-                      ],
+-                    ),
++            return Align(
++              alignment: Alignment.bottomLeft,
++              child: _Removable(
++                onRemove: () => onRemove(a),
++                label: l10n.chatRemoveAttachment(a.name),
++                child: label == null
++                    ? tile
++                    : Stack(
++                        children: [
++                          tile,
++                          Positioned(left: 6, bottom: 6, child: label),
++                        ],
++                      ),
++              ),
+             );
+           },
+         ),
+@@ -470,6 +477,18 @@ class FileCard extends StatelessWidget {
+   /// On the composer's glass (a faint fill) rather than a bubble-coloured card.
+   final bool tinted;
+ 
++  /// Dynamic height accommodating two text lines cleanly at 1.5x–2.0x text scales
++  /// while staying exact [minHeight] (56) at 1.0x.
++  static double heightFor(BuildContext context, {double minHeight = 56}) {
++    final theme = Theme.of(context);
++    final scaler = MediaQuery.textScalerOf(context);
++    final nameStyle = theme.textTheme.labelLarge;
++    final metaStyle = theme.textTheme.labelSmall;
++    final nameH = scaler.scale(nameStyle?.fontSize ?? 14.0) * (nameStyle?.height ?? 1.43);
++    final metaH = scaler.scale(metaStyle?.fontSize ?? 11.0) * (metaStyle?.height ?? 1.45);
++    return math.max(minHeight, (nameH + metaH + 18.0).ceilToDouble());
++  }
++
+   @override
+   Widget build(BuildContext context) {
+     final theme = Theme.of(context);
+@@ -480,10 +499,10 @@ class FileCard extends StatelessWidget {
+     final badge = dsh.identity[tint % dsh.identity.length];
+     final onBadge = dsh.onIdentity[tint % dsh.onIdentity.length];
+     final meta = [if (ext != null) ext.toUpperCase(), if (bytes != null) formatBytes(bytes!)].join(' · ');
++    final cardHeight = FileCard.heightFor(context, minHeight: height);
+     // 外圆角 16、内边距 8、类型块圆角 8:内外同心(16 − 8)。
+     return Container(
+-      height: height,
+-      constraints: const BoxConstraints(minWidth: 140, maxWidth: 220),
++      constraints: BoxConstraints(minWidth: 140, maxWidth: 220, minHeight: cardHeight),
+       padding: const EdgeInsets.fromLTRB(8, 8, 16, 8),
+       decoration: ShapeDecoration(
+         color: tinted ? theme.colorScheme.onSurface.withValues(alpha: 0.05) : surfaces.userBubble,
+@@ -509,6 +528,7 @@ class FileCard extends StatelessWidget {
+                   Text(
+                     meta,
+                     maxLines: 1,
++                    overflow: TextOverflow.ellipsis,
+                     style: AppType.tabular(
+                       theme.textTheme.labelSmall!.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                     ),
 diff --git a/app/lib/ui/chat/widgets/auto_approve_pill.dart b/app/lib/ui/chat/widgets/auto_approve_pill.dart
-index 7a48be0f..4ddfcb91 100644
+index 7a48be0f..0bb81aec 100644
 --- a/app/lib/ui/chat/widgets/auto_approve_pill.dart
 +++ b/app/lib/ui/chat/widgets/auto_approve_pill.dart
-@@ -11,11 +11,13 @@ import 'permission_pill.dart' show PermissionPillMetrics;
+@@ -1,5 +1,7 @@
+ // The visible switch for per-conversation auto-approve.
+ 
++import 'dart:math' as math;
++
+ import 'package:flutter/material.dart';
+ 
+ import '../../../l10n/l10n.dart';
+@@ -11,11 +13,13 @@ import 'permission_pill.dart' show PermissionPillMetrics;
  /// ([PermissionPillMetrics.height])。
  ///
  /// 自动允许意味着命令不再逐条询问,所以它必须一直看得见,而且一点就关。
@@ -44164,15 +44913,19 @@ index 7a48be0f..4ddfcb91 100644
  
    @override
    Widget build(BuildContext context) {
-@@ -24,6 +26,7 @@ class AutoApprovePill extends StatelessWidget {
+@@ -24,6 +28,11 @@ class AutoApprovePill extends StatelessWidget {
      final dsh = DshColors.of(context);
      final fg = dsh.onWarningContainer;
      final style = theme.textTheme.labelMedium?.copyWith(color: fg);
++    final pillHeight = math.max(
++      PermissionPillMetrics.height,
++      MediaQuery.textScalerOf(context).scale(style?.fontSize ?? 12.0) * 1.25 + 12.0,
++    );
 +    final glyph = Icon(AppIcons.autoApprove, size: 16, color: fg);
      return Semantics(
        button: true,
        label: l10n.chatAutoApproveCommands,
-@@ -32,31 +35,38 @@ class AutoApprovePill extends StatelessWidget {
+@@ -32,31 +41,45 @@ class AutoApprovePill extends StatelessWidget {
        excludeSemantics: true,
        child: Material(
          color: Color.alphaBlend(dsh.warningContainer.withValues(alpha: 0.94), theme.colorScheme.surface),
@@ -44205,7 +44958,7 @@ index 7a48be0f..4ddfcb91 100644
 +                  child: Center(child: glyph),
 +                )
 +              : SizedBox(
-+                  height: PermissionPillMetrics.height,
++                  height: pillHeight,
 +                  child: Padding(
 +                    padding: const EdgeInsets.symmetric(horizontal: 10),
 +                    child: Row(
@@ -44213,7 +44966,14 @@ index 7a48be0f..4ddfcb91 100644
 +                      children: [
 +                        glyph,
 +                        const SizedBox(width: 6),
-+                        Text(l10n.chatAutoApproving, style: style),
++                        Flexible(
++                          child: Text(
++                            l10n.chatAutoApproving,
++                            maxLines: 1,
++                            overflow: TextOverflow.ellipsis,
++                            style: style,
++                          ),
++                        ),
 +                        const SizedBox(width: 8),
 +                        Container(
 +                          width: 16,
@@ -44232,6 +44992,91 @@ index 7a48be0f..4ddfcb91 100644
          ),
        ),
      );
+diff --git a/app/lib/ui/chat/widgets/image_gallery.dart b/app/lib/ui/chat/widgets/image_gallery.dart
+index 5762a1e3..d10c9992 100644
+--- a/app/lib/ui/chat/widgets/image_gallery.dart
++++ b/app/lib/ui/chat/widgets/image_gallery.dart
+@@ -1,3 +1,5 @@
++import 'dart:math' as math;
++
+ import 'package:flutter/gestures.dart';
+ import 'package:flutter/material.dart';
+ 
+@@ -29,6 +31,7 @@ class ImagePager extends StatefulWidget {
+     this.onTap,
+     this.onLongPress,
+     this.tapWhenZoomed = false,
++    this.aspectRatioOf,
+   }) : assert(itemCount > 0);
+ 
+   final int itemCount;
+@@ -39,6 +42,11 @@ class ImagePager extends StatefulWidget {
+   final ValueChanged<int>? onLongPress;
+   final bool tapWhenZoomed;
+ 
++  /// Optional natural image aspect ratio (`width / height`) per page so zoomed
++  /// panning clamps to the actual `BoxFit.contain` image bounds rather than
++  /// drifting into letterboxed black space.
++  final double? Function(int index)? aspectRatioOf;
++
+   @override
+   State<ImagePager> createState() => _ImagePagerState();
+ }
+@@ -70,6 +78,7 @@ class _ImagePagerState extends State<ImagePager> {
+     itemBuilder: (context, index) => ZoomableImage(
+       // A page becoming inactive also forgets its previous transform.
+       key: ValueKey((index, index == _index)),
++      aspectRatio: widget.aspectRatioOf?.call(index),
+       onTap: widget.onTap,
+       tapWhenZoomed: widget.tapWhenZoomed,
+       onLongPress: widget.onLongPress == null ? null : () => widget.onLongPress!(index),
+@@ -87,6 +96,7 @@ class ZoomableImage extends StatefulWidget {
+   const ZoomableImage({
+     super.key,
+     required this.child,
++    this.aspectRatio,
+     this.onTap,
+     this.onLongPress,
+     this.onZoomChanged,
+@@ -97,6 +107,7 @@ class ZoomableImage extends StatefulWidget {
+   static const doubleTapScale = 2.5;
+ 
+   final Widget child;
++  final double? aspectRatio;
+   final VoidCallback? onTap;
+   final VoidCallback? onLongPress;
+   final ValueChanged<bool>? onZoomChanged;
+@@ -116,8 +127,28 @@ class _ZoomableImageState extends State<ZoomableImage> {
+ 
+   bool get _zoomed => _scale > 1.01;
+ 
+-  Offset _bounded(Offset offset, double scale) =>
+-      Offset(offset.dx.clamp(-_size.width * (scale - 1), 0.0), offset.dy.clamp(-_size.height * (scale - 1), 0.0));
++  Offset _bounded(Offset offset, double scale) {
++    final ratio = widget.aspectRatio;
++    if (ratio == null || !ratio.isFinite || ratio <= 0 || _size.isEmpty) {
++      return Offset(offset.dx.clamp(-_size.width * (scale - 1), 0.0), offset.dy.clamp(-_size.height * (scale - 1), 0.0));
++    }
++    // Clamp to the actual BoxFit.contain image rect: axes whose zoomed extent
++    // is still smaller than the viewport stay centered instead of drifting into
++    // empty black space.
++    final fittedW = math.min(_size.width, _size.height * ratio);
++    final fittedH = fittedW / ratio;
++    final mx = (_size.width - fittedW) / 2;
++    final my = (_size.height - fittedH) / 2;
++    final scaledW = fittedW * scale;
++    final scaledH = fittedH * scale;
++    final dx = scaledW <= _size.width
++        ? (_size.width - _size.width * scale) / 2
++        : offset.dx.clamp(_size.width - (mx + fittedW) * scale, -mx * scale);
++    final dy = scaledH <= _size.height
++        ? (_size.height - _size.height * scale) / 2
++        : offset.dy.clamp(_size.height - (my + fittedH) * scale, -my * scale);
++    return Offset(dx, dy);
++  }
+ 
+   void _setTransform(double scale, Offset offset) {
+     final wasZoomed = _zoomed;
 diff --git a/app/lib/ui/chat/widgets/message_selection.dart b/app/lib/ui/chat/widgets/message_selection.dart
 index 3d37ef98..bf94120c 100644
 --- a/app/lib/ui/chat/widgets/message_selection.dart
@@ -44324,6 +45169,106 @@ index 4e81075a..578b9f98 100644
        );
      } else {
        action = widget.action;
+diff --git a/app/lib/ui/chat/widgets/permission_pill.dart b/app/lib/ui/chat/widgets/permission_pill.dart
+index 53121877..64b98ba5 100644
+--- a/app/lib/ui/chat/widgets/permission_pill.dart
++++ b/app/lib/ui/chat/widgets/permission_pill.dart
+@@ -4,6 +4,7 @@
+ // generates, either one sits right of the activity strip ([StripRiskChip]).
+ 
+ import 'dart:async';
++import 'dart:math' as math;
+ 
+ import 'package:flutter/material.dart';
+ 
+@@ -43,6 +44,11 @@ class PermissionPill extends StatelessWidget {
+     final name = permissionName(preset);
+     const side = PermissionPillMetrics.inset;
+     final glyph = Icon(AppIcons.permissionRisky, size: PermissionPillMetrics.icon, color: fg);
++    final labelStyle = theme.textTheme.labelMedium?.copyWith(color: fg);
++    final pillHeight = math.max(
++      PermissionPillMetrics.height,
++      MediaQuery.textScalerOf(context).scale(labelStyle?.fontSize ?? 12.0) * 1.25 + 12.0,
++    );
+     return Semantics(
+       button: true,
+       label: l10n.nearbyPermissionPill(name),
+@@ -61,7 +67,7 @@ class PermissionPill extends StatelessWidget {
+                   child: Center(child: glyph),
+                 )
+               : SizedBox(
+-                  height: PermissionPillMetrics.height,
++                  height: pillHeight,
+                   child: Padding(
+                     padding: const EdgeInsets.symmetric(horizontal: side),
+                     child: Row(
+@@ -74,7 +80,7 @@ class PermissionPill extends StatelessWidget {
+                             name,
+                             maxLines: 1,
+                             overflow: TextOverflow.ellipsis,
+-                            style: theme.textTheme.labelMedium?.copyWith(color: fg),
++                            style: labelStyle,
+                           ),
+                         ),
+                         const SizedBox(width: 4),
+@@ -177,6 +183,11 @@ class _StripRiskChipState extends State<StripRiskChip> {
+     final theme = Theme.of(context);
+     final dsh = DshColors.of(context);
+     final fg = dsh.onWarningContainer;
++    final labelStyle = theme.textTheme.labelMedium?.copyWith(color: fg);
++    final chipHeight = math.max(
++      StripRiskChip.height,
++      MediaQuery.textScalerOf(context).scale(labelStyle?.fontSize ?? 12.0) * 1.25 + 12.0,
++    );
+     return Semantics(
+       button: true,
+       label: widget.semanticsLabel,
+@@ -190,27 +201,30 @@ class _StripRiskChipState extends State<StripRiskChip> {
+         child: InkWell(
+           onTap: widget.onTap,
+           child: SizedBox(
+-            height: StripRiskChip.height,
++            height: _words ? chipHeight : StripRiskChip.height,
+             child: Padding(
+               padding: const EdgeInsets.symmetric(horizontal: StripRiskChip.inset),
+               child: Row(
+                 mainAxisSize: MainAxisSize.min,
+                 children: [
+                   Icon(widget.icon, size: StripRiskChip.glyph, color: fg),
+-                  AnimatedSize(
+-                    duration: AppMotion.of(context, AppMotion.standard),
+-                    curve: AppMotion.std,
+-                    child: _words
+-                        ? Padding(
+-                            padding: const EdgeInsets.only(left: 6),
+-                            child: Text(
+-                              widget.label,
+-                              maxLines: 1,
+-                              softWrap: false,
+-                              style: theme.textTheme.labelMedium?.copyWith(color: fg),
+-                            ),
+-                          )
+-                        : const SizedBox(height: StripRiskChip.glyph),
++                  Flexible(
++                    child: AnimatedSize(
++                      duration: AppMotion.of(context, AppMotion.standard),
++                      curve: AppMotion.std,
++                      child: _words
++                          ? Padding(
++                              padding: const EdgeInsets.only(left: 6),
++                              child: Text(
++                                widget.label,
++                                maxLines: 1,
++                                softWrap: false,
++                                overflow: TextOverflow.ellipsis,
++                                style: labelStyle,
++                              ),
++                            )
++                          : const SizedBox(height: StripRiskChip.glyph),
++                    ),
+                   ),
+                   if (widget.closes) ...[
+                     const SizedBox(width: 6),
 diff --git a/app/lib/ui/chat/widgets/plus_panel.dart b/app/lib/ui/chat/widgets/plus_panel.dart
 index ebf870ec..18af1a42 100644
 --- a/app/lib/ui/chat/widgets/plus_panel.dart
@@ -44508,6 +45453,365 @@ index ebf870ec..18af1a42 100644
 -    );
 -  }
 -}
+diff --git a/app/lib/ui/chat/widgets/question_card.dart b/app/lib/ui/chat/widgets/question_card.dart
+index 366f9266..17fbdbd8 100644
+--- a/app/lib/ui/chat/widgets/question_card.dart
++++ b/app/lib/ui/chat/widgets/question_card.dart
+@@ -36,6 +36,7 @@ class _QuestionCardState extends State<QuestionCard> {
+   late final List<Set<int>> _picked = [for (final _ in widget.request.questions) <int>{}];
+   late final List<TextEditingController> _custom = [for (final _ in widget.request.questions) TextEditingController()];
+   late final List<bool> _customOpen = [for (final q in widget.request.questions) q.options.isEmpty];
++  final _detailScroll = ScrollController();
+   bool _sending = false;
+ 
+   /// The in-flight action is the decline (its button shows the spinner).
+@@ -72,6 +73,7 @@ class _QuestionCardState extends State<QuestionCard> {
+ 
+   @override
+   void dispose() {
++    _detailScroll.dispose();
+     for (final c in _custom) {
+       c.dispose();
+     }
+@@ -84,6 +86,52 @@ class _QuestionCardState extends State<QuestionCard> {
+ 
+   bool _isApprovalIntent(int i) => widget.request.questions[i].intent?['kind'] == 'approval';
+ 
++  /// Single-question explicit approval (e.g. DeepClub paid media confirmation)
++  /// with matching `approve` & `reject` option labels renders with attention
++  /// tone, bounded scrollable detail, and 1-tap Deny / Allow buttons.
++  ({String approve, String reject})? _singleApprovalActions() {
++    if (widget.request.questions.length != 1 || !_isApprovalIntent(0)) return null;
++    final q = widget.request.questions.single;
++    final intent = q.intent;
++    final approve = intent?['approve'];
++    final reject = intent?['reject'];
++    if (approve is! String || reject is! String) return null;
++    final labels = {for (final o in q.options) o.label};
++    if (q.options.length != 2 || !labels.contains(approve) || !labels.contains(reject)) return null;
++    return (approve: approve, reject: reject);
++  }
++
++  static String? _localizedDisplayText(BuildContext context, Object? map, String fallback) {
++    if (map is! Map) return null;
++    final locale = Localizations.maybeLocaleOf(context);
++    final lang = locale?.languageCode.toLowerCase();
++    final full = locale?.toLanguageTag().toLowerCase();
++    for (final key in [?full, ?lang, 'en']) {
++      final value = map[key];
++      if (value is String && value.trim().isNotEmpty) return value.trim();
++    }
++    return fallback;
++  }
++
++  Future<void> _submitDirectChoice(String label, {required bool isReject}) async {
++    if (_sending) return;
++    final q = widget.request.questions.single;
++    setState(() {
++      _sending = true;
++      _declining = isReject;
++    });
++    try {
++      await widget.onAnswer(widget.request, [QuestionAnswer(q.id, selected: [label])]);
++    } finally {
++      if (mounted) {
++        setState(() {
++          _sending = false;
++          _declining = false;
++        });
++      }
++    }
++  }
++
+   // 计划授权与显式审批（如 CUA / 媒体费用确认）只接受明确选择;即使草稿里有自填内容,也不能让它启用提交或随选择发出。
+   bool _customActive(int i) => _customOpen[i] && !_isScheduleAuthorization(i) && !_isApprovalIntent(i);
+ 
+@@ -152,23 +200,233 @@ class _QuestionCardState extends State<QuestionCard> {
+   Widget build(BuildContext context) {
+     final l10n = context.l10n;
+     final theme = Theme.of(context);
++    final colors = theme.colorScheme;
+     final questions = widget.request.questions;
++    final approvalActions = _singleApprovalActions();
++    final stackButtons = MediaQuery.textScalerOf(context).scale(14) >= 21;
+ 
+     const button = Size(0, 44);
++    const buttonPadding = EdgeInsets.symmetric(horizontal: 14, vertical: 10);
+     Widget spinner(Color color) => SizedBox.square(
+       key: const ValueKey('sending'),
+       dimension: 16,
+       child: CircularProgressIndicator(strokeWidth: 2, color: color),
+     );
++
++    Widget buildActionPair({required Widget secondary, required Widget primary}) => LayoutBuilder(
++      builder: (context, constraints) {
++        if (stackButtons || constraints.maxWidth < 240) {
++          return Column(
++            crossAxisAlignment: CrossAxisAlignment.stretch,
++            mainAxisSize: MainAxisSize.min,
++            children: [primary, const SizedBox(height: 10), secondary],
++          );
++        }
++        return Row(
++          children: [
++            Expanded(child: secondary),
++            const SizedBox(width: 12),
++            Expanded(child: primary),
++          ],
++        );
++      },
++    );
++
++    if (approvalActions != null) {
++      final q = questions.single;
++      final display = q.intent?['display'];
++      final displayMap = display is Map ? display : null;
++      final isChinese = Localizations.maybeLocaleOf(context)?.languageCode.toLowerCase() == 'zh';
++      final rawHeader = q.header?.trim();
++      final cardTitle = rawHeader == null || rawHeader.isEmpty
++          ? (isChinese ? '费用确认' : 'Cost confirmation')
++          : (!isChinese && rawHeader == '费用确认' ? 'Cost confirmation' : rawHeader);
++      final questionText = _localizedDisplayText(context, displayMap?['question'], q.question) ?? q.question;
++      final detailText = q.detail == null
++          ? null
++          : (_localizedDisplayText(context, displayMap?['detail'], q.detail!) ?? q.detail!);
++      final approveText =
++          _localizedDisplayText(context, displayMap?['approve'], approvalActions.approve) ?? approvalActions.approve;
++      final rejectText = !isChinese && approvalActions.reject == '拒绝' ? 'Decline' : approvalActions.reject;
++
++      final denyButton = OutlinedButton(
++        onPressed: _sending ? null : () => _submitDirectChoice(approvalActions.reject, isReject: true),
++        style: OutlinedButton.styleFrom(
++          minimumSize: button,
++          padding: buttonPadding,
++          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
++          side: BorderSide(color: colors.outline.withValues(alpha: 0.5)),
++        ),
++        child: AnimatedSwitcher(
++          duration: AppMotion.of(context, AppMotion.quick),
++          child: _declining
++              ? spinner(colors.onSurfaceVariant)
++              : Text(rejectText, key: const ValueKey('approval-reject'), textAlign: TextAlign.center),
++        ),
++      );
++      final allowButton = FilledButton(
++        onPressed: _sending ? null : () => _submitDirectChoice(approvalActions.approve, isReject: false),
++        style: FilledButton.styleFrom(
++          minimumSize: button,
++          padding: buttonPadding,
++          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
++        ),
++        child: AnimatedSwitcher(
++          duration: AppMotion.of(context, AppMotion.quick),
++          child: _sending && !_declining
++              ? spinner(colors.onPrimary)
++              : Text(approveText, key: const ValueKey('approval-approve'), textAlign: TextAlign.center),
++        ),
++      );
++      final dsh = DshColors.of(context);
++      final guardedWallpaper = DshSurfaces.maybeOf(context)?.wallpaperGuarded ?? false;
++      final dark = theme.brightness == Brightness.dark;
++      final infoLines = <String>[];
++      final disclaimerLines = <String>[];
++      if (detailText != null && detailText.trim().isNotEmpty) {
++        for (final rawLine in detailText.trim().split('\n')) {
++          final line = rawLine.trim();
++          if (line.isEmpty) continue;
++          if (line.contains('不代表上游取消或退款') ||
++              line.toLowerCase().contains('does not imply upstream cancellation or refund')) {
++            disclaimerLines.add(line);
++          } else {
++            infoLines.add(line);
++          }
++        }
++      }
++      final infoStyle = AppType.tabular(
++        theme.textTheme.bodySmall!.copyWith(fontSize: 13, height: 1.48, color: colors.onSurface),
++      );
++      Widget buildInfoLine(String line) {
++        final zhColon = line.indexOf('：');
++        final enColon = line.indexOf(': ');
++        final splitAt = zhColon > 0 && (enColon < 0 || zhColon < enColon) ? zhColon + 1 : (enColon > 0 ? enColon + 2 : -1);
++        if (splitAt > 0 && splitAt < line.length) {
++          final keyPart = line.substring(0, splitAt);
++          final valuePart = line.substring(splitAt);
++          final emphasizeValue = keyPart.contains('费用') || keyPart.toLowerCase().contains('cost');
++          if (emphasizeValue) {
++            final zhParen = valuePart.indexOf('（');
++            final noteStart = zhParen >= 0 ? zhParen : valuePart.indexOf(' (');
++            if (noteStart > 0) {
++              return Text.rich(
++                TextSpan(
++                  style: infoStyle,
++                  children: [
++                    TextSpan(
++                      text: keyPart,
++                      style: TextStyle(color: colors.onSurfaceVariant, fontWeight: FontWeight.w500),
++                    ),
++                    TextSpan(
++                      text: valuePart.substring(0, noteStart),
++                      style: const TextStyle(fontWeight: FontWeight.w600),
++                    ),
++                    TextSpan(
++                      text: valuePart.substring(noteStart),
++                      style: TextStyle(color: colors.onSurfaceVariant),
++                    ),
++                  ],
++                ),
++              );
++            }
++          }
++          return Text.rich(
++            TextSpan(
++              style: infoStyle,
++              children: [
++                TextSpan(
++                  text: keyPart,
++                  style: TextStyle(color: colors.onSurfaceVariant, fontWeight: FontWeight.w500),
++                ),
++                TextSpan(
++                  text: valuePart,
++                  style: emphasizeValue ? const TextStyle(fontWeight: FontWeight.w600) : null,
++                ),
++              ],
++            ),
++          );
++        }
++        return Text(line, style: infoStyle);
++      }
++
++      return ChatCard(
++        icon: AppIcons.approval,
++        title: cardTitle,
++        tone: ChatCardTone.attention,
++        children: [
++          Padding(
++            padding: const EdgeInsets.fromLTRB(ChatCard.inset, 0, ChatCard.inset, ChatCard.inset),
++            child: Column(
++              crossAxisAlignment: CrossAxisAlignment.stretch,
++              children: [
++                Text(
++                  questionText,
++                  style: theme.textTheme.bodyMedium?.copyWith(color: colors.onSurfaceVariant, height: 1.43),
++                ),
++                if (infoLines.isNotEmpty) ...[
++                  const SizedBox(height: 8),
++                  DecoratedBox(
++                    decoration: ShapeDecoration(
++                      color: guardedWallpaper || dark ? colors.onSurface.withValues(alpha: 0.05) : dsh.codeWellBg,
++                      shape: RoundedSuperellipseBorder(
++                        borderRadius: AppShape.radiusSm,
++                        side: BorderSide(
++                          color: guardedWallpaper || dark
++                              ? colors.onSurface.withValues(alpha: dark ? 0.10 : 0.08)
++                              : dsh.codeWellBorder,
++                          width: 0.5,
++                        ),
++                      ),
++                    ),
++                    child: ConstrainedBox(
++                      constraints: const BoxConstraints(maxHeight: 168),
++                      child: SingleChildScrollView(
++                        controller: _detailScroll,
++                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
++                        child: Column(
++                          crossAxisAlignment: CrossAxisAlignment.stretch,
++                          mainAxisSize: MainAxisSize.min,
++                          children: [
++                            for (var i = 0; i < infoLines.length; i++) ...[
++                              if (i > 0) const SizedBox(height: 4),
++                              buildInfoLine(infoLines[i]),
++                            ],
++                          ],
++                        ),
++                      ),
++                    ),
++                  ),
++                ],
++                if (disclaimerLines.isNotEmpty) ...[
++                  const SizedBox(height: 8),
++                  Text(
++                    disclaimerLines.join('\n'),
++                    style: theme.textTheme.bodySmall?.copyWith(color: dsh.textTertiary, height: 1.4),
++                  ),
++                ],
++                const SizedBox(height: 16),
++                buildActionPair(secondary: denyButton, primary: allowButton),
++              ],
++            ),
++          ),
++        ],
++      );
++    }
++
+     final complete = _complete;
+     final submit = FilledButton(
+       onPressed: complete && !_sending ? _submit : null,
+-      style: FilledButton.styleFrom(minimumSize: button, tapTargetSize: MaterialTapTargetSize.shrinkWrap),
++      style: FilledButton.styleFrom(
++        minimumSize: button,
++        padding: buttonPadding,
++        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
++      ),
+       child: AnimatedSwitcher(
+         duration: AppMotion.of(context, AppMotion.quick),
+         child: _sending && !_declining
+-            ? spinner(theme.colorScheme.onPrimary)
+-            : Text(l10n.chatSubmit, key: const ValueKey('submit')),
++            ? spinner(colors.onPrimary)
++            : Text(l10n.chatSubmit, key: const ValueKey('submit'), textAlign: TextAlign.center),
+       ),
+     );
+     return ChatCard(
+@@ -204,31 +462,27 @@ class _QuestionCardState extends State<QuestionCard> {
+                 ),
+               ],
+               const SizedBox(height: 16),
+-              // With a decline: the approval card's pair, mirrored halves.
++              // With a decline: the approval card's pair, mirrored halves (stacked cleanly at large text scale).
+               if (widget.onReject == null)
+                 submit
+               else
+-                Row(
+-                  children: [
+-                    Expanded(
+-                      child: OutlinedButton(
+-                        onPressed: _sending ? null : _reject,
+-                        style: OutlinedButton.styleFrom(
+-                          minimumSize: button,
+-                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+-                          side: BorderSide(color: theme.colorScheme.outline.withValues(alpha: 0.5)),
+-                        ),
+-                        child: AnimatedSwitcher(
+-                          duration: AppMotion.of(context, AppMotion.quick),
+-                          child: _declining
+-                              ? spinner(theme.colorScheme.onSurfaceVariant)
+-                              : Text(l10n.chatDeclineQuestion, key: const ValueKey('decline')),
+-                        ),
+-                      ),
++                buildActionPair(
++                  secondary: OutlinedButton(
++                    onPressed: _sending ? null : _reject,
++                    style: OutlinedButton.styleFrom(
++                      minimumSize: button,
++                      padding: buttonPadding,
++                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
++                      side: BorderSide(color: colors.outline.withValues(alpha: 0.5)),
+                     ),
+-                    const SizedBox(width: 12),
+-                    Expanded(child: submit),
+-                  ],
++                    child: AnimatedSwitcher(
++                      duration: AppMotion.of(context, AppMotion.quick),
++                      child: _declining
++                          ? spinner(colors.onSurfaceVariant)
++                          : Text(l10n.chatDeclineQuestion, key: const ValueKey('decline'), textAlign: TextAlign.center),
++                    ),
++                  ),
++                  primary: submit,
+                 ),
+             ],
+           ),
 diff --git a/app/lib/ui/chat/widgets/whale_tail.dart b/app/lib/ui/chat/widgets/whale_tail.dart
 index 59516889..829d6df3 100644
 --- a/app/lib/ui/chat/widgets/whale_tail.dart
@@ -47086,12 +48390,71 @@ index 81230822..81d3f104 100644
    }
  });
 diff --git a/app/lib/ui/plugins/native/composer_capsules.dart b/app/lib/ui/plugins/native/composer_capsules.dart
-index c026d0dd..9f1156da 100644
+index c026d0dd..1f5f50bc 100644
 --- a/app/lib/ui/plugins/native/composer_capsules.dart
 +++ b/app/lib/ui/plugins/native/composer_capsules.dart
-@@ -179,8 +179,10 @@ class ComposerCapsuleRow extends StatelessWidget {
-             ? _band(left: bleed)
+@@ -9,6 +9,7 @@
+ // while the capsules scroll: one row above the composer, not two.
+ 
+ import 'dart:async';
++import 'dart:math' as math;
+ 
+ import 'package:dsh_client/dsh_client.dart' show DshGoScope;
+ import 'package:flutter/material.dart';
+@@ -61,6 +62,12 @@ abstract final class CapsuleMetrics {
+ 
+   /// Between the row and the composer (the banners' rhythm).
+   static const below = 8.0;
++
++  /// Scales cleanly with accessibility text sizes while staying exact [height] at 1.0x.
++  static double heightFor(BuildContext context) {
++    final fontSize = Theme.of(context).textTheme.labelMedium?.fontSize ?? 12.0;
++    return math.max(height, MediaQuery.textScalerOf(context).scale(fontSize) * 1.25 + 12.0);
++  }
+ }
+ 
+ /// A glass capsule: an optional icon and a label, the same air left and
+@@ -106,7 +113,7 @@ class ComposerCapsule extends ConsumerWidget {
+             : null,
+         onTap: busy ? cancel : item.onTap,
+         child: SizedBox(
+-          height: CapsuleMetrics.height,
++          height: CapsuleMetrics.heightFor(context),
+           child: Stack(
+             alignment: Alignment.center,
+             children: [
+@@ -122,7 +129,15 @@ class ComposerCapsule extends ConsumerWidget {
+                         Icon(icon, size: CapsuleMetrics.icon, color: colors.onSurfaceVariant),
+                         const SizedBox(width: CapsuleMetrics.iconGap),
+                       ],
+-                      Text(item.label, maxLines: 1, softWrap: false, style: style),
++                      Flexible(
++                        child: Text(
++                          item.label,
++                          maxLines: 1,
++                          softWrap: false,
++                          overflow: TextOverflow.ellipsis,
++                          style: style,
++                        ),
++                      ),
+                     ],
+                   ),
+                 ),
+@@ -171,19 +186,23 @@ class ComposerCapsuleRow extends StatelessWidget {
+   @override
+   Widget build(BuildContext context) {
+     final leading = this.leading;
++    final rowHeight = CapsuleMetrics.heightFor(context);
+     return Padding(
+       padding: const EdgeInsets.only(bottom: CapsuleMetrics.below),
+       child: SizedBox(
+-        height: CapsuleMetrics.height,
++        height: rowHeight,
+         child: leading == null
+-            ? _band(left: bleed)
++            ? _band(left: bleed, height: rowHeight)
              : Row(
++                crossAxisAlignment: CrossAxisAlignment.center,
                  children: [
 -                  leading,
 -                  if (items.isNotEmpty) ...[
@@ -47101,7 +48464,28 @@ index c026d0dd..9f1156da 100644
 +                    Flexible(flex: 0, child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 240), child: leading)),
                      const SizedBox(width: CapsuleMetrics.gap),
                      // Under the pinned pills nothing slides: the band starts here.
-                     Expanded(child: _band(left: 0)),
+-                    Expanded(child: _band(left: 0)),
++                    Expanded(child: _band(left: 0, height: rowHeight)),
+                   ],
+                 ],
+               ),
+@@ -191,13 +210,13 @@ class ComposerCapsuleRow extends StatelessWidget {
+     );
+   }
+ 
+-  Widget _band({required double left}) => LayoutBuilder(
++  Widget _band({required double left, required double height}) => LayoutBuilder(
+     builder: (context, constraints) => OverflowBox(
+       alignment: left == bleed ? Alignment.center : Alignment.centerLeft,
+       minWidth: constraints.maxWidth + left + bleed,
+       maxWidth: constraints.maxWidth + left + bleed,
+-      minHeight: CapsuleMetrics.height + 2 * shadowRoom,
+-      maxHeight: CapsuleMetrics.height + 2 * shadowRoom,
++      minHeight: height + 2 * shadowRoom,
++      maxHeight: height + 2 * shadowRoom,
+       child: BackdropGroup(
+         child: HorizontalEdgeFade(
+           child: SingleChildScrollView(
 diff --git a/app/lib/ui/remote/host_status.dart b/app/lib/ui/remote/host_status.dart
 index 35ccd09c..ed0ca830 100644
 --- a/app/lib/ui/remote/host_status.dart
@@ -54045,6 +55429,66 @@ index 0cfe244e..021b75d2 100644
      chatClock = () => DateTime(2026, 10, 23, 15, 20);
    });
  
+diff --git a/app/test/drawer/drawer_state_test.dart b/app/test/drawer/drawer_state_test.dart
+index f171f5ea..1baf3142 100644
+--- a/app/test/drawer/drawer_state_test.dart
++++ b/app/test/drawer/drawer_state_test.dart
+@@ -6,6 +6,7 @@
+ import 'dart:async';
+ import 'dart:convert';
+ 
++import 'package:dsh_app/l10n/l10n.dart';
+ import 'package:dsh_app/state/drawer_view_state.dart';
+ import 'package:dsh_app/state/hosts_state.dart';
+ import 'package:dsh_app/state/session_attention_state.dart';
+@@ -356,6 +357,47 @@ void main() {
+       await Future<void>.delayed(const Duration(milliseconds: 60));
+       expect(seen.where((m) => m.isNotEmpty), isEmpty);
+     });
++
++    test('approval-intent user question maps to PendingKind.approval (待确认)', () async {
++      final events = StreamController<HostEvent>.broadcast();
++      addTearDown(events.close);
++      final pending = <HostEvent>[];
++      final c = ProviderContainer(
++        overrides: [
++          pendingSourceProvider.overrideWithValue((events: events.stream, pending: () => pending)),
++          pendingSettleProvider.overrideWithValue(Duration.zero),
++          sessionsProvider.overrideWith(() => _Sessions([_s('root', _now)])),
++        ],
++      );
++      addTearDown(c.dispose);
++      await c.read(sessionsProvider.future);
++
++      final paidApproval = UserQuestionRequestedEvent(
++        UserQuestionRequest.fromWaterfall('e-paid', 'root', {
++          'questions': [
++            {
++              'id': 'confirm',
++              'question': '确认提交本次图片生成？',
++              'options': const [
++                {'label': '允许本次生成'},
++                {'label': '拒绝'},
++              ],
++              'intent': {'kind': 'approval'},
++            },
++          ],
++        }),
++      );
++      pending.add(paidApproval);
++      events.add(paidApproval);
++      await _settle();
++      expect(c.read(pendingInteractionsProvider), {'root': PendingKind.approval});
++      expect(PendingKind.approval.label, appL10n.stateCordisPending);
++
++      pending.clear();
++      events.add(const HostRequestCancelledEvent('e-paid'));
++      await _settle();
++      expect(c.read(pendingInteractionsProvider), isEmpty);
++    });
+   });
+ 
+   group('unread', () {
 diff --git a/app/test/icons/app_icons_test.dart b/app/test/icons/app_icons_test.dart
 index 93bc3455..dff0e083 100644
 --- a/app/test/icons/app_icons_test.dart
@@ -54133,6 +55577,130 @@ index fae52571..8e65339a 100644
    setUp(() {
      SharedPreferences.setMockInitialValues({});
      ShareCardStyle.lastTemplate = null;
+diff --git a/app/test/notify/live_activity_test.dart b/app/test/notify/live_activity_test.dart
+index 618577c5..1195b312 100644
+--- a/app/test/notify/live_activity_test.dart
++++ b/app/test/notify/live_activity_test.dart
+@@ -9,6 +9,7 @@ import 'package:dsh_app/pets/pet_signals.dart';
+ import 'package:dsh_app/pets/pet_state.dart';
+ import 'package:dsh_app/state/android_features.dart';
+ import 'package:dsh_app/state/bots_state.dart' show dsBotApiFactoryProvider, dsBotProvider, dsBotSessionFilterProvider;
++import 'package:dsh_app/state/chat_state.dart';
+ import 'package:dsh_app/state/connection_state.dart';
+ import 'package:dsh_app/state/hosts_state.dart';
+ import 'package:dsh_app/state/live_activity_state.dart';
+@@ -379,6 +380,24 @@ void main() {
+           questions: [UserQuestion(id: 'q', question: 'Proceed?', intent: {'kind': 'plan-review'})],
+         ),
+       ),
++      UserQuestionRequestedEvent(
++        UserQuestionRequest(
++          eventId: 'remote-paid-4',
++          sessionId: 's-paid',
++          questions: [
++            UserQuestion(
++              id: 'confirm',
++              question: '确认提交本次图片生成？',
++              intent: {
++                'kind': 'approval',
++                'display': {
++                  'question': {'zh': '确认提交本次图片生成？', 'en': 'Allow this image generation request?'},
++                },
++              },
++            ),
++          ],
++        ),
++      ),
+     ];
+     final localConn = HostConnection(client: localClient, label: '本机', isLocal: true);
+     final remoteConn = HostConnection(client: remoteClient, label: '远程', isLocal: false, kind: HostKind.ssh, hostId: 'lab');
+@@ -408,12 +427,86 @@ void main() {
+     expect(remotePlan.question, isFalse);
+     expect(remotePlan.approvable, isFalse);
+ 
++    final remotePaid = pending.singleWhere((p) => p.host == _ssh && p.sessionId == 's-paid');
++    expect(remotePaid.realEventId, 'remote-paid-4');
++    expect(remotePaid.question, isFalse);
++    expect(remotePaid.approvable, isFalse);
++    expect(remotePaid.detail, isNotEmpty);
++
+     final fallbackPlan = pending.singleWhere((p) => p.host == _ssh && p.sessionId == 'fallback-plan');
+     expect(fallbackPlan.question, isFalse);
+     expect(fallbackPlan.syntheticKey, isTrue);
+     expect(fallbackPlan.realEventId, isNull);
+   });
+ 
++  test('focused paid media approval maps to approval Live Activity chip without inline approval RPC', () {
++    final request = UserQuestionRequest.fromWaterfall('paid-focus-1', 's-paid', {
++      'questions': [
++        {
++          'id': 'confirm',
++          'question': '确认提交本次图片生成？',
++          'options': const [
++            {'label': '允许本次生成'},
++            {'label': '拒绝'},
++          ],
++          'intent': {
++            'kind': 'approval',
++            'display': {
++              'question': {'zh': '确认提交本次图片生成？', 'en': 'Allow this image generation request?'},
++            },
++          },
++        },
++      ],
++    });
++    final focus = petFocusOf(
++      _local,
++      's-paid',
++      ChatState(title: '对话生图确认', loading: false, running: true, questions: [request]),
++      null,
++    );
++    expect(focus.waitingKey, 'paid-focus-1');
++    expect(focus.waitingQuestion, isFalse);
++    expect(focus.waitingApprovable, isFalse);
++
++    final container = ProviderContainer(
++      overrides: [
++        activeHostProvider.overrideWith(() => _StaticHost(_local)),
++        petHostPendingProvider.overrideWith(
++          () => _StaticHostPending(const [
++            PetPending(
++              host: _local,
++              sessionId: 's-paid',
++              key: 'paid-focus-1',
++              question: false,
++              approvable: false,
++              detail: '等你确认：确认提交本次图片生成？',
++            ),
++          ]),
++        ),
++        pendingInteractionsProvider.overrideWith(
++          () => _StaticPendingInteractions(const {'s-paid': PendingKind.approval}),
++        ),
++      ],
++    );
++    addTearDown(container.dispose);
++    container.read(petFocusProvider.notifier).report(focus);
++
++    final pending = container.read(petPendingProvider);
++    expect(pending, hasLength(1));
++    expect(pending.single.question, isFalse);
++    expect(pending.single.approvable, isFalse);
++
++    final live = liveActivityOf(
++      pet: _pet(PetStateName.notification, target: const PetTarget(_local, 's-paid')),
++      runs: const [],
++      pending: pending,
++      titles: {const PetTarget(_local, 's-paid'): '对话生图确认'},
++    )!;
++    expect(live.chip, appL10n.liveChipApproval);
++    expect(live.focusChip, appL10n.liveFocusChipApproval);
++    expect(live.requestId, isNull);
++  });
++
+   test('petPendingProvider handles null focus and deduplicates focused hostPending item', () {
+     final container = ProviderContainer(
+       overrides: [
 diff --git a/app/test/onboarding/local_chat_golden_test.dart b/app/test/onboarding/local_chat_golden_test.dart
 index c3d2fbdf..e54fc761 100644
 --- a/app/test/onboarding/local_chat_golden_test.dart

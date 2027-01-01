@@ -33,7 +33,20 @@ const _videoRatioOrder = <String>['16:9', '9:16', '1:1', '4:3', '3:4', '21:9'];
 
 final _aspectRegex = RegExp(r'^[1-9]\d?:[1-9]\d?$');
 final _qualityRegex = RegExp(r'^[A-Za-z0-9][A-Za-z0-9_.-]{0,31}$');
-final _videoResolutionRegex = RegExp(r'^[1-9]\d{2,3}p$');
+final _videoResolutionRegex = RegExp(r'^[1-9]\d{2,3}[pP]$');
+final _videoKResolutionRegex = RegExp(r'^(2|4)[kK]$');
+
+/// Normalize DeepClub video resolution specs to HEADER-V1 canonical tokens
+/// (`4k`/`4K` → `2160p`, `2k`/`2K` → `1440p`, `720P` → `720p`).
+String? normalizeVideoResolution(String? raw) {
+  if (raw == null) return null;
+  final trimmed = raw.trim();
+  if (_videoResolutionRegex.hasMatch(trimmed)) return trimmed.toLowerCase();
+  if (_videoKResolutionRegex.hasMatch(trimmed)) {
+    return trimmed.toLowerCase() == '4k' ? '2160p' : '1440p';
+  }
+  return null;
+}
 final _labelMiddleDot = RegExp(r'\s*·\s*');
 final _labelForbiddenChars = RegExp(r'[〔〕〈〉\x00-\x1f\x7f-\x9f]');
 final _multiSpace = RegExp(r'\s+');
@@ -384,7 +397,7 @@ class DeepClubMediaCatalog {
                   ? res
                   : (paramQuality != null && _qualityRegex.hasMatch(paramQuality) ? paramQuality : null))
             : null;
-        final videoRes = kind == GenerateKind.video && res != null && _videoResolutionRegex.hasMatch(res) ? res : null;
+        final videoRes = kind == GenerateKind.video ? normalizeVideoResolution(res) : null;
         final duration = kind == GenerateKind.video ? _parseDuration(media, params) : null;
         final ratios = _parseRatios(media['ratios']);
         final customRatios = media['custom_ratios'] == true && endpoint == '/v1/video/generations';
@@ -464,7 +477,7 @@ class DeepClubMediaCatalog {
           ? _matchCaseInsensitive(topRes, qualities) ?? (qualities.isNotEmpty ? qualities.first : null)
           : null;
       final defaultResolution = isVideo
-          ? _matchCaseInsensitive(topRes, resolutions) ??
+          ? _matchCaseInsensitive(normalizeVideoResolution(topRes) ?? topRes, resolutions) ??
                 (resolutions.contains('720p') ? '720p' : (resolutions.isNotEmpty ? resolutions.first : null))
           : null;
       final topDur = isVideo ? _parseDuration(d.topMedia, d.topParams) : null;
@@ -573,8 +586,14 @@ List<DeepClubMediaSpec> _specsMatching(
     if (next.isNotEmpty) list = next;
   }
   if (resolution != null && resolution.isNotEmpty) {
-    final target = resolution.toLowerCase();
-    final next = list.where((s) => s.videoResolution?.toLowerCase() == target || s.resolution?.toLowerCase() == target).toList();
+    final target = (normalizeVideoResolution(resolution) ?? resolution).toLowerCase();
+    final next = list
+        .where(
+          (s) =>
+              s.videoResolution?.toLowerCase() == target ||
+              (normalizeVideoResolution(s.resolution) ?? s.resolution)?.toLowerCase() == target,
+        )
+        .toList();
     if (next.isNotEmpty) list = next;
   }
   if (seconds != null) {
@@ -693,10 +712,15 @@ List<String> _sortQualities(Set<String> set) {
 }
 
 List<String> _sortVideoResolutions(Set<String> set) {
+  int rank(String raw) {
+    final norm = normalizeVideoResolution(raw) ?? raw.toLowerCase();
+    return int.tryParse(norm.replaceAll(RegExp(r'[^0-9]'), '')) ?? 0;
+  }
+
   final list = set.toList();
   list.sort((a, b) {
-    final na = int.tryParse(a.substring(0, a.length - 1)) ?? 0;
-    final nb = int.tryParse(b.substring(0, b.length - 1)) ?? 0;
+    final na = rank(a);
+    final nb = rank(b);
     return na != nb ? na.compareTo(nb) : a.compareTo(b);
   });
   return List.unmodifiable(list);

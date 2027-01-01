@@ -989,3 +989,60 @@ test('image client accepts line-wrapped b64_json, empty-b64 url fallback, and in
     assert.deepEqual(await readFile(out.files[0].path), PNG);
   }
 });
+
+test('OpenAI video models with ratio-only specs emit aspect_ratio (never size="undefined"), and 4k video specs accept 2160p HEADER-V1', async t => {
+  const h = await harness(t);
+  const cat = catalog();
+  cat.models.push(
+    {
+      id: 'Seedance-2.5-native',
+      name: 'Seedance-2.5-native',
+      category: 'video',
+      endpoints: ['/v1/videos'],
+      media: {
+        video_protocol: 'openai',
+        ratios: [{ ratio: '16:9' }, { ratio: '9:16' }, { ratio: '1:1' }],
+      },
+      price,
+    },
+    {
+      id: 'Seedance-2.0-count',
+      name: 'Seedance-2.0-count',
+      category: 'video',
+      endpoints: ['/v1/videos'],
+      specifications: [
+        {
+          key: '4k-5s',
+          media: {
+            video_protocol: 'openai',
+            resolution: '4k',
+            duration_seconds: 5,
+            ratios: [{ ratio: '16:9', size: '3840x2160' }],
+          },
+          price: { currency: 'CNY', unit: 'usd_per_call', quantity: 'video', min: { per_call: 5.9 }, max: { per_call: 5.9 } },
+        },
+      ],
+    },
+  );
+  cat.tools.video.model_ids.push('Seedance-2.5-native', 'Seedance-2.0-count');
+  await h.setCatalog(cat);
+
+  // 1) Ratio-only /v1/videos model (Seedance-2.5-native) must send aspect_ratio and NEVER size="undefined".
+  h.user('生成一段海浪视频');
+  const nativeVid = await h.invoke('deepclub_generate_video', { model: 'Seedance-2.5-native', prompt: 'ocean waves', ratio: '9:16' });
+  await h.ctx.jobs.wait(nativeVid.job_id, 5000, h.session.id);
+  const nativePost = h.requests.find(r => r.path === '/v1/videos' && r.method === 'POST' && r.body.includes('Seedance-2.5-native'));
+  assert.ok(nativePost);
+  assert.match(nativePost.body, /name="aspect_ratio"\r\n\r\n9:16/);
+  assert.doesNotMatch(nativePost.body, /name="size"\r\n\r\nundefined/);
+
+  // 2) 4k video spec (Seedance-2.0-count) matches canonical HEADER-V1 2160p and sends published resolution="4k".
+  h.user('〔生成视频 · 16:9 · 5 秒 · 2160p · Seedance-2.0-count〈deepclub/Seedance-2.0-count〉〕\n航拍雪山');
+  const uhdVid = await h.invoke('deepclub_generate_video', { prompt: '航拍雪山' });
+  await h.ctx.jobs.wait(uhdVid.job_id, 5000, h.session.id);
+  const uhdPost = h.requests.find(r => r.path === '/v1/videos' && r.method === 'POST' && r.body.includes('Seedance-2.0-count'));
+  assert.ok(uhdPost);
+  assert.match(uhdPost.body, /name="resolution"\r\n\r\n4k/);
+  assert.match(uhdPost.body, /name="size"\r\n\r\n3840x2160/);
+  assertLosslessJson(uhdVid);
+});
