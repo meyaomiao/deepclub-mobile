@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:typed_data' show Uint8List;
 
 import 'agent_config.dart';
 import 'client_api.dart';
@@ -679,6 +680,63 @@ class DeepClubAccountService {
     }
     return proof;
   }, callerPresents: true);
+
+  /// Transcribes recorded PCM16 WAV speech through the server-managed DeepClub
+  /// cloud endpoint without leaking the session token or flipping account busy
+  /// state. Only an HTTP 401 session invalidation expires the local session.
+  Future<String> transcribeSpeech(Uint8List wav, {String? language}) async {
+    final session = _session;
+    if (session == null) throw const DeepClubFailure('login_required');
+    try {
+      final reply = await api.uploadMultipart(
+        '/api/client/speech/transcribe',
+        session: session.token,
+        fieldName: 'file',
+        bytes: wav,
+        filename: 'speech.wav',
+        fields: language != null && language.trim().isNotEmpty ? {'language': language.trim()} : null,
+        timeout: const Duration(seconds: 60),
+      );
+      if (reply.expiresAt case final expiry?) {
+        unawaited(_recordSessionExpiry(session, expiry));
+      }
+      final data = reply.object;
+      final text = data['text'];
+      if (text is! String) throw const DeepClubFailure('invalid_response');
+      return text.trim();
+    } on DeepClubFailure catch (error) {
+      if (error.status == 401 && identical(_session, session)) {
+        unawaited(_expireSessionIfCurrent(session));
+      }
+      rethrow;
+    }
+  }
+
+  Future<void> _recordSessionExpiry(DeepClubSession expected, DateTime expiry) {
+    final next = _tail.then((_) async {
+      if (!identical(_session, expected)) return;
+      _session = expected.copyWith(expiresAt: expiry);
+      await _save();
+    });
+    _tail = next.then<void>((_) {}, onError: (Object _, StackTrace _) {});
+    return next;
+  }
+
+  Future<void> _expireSessionIfCurrent(DeepClubSession expected) {
+    final next = _tail.then((_) async {
+      if (!identical(_session, expected)) return;
+      _error = 'session_expired';
+      try {
+        await _clearLocal();
+      } catch (_) {
+        _error = 'cleanup_failed';
+      } finally {
+        _publish();
+      }
+    });
+    _tail = next.then<void>((_) {}, onError: (Object _, StackTrace _) {});
+    return next;
+  }
 
   /// Used only by the fixed DeepClub relay; never sent to a desktop endpoint.
   String relaySession() {

@@ -186,5 +186,54 @@
         "type": "String"
       }
     }
+  },
+  "deepClubZipPreviewHint": "仅预览目录；如需查看内部文件或解压，请点右上角「⋯」用其他应用打开",
+  "deepClubNotSignedIn": "未登录",
+  "deepClubEngineCore": "核心引擎",
+  "deepClubThemePacks": "主题包",
+  "deepClubThemePackDefaultTitle": "晨雾玻璃（默认）",
+  "deepClubThemePackDefaultSubtitle": "半透明磨砂玻璃与柔和环境光晕",
+  "deepClubThemePackCreateTitle": "自定义并创建主题包",
+  "deepClubThemePackCreateSubtitle": "实时预览 · 任意色号、材质、本地字体与背景/插画自由组合",
+  "deepClubThemePackImportTitle": "导入主题包 (.zip)",
+  "deepClubThemePackImportSubtitle": "导入含 theme.json、自定义字体或插画的主题压缩包",
+  "deepClubThemePackActionEdit": "以此为模板编辑",
+  "deepClubThemePackActionExport": "导出主题包 (.zip)",
+  "deepClubThemePackActionRemove": "移除主题包",
+  "deepClubThemePackPaperInkTitle": "纸墨书卷",
+  "deepClubThemePackPaperInkDesc": "宣纸的细颗粒、朱砂印章、宋体长文和书页间的三点分隔。",
+  "deepClubThemePackBambooCeladonTitle": "竹韵青瓷",
+  "deepClubThemePackBambooCeladonDesc": "一汪青瓷釉色自天光晕开，暗浮水波与竹叶气泡，回复循着青竹细线落笔。",
+  "deepClubThemePackTerminalNoirTitle": "极夜终端",
+  "deepClubThemePackTerminalNoirDesc": "切角荧光线框、精密工程坐标网格、全等宽排版，每句话自带终端提示符。",
+  "deepClubThemePackSakuraJournalTitle": "落樱手账",
+  "deepClubThemePackSakuraJournalDesc": "斜向樱粉柔光与点阵手账纸，带小尾巴的气泡，每条回复像贴好的精美便签。",
+  "deepClubThemePackAmberCafeTitle": "琥珀咖啡馆",
+  "deepClubThemePackAmberCafeDesc": "头顶一盏琥珀暖灯，浮雕燕麦卡片配细腻纸纹，回复像写在杯垫上的一段话。",
+  "deepClubToolGenerateImage": "生成图像",
+  "deepClubToolEditImage": "编辑图像",
+  "deepClubToolGenerateVideo": "生成视频",
+  "deepClubToolGetResult": "查看生成进度",
+  "deepClubToolResumeMedia": "恢复生成任务",
+  "deepClubToolListModels": "查看可用创作模型",
+  "deepClubToolListImages": "查看会话图片",
+  "deepClubToolEmbed": "生成向量",
+  "deepClubMediaPriceFrom": "{price} 起",
+  "deepClubMediaPricePerCall": "{price} / 次",
+  "deepClubMediaDynamicBilling": "按实际用量计费",
+  "deepClubMediaNoEditModel": "当前模型不支持参考图编辑，请换一个支持图生图的模型",
+  "@deepClubMediaPriceFrom": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@deepClubMediaPricePerCall": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
   }
 }

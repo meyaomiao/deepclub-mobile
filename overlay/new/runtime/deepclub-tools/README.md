@@ -43,17 +43,19 @@ profile 注册中的 `name` 还必须使用上述 `file:///` URL：DSH Loader �
 ## 工具与审批
 
 - `deepclub_list_media_models`：本地只读、零收费查询当前设备已授权的生图、改图、视频与嵌入模型及完整规格参数；替代在工具描述中内联全量规格 JSON，避免拖累普通对话上下文体积并保持提示词缓存稳定。
-- `deepclub_generate_image`：`tools.image_generation` 授权、`image` 模型及 `/v1/images/generations` 端点三者交集。
-- `deepclub_edit_image`：对应 `image_editing` 与 `/v1/images/edits`，multipart 上传用户指定参考文件。
-- `deepclub_generate_video`：对应 `video`；按规格的 `media.video_protocol` 选择 `/v1/videos` multipart 或 `/v1/video/generations` JSON。先占用真实 DSH 后台 job，再执行一次提交、GET 轮询和结果下载。
+- `deepclub_list_media_images`：本地只读列出当前会话里用户刚上传的相册图片（`sha256:...`）及此前生成的图片路径，方便图生图与图生视频引用。
+- `deepclub_generate_image`：`tools.image_generation` 授权、`image` 模型及 `/v1/images/generations` 端点三者交集；未传模型或规格时自动选用已授权默认项。
+- `deepclub_edit_image`：对应 `image_editing` 与 `/v1/images/edits`，支持手机相册图片附件、本会话生成图片与工作区路径参考图上传。
+- `deepclub_generate_video`：对应 `video`；按规格的 `media.video_protocol` 选择 `/v1/videos` multipart 或 `/v1/video/generations` JSON。先占用真实 DSH 后台 job，再执行一次提交、GET 轮询和结果下载，并自动持久化非敏感任务恢复记录。
 - `deepclub_get_result`：只接受插件创建的本会话 job id；不接受任意供应商 task id，不再次创建或收费。
+- `deepclub_resume_media`：按持久化 `rid` 在引擎重启后继续轮询此前已提交的视频任务，绝不重复发送收费 POST。
 - `deepclub_embed`：对应 `embedding` 与 `/v1/embeddings`，向量保存工作区 JSON，工具结果返回文件引用。
 
-首版不注册 audio、rerank 或 web_search。每次调用须给出授权模型；多规格模型必须选 `specification` key。固定尺寸、质量、时长、比例及参考图限制均来自该规格。服务端使用规格公布的参数与 resolution 进行选择，插件不把规格 key 当作请求参数发送。
+首版不注册 audio、rerank 或 web_search。支持解析原生生成模式 `HEADER-V1` 参数头（`〔生成图像 ...〕` / `〔生成视频 ...〕`），并严格锁定用户指定的 `〈deepclub/modelId〉` 模型与参数；在普通对话中（如直接使用 6.3A 等任意对话模型）也可省略 `model` / `specification`，由插件按已授权目录自动选出默认模型与匹配规格。固定尺寸、质量、时长、比例及参考图限制均来自该规格。服务端使用规格公布的参数与 resolution 进行选择，插件不把规格 key 当作请求参数发送。
 
-`user_intent` 必须逐字引用当前会话最新一条真实用户消息中的要求。该检查不代替理解用户意图；系统提示要求模型仅在用户明确要求对应操作时使用工具。所有付费操作再经过 `ctx.approval.request`，只有 `allowed-once` 才提交。审批列出模型、规格、实际输入、文件与收费不确定性。工具不自动批准、不把未知价格报零。POST 不重试，不自动换协议或供应商。
+每次付费调用前必须校验当前会话存在最新真实用户消息，并弹出明确费用确认卡片：优先通过 `userQuestions.ask`（`intent.kind = 'approval'`）展示模型、规格、比例/时长、参考图与人民币参考单价（即使在完全权限下仍显式确认），不可用时回退至 `ctx.approval.request`。工具不自动批准、不把未知价格报零。POST 不重试，不自动换协议或供应商。
 
-参考图须为当前用户消息中明确指定的工作区绝对路径，且通过引擎文件服务读取；不接受 URL、猜测路径、目录或越界链接。当前版本尚未接入手机图片 attachment ID，用户需在工作区选择文件并把路径加入请求。图片/视频结果带 `dsh-go/media` v1 元数据；不编造未解析的像素尺寸、视频时长或编解码信息。
+参考图支持三类本会话可信来源：当前会话上传的手机相册图片附件（`sha256:...`，经引擎 `attachments.readImage` 读取）、本会话此前由 DeepClub 生成的图片路径、以及当前用户消息明确提及的工作区路径；拒绝外部 URL、越界链接或跨会话图片。图片/视频结果带完整 `dsh-go/media` v1 元数据，并解析真实 PNG/JPEG/WebP/GIF 尺寸与 MP4 宽高/时长/编码。
 
 ## 文件和任务边界
 
@@ -61,7 +63,7 @@ profile 注册中的 `name` 还必须使用上述 `file:///` URL：DSH Loader �
 
 HTTP 响应有字节上限；API 与下载均禁止重定向。下载链接不附 Bearer，连接时的 DNS 地址检查拒绝内网、loopback 和 link-local；只有构造时明确注入的测试 origin 可以使用 loopback HTTP。错误不回显上游正文、Key 或签名 URL。
 
-job 归属当前 Session 对象和当前授权代次。退出、Key 轮换、配置变化、插件卸载或会话销毁后旧任务不能续查；不持久化恢复记录。`job_kill` 只停止本地工作，不发上游 DELETE，不声称取消或退款。已经提交的生成可能继续并收费。引擎重启后自动恢复尚未实现，不能通过重复调用生成来替代。
+job 归属当前 Session 对象和当前授权代次。退出登录（清 Key）会立即清空非敏感视频恢复记录（`<dshHome>/deepclub-tools/pending-videos.json`，不含任何 API Key，24 小时过期）；引擎重启时保留恢复记录，可通过 `deepclub_resume_media(rid)` 仅以 GET 轮询取回已提交任务，绝不通过重新 POST 替代恢复。`job_kill` 只停止本地工作，不发上游 DELETE，不声称取消或退款。已经提交的生成可能继续并收费。
 
 ## 验证
 
