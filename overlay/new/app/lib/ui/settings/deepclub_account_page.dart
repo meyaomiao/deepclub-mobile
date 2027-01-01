@@ -36,8 +36,9 @@ String _formatUnixTime(int seconds, {bool includeTime = true}) {
 /// Shared overview for the settings hub and account details. It reflects the
 /// phone's account only; it does not write remote host settings or model choices.
 class DeepClubAccountOverview extends ConsumerWidget {
-  const DeepClubAccountOverview({super.key, this.openDetails = true});
+  const DeepClubAccountOverview({super.key, this.openDetails = true, this.margin});
   final bool openDetails;
+  final EdgeInsetsGeometry? margin;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -46,7 +47,7 @@ class DeepClubAccountOverview extends ConsumerWidget {
     final name = '${account.user['display_name'] ?? account.user['username'] ?? ''}'.trim();
     return OverviewCard(
       key: const ValueKey('deepclub-account-overview'),
-      margin: const EdgeInsets.fromLTRB(AppSpace.gutter, 0, AppSpace.gutter, AppSpace.xxl),
+      margin: margin ?? const EdgeInsets.fromLTRB(AppSpace.gutter, 0, AppSpace.gutter, AppSpace.xxl),
       leading: Icon(
         account.signedIn ? AppIcons.profile : AppIcons.lock,
         size: AppSpace.xxxl,

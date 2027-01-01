@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:typed_data' show Uint8List;
 
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:http/http.dart' as http;
@@ -113,24 +114,7 @@ class DeepClubApi {
               throw TimeoutException('DeepClub request deadline');
             },
           );
-      Map<String, Object?> payload;
-      try {
-        payload = jsonObject(jsonDecode(response.body));
-      } catch (_) {
-        if (response.statusCode == 429) throw const DeepClubFailure('rate_limited', status: 429);
-        throw DeepClubFailure('invalid_response', status: response.statusCode);
-      }
-      if (response.statusCode < 200 || response.statusCode >= 300 || payload['success'] != true) {
-        // The code is machine-readable; the server's arbitrary message is never
-        // interpolated into logs (it may include request/account details).
-        final code = payload['code'] ?? payload['error'];
-        throw DeepClubFailure(
-          code is String ? code : 'request_rejected',
-          status: response.statusCode,
-          data: payload['data'],
-        );
-      }
-      return ClientReply(payload['data'], DateTime.tryParse(response.headers['x-client-session-expires-at'] ?? ''));
+      return _parseReply(response);
     } on DeepClubFailure {
       rethrow;
     } on TimeoutException {
@@ -138,6 +122,68 @@ class DeepClubApi {
     } on http.ClientException {
       throw const DeepClubFailure('network_unavailable');
     }
+  }
+
+  Future<ClientReply> uploadMultipart(
+    String path, {
+    required String session,
+    required String fieldName,
+    required Uint8List bytes,
+    required String filename,
+    Map<String, String>? fields,
+    Duration? timeout,
+  }) async {
+    if (!path.startsWith('/api/client/') || path.contains('?') || path.contains('#')) {
+      throw const DeepClubFailure('invalid_endpoint');
+    }
+    final abort = Completer<void>();
+    final request =
+        http.AbortableMultipartRequest('POST', Uri.parse('$deepClubServiceOrigin$path'), abortTrigger: abort.future)
+          ..followRedirects = false
+          ..headers['Accept'] = 'application/json'
+          ..headers['Authorization'] = 'Bearer $session';
+    if (fields != null) request.fields.addAll(fields);
+    request.files.add(http.MultipartFile.fromBytes(fieldName, bytes, filename: filename));
+    try {
+      final response = await _client
+          .send(request)
+          .then(http.Response.fromStream)
+          .timeout(
+            timeout ?? requestTimeout,
+            onTimeout: () {
+              abort.complete();
+              throw TimeoutException('DeepClub request deadline');
+            },
+          );
+      return _parseReply(response);
+    } on DeepClubFailure {
+      rethrow;
+    } on TimeoutException {
+      throw const DeepClubFailure('network_unavailable');
+    } on http.ClientException {
+      throw const DeepClubFailure('network_unavailable');
+    }
+  }
+
+  ClientReply _parseReply(http.Response response) {
+    Map<String, Object?> payload;
+    try {
+      payload = jsonObject(jsonDecode(response.body));
+    } catch (_) {
+      if (response.statusCode == 429) throw const DeepClubFailure('rate_limited', status: 429);
+      throw DeepClubFailure('invalid_response', status: response.statusCode);
+    }
+    if (response.statusCode < 200 || response.statusCode >= 300 || payload['success'] != true) {
+      // The code is machine-readable; the server's arbitrary message is never
+      // interpolated into logs (it may include request/account details).
+      final code = payload['code'] ?? payload['error'];
+      throw DeepClubFailure(
+        code is String ? code : 'request_rejected',
+        status: response.statusCode,
+        data: payload['data'],
+      );
+    }
+    return ClientReply(payload['data'], DateTime.tryParse(response.headers['x-client-session-expires-at'] ?? ''));
   }
 
   void close() => _client.close();

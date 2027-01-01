@@ -540,4 +540,91 @@ void main() {
     expect(find.text('企业专线'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('Cold-start ChatHeader at 360dp 1.3x keeps ModelChip readable beside RouteTierPill in EN and ZH', (
+    tester,
+  ) async {
+    final config = DeepClubAgentConfig.fromJson(_sampleRawConfig);
+    final tierNotifier = _FakeRouteTiersNotifier(
+      const DeepClubRouteTierStoreState(
+        prefs: DeepClubRouteTierPrefs(defaultTier: DeepClubRouteTier.enterprise),
+      ),
+    );
+    final hostNotifier = UiHostController(HostRef.local);
+    final fixture = DeepClubUiFixture(
+      DeepClubUiScene.account,
+      accountState: DeepClubAccountState(loaded: true, signedIn: true, engineReady: true, config: config),
+    );
+    addTearDown(fixture.close);
+
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(360, 780);
+    addTearDown(tester.view.reset);
+
+    const selection = ModelSelection(provider: 'deepclub-openai', model: 'gpt-6.2-sol');
+    for (final (locale, title, status) in [
+      (AppLocale.en, 'New chat', 'This phone'),
+      (AppLocale.zhCN, '新对话', '本机'),
+    ]) {
+      AppLocale.use(locale);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            deepClubAccountProvider.overrideWith(() => fixture.account),
+            activeHostProvider.overrideWith(() => hostNotifier),
+            deepClubRouteTiersProvider.overrideWith(() => tierNotifier),
+            currentModelCatalogProvider.overrideWithValue(
+              ModelCatalog.fromJson({
+                'default': {'provider': 'deepclub-openai', 'model': 'gpt-6.2-sol'},
+                'routableProviders': ['deepclub-openai'],
+                'groups': [
+                  {
+                    'id': 'deepclub-openai',
+                    'name': 'DeepClub · OpenAI',
+                    'models': [
+                      {'id': 'gpt-6.2-sol', 'name': 'GPT-6.2 Sol'},
+                    ],
+                  },
+                ],
+                'failures': <Object?>[],
+              }),
+            ),
+          ],
+          child: MaterialApp(
+            theme: withTestFonts(buildLightTheme()),
+            locale: locale,
+            supportedLocales: AppLocale.supported,
+            localizationsDelegates: L10n.localizationsDelegates,
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(1.3)),
+              child: child!,
+            ),
+            home: MirroredSideInsets(
+              child: Scaffold(
+                body: ChatHeader(
+                  title: title,
+                  status: HeaderStatus(StatusTone.ok, status),
+                  dshSession: false,
+                  onOpenDrawer: () {},
+                  trailing: ModelChip(selection: selection, onSelected: (_) {}, grouped: true),
+                  trailingAccessory: const RouteTierPill(
+                    sessionId: null,
+                    selection: selection,
+                    compact: true,
+                    margin: EdgeInsets.only(left: AppSpace.xs),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final chipRect = tester.getRect(find.byType(ModelChip));
+      expect(chipRect.width, greaterThanOrEqualTo(96.0), reason: 'ModelChip must not collapse at $locale 1.3x');
+      expect(find.descendant(of: find.byType(ModelChip), matching: find.text('GPT 6.2 Sol')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    }
+  });
 }

@@ -208,7 +208,7 @@ void main() {
     expect(find.text(appL10n.viewModelAddProvider), findsNothing);
   });
 
-  testWidgets('copy and share always emit a local code even with a legacy market URL', (tester) async {
+  testWidgets('profile share exports local files without dead-end scheme links or QR codes', (tester) async {
     usePhoneView(tester);
     final out = _LocalOut();
     final payload = ProfileShare(name: 'Local profile');
@@ -220,9 +220,39 @@ void main() {
         overrides: [shareOutProvider.overrideWithValue(out)],
       ),
     );
+    expect(find.byKey(const ValueKey('share-code-copy')), findsNothing);
+    expect(find.byKey(const ValueKey('share-code-qr')), findsNothing);
+    expect(find.byKey(const ValueKey('share-code-save')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('share-code-share')));
+    await tester.pumpAndSettle();
+    expect(out.sharedText, isEmpty);
+    expect(out.sharedFiles.single.path, endsWith('.deepclub'));
+    expect(decodeShareFile(out.written.values.single).toJson(), payload.toJson());
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('plugin share still emits a local code even with a legacy market URL', (tester) async {
+    usePhoneView(tester);
+    final out = _LocalOut();
+    final payload = PluginShare(
+      const SharedPlugin(
+        name: '@acme/local-plugin',
+        source: PluginSourceKind.npm,
+        spec: '@acme/local-plugin@1.0.0',
+        version: '1.0.0',
+      ),
+    );
+    await tester.pumpWidget(
+      testApp(
+        Scaffold(
+          body: ShareCodePanel(payload: payload, title: 'Local plugin', webLink: 'https://go.dshtui.com/p/old-plugin'),
+        ),
+        overrides: [shareOutProvider.overrideWithValue(out)],
+      ),
+    );
     await tester.tap(find.byKey(const ValueKey('share-code-copy')));
     await tester.pump();
-    expect(out.copied.single, startsWith('deepclub://share/profile?p='));
+    expect(out.copied.single, startsWith('deepclub://share/plugin?p='));
     expect(decodeShareCode(ShareLink.parse(Uri.parse(out.copied.single))!.code!).toJson(), payload.toJson());
     await tester.tap(find.byKey(const ValueKey('share-code-share')));
     await tester.pumpAndSettle();

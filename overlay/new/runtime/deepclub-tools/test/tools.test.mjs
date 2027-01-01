@@ -105,7 +105,7 @@ async function harness(t, options = {}) {
     on(event, callback) { handlers.set(event, callback); },
   };
   const config = { catalog: { get: () => current } };
-  const installed = installDeepclubTools(ctx, config, { loopbackBaseURL: base, pollMs: 5, timeoutMs: 5000, ...options });
+  const installed = installDeepclubTools(ctx, config, { loopbackBaseURL: base, stateDir: join(root, '.deepclub-state'), pollMs: 5, timeoutMs: 5000, ...options });
   await installed.ready;
   t.after(async () => {
     await installed.dispose();
@@ -155,7 +155,15 @@ test('catalog grants, endpoints and complete specifications constrain every requ
   const selection = selectRequest(data, 'deepclub_generate_image', imageArgs());
   assert.equal(selection.body.size, '1024x1024');
   assert.equal(selection.body.resolution, '1K');
-  for (const args of [{ ...imageArgs(), specification: 'unpublished' }, { ...imageArgs(), specification: undefined },
+  // Omitting specification deterministically resolves to the authorized default spec.
+  const defaulted = selectRequest(data, 'deepclub_generate_image', { ...imageArgs(), specification: undefined });
+  assert.equal(defaulted.specification, 'square');
+  assert.equal(defaulted.body.size, '1024x1024');
+  // Narrowing by size picks the matching authorized spec automatically.
+  const wide = selectRequest(data, 'deepclub_generate_image', { model: 'fixture-image', prompt: 'a cat', size: '1536x1024' });
+  assert.equal(wide.specification, 'wide');
+  assert.equal(wide.body.size, '1536x1024');
+  for (const args of [{ ...imageArgs(), specification: 'unpublished' },
     { ...imageArgs(), model: 'model-guessed-from-name' }, { ...imageArgs(), size: '2048x2048' }, { ...imageArgs(), n: 2 },
     { ...imageArgs(), endpoint: '/v1/other' }, { ...imageArgs(), output_path: '/etc/leak' }]) assert.throws(() => selectRequest(data, 'deepclub_generate_image', args));
   data.models[0].endpoints = ['/v1/images/edits'];
@@ -164,7 +172,10 @@ test('catalog grants, endpoints and complete specifications constrain every requ
 
 test('image POST uses scoped credential and writes through real DSH fs reservation', async t => {
   const h = await harness(t);
-  assert.deepEqual([...h.tools.keys()].sort(), ['deepclub_edit_image', 'deepclub_embed', 'deepclub_generate_image', 'deepclub_generate_video', 'deepclub_get_result', 'deepclub_list_media_models']);
+  assert.deepEqual([...h.tools.keys()].sort(), [
+    'deepclub_edit_image', 'deepclub_embed', 'deepclub_generate_image', 'deepclub_generate_video',
+    'deepclub_get_result', 'deepclub_list_media_images', 'deepclub_list_media_models', 'deepclub_resume_media',
+  ]);
   const value = await h.invoke('deepclub_generate_image', imageArgs());
   assert.equal(h.requests.length, 1);
   assert.equal(h.requests[0].method, 'POST');
@@ -175,19 +186,22 @@ test('image POST uses scoped credential and writes through real DSH fs reservati
   assert.ok(h.approvals[0].reason.includes('可能产生服务费用'));
   assert.equal(dirname(value.files[0].path), h.root);
   assert.deepEqual(await readFile(value.files[0].path), PNG);
+  assert.equal(value.files[0].width, 1);
+  assert.equal(value.files[0].height, 1);
   assert.equal(value.meta.v, 1);
   assert.equal(value.meta.status, 'done');
+  assert.equal(value.meta.prompt, 'a cat');
   assert.ok(!JSON.stringify(value).includes(KEY));
   assert.equal((await readdir(h.root)).filter(f => f.endsWith('.tmp')).length, 0);
 });
 
-test('approval refusal, absent key, missing intent and fs denials never POST', async t => {
+test('approval refusal, absent key, empty session and fs denials never POST', async t => {
   const h = await harness(t);
   h.setApproval('rejected');
   await assert.rejects(h.invoke('deepclub_generate_image', imageArgs()), isCode('approval'));
   assert.equal(h.requests.length, 0);
   h.setApproval('allowed-once');
-  await assert.rejects(h.invoke('deepclub_generate_image', { ...imageArgs(), user_intent: 'the model invented consent' }), isCode('permission'));
+  await assert.rejects(h.invoke('deepclub_generate_image', imageArgs(), h.execution(undefined, { ...h.agent, session: { id: 'empty-session', seq: 0, eventAt: () => undefined } })), isCode('permission'));
   h.setMode('read-only');
   await assert.rejects(h.invoke('deepclub_generate_image', imageArgs()), isCode('permission'));
   h.setMode('workspace-write'); h.denyWrite();
@@ -364,7 +378,7 @@ test('logout before response publication prevents output even without an event',
   });
   await assert.rejects(h.invoke('deepclub_generate_image', imageArgs()), isCode('credential'));
   assert.equal(h.requests.length, 1);
-  assert.deepEqual(await readdir(h.root), []);
+  assert.deepEqual((await readdir(h.root)).filter(f => !f.startsWith('.')), []);
 });
 
 test('download URLs receive no bearer and redirects never cause another POST', async t => {
@@ -489,4 +503,343 @@ test('media tool schemas stay compact and cache-stable; specs load on demand via
   await h.setKey(KEY, false);
   await h.setCatalog({ models: [], tools: {} }, false);
   await assert.rejects(listTool.execute({}, h.execution()), isCode('authorization'));
+});
+
+test('natural chat call (e.g. 6.3A) works with omitted model/specification/user_intent and shows CNY cost', async t => {
+  const h = await harness(t);
+  const rich = catalog();
+  rich.models[0] = {
+    id: 'gpt-image-2.6',
+    name: 'gpt-image-2.6',
+    category: 'image',
+    endpoints: ['/v1/images/generations', '/v1/images/edits'],
+    price: { currency: 'CNY', unit: 'usd_per_call', quantity: 'image', min: { per_call: 0.16 }, max: { per_call: 0.2 } },
+    media: { resolution: '1K', max_images: 1, ratios: [{ ratio: '1:1', size: '1024x1024' }, { ratio: '3:4', size: '768x1024' }] },
+    specifications: [
+      { key: '1K', parameters: {}, media: { resolution: '1K', max_images: 1, ratios: [{ ratio: '1:1', size: '1024x1024' }, { ratio: '3:4', size: '768x1024' }] },
+        price: { currency: 'CNY', unit: 'usd_per_call', quantity: 'image', min: { per_call: 0.16 }, max: { per_call: 0.16 } } },
+      { key: '2K', parameters: {}, media: { resolution: '2K', max_images: 1, ratios: [{ ratio: '1:1', size: '2048x2048' }, { ratio: '3:4', size: '1536x2048' }] },
+        price: { currency: 'CNY', unit: 'usd_per_call', quantity: 'image', min: { per_call: 0.2 }, max: { per_call: 0.2 } } },
+    ],
+  };
+  rich.tools.image_generation.model_ids = ['gpt-image-2.6'];
+  rich.tools.image_editing.model_ids = ['gpt-image-2.6'];
+  await h.setCatalog(rich);
+  h.user('帮我画一只赛博朋克橘猫');
+
+  // Empty optional strings (as emitted by some chat models) are normalized cleanly.
+  const value = await h.invoke('deepclub_generate_image', { prompt: 'cyberpunk orange cat', model: '', specification: '  ', ratio: '3:4', quality: '2K' });
+  assert.equal(h.requests.length, 1);
+  const posted = JSON.parse(h.requests[0].body);
+  assert.equal(posted.model, 'gpt-image-2.6');
+  assert.equal(posted.size, '1536x2048');
+  assert.equal(posted.resolution, '2K');
+  assert.match(h.approvals[0].reason, /¥0\.20/);
+  assert.equal(value.meta.request.model, 'gpt-image-2.6');
+  assert.equal(value.meta.request.aspect, '3:4');
+  assert.equal(value.meta.request.quality, '2K');
+  assert.equal(value.meta.cost.estimate, 0.2);
+  assert.equal(value.meta.cost.currency, 'CNY');
+  assert.equal(value.meta.prompt, 'cyberpunk orange cat');
+});
+
+test('image spec pinning parameters.quality alongside media.resolution accepts 2K/4K via chat and HEADER-V1', async t => {
+  const h = await harness(t);
+  const pinnedCat = catalog();
+  pinnedCat.models[0] = {
+    id: 'gpt-image-2.6',
+    name: 'GPT Image 2.6',
+    category: 'image',
+    endpoints: ['/v1/images/generations'],
+    price: { currency: 'CNY', unit: 'usd_per_call', quantity: 'image', min: { per_call: 0.16 }, max: { per_call: 0.25 } },
+    media: { resolution: '1K', max_images: 4, ratios: [{ ratio: '1:1', size: '1024x1024' }] },
+    specifications: [
+      {
+        key: '1K',
+        parameters: { quality: 'medium' },
+        media: { resolution: '1K', max_images: 4, ratios: [{ ratio: '1:1', size: '1024x1024' }] },
+        price: { currency: 'CNY', unit: 'usd_per_call', quantity: 'image', min: { per_call: 0.16 }, max: { per_call: 0.16 } },
+      },
+      {
+        key: '2K',
+        parameters: { quality: 'high' },
+        media: { resolution: '2K', max_images: 4, ratios: [{ ratio: '1:1', size: '2048x2048' }] },
+        price: { currency: 'CNY', unit: 'usd_per_call', quantity: 'image', min: { per_call: 0.25 }, max: { per_call: 0.25 } },
+      },
+    ],
+  };
+  pinnedCat.tools.image_generation.model_ids = ['gpt-image-2.6'];
+  await h.setCatalog(pinnedCat);
+
+  // 1) Natural chat call (e.g. 6.3A) passing quality: '2K' keeps pinned upstream quality: 'high'.
+  h.user('帮我画一张 2K 海边灯塔');
+  const chatRes = await h.invoke('deepclub_generate_image', { prompt: 'lighthouse by the sea', quality: '2K', ratio: '1:1' });
+  assert.equal(h.requests.length, 1);
+  const chatBody = JSON.parse(h.requests[0].body);
+  assert.equal(chatBody.quality, 'high');
+  assert.equal(chatBody.resolution, '2K');
+  assert.equal(chatBody.size, '2048x2048');
+  assert.equal(chatRes.meta.request.quality, '2K');
+  assert.equal(chatRes.meta.cost.estimate, 0.25);
+
+  // 2) Native Generation Mode HEADER-V1 emitting 质量=2K also succeeds and preserves pinned quality: 'high'.
+  h.user('〔生成图像 · 1:1 · 1 张 · 质量=2K · GPT Image 2.6〈deepclub/gpt-image-2.6〉〕\n清晨竹林咖啡馆');
+  const hdrRes = await h.invoke('deepclub_generate_image', { prompt: '清晨竹林咖啡馆' });
+  assert.equal(h.requests.length, 2);
+  const hdrBody = JSON.parse(h.requests[1].body);
+  assert.equal(hdrBody.quality, 'high');
+  assert.equal(hdrBody.resolution, '2K');
+  assert.equal(hdrRes.meta.request.quality, '2K');
+
+  // 3) Invalid quality that matches neither media.resolution nor pinned parameters.quality still fails closed.
+  h.user('画一只猫');
+  await assert.rejects(
+    h.invoke('deepclub_generate_image', { prompt: 'a cat', quality: '8K', ratio: '1:1' }),
+    isCode('request'),
+  );
+  assert.equal(h.requests.length, 2);
+});
+
+test('Option A userQuestions approval succeeds even when approval.policy rejects, and falls back on NO_PROVIDER', async t => {
+  const h = await harness(t);
+  const asked = [];
+  let answerMode = 'allow';
+  h.ctx.userQuestions = {
+    async ask(payload) {
+      asked.push(payload);
+      if (answerMode === 'no_provider') throw Object.assign(new Error('no provider'), { code: 'NO_PROVIDER' });
+      return { answers: [{ id: payload.questions[0].id, selected: [answerMode === 'allow' ? '允许本次生成' : '拒绝'] }] };
+    },
+  };
+  // Simulate approval.policy === 'never' (ctx.approval.request always rejects).
+  h.setApproval('rejected');
+
+  await h.invoke('deepclub_generate_image', { prompt: 'ocean sunset' });
+  assert.equal(asked.length, 1);
+  assert.equal(asked[0].questions[0].intent.kind, 'approval');
+  assert.equal(h.approvals.length, 0);
+  assert.equal(h.requests.length, 1);
+
+  answerMode = 'deny';
+  await assert.rejects(h.invoke('deepclub_generate_image', { prompt: 'denied prompt' }), isCode('approval'));
+  assert.equal(h.requests.length, 1);
+
+  answerMode = 'no_provider';
+  h.setApproval('allowed-once');
+  await h.invoke('deepclub_generate_image', { prompt: 'fallback prompt' });
+  assert.equal(h.approvals.length, 1);
+  assert.equal(h.requests.length, 2);
+});
+
+test('phone gallery attachments auto-pickup for edit/video and deepclub_list_media_images lists session media', async t => {
+  const h = await harness(t);
+  const attId = 'sha256:' + 'a'.repeat(64);
+  const foreignId = 'sha256:' + 'b'.repeat(64);
+  h.ctx.attachments = {
+    async readImage(ref) {
+      assert.equal(ref.attachmentId, attId);
+      return { data: new Uint8Array(PNG) };
+    },
+  };
+  h.session.append('user/message', {
+    role: 'user',
+    id: 'msg-img-1',
+    source: { kind: 'user' },
+    content: [
+      { type: 'text', text: '把这张照片的背景换成雪山' },
+      { type: 'image', attachment: { attachmentId: attId, mediaType: 'image/png', bytes: PNG.length, width: 1, height: 1, name: 'cat.png' } },
+    ],
+  }, { surfaceOp: 'append' });
+
+  const listed = await h.invoke('deepclub_list_media_images', {});
+  assert.equal(listed.images.length, 1);
+  assert.equal(listed.images[0].source, 'uploaded');
+  assert.equal(listed.images[0].image, attId);
+
+  // Edit auto-picks up the attached phone photo when references is omitted.
+  const edited = await h.invoke('deepclub_edit_image', { model: 'fixture-image', prompt: 'snowy mountain background' });
+  assert.equal(h.requests[0].path, '/v1/images/edits');
+  assert.match(h.requests[0].body, /name="image"; filename="input-1.png"/);
+  assert.match(h.approvals[0].reason, /cat\.png/);
+
+  // Log the generated tool result on the session, then verify it can be reused directly without user typing path.
+  h.session.append('tool/result', {
+    turn: 1, step: 1,
+    message: { role: 'toolResult', toolCallId: 'c1', toolName: 'deepclub_edit_image', isError: false, content: [{ type: 'text', text: edited.text }] },
+    meta: { 'dsh-go/media': edited.meta },
+  }, { surfaceOp: 'append' });
+  const listed2 = await h.invoke('deepclub_list_media_images', {});
+  assert.equal(listed2.images.length, 2);
+  assert.equal(listed2.images[1].source, 'generated');
+  assert.equal(listed2.images[1].image, edited.files[0].path);
+
+  await h.invoke('deepclub_edit_image', { model: 'fixture-image', prompt: 'add sunset', references: [edited.files[0].path] });
+  assert.equal(h.requests.length, 2);
+
+  // Video with reference_images: true auto-picks up the current-turn photo.
+  h.session.append('user/message', {
+    role: 'user',
+    id: 'msg-vid-1',
+    source: { kind: 'user' },
+    content: [
+      { type: 'text', text: '〔生成视频 · 5 秒 · fixture-generic〈deepclub/fixture-generic〉〕\n镜头缓缓推进' },
+      { type: 'image', attachment: { attachmentId: attId, mediaType: 'image/png', bytes: PNG.length, width: 1, height: 1, name: 'first-frame.png' } },
+    ],
+  }, { surfaceOp: 'append' });
+  const vid = await h.invoke('deepclub_generate_video', { prompt: '镜头缓缓推进' });
+  await h.ctx.jobs.wait(vid.job_id, 5000, h.session.id);
+  const vidPost = h.requests.find(r => r.path === '/v1/video/generations' && r.method === 'POST');
+  assert.ok(vidPost);
+  assert.equal(JSON.parse(vidPost.body).images.length, 1);
+
+  // Corrupt local attachment bytes fail cleanly as DEEPCLUB_TOOLS_REFERENCE (never upstream RESPONSE).
+  const corruptId = 'sha256:' + 'd'.repeat(64);
+  const prevAttachments = h.ctx.attachments;
+  h.ctx.attachments = {
+    readImage: async ref => (ref.attachmentId === corruptId
+      ? { data: Buffer.from('NOT_A_VALID_IMAGE_HEADER'), mimeType: 'image/jpeg' }
+      : prevAttachments.readImage(ref)),
+  };
+  h.session.append('user/message', {
+    role: 'user',
+    id: 'msg-corrupt-1',
+    source: { kind: 'user' },
+    content: [
+      { type: 'text', text: '把这张损坏图片修一下' },
+      { type: 'image', attachment: { attachmentId: corruptId, mediaType: 'image/jpeg', bytes: 24, name: 'corrupt.jpg' } },
+    ],
+  }, { surfaceOp: 'append' });
+  await assert.rejects(
+    h.invoke('deepclub_edit_image', { model: 'fixture-image', prompt: 'fix', references: [corruptId] }),
+    isCode('reference'),
+  );
+  h.ctx.attachments = prevAttachments;
+
+  // Foreign attachment ID not present in this session must fail before HTTP.
+  await assert.rejects(
+    h.invoke('deepclub_edit_image', { model: 'fixture-image', prompt: 'steal', references: [foreignId] }),
+    isCode('reference'),
+  );
+});
+
+test('HEADER-V1 fills params, enforces pinned model, strips echoed header, and steers image+attachment to edit', async t => {
+  const h = await harness(t);
+  const attId = 'sha256:' + 'c'.repeat(64);
+  h.session.append('user/message', {
+    role: 'user', id: 'msg-hdr-1', source: { kind: 'user' },
+    content: [
+      { type: 'text', text: '〔生成图像 · fixture-image〈deepclub/fixture-image〉〕\n把猫改成金色' },
+      { type: 'image', attachment: { attachmentId: attId, mediaType: 'image/png', bytes: PNG.length } },
+    ],
+  }, { surfaceOp: 'append' });
+  await assert.rejects(h.invoke('deepclub_generate_image', { prompt: '把猫改成金色' }), isCode('use_edit_image'));
+
+  // Text-only HEADER-V1 strips accidental header echo and enforces pinned model.
+  h.user('〔生成图像 · fixture-image〈deepclub/fixture-image〉〕\n海边灯塔');
+  await assert.rejects(
+    h.invoke('deepclub_generate_image', { model: 'other-model', prompt: '海边灯塔' }),
+    isCode('header_model'),
+  );
+  const res = await h.invoke('deepclub_generate_image', {
+    prompt: '〔生成图像 · fixture-image〈deepclub/fixture-image〉〕\n海边灯塔',
+  });
+  assert.equal(JSON.parse(h.requests[0].body).prompt, '海边灯塔');
+  assert.equal(res.meta.prompt, '海边灯塔');
+});
+
+test('deepclub_resume_media recovers a persisted video job across plugin restart without reposting', async t => {
+  const h = await harness(t);
+  let ready = false;
+  let polled;
+  const firstPoll = new Promise(resolve => { polled = resolve; });
+  h.onRequest((row, _req, res) => {
+    if (row.path === '/v1/videos/task_openai_1') {
+      res.end(JSON.stringify({ id: 'task_openai_1', status: ready ? 'completed' : 'in_progress' }));
+      polled();
+      return true;
+    }
+    return false;
+  });
+
+  const started = await h.invoke('deepclub_generate_video', videoArgs());
+  assert.ok(started.rid && started.rid.startsWith('m_'));
+  await firstPoll;
+  // Simulate engine restart: dispose old plugin instance and mount a fresh one on the same stateDir.
+  await h.installed.dispose();
+  assert.equal(h.requests.filter(r => r.method === 'POST').length, 1);
+
+  ready = true;
+  const freshTools = new Map();
+  const freshCtx = {
+    ...h.ctx,
+    tools: { register(tool) { freshTools.set(tool.name, tool); return () => freshTools.delete(tool.name); } },
+  };
+  const restarted = installDeepclubTools(freshCtx, h.config, {
+    loopbackBaseURL: h.base,
+    stateDir: join(h.root, '.deepclub-state'),
+    pollMs: 5,
+    timeoutMs: 5000,
+  });
+  await restarted.ready;
+  t.after(() => restarted.dispose());
+
+  // Cross-session resume is refused.
+  await assert.rejects(
+    freshTools.get('deepclub_resume_media').execute({ rid: started.rid }, h.execution(undefined, { ...h.agent, session: { id: 'other-session' } })),
+    isCode('video_not_found'),
+  );
+
+  // Same-session resume polls existing task and saves MP4 with ZERO additional POSTs.
+  const resumed = await freshTools.get('deepclub_resume_media').execute({ rid: started.rid }, h.execution());
+  await h.ctx.jobs.wait(resumed.job_id, 5000, h.session.id);
+  const done = await freshTools.get('deepclub_get_result').execute({ job_id: resumed.job_id }, h.execution());
+  assert.equal(done.meta.status, 'done');
+  assert.deepEqual(await readFile(done.files[0].path), MP4);
+  assert.equal(h.requests.filter(r => r.method === 'POST').length, 1);
+});
+
+test('media-inspect parses PNG/GIF/WebP/JPEG dimensions and MP4 video track metadata', async () => {
+  const { inspectImageDimensions, inspectMp4Metadata } = await import('../src/media-inspect.js');
+  assert.deepEqual(inspectImageDimensions(PNG, 'image/png'), { width: 1, height: 1 });
+  const gif = Buffer.from([0x47, 0x49, 0x46, 0x38, 0x39, 0x61, 0x40, 0x01, 0xf0, 0x00, 0x00, 0x00]); // 320x240
+  assert.deepEqual(inspectImageDimensions(gif, 'image/gif'), { width: 320, height: 240 });
+  // Minimal valid JPEG SOF0 header: SOI + SOF0(len=11, prec=8, h=512, w=768)
+  const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xc0, 0x00, 0x0b, 0x08, 0x02, 0x00, 0x03, 0x00, 0x01, 0x01, 0x11, 0x00, 0xff, 0xd9]);
+  assert.deepEqual(inspectImageDimensions(jpeg, 'image/jpeg'), { width: 768, height: 512 });
+  // Minimal VP8X WebP header: 1024x768 -> stored as (w-1)=1023 (0x0003ff), (h-1)=767 (0x0002ff)
+  const webp = Buffer.alloc(30);
+  webp.write('RIFF', 0, 'ascii');
+  webp.writeUInt32LE(22, 4);
+  webp.write('WEBPVP8X', 8, 'ascii');
+  webp[24] = 0xff; webp[25] = 0x03; webp[26] = 0x00;
+  webp[27] = 0xff; webp[28] = 0x02; webp[29] = 0x00;
+  assert.deepEqual(inspectImageDimensions(webp, 'image/webp'), { width: 1024, height: 768 });
+
+  // Synthetic MP4 with ftyp + moov(trak(tkhd + mdia(mdhd + hdlr + minf(stbl(stsd)))))
+  const box = (type, payload) => {
+    const out = Buffer.alloc(8 + payload.length);
+    out.writeUInt32BE(out.length, 0);
+    out.write(type, 4, 'ascii');
+    payload.copy(out, 8);
+    return out;
+  };
+  const tkhd = Buffer.alloc(84);
+  tkhd.writeUInt32BE(1280 * 65536, 76);
+  tkhd.writeUInt32BE(720 * 65536, 80);
+  const mdhd = Buffer.alloc(24);
+  mdhd.writeUInt32BE(1000, 12); // timescale
+  mdhd.writeUInt32BE(5000, 16); // 5.0s
+  const hdlr = Buffer.alloc(16);
+  hdlr.write('vide', 8, 'ascii');
+  const stsd = Buffer.alloc(20);
+  stsd.write('avc1', 12, 'ascii');
+  const mp4 = Buffer.concat([
+    box('ftyp', Buffer.from('isom0000', 'ascii')),
+    box('moov', box('trak', Buffer.concat([
+      box('tkhd', tkhd),
+      box('mdia', Buffer.concat([box('mdhd', mdhd), box('hdlr', hdlr), box('minf', box('stbl', box('stsd', stsd)))])),
+    ]))),
+  ]);
+  assert.deepEqual(inspectMp4Metadata(mp4), { width: 1280, height: 720, duration: 5, codec: 'h264' });
+  assert.deepEqual(inspectMp4Metadata(MP4), {});
 });
