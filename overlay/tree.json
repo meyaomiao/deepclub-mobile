@@ -272,6 +272,38 @@
       "before_sha256": "4d77efc9a16a32a4eae0b70a398d97d65ff8e2ae0bee68a12fa1ff23c09a8a1d",
       "sha256": "f0e16d03dd491341f5fc4491583985357609a47982a8d636074226ae762fe2c2"
     },
+    "app/ios/Runner/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png": {
+      "before_sha256": "1b2ec1069a2b926c4f76c190849d4cbf490e3e40fff692e511ad85515ca7dcaf",
+      "sha256": "807aa317d9105649028c235176edd9cfe7c4dd713dde402c8c8d76bf7c31db7a"
+    },
+    "app/ios/Runner/Assets.xcassets/AppIconFrost.appiconset/AppIconFrost-1024.png": {
+      "before_sha256": "8c17657232a7151ec725344864605ef62b794fd6aeeb0fc1af6013b56d789e09",
+      "sha256": "807aa317d9105649028c235176edd9cfe7c4dd713dde402c8c8d76bf7c31db7a"
+    },
+    "app/ios/Runner/Assets.xcassets/AppIconInk.appiconset/AppIconInk-1024.png": {
+      "before_sha256": "a9b3152e3437cbb3f07edcb2f3f08cd6278d8c6d642810be811c8e1c930d9a41",
+      "sha256": "0c8f9fa36fd08c9f946bee0bdb61bfa8a8a9a16ed14194b15dcc7351e5d86f9f"
+    },
+    "app/ios/Runner/Assets.xcassets/AppIconNight.appiconset/AppIconNight-1024.png": {
+      "before_sha256": "55444ebc45422194b68b248fc47ec60648769fad203001f4d0aeb3c38ba617e2",
+      "sha256": "0c8f9fa36fd08c9f946bee0bdb61bfa8a8a9a16ed14194b15dcc7351e5d86f9f"
+    },
+    "app/ios/Runner/Assets.xcassets/LaunchIconFrost.imageset/LaunchIconFrost.png": {
+      "before_sha256": "8a41da459211b386961fbb10545e8fb9eaa206a5b979939d0253c7688fabd21b",
+      "sha256": "807aa317d9105649028c235176edd9cfe7c4dd713dde402c8c8d76bf7c31db7a"
+    },
+    "app/ios/Runner/Assets.xcassets/LaunchIconInk.imageset/LaunchIconInk.png": {
+      "before_sha256": "d3f8b433824b9ace627242a352f132f6e20dfe1274fcdbf15532fc82bba52e1c",
+      "sha256": "0c8f9fa36fd08c9f946bee0bdb61bfa8a8a9a16ed14194b15dcc7351e5d86f9f"
+    },
+    "app/ios/Runner/Assets.xcassets/LaunchIconMist.imageset/LaunchIconMist.png": {
+      "before_sha256": "961eb039009af55ec8d93dafc0a44fcc87dad6bc13559eab196fababe07163eb",
+      "sha256": "807aa317d9105649028c235176edd9cfe7c4dd713dde402c8c8d76bf7c31db7a"
+    },
+    "app/ios/Runner/Assets.xcassets/LaunchIconNight.imageset/LaunchIconNight.png": {
+      "before_sha256": "aa03921453ee64fda0a937624af82f7ec358daf80b5cd001551183d9ebbff984",
+      "sha256": "0c8f9fa36fd08c9f946bee0bdb61bfa8a8a9a16ed14194b15dcc7351e5d86f9f"
+    },
     "app/lib/ui/shell/brand_glyph.g.dart": {
       "before_sha256": "816efbf49553ec475f9cd63259e330abdea65f3c4bd6cf0fff833850a79c3a6e",
       "sha256": "6da3c6ddb3d3ab26c108386a7c1bf1343ab99ad10e1aa6bf1aaf9409ef61b081"

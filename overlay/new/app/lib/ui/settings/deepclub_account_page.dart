@@ -7,6 +7,7 @@ import '../../deepclub/account_service.dart' show DeepClubSubscriptionSummary, f
 import '../../deepclub/account_state.dart';
 import '../../deepclub/client_api.dart';
 import '../../l10n/l10n.dart';
+import '../../state/android_features.dart' show operatingSystemProvider;
 import '../common/app_sheet.dart';
 import '../common/overview_card.dart';
 import '../common/status_chip.dart';
@@ -85,6 +86,7 @@ class DeepClubAccountPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final account = ref.watch(deepClubAccountProvider);
+    final isIOS = ref.watch(operatingSystemProvider) == 'ios';
     final service = ref.read(deepClubAccountProvider.notifier).service;
     Future<void> run(Future<void> Function() action) async {
       try {
@@ -164,13 +166,14 @@ class DeepClubAccountPage extends ConsumerWidget {
                     onTap: account.busy ? null : () => run(service.synchronize),
                   ),
                 ),
-                SettingsTile(
-                  icon: AppIcons.openExternal,
-                  tinted: false,
-                  title: l10n.deepClubManageOnWeb,
-                  onTap: () =>
-                      launchUrl(Uri.parse('$deepClubServiceOrigin/profile'), mode: LaunchMode.externalApplication),
-                ),
+                if (!isIOS)
+                  SettingsTile(
+                    icon: AppIcons.openExternal,
+                    tinted: false,
+                    title: l10n.deepClubManageOnWeb,
+                    onTap: () =>
+                        launchUrl(Uri.parse('$deepClubServiceOrigin/profile'), mode: LaunchMode.externalApplication),
+                  ),
               ],
             ),
             if (account.announcement case final announcement?)
@@ -439,6 +442,7 @@ class _DeepClubLoginPanelState extends ConsumerState<DeepClubLoginPanel> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final account = ref.watch(deepClubAccountProvider);
+    final isIOS = ref.watch(operatingSystemProvider) == 'ios';
     final controller = ref.read(deepClubAccountProvider.notifier);
     final service = controller.service;
     final error = _error ?? account.error;
@@ -515,11 +519,12 @@ class _DeepClubLoginPanelState extends ConsumerState<DeepClubLoginPanel> {
                       onPressed: account.busy ? null : () => _run(() => service.setRemoteOnly(!account.remoteOnly)),
                       child: Text(account.remoteOnly ? l10n.deepClubUseLocal : l10n.deepClubRemoteOnly),
                     ),
-                  TextButton(
-                    onPressed: account.busy ? null : () => setState(() => _passwordMode = !_passwordMode),
-                    child: Text(l10n.deepClubPasswordLogin),
-                  ),
-                  if (_passwordMode || account.require2fa) ...[
+                  if (!isIOS)
+                    TextButton(
+                      onPressed: account.busy ? null : () => setState(() => _passwordMode = !_passwordMode),
+                      child: Text(l10n.deepClubPasswordLogin),
+                    ),
+                  if (!isIOS && (_passwordMode || account.require2fa)) ...[
                     if (!account.require2fa) ...[
                       TextField(
                         controller: _username,
@@ -601,12 +606,14 @@ class _DeepClubLoginPanelState extends ConsumerState<DeepClubLoginPanel> {
                       style: TextStyle(color: Theme.of(context).colorScheme.error),
                     ),
                   ),
-                const SizedBox(height: AppSpace.lg),
-                TextButton(
-                  onPressed: () =>
-                      launchUrl(Uri.parse('$deepClubServiceOrigin/profile'), mode: LaunchMode.externalApplication),
-                  child: Text(l10n.deepClubManageOnWeb),
-                ),
+                if (!isIOS) ...[
+                  const SizedBox(height: AppSpace.lg),
+                  TextButton(
+                    onPressed: () =>
+                        launchUrl(Uri.parse('$deepClubServiceOrigin/profile'), mode: LaunchMode.externalApplication),
+                    child: Text(l10n.deepClubManageOnWeb),
+                  ),
+                ],
               ],
             ),
           ),

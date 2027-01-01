@@ -50,18 +50,24 @@ class PendingAuthorization {
     required this.verifier,
     required this.createdAt,
     this.remoteOnly = false,
+    this.platform = 'android',
     this.upgradeBinding,
     this.deviceId,
   });
-  factory PendingAuthorization.create({bool remoteOnly = false, String? upgradeBinding, String? deviceId}) =>
-      PendingAuthorization(
-        state: secureUrlToken(),
-        verifier: secureUrlToken(),
-        createdAt: DateTime.now().toUtc(),
-        remoteOnly: remoteOnly,
-        upgradeBinding: upgradeBinding,
-        deviceId: deviceId,
-      );
+  factory PendingAuthorization.create({
+    bool remoteOnly = false,
+    String platform = 'android',
+    String? upgradeBinding,
+    String? deviceId,
+  }) => PendingAuthorization(
+    state: secureUrlToken(),
+    verifier: secureUrlToken(),
+    createdAt: DateTime.now().toUtc(),
+    remoteOnly: remoteOnly,
+    platform: platform,
+    upgradeBinding: upgradeBinding,
+    deviceId: deviceId,
+  );
   factory PendingAuthorization.decode(String value) {
     final data = jsonObject(jsonDecode(value));
     return PendingAuthorization(
@@ -69,17 +75,20 @@ class PendingAuthorization {
       verifier: requiredText(data, 'verifier'),
       createdAt: DateTime.parse(requiredText(data, 'created_at')),
       remoteOnly: data['remote_only'] == true,
+      platform: data['platform'] == 'ios' ? 'ios' : 'android',
       upgradeBinding: data['upgrade_binding'] as String?,
       deviceId: data['device_id'] as String?,
     );
   }
   final bool remoteOnly;
+  final String platform;
   final String? upgradeBinding, deviceId;
   bool get isUpgrade => upgradeBinding != null;
+  String get clientType => remoteOnly ? (platform == 'ios' ? 'ios_remote' : 'android_remote') : 'agent';
   String get clientId => isUpgrade
-      ? 'deepclub-android-agent-upgrade-v1'
+      ? (platform == 'ios' ? 'deepclub-ios-agent-upgrade-v1' : 'deepclub-android-agent-upgrade-v1')
       : remoteOnly
-      ? 'deepclub-android-remote'
+      ? (platform == 'ios' ? 'deepclub-ios-remote-v1' : 'deepclub-android-remote')
       : deepClubClientId;
   final String state;
   final String verifier;
@@ -89,6 +98,7 @@ class PendingAuthorization {
     'verifier': verifier,
     'created_at': createdAt.toIso8601String(),
     'remote_only': remoteOnly,
+    'platform': platform,
     if (isUpgrade) 'upgrade_binding': upgradeBinding,
     if (isUpgrade) 'device_id': deviceId,
   });

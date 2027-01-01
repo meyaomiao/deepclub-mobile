@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../links/app_links.dart';
 import '../runtime/runtime_bridge.dart';
 import '../runtime/runtime_state.dart';
+import '../state/android_features.dart' show operatingSystemProvider;
 import '../state/app_info.dart';
 import '../state/connection_state.dart';
 import 'account_service.dart';
@@ -61,6 +62,7 @@ class DeepClubAccountController extends Notifier<DeepClubAccountState> {
       localEngine: () => ref.read(deepClubLocalEngineProvider),
       clearStoppedEngine: () => _clearStoppedEngine(ref),
       appVersion: AppInfo.version,
+      platform: ref.read(operatingSystemProvider) == 'ios' ? 'ios' : 'android',
     );
     final subscription = service.changes.listen((value) {
       if (ref.mounted) state = value;

@@ -12,12 +12,16 @@ import tarfile
 
 ROOT = Path(__file__).resolve().parents[1]
 NATIVE = "app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/"
+IOS_RUNNER = "app/ios/Runner/"
 EXCLUDED = (
     "app/assets/whale/", "app/assets/pets/", "app/assets/star/", "app/assets/companion/",
     "app/tool/pet_src/", "app/tool/whale_src/", "docs/assets/", "site/home/",
     "site/share/index.html", "site/share/share.js",
     NATIVE + "phone/", NATIVE + "pet/", NATIVE + "companion/", NATIVE + "update/privileged/",
     NATIVE + "runtime/PhoneSkill",
+    "app/ios/CompanionWidget/", "app/ios/PhoneRunner/", "app/ios/PhoneSelfRunnerNative/",
+    IOS_RUNNER + "PetOverlay/", IOS_RUNNER + "IOSPhone", IOS_RUNNER + "IOSCompanion",
+    IOS_RUNNER + "IOSBrowser.swift", IOS_RUNNER + "IOSLiveActivity.swift", IOS_RUNNER + "IOSSystemTools.swift",
 )
 EXCLUDED_BRAND = {"app/assets/brand/glyph-dark.svg", "app/assets/brand/glyph-light.svg",
                   "app/assets/brand/glyph-mono.svg", "app/assets/brand/tile.svg",
